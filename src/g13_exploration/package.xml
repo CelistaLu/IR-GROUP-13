@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>g13_exploration</name>
+  <version>0.1.0</version>
+  <description>Frontiers and exploration inspection mission control</description>
+  <maintainer email="group13@example.invalid">Group 13</maintainer>
+  <license>Proprietary</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>nav2_msgs</exec_depend>
+  <exec_depend>g13_interfaces</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

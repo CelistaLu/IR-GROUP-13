@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "status": "uncalibrated_template",
+  "use_sim_time": true,
+  "required_ids": [
+    1
+  ],
+  "marker_dictionary": null,
+  "marker_size_m": null,
+  "time_budget_s": null,
+  "confirmation_frames": null,
+  "confirmation_timeout_s": null,
+  "data_stale_timeout_s": null,
+  "max_retries": null,
+  "frontier_rechecks": null,
+  "stalled_timeout_s": null,
+  "cooldown_s": null,
+  "goal_timeout_s": null,
+  "camera_sweep_timeout_s": null,
+  "recovery_timeout_s": null,
+  "reassessment_period_s": null,
+  "minimum_goal_hold_s": null,
+  "current_value_threshold": null,
+  "alternative_value_threshold": null,
+  "stop_linear_tolerance_mps": null,
+  "stop_angular_tolerance_rps": null,
+  "stop_dwell_s": null,
+  "frames": {
+    "map": "map",
+    "odom": "odom",
+    "base": "base_link",
+    "camera": "camera_optical_frame",
+    "laser": "laser"
+  },
+  "topics": {
+    "wheels": "/joint_states",
+    "scan": "/scan",
+    "image": "/camera/image_raw",
+    "camera_info": "/camera/camera_info",
+    "detections": "/inspection/detections",
+    "mapped": "/inspection/mapped_observations",
+    "events": "/mission/events",
+    "targets": "/mission/targets"
+  },
+  "robot_geometry": {
+    "wheel_radius_m": null,
+    "wheel_separation_m": null,
+    "left_joint": null,
+    "right_joint": null
+  }
+}
