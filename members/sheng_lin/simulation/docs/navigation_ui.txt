@@ -1,0 +1,4 @@
+[bt_navigator-15] [INFO] [1793882565.056357199] [bt_navigator]: Begin navigating from current location (-2.00, -0.50) to (1.85, -2.10)
+[bt_navigator-15] [INFO] [1793882581.606881923] [bt_navigator]: Goal succeeded
+[bt_navigator-15] [INFO] [1793882730.192712173] [bt_navigator]: Begin navigating from current location (1.49, -1.75) to (-2.00, 0.00)
+[bt_navigator-15] [INFO] [1793882744.443603252] [bt_navigator]: Goal succeeded
