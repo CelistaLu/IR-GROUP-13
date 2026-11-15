@@ -45,7 +45,7 @@ for i, (label, x, y, yaw) in enumerate(placements):
     pose.text = f"{x} {y} 0.34 0 0 {yaw}"
     world.append(model)
     records.append(dict(
-        id=name, label=label, frame="world",
+        id=name, **{"class": label}, frame="world",
         position=[x, y, 0.34], yaw=yaw
     ))
 
