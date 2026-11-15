@@ -5,15 +5,16 @@ T03,Startup and sensor availability,PASS after refresh,"One /odom publisher; joi
 T04,"Mapping, TF and display",PARTIAL,TF matrices and map updates observed; map saved. RViz shader error remains; full-route mapping not tested,checks/runtime_check_after_refresh.log; checks/simulation.log; checks/maps/
 T05a,"Reachable navigation (0.5,0)",PASS (action-level),SUCCEEDED / 0; not exact arrival or formal stop validation,checks/nav_goal_01.log
 T05b,Repeat same navigation goal,PASS (action-level),SUCCEEDED / 0; already within goal tolerance,checks/nav_goal_repeat.log
+T05c,"Longer-distance reachable traversals (2026-11-15)",PASS (action-level),"Multiple reachable goals reached with 0 recoveries; traversals of ~4 s and ~25 s; map built out to 143x143; clearly beyond the first session total of ~0.32 m",results/rzp_followup_20261115_01/
 T12a,"Out-of-map target (100,100)",PASS (action-level),ABORTED / 204; launch log says outside bounds,checks/nav_goal_unreachable.log; checks/navigation_01.log
-T12b,Navigation after failed target,PASS (action-level),"SUCCEEDED / 0; recovery of request handling, not a new long route",checks/nav_after_failure.log
+T12b,Navigation after failed target,PASS (action-level),"SUCCEEDED / 0; recovery of request handling. Reconfirmed 2026-11-15: a reachable goal issued right after the T12c abort reached with 0 recoveries",checks/nav_after_failure.log; results/rzp_followup_20261115_01/
 T06,Cancel moving goal and verify stop,NOT RUN,Requires cancellation and measured stopping latency,
 T07,Real sign detection to confirmed record,BLOCKED,Real perception and C confirmation pipeline not integrated in this test,
 T08,Repeated physical sign / revisit deduplication,BLOCKED,Repeat navigation is not target association/deduplication,
 T09,Two instances of same class,NOT RUN,Confirm world inventory and instance IDs before testing,
 T10,Image-time TF missing,PARTIAL,Synthetic B mapper rejection passed; C ignoring invalid observations not tested,checks/ros_smoke.log
 T11,Stale image end-to-end rejection,NOT RUN,Freeze age gate and verify C confirmed count unchanged,
-T12c,In-map obstacle-separated goal,NOT RUN,Out-of-bounds test does not establish this case,
+T12c,In-map obstacle-separated goal,PASS (action-level; 2026-11-15),"Goal into an in-map walled-off/unconnected region: no plan found, distance-remaining stayed 0.00 m, 16 recoveries over ~29 s, terminal state ABORTED, robot stopped after abort, no false success",results/rzp_followup_20261115_01/ (poses.csv; map_area.csv; map.pgm/yaml)
 T13,No frontier / missing required sign,BLOCKED,Requires C mission integration,
 T14,"Mission timeout, cancellation and stop",BLOCKED,Requires simulation-time mission budget and C stopping rules,
 T15,Pause/unpause mission timing,NOT RUN,Requires integrated mission timer,

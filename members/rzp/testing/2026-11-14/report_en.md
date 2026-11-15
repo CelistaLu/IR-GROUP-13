@@ -8,7 +8,7 @@ The assigned work was to run the localization branch README in the available env
 
 ## 2. Environment and source
 
-Ubuntu 24.04.5 LTS in VMware; ROS 2 Jazzy. B: feature/b-localization, observed branch commit 92d9b05acce593fdc15b9d9184505b5247b2b4a4. A: downloaded features/A_simulation archive; exact A commit not captured. The working tree combined the two members directories. A’s utm_nav.rviz differed from B’s reference hash inventory; this limits exact reproduction. colcon built g13_interfaces and g13_localization. rosdep installation was confirmed on screen. Source archives were downloaded manually; no changes were pushed to GitHub.
+Ubuntu 24.04.5 LTS in VMware; ROS 2 Jazzy. B: feature/b-localization, observed branch commit 92d9b05acce593fdc15b9d9184505b5247b2b4a4. A: downloaded features/A_simulation archive; exact A commit not captured. The working tree combined the two members directories. A’s utm_nav.rviz differed from B’s reference hash inventory; this limits exact reproduction. colcon built g13_interfaces and g13_localization. rosdep installation was confirmed on screen. Source archives were downloaded manually at test time. Update (15 November 2026): this validation package (32 files) has since been committed to the group GitHub repository on branch feature/rzp-validation under members/rzp/testing/2026-11-14/ and is open for review as draft PR #2 (not yet merged).
 
 ## 3. Verified results
 
@@ -28,31 +28,12 @@ Saved map: 139 × 88 cells, 0.05 m/cell; YAML origin (-1.45, -0.95, 0). Extent i
 
 ## 7. Issues and changes
 
-Seven findings are recorded in issue_register.csv. The immediate runtime_check failure came from nounset before ROS setup; the supplied minimal patch disables it around environment setup. Initial topic absence recovered after restarting ROS CLI discovery, but the root cause is not proven. TF stream timeouts are misleadingly labelled failures. RViz emitted a shader error despite visible map display. Recorder metadata remains recording after shutdown because the source does not finalize it. The original metadata and all failed checks are retained, not rewritten as success.
+Seven findings are recorded in issue_register.csv. The immediate runtime_check failure came from nounset before ROS setup; the tested workaround was an in-place edit of scripts/runtime_check.sh (sed -i 's/^set -u$/set +u/', documented in reproduction_notes.md); no separate patch file is distributed with this package. A maintained fix should scope nounset suppression to environment setup only. Initial topic absence recovered after restarting ROS CLI discovery, but the root cause is not proven. TF stream timeouts are misleadingly labelled failures. RViz emitted a shader error despite visible map display. Recorder metadata remains recording after shutdown because the source does not finalize it. The original metadata and all failed checks are retained, not rewritten as success.
 
 ## 8. Follow-up tests and dependencies
 
-Priority 1: integrate real detector output with the B mapper and C confirmation/association; test one sign across frames and a leave/revisit sequence, checking final unique count remains one. Priority 2: choose an in-map inaccessible target, predeclare retry/deadline rules, and verify terminal failure plus fresh measured stopping. Priority 3: trigger C mission timeout using a short predeclared simulation-time budget, cancel the active goal, verify velocity thresholds and dwell, and retain missing targets. Also test pause/unpause, missing/stale image TF, no-frontier with missing sign, stale wheel feedback and confirmed-marker display. Numeric tolerances, time budgets, association rules and stop thresholds must be agreed before experiments. Detailed procedures are in followup_test_plan.md.
+Priority 1: integrate real detector output with the B mapper and C confirmation/association; test one sign across frames and a leave/revisit sequence, checking final unique count remains one. Priority 2 (demonstrated in the 2026-11-15 follow-up run, see 03_FOLLOWUP_RUN_20261115.md): an in-map walled-off target was issued; the planner found no path, attempted 16 recoveries over ~29 s, terminated ABORTED with no false success, and the robot stopped. A predeclared retry/deadline rule and a logged measured-velocity dwell are still to be added for a fully numeric record. Priority 3: trigger C mission timeout using a short predeclared simulation-time budget, cancel the active goal, verify velocity thresholds and dwell, and retain missing targets. Also test pause/unpause, missing/stale image TF, no-frontier with missing sign, stale wheel feedback and confirmed-marker display. Numeric tolerances, time budgets, association rules and stop thresholds must be agreed before experiments. Detailed procedures are in followup_test_plan.md.
 
 ## 9. Evidence limits and handover
 
-No real sign detection, unique-sign confirmation, full autonomous mission, mission-timeout validation, independent truth alignment, multi-map comparison or two-strategy experiment was completed. The synthetic mapper test is interface evidence only. No full RViz screenshot sequence was retained in the exported evidence; the saved map and logs are supplied instead. Raw metadata is not a mission certificate. Use this package as a preliminary environment/integration validation deliverable and a concrete plan for the next group integration session.
-
-## Figures
-
-![Wheel-odometry position during the full run](figures/01_motion.png)
-
-Wheel-odometry position during the full run.
-
-![Known occupancy-grid area; not ground-truth coverage](figures/02_map_area.png)
-
-Known occupancy-grid area; not ground-truth coverage.
-
-![Measured linear velocity](figures/03_speed.png)
-
-Measured linear velocity.
-
-![Saved partial occupancy map](figures/04_saved_map.png)
-
-Saved partial occupancy map.
-
+As of this nav_01 session, no real sign detection, unique-sign confirmation, full autonomous mission, mission-timeout validation, independent truth alignment, multi-map comparison or two-strategy experiment was completed. (Update 2026-11-15: an in-map unreachable goal and a post-failure recovery goal were subsequently demonstrated at action level in run rzp_followup_20261115_01; the remaining items stay open.) The synthetic mapper test is interface evidence only. No full RViz screenshot sequence was retained in the exported evidence; the saved map and logs are supplied instead. Raw metadata is not a mission certificate. Use this package as a preliminary environment/integration validation deliverable and a concrete plan for the next group integration session.
