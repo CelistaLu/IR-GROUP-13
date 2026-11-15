@@ -1,0 +1,24 @@
+﻿ID,Test,Status,Result / limitation,Evidence
+T01,Build and offline tests,PASS,2 packages built; 39 tests passed,checks/build.log; checks/environment_20261114_191736.log
+T02,Synthetic ROS interface tests,PASS,"2 tests passed in 2.282 s; synthetic data, isolated domain 113",checks/ros_smoke.log
+T03,Startup and sensor availability,PASS after refresh,"One /odom publisher; joint states, camera info/image header received; SLAM active",checks/runtime_check_after_refresh.log
+T04,"Mapping, TF and display",PARTIAL,TF matrices and map updates observed; map saved. RViz shader error remains; full-route mapping not tested,checks/runtime_check_after_refresh.log; checks/simulation.log; checks/maps/
+T05a,"Reachable navigation (0.5,0)",PASS (action-level),SUCCEEDED / 0; not exact arrival or formal stop validation,checks/nav_goal_01.log
+T05b,Repeat same navigation goal,PASS (action-level),SUCCEEDED / 0; already within goal tolerance,checks/nav_goal_repeat.log
+T12a,"Out-of-map target (100,100)",PASS (action-level),ABORTED / 204; launch log says outside bounds,checks/nav_goal_unreachable.log; checks/navigation_01.log
+T12b,Navigation after failed target,PASS (action-level),"SUCCEEDED / 0; recovery of request handling, not a new long route",checks/nav_after_failure.log
+T06,Cancel moving goal and verify stop,NOT RUN,Requires cancellation and measured stopping latency,
+T07,Real sign detection to confirmed record,BLOCKED,Real perception and C confirmation pipeline not integrated in this test,
+T08,Repeated physical sign / revisit deduplication,BLOCKED,Repeat navigation is not target association/deduplication,
+T09,Two instances of same class,NOT RUN,Confirm world inventory and instance IDs before testing,
+T10,Image-time TF missing,PARTIAL,Synthetic B mapper rejection passed; C ignoring invalid observations not tested,checks/ros_smoke.log
+T11,Stale image end-to-end rejection,NOT RUN,Freeze age gate and verify C confirmed count unchanged,
+T12c,In-map obstacle-separated goal,NOT RUN,Out-of-bounds test does not establish this case,
+T13,No frontier / missing required sign,BLOCKED,Requires C mission integration,
+T14,"Mission timeout, cancellation and stop",BLOCKED,Requires simulation-time mission budget and C stopping rules,
+T15,Pause/unpause mission timing,NOT RUN,Requires integrated mission timer,
+T16,Stale wheel feedback end-to-end stop,NOT RUN,Fault injection and C/arbiter behaviour untested,
+T17,Clock/encoder discontinuity,NOT RUN live,No reversal in this telemetry; controlled fault test not run,
+T18,Confirmed-target display,BLOCKED,Confirmed-marker publisher not integrated,
+T19,Final record validation,NOT RUN,No final real-sign records collected,
+T20,Multiple maps / two exploration strategies,NOT RUN,Single startup/navigation session only,
