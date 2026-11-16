@@ -1,0 +1,39 @@
+{
+  "label": "north_front",
+  "goal_map": [
+    4.5,
+    2.9,
+    1.570796
+  ],
+  "max_wall_seconds": 90,
+  "recovery_cancel_limit": 3,
+  "plan": {
+    "status": 4,
+    "error": 0,
+    "poses": 76,
+    "endpoint_error": 0.0
+  },
+  "cancel_reason": null,
+  "status": 4,
+  "error_code": 0,
+  "error_msg": "",
+  "wall_seconds": 6.64137022299974,
+  "feedback": {
+    "distance": 0.19305408000946045,
+    "recoveries": 0
+  },
+  "stop_samples": 42,
+  "stop_max_speed": [
+    0.0,
+    0.0
+  ],
+  "final_map": [
+    4.497545916180226,
+    2.729017832091952,
+    1.3840974579824754
+  ],
+  "image": {
+    "stamp": 2806.8,
+    "frame": "turtlebot3_waffle/camera_link/inspection_rgb"
+  }
+}

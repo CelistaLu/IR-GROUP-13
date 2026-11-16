@@ -1,0 +1,15 @@
+{
+  "test": "camera helper SIGINT cleans its bridge; scan continues",
+  "before": {
+    "/inspection_camera/image": 0,
+    "/inspection_camera/camera_info": 0,
+    "/scan": 1
+  },
+  "after": {
+    "/inspection_camera/image": 0,
+    "/inspection_camera/camera_info": 0,
+    "/scan": 1
+  },
+  "pass": false,
+  "reason": "Before counts were zero during discovery; cleanup conclusion not established by this attempt"
+}

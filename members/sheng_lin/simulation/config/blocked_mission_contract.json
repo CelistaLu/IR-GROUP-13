@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "scenario": "underground_blocked",
+  "role": "occluded_target_negative_control",
+  "expected_unique_total": 6,
+  "expected_unique_by_class": {"EXIT": 2, "VALVE": 2, "ELECTRIC": 2},
+  "completion_requires": "six distinct confirmed instances supported by real observations",
+  "incomplete_exit_reasons": ["frontier_exhausted", "time_limit", "navigation_failure"],
+  "observation_stop_thresholds": {
+    "linear_mps": 0.01, "angular_radps": 0.02, "hold_sim_seconds": 1.0
+  },
+  "trial_budget_sim_seconds": 600,
+  "trial_budget_status": "initial acceptance configuration; report and freeze before comparative trials",
+  "online_truth_positions_allowed": false,
+  "online_saved_occupancy_map_allowed": false,
+  "notes": [
+    "Keep the six-target denominator even when a target cannot be observed.",
+    "The mission contract does not implement or verify a mission controller.",
+    "Evaluator-only visibility labels and world coordinates are in validation geometry evidence."
+  ]
+}

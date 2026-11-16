@@ -1,0 +1,5 @@
+{
+  "test": "duplicate camera helper is rejected",
+  "returncode": 1,
+  "expected_error_present": true
+}

@@ -1,0 +1,39 @@
+{
+  "label": "exit01",
+  "goal_map": [
+    0.5,
+    -2.2,
+    -1.570796
+  ],
+  "max_wall_seconds": 90,
+  "recovery_cancel_limit": 3,
+  "plan": {
+    "status": 4,
+    "error": 0,
+    "poses": 95,
+    "endpoint_error": 0.0
+  },
+  "cancel_reason": null,
+  "status": 4,
+  "error_code": 0,
+  "error_msg": "",
+  "wall_seconds": 9.080475916999603,
+  "feedback": {
+    "distance": 0.23225368559360504,
+    "recoveries": 0
+  },
+  "stop_samples": 42,
+  "stop_max_speed": [
+    0.0,
+    0.0
+  ],
+  "final_map": [
+    0.5505946203717981,
+    -2.0269887668296493,
+    -1.6512018009545084
+  ],
+  "image": {
+    "stamp": 3544.2,
+    "frame": "inspection_camera_optical_frame"
+  }
+}

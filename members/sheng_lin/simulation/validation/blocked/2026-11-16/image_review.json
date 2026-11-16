@@ -1,0 +1,21 @@
+{
+  "review_method": "human visual inspection of raw simulator RGB; not algorithm detection",
+  "positive_instances": {
+    "loop_sign_exit_00": "exit00.png",
+    "loop_sign_exit_01": "exit01.png",
+    "loop_sign_valve_03": "camera_fixed.png",
+    "loop_sign_electric_05": "electric05.png",
+    "loop_sign_electric_04": "electric04_centered.png"
+  },
+  "negative_control": {
+    "instance": "loop_sign_valve_02",
+    "image": "north_front.png",
+    "support": "geometry.json"
+  },
+  "rejected_positive_view": {
+    "image": "electric04.png",
+    "reason": "Sign clipped at left image boundary; navigation success does not imply usable observation"
+  },
+  "truth_labels_offline_only": true,
+  "unique_detections_confirmed_by_algorithm": null
+}

@@ -1,0 +1,131 @@
+{
+  "pass": true,
+  "offline_only": true,
+  "original_world_preserved": true,
+  "added_collision_models": [
+    "blocked_north_branch",
+    "blocked_ring",
+    "partial_rubble"
+  ],
+  "lower_barrier_world_bounds": [
+    [
+      -0.3,
+      0.3
+    ],
+    [
+      -3.58,
+      -1.42
+    ],
+    [
+      0.0,
+      0.9
+    ]
+  ],
+  "lower_barrier_overlaps_both_walls": true,
+  "north_inner_xy_bounds": [
+    -1.1199999999999999,
+    1.1199999999999999,
+    4.3,
+    5.12
+  ],
+  "target_world_bounds": [
+    [
+      -0.24,
+      0.24
+    ],
+    [
+      5.09,
+      5.109999999999999
+    ],
+    [
+      0.18000000000000002,
+      0.5
+    ]
+  ],
+  "camera_height_upper_bound_m": 0.23399999999999999,
+  "minimum_occluder_height_m": 0.9,
+  "assumptions": [
+    "Fixed camera on upright ground robot; base_link z <= 0.02 m",
+    "Static opaque walls and barrier; no teleportation or flight"
+  ],
+  "conclusion": "Northern VALVE is physically isolated and optically occluded from accessible ground space",
+  "not_proven": [
+    "Nav2 rejection for an already-known-free interior goal",
+    "Autonomous mission termination"
+  ],
+  "targets": [
+    {
+      "id": "loop_sign_exit_00",
+      "class": "EXIT",
+      "frame": "world",
+      "position": [
+        -5.9,
+        0.0,
+        0.34
+      ],
+      "yaw": 0.0
+    },
+    {
+      "id": "loop_sign_exit_01",
+      "class": "EXIT",
+      "frame": "world",
+      "position": [
+        -4.0,
+        -3.4,
+        0.34
+      ],
+      "yaw": 1.5707963267948966
+    },
+    {
+      "id": "loop_sign_valve_02",
+      "class": "VALVE",
+      "frame": "world",
+      "position": [
+        0.0,
+        5.1,
+        0.34
+      ],
+      "yaw": -1.5707963267948966
+    },
+    {
+      "id": "loop_sign_valve_03",
+      "class": "VALVE",
+      "frame": "world",
+      "position": [
+        -0.4,
+        1.6,
+        0.34
+      ],
+      "yaw": 1.5707963267948966
+    },
+    {
+      "id": "loop_sign_electric_04",
+      "class": "ELECTRIC",
+      "frame": "world",
+      "position": [
+        2.5,
+        -4.9,
+        0.34
+      ],
+      "yaw": 1.5707963267948966
+    },
+    {
+      "id": "loop_sign_electric_05",
+      "class": "ELECTRIC",
+      "frame": "world",
+      "position": [
+        5.9,
+        0.0,
+        0.34
+      ],
+      "yaw": 3.141592653589793
+    }
+  ],
+  "sha256": {
+    "config/underground_loop_obstacles_signs.sdf.xacro": "e6e36783667aad907539ba085eb1b686ce302dc970e2dc65b9ebe6916e76c65b",
+    "config/underground_blocked.sdf.xacro": "52f3ae9ea816cfd9d4433660bfed863adb1a679e9fafd2c4dae05fd1e5adcf8e",
+    "config/tb3_rgb.sdf.xacro": "6f544ddec3811b7941fe79fed5ca80ef972626c30f2098d8a39bbbc3f82460f2",
+    "config/tb3_demo.yaml": "46d45db08a050545b7f06475071a75cbeafd179fffd0e1e30baefa9e9d76e5ef",
+    "config/underground_loop_signs.json": "e692f247a71bb59fdcb784f50993baee2596dda55045e6202ec191d6c9c3cc1b"
+  }
+}

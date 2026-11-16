@@ -1,0 +1,53 @@
+{
+  "label": "electric04_centered",
+  "goal_map": [
+    7.0,
+    -3.6,
+    -1.05
+  ],
+  "max_wall_seconds": 90,
+  "recovery_cancel_limit": 3,
+  "plan": {
+    "status": 4,
+    "error": 0,
+    "poses": 3,
+    "endpoint_error": 0.0,
+    "xy": [
+      [
+        7.0491842513899465,
+        -3.651913388529956
+      ],
+      [
+        6.9991842506448885,
+        -3.601913387784898
+      ],
+      [
+        7.0,
+        -3.6
+      ]
+    ]
+  },
+  "cancel_reason": null,
+  "status": 4,
+  "error_code": 0,
+  "error_msg": "",
+  "wall_seconds": 1.740350319000754,
+  "feedback": {
+    "distance": 0.0727907046675682,
+    "recoveries": 0
+  },
+  "stop_samples": 42,
+  "stop_max_speed": [
+    0.0,
+    0.0
+  ],
+  "final_map": [
+    7.061395290614522,
+    -3.6254581755038977,
+    -1.2583155618838557
+  ],
+  "image": {
+    "stamp": 3877.602,
+    "frame": "inspection_camera_optical_frame"
+  }
+}

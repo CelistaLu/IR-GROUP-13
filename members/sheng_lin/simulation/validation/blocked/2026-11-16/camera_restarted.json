@@ -1,0 +1,68 @@
+{
+  "wall_seconds": 10.001843175999966,
+  "image_count": 34,
+  "camera_info_count": 34,
+  "detector_test": false,
+  "rate_wall_hz": 3.2993918640101776,
+  "rate_sim_hz": 5.0,
+  "pass": true,
+  "stamp_ns": 4223400000000,
+  "frame": "inspection_camera_optical_frame",
+  "image_age_sim_s": 0.348,
+  "width": 320,
+  "height": 240,
+  "encoding": "rgb8",
+  "K": [
+    277.1913528442383,
+    0.0,
+    160.0,
+    0.0,
+    277.1913528442383,
+    120.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "D": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "map_T_optical": {
+    "xyz_m": [
+      0.4183201055400096,
+      -2.158918331914431,
+      0.224
+    ],
+    "quaternion_xyzw": [
+      -0.005426914420145091,
+      -0.7070859555951285,
+      0.7070859555951289,
+      0.005426914420145091
+    ]
+  },
+  "base_T_optical": {
+    "xyz_m": [
+      0.133,
+      -0.094,
+      0.214
+    ],
+    "quaternion_xyzw": [
+      0.5,
+      -0.5,
+      0.5,
+      -0.5
+    ]
+  },
+  "publisher_counts": {
+    "/inspection_camera/image": 1,
+    "/inspection_camera/camera_info": 1
+  },
+  "stop_window_sim_s": 1.0,
+  "stop_stamp_span_s": 0.972,
+  "stop_samples": 28,
+  "stop_max_v_mps": 0.0,
+  "stop_max_w_radps": 0.0
+}

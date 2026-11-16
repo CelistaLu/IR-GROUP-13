@@ -1,0 +1,11 @@
+{
+  "test": "own camera bridge process group cleanup after SIGINT",
+  "live_images_before": 5,
+  "before_processes": [
+    "5431    5431 Ssl  /usr/bin/python3 /opt/ros/jazzy/bin/ros2 run ros_gz_bridge parameter_bridge /inspection_camera/image@sensor_msgs/msg/Image[gz.msgs.Image /inspection_camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo --ros-args -r __node:=blocked_camera_bridge -p use_sim_time:=true -p override_frame_id:=inspection_camera_optical_frame",
+    "5434    5431 Sl   /opt/ros/jazzy/lib/ros_gz_bridge/parameter_bridge /inspection_camera/image@sensor_msgs/msg/Image[gz.msgs.Image /inspection_camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo --ros-args -r __node:=blocked_camera_bridge -p use_sim_time:=true -p override_frame_id:=inspection_camera_optical_frame"
+  ],
+  "after_processes": [],
+  "scan_publishers_after": 1,
+  "pass": true
+}

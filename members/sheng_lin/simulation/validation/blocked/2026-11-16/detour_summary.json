@@ -1,0 +1,19 @@
+{
+  "status": 4,
+  "error_code": 0,
+  "wall_seconds": 47.55008112900032,
+  "recoveries": 0,
+  "trace_samples": 232,
+  "map_xy_bounds": [
+    -0.4413508371796407,
+    8.626639282185854,
+    -3.5844079982301573,
+    3.0278686483361335
+  ],
+  "sim_trace_duration_s": 49.896,
+  "trace_method": "sampled latest map-to-base TF, not acquisition-time ground truth",
+  "stop_max_speed": [
+    0.0,
+    0.0
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "label": "valve_control",
+  "goal_map": [
+    4.1,
+    2.7,
+    -1.570796
+  ],
+  "max_wall_seconds": 90,
+  "recovery_cancel_limit": 3,
+  "plan": {
+    "status": 4,
+    "error": 0,
+    "poses": 17,
+    "endpoint_error": 0.0
+  },
+  "cancel_reason": null,
+  "status": 4,
+  "error_code": 0,
+  "error_msg": "",
+  "wall_seconds": 4.050517630000286,
+  "feedback": {
+    "distance": 0.0,
+    "recoveries": 0
+  },
+  "stop_samples": 42,
+  "stop_max_speed": [
+    0.0,
+    0.0
+  ],
+  "final_map": [
+    4.107728702246567,
+    2.7314262753541443,
+    -1.4155853022624323
+  ],
+  "image": {
+    "stamp": 2899.8,
+    "frame": "turtlebot3_waffle/camera_link/inspection_rgb"
+  }
+}
