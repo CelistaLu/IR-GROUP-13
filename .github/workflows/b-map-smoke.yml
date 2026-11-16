@@ -1,0 +1,64 @@
+name: B loop and blocked map checks
+on:
+  pull_request:
+    branches: [feature/b-localization]
+    paths:
+      - '.github/workflows/b-map-smoke.yml'
+      - 'members/yuxuan_lu/localization/src/**'
+      - 'members/yuxuan_lu/localization/scripts/**'
+      - 'members/sheng_lin/simulation/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: b-map-smoke-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  simulation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+        working-directory: members/yuxuan_lu/localization
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ros-tooling/setup-ros@v0.7
+        with:
+          required-ros-distributions: jazzy
+      - name: Install simulation dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri python3-numpy python3-yaml
+          rosdep update --rosdistro jazzy
+          rosdep install --from-paths src --ignore-src --rosdistro jazzy -r -y
+      - name: Build and offline tests
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --symlink-install --base-paths src
+          bash scripts/test_offline.sh
+      - name: Synthetic ROS interface tests
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          mkdir -p results
+          set -o pipefail
+          ROS_DOMAIN_ID=113 timeout 120 python3 scripts/ros_smoke.py 2>&1 | tee results/ros_smoke.log
+      - name: Run both maps without RViz
+        if: success() || failure()
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          xvfb-run -a -s '-screen 0 1280x720x24' python3 scripts/run_map_batch.py
+      - name: Preserve logs, maps and camera frames
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: b-map-checks-${{ github.run_id }}
+          path: |
+            members/yuxuan_lu/localization/results/
+            members/yuxuan_lu/localization/log/
+          if-no-files-found: warn
+          retention-days: 14

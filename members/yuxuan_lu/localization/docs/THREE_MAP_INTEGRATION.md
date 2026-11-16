@@ -118,3 +118,27 @@ Use the four-page report for quantitative comparison, interpretation and limitat
 Keep personal contribution reports separate. The
 report submission deadline remains unconfirmed in the supplied teacher email;
 the viva date is not the report deadline.
+
+## Automated loop / blocked checks
+
+The GitHub workflow `B loop and blocked map checks` builds on Ubuntu 24.04/Jazzy,
+runs synthetic ROS interface tests, then starts both scenarios sequentially without
+RViz. The bounded check uses a short navigation goal selected from observed free
+space, checks fresh odometry below 0.02 m/s and 0.05 rad/s for two simulation seconds,
+and preserves logs, camera frames, map snapshots and recorder metadata as artifacts.
+It does not test full exploration, all sign detections or the blocked detour.
+
+The same batch can run in the VM after building, with no manual RViz interaction:
+
+```bash
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+python3 scripts/run_map_batch.py
+```
+
+Run this in the graphical Ubuntu session, with no existing experiment on domains
+161 or 162. Each scene gets a separate ROS domain and Gazebo partition. Fresh results
+are saved under `results/batch_<timestamp>_<pid>/`. Failure reports remain failures;
+review `summary.json` and logs before drawing conclusions. The GitHub job has a
+35-minute cap, including dependency installation. Workflow availability and execution
+must be confirmed from the actual Actions run; adding scripts is not test evidence.
