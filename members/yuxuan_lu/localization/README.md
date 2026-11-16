@@ -2,7 +2,19 @@
 
 ROS 2 Jazzy components for measured-wheel odometry, integration with A's underground simulation, timestamped target-pose transformation, logging and offline evaluation.
 
-## Status as of 13 November 2026
+## Update: 16 November 2026
+
+The three-map integration update adds scenario selection, explicit per-scene target inventories,
+temporary observation markers and improved recording. Read [THREE_MAP_INTEGRATION.md](docs/THREE_MAP_INTEGRATION.md)
+for commands, limitations and the A/B/C/D handoff checklist.
+
+- A assets: unchanged `features/A_simulation` snapshot `9ca4ac3482d88f1f495f071b6e038f19c37c24ac`.
+- B base: `92d9b05acce593fdc15b9d9184505b5247b2b4a4`.
+- New validation: **56 offline tests passed**; Python syntax, package XML and shell syntax checked.
+- The new ROS smoke tests and three-scene Gazebo runs have **not** been executed in the development environment, which has no ROS installation.
+- Next steps: connect real detections, agree instance association with A/C, and validate autonomous missions.
+
+## Historical runtime evidence: 13 November 2026
 
 The initial implementation was pushed to `feature/b-localization` in commit `74a47d9`. It is a development milestone, not a completed autonomous inspection system.
 
@@ -17,7 +29,7 @@ The initial package was based on `IR-GROUP-13-features-A_simulation.zip`. Subseq
 | Camera-to-map TF | After initial discovery warnings, `tf2_echo` continuously returned transforms with advancing timestamps. This verifies connectivity, not extrinsic calibration or image-time lookup under motion. |
 | Timestamped mapper test | Yuxuan reported `OK` for `RosSmoke.test_timestamped_map_transform_and_missing_tf`, run separately from the simulation. It uses synthetic detections and a test transform. |
 | Real detector integration | Pending. At the last check, `/inspection/detections` had zero publishers and one subscriber, `target_mapper`. |
-| Target confirmation, display and mission evaluation | Pending integration with A and C. There is no completed confirmed-target RViz marker publisher in this version. No paired mission experiments or target-position accuracy results are claimed. |
+| Target confirmation, display and mission evaluation | Pending integration with A and C. There is no completed confirmed-target RViz marker publisher in this version. Paired mission experiments and target-position accuracy evaluation are still to be run. |
 
 The full build transcript and new runtime logs are not included in the original `test_results.txt`; do not describe that file as evidence for all the checks above. Preserve logs and screenshots with the tested revision for subsequent runs.
 
@@ -29,7 +41,8 @@ The full build transcript and new runtime logs are not included in the original 
 | `integration.py`, launch file | A's world and robot to an integrated simulation | Isolate Gazebo's built-in odometry/TF and provide consistent sensor bridges and optical frames |
 | `slam.yaml` | Laser scans and odometry to map and `map -> odom` | Configure the existing slam_toolbox library; SLAM is not implemented from scratch here |
 | `target_mapper.py` | Camera-relative target pose to map-frame observation | Use TF at the image acquisition time, with bounded waiting and explicit rejection |
-| `trace_recorder.py` | Odometry and map to CSV | Record estimated motion and known grid area; known area is not ground-truth coverage |
+| `trace_recorder.py` | Odometry, map and mapped observations to CSV | Exact-time TF retry, explicit invalid rows, scenario metadata and clean log closure; known area is not truth coverage |
+| `observation_markers.py` | Mapped observations to MarkerArray | Temporary orange previews labelled unconfirmed; no inspection counting |
 | `evaluation.py` | Confirmed records, offline truth and independent alignment to scores | Evaluate target position error, class correctness and missed targets; not complete mission scoring |
 
 A supplies perception and camera-relative target poses. C owns exploration, multi-frame confirmation, instance association, unique-target counting and mission termination. D coordinates reproducible system tests and statistics; each developer remains responsible for module tests. B's mapped observations are not confirmed inspection records.
@@ -38,7 +51,7 @@ Read the [interface contract](docs/INTERFACES.md), [acceptance plan](docs/ACCEPT
 
 ## Build
 
-Keep A's `members/sheng_lin/simulation/` directory alongside `members/yuxuan_lu/localization/`. The B-only branch may need the agreed A revision integrated before the launcher can run. Do not overwrite a teammate's newer files with an old ZIP.
+Keep A's `members/sheng_lin/simulation/` directory alongside `members/yuxuan_lu/localization/`. The three-map integration branch includes the pinned A subtree; the older B-only branch does not. Do not overwrite a teammate's newer files with an old ZIP.
 
 From the repository root:
 
@@ -61,7 +74,7 @@ Choose an unused ROS domain, separate from any running simulation. For example, 
 ROS_DOMAIN_ID=113 python3 scripts/ros_smoke.py
 ```
 
-This runs both wheel-message and timestamped-mapper tests. To run only the mapper test used during the reported integration session:
+This runs wheel-message, timestamped-mapper, recorder and observation-marker tests. The two added recorder/marker tests still require execution under ROS Jazzy. To run only the mapper test used during the reported integration session:
 
 ```bash
 ROS_DOMAIN_ID=113 python3 scripts/ros_smoke.py RosSmoke.test_timestamped_map_transform_and_missing_tf
@@ -69,7 +82,7 @@ ROS_DOMAIN_ID=113 python3 scripts/ros_smoke.py RosSmoke.test_timestamped_map_tra
 
 Synthetic inputs verify specified code behaviour; they must not be included in real detector or mission results.
 
-## Start the first branching world
+## Start a scenario
 
 ```bash
 bash scripts/start_with_a.sh
@@ -77,7 +90,7 @@ bash scripts/start_with_a.sh
 
 Navigation is disabled by default. The launcher starts Gazebo, bridges, robot_state_publisher, custom odometry, SLAM, target_mapper and, by default, RViz. Do not run A's all-in-one launcher or a second robot_state_publisher alongside it.
 
-The current integration launcher selects the first branching world and spawns the robot at world position `(-2, 0, 0.01)` with yaw zero. Odometry starts at `(0, 0, 0)`. This is not yet a general launcher for all later maps.
+Select `scenario:=branch`, `scenario:=loop` or `scenario:=blocked`. Branch spawns at `(-2, 0, 0.01)`; loop and blocked spawn at `(-4.5, 0, 0.01)`, all with yaw zero. Odometry starts at `(0, 0, 0)`. The runtime manifest contains IDs/classes and spawn poses, not ground-truth target positions.
 
 In another terminal, from the same directory:
 
@@ -127,9 +140,9 @@ A publishes `g13_interfaces/msg/SignDetection` on `/inspection/detections`. See 
 
 The mapper expects a metric pose relative to the optical camera. A class label or 2D bounding box alone is insufficient. Agree who estimates pose from image corners, known board dimensions and camera calibration before integration.
 
-The transform is evaluated at the image timestamp. Missing TF produces `valid=false`; do not substitute world ground truth or the latest transform to bypass a failure. C must confirm and associate repeated observations before counting targets. A future marker display should reflect C's confirmed records.
+The transform is evaluated at the image timestamp. Missing TF produces `valid=false`; do not substitute world ground truth or the latest transform to bypass a failure. C must confirm and associate repeated observations before counting targets. The new orange observation display is temporary and unconfirmed. A persistent confirmed-target display awaits the agreed C output contract.
 
-The original branching map has one target of each class. The current ID checks are designed for that arrangement. Verify each later map's actual configuration separately; do not infer its target count from the number of maps. Supporting multiple targets of one class requires an agreed instance-association contract and corresponding code changes.
+The branch scene has three targets; loop and blocked each contain six instances (two per class). The launch selects the matching ID/class allowlist from `config/scenarios.yaml`. This supports the wire format, but does not solve visual instance identity. A and C must agree how repeated classes are associated without reading world ground truth. Blocked targets remain in the mission inventory even if their region is inaccessible.
 
 ## Algorithm notes
 
@@ -145,8 +158,8 @@ A PnP translation describes the target relative to the camera, not the robot pos
 
 ## Collaboration and provenance
 
-The current development branch is `feature/b-localization`. Build the same interface definitions across A, B and C. Do not introduce duplicate ROS package names or mix this string-ID interface with the earlier numeric-marker scaffold.
+The three-map update is on `feature/b-three-map-integration`, proposed for `feature/b-localization`. Build the same interface definitions across A, B and C. Do not introduce duplicate ROS package names or mix this string-ID interface with the earlier numeric-marker scaffold.
 
 Use one canonical repository working copy for future edits. Changes made in a separate extracted simulation directory are not automatically included in Git commits. Exclude build/install/log outputs and large experiment recordings from source commits.
 
-See [REFERENCES_AND_AI.md](docs/REFERENCES_AND_AI.md) for implementation provenance and AI assistance. Documentation translation and status updates do not change algorithm behaviour or establish new test results.
+See [References and development record](docs/REFERENCES_AND_AI.md) for sources and the project disclosure.

@@ -11,4 +11,5 @@ setup(name='g13_localization', version='0.1.0', packages=['g13_localization'],
  license='Proprietary', entry_points={'console_scripts':[
  'wheel_odometry = g13_localization.wheel_odometry:main',
  'target_mapper = g13_localization.target_mapper:main',
- 'trace_recorder = g13_localization.trace_recorder:main']})
+ 'trace_recorder = g13_localization.trace_recorder:main',
+ 'observation_markers = g13_localization.observation_markers:main']})

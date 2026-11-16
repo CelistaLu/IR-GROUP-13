@@ -1,0 +1,68 @@
+[
+  {
+    "id": "loop_sign_exit_00",
+    "class": "EXIT",
+    "frame": "world",
+    "position": [
+      -5.9,
+      0.0,
+      0.34
+    ],
+    "yaw": 0.0
+  },
+  {
+    "id": "loop_sign_exit_01",
+    "class": "EXIT",
+    "frame": "world",
+    "position": [
+      -4.0,
+      -3.4,
+      0.34
+    ],
+    "yaw": 1.5707963267948966
+  },
+  {
+    "id": "loop_sign_valve_02",
+    "class": "VALVE",
+    "frame": "world",
+    "position": [
+      0.0,
+      5.1,
+      0.34
+    ],
+    "yaw": -1.5707963267948966
+  },
+  {
+    "id": "loop_sign_valve_03",
+    "class": "VALVE",
+    "frame": "world",
+    "position": [
+      -0.4,
+      1.6,
+      0.34
+    ],
+    "yaw": 1.5707963267948966
+  },
+  {
+    "id": "loop_sign_electric_04",
+    "class": "ELECTRIC",
+    "frame": "world",
+    "position": [
+      2.5,
+      -4.9,
+      0.34
+    ],
+    "yaw": 1.5707963267948966
+  },
+  {
+    "id": "loop_sign_electric_05",
+    "class": "ELECTRIC",
+    "frame": "world",
+    "position": [
+      5.9,
+      0.0,
+      0.34
+    ],
+    "yaw": 3.141592653589793
+  }
+]

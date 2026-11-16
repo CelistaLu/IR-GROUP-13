@@ -1,0 +1,293 @@
+{
+  "frame": "world",
+  "units": "metres",
+  "objects": [
+    {
+      "name": "barrier_west_inner_panel",
+      "shape": "box",
+      "dimensions": [
+        0.8,
+        0.14,
+        0.55
+      ],
+      "pose": [
+        -3.7,
+        0.7,
+        0.325,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "barrier_west_inner_post_0",
+      "shape": "box",
+      "dimensions": [
+        0.08,
+        0.26,
+        0.65
+      ],
+      "pose": [
+        -4.0200000000000005,
+        0.7,
+        0.325,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "barrier_west_inner_post_1",
+      "shape": "box",
+      "dimensions": [
+        0.08,
+        0.26,
+        0.65
+      ],
+      "pose": [
+        -3.38,
+        0.7,
+        0.325,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "barrier_west_outer_panel",
+      "shape": "box",
+      "dimensions": [
+        1.0,
+        0.14,
+        0.55
+      ],
+      "pose": [
+        -5.25,
+        -1.1,
+        0.325,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "barrier_west_outer_post_0",
+      "shape": "box",
+      "dimensions": [
+        0.08,
+        0.26,
+        0.65
+      ],
+      "pose": [
+        -5.65,
+        -1.1,
+        0.325,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "barrier_west_outer_post_1",
+      "shape": "box",
+      "dimensions": [
+        0.08,
+        0.26,
+        0.65
+      ],
+      "pose": [
+        -4.85,
+        -1.1,
+        0.325,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "barrier_east_panel",
+      "shape": "box",
+      "dimensions": [
+        0.95,
+        0.14,
+        0.55
+      ],
+      "pose": [
+        5.35,
+        1.5,
+        0.325,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "barrier_east_post_0",
+      "shape": "box",
+      "dimensions": [
+        0.08,
+        0.26,
+        0.65
+      ],
+      "pose": [
+        4.97,
+        1.5,
+        0.325,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "barrier_east_post_1",
+      "shape": "box",
+      "dimensions": [
+        0.08,
+        0.26,
+        0.65
+      ],
+      "pose": [
+        5.7299999999999995,
+        1.5,
+        0.325,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "maintenance_pipe_0",
+      "shape": "cylinder",
+      "dimensions": [
+        0.2,
+        1.1
+      ],
+      "pose": [
+        -2.8,
+        3.2,
+        0.2,
+        0,
+        1.5707963267948966,
+        0
+      ]
+    },
+    {
+      "name": "maintenance_pipe_1",
+      "shape": "cylinder",
+      "dimensions": [
+        0.2,
+        1.1
+      ],
+      "pose": [
+        -1.3,
+        3.2,
+        0.2,
+        0,
+        1.5707963267948966,
+        0
+      ]
+    },
+    {
+      "name": "rubble_00",
+      "shape": "box",
+      "dimensions": [
+        0.38,
+        0.28,
+        0.26
+      ],
+      "pose": [
+        1.55,
+        1.95,
+        0.13,
+        0,
+        0,
+        0.4
+      ]
+    },
+    {
+      "name": "rubble_01",
+      "shape": "box",
+      "dimensions": [
+        0.46,
+        0.32,
+        0.34
+      ],
+      "pose": [
+        2.05,
+        2.12,
+        0.17,
+        0,
+        0,
+        -0.3
+      ]
+    },
+    {
+      "name": "rubble_02",
+      "shape": "box",
+      "dimensions": [
+        0.3,
+        0.24,
+        0.24
+      ],
+      "pose": [
+        2.48,
+        1.9,
+        0.12,
+        0,
+        0,
+        0.6
+      ]
+    },
+    {
+      "name": "rubble_03",
+      "shape": "box",
+      "dimensions": [
+        0.42,
+        0.3,
+        0.28
+      ],
+      "pose": [
+        -1.8,
+        -3.08,
+        0.14,
+        0,
+        0,
+        0.3
+      ]
+    },
+    {
+      "name": "rubble_04",
+      "shape": "box",
+      "dimensions": [
+        0.34,
+        0.26,
+        0.25
+      ],
+      "pose": [
+        -1.3,
+        -3.05,
+        0.125,
+        0,
+        0,
+        -0.4
+      ]
+    },
+    {
+      "name": "rubble_05",
+      "shape": "box",
+      "dimensions": [
+        0.28,
+        0.24,
+        0.22
+      ],
+      "pose": [
+        -0.86,
+        -3.1,
+        0.11,
+        0,
+        0,
+        0.7
+      ]
+    }
+  ]
+}
