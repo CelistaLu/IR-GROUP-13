@@ -7,7 +7,7 @@ ChatGPT/Codex assisted with B's implementation, tests and documentation:
 - **13 November 2026:** drafting localisation code, tests and documentation.
 - **16 November 2026:** repository inspection, three-scene configuration, launch
   adaptation, telemetry retries and closure, temporary observation markers,
-  tests and English documentation.
+  tests, batch simulation-check scripts, CI configuration and English documentation.
 
 A's simulation assets were included unchanged at the revisions recorded in the
 README. The runtime observations reported there came from Yuxuan's VM session;

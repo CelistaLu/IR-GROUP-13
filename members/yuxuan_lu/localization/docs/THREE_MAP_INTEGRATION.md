@@ -142,3 +142,13 @@ are saved under `results/batch_<timestamp>_<pid>/`. Failure reports remain failu
 review `summary.json` and logs before drawing conclusions. The GitHub job has a
 35-minute cap, including dependency installation. Workflow availability and execution
 must be confirmed from the actual Actions run; adding scripts is not test evidence.
+
+### First cloud attempt
+
+Run: https://github.com/CelistaLu/IR-GROUP-13/actions/runs/43799312680
+
+The Ubuntu runner started, but checkout returned `Repository not found` on all
+three attempts using its supplied repository token. ROS setup, build and simulation
+did not run. No map or camera artifacts were produced. This is a repository-access
+failure, not a simulation result; the specific access cause has not been established.
+The local batch command above remains available in the existing ROS VM.
