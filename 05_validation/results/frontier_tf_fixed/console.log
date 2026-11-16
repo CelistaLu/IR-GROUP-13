@@ -1,0 +1,46 @@
+{"elapsed_wall_s": 2.072, "event": "goal_sent", "x": 0.3354080694549513, "y": 0.11621406310905191, "yaw": -0.04225126291358314, "frontier_cells": 104, "travel_distance": 0.45000000670552254, "score": 3.5862069334059634}
+{"elapsed_wall_s": 3.124, "event": "goal_result", "status": 4, "error": 0}
+{"elapsed_wall_s": 5.143, "event": "goal_sent", "x": -0.3145919402308035, "y": -0.18378594136129645, "yaw": 2.8305583667912027, "frontier_cells": 77, "travel_distance": 0.6500000096857548, "score": 2.3333333544056822}
+{"elapsed_wall_s": 9.548, "event": "goal_result", "status": 4, "error": 0}
+{"elapsed_wall_s": 11.566, "event": "goal_sent", "x": 0.23540806796483515, "y": -0.43378594508658674, "yaw": 0.6494824286899485, "frontier_cells": 104, "travel_distance": 0.800000011920929, "score": 2.8888889128043327}
+{"elapsed_wall_s": 28.537, "event": "goal_result", "status": 6, "error": 102}
+{"elapsed_wall_s": 30.549, "event": "goal_sent", "x": 0.7854080761604738, "y": 0.06621406236399385, "yaw": 0.28053995396364323, "frontier_cells": 290, "travel_distance": 0.9500000141561031, "score": 7.4358974927197465}
+{"elapsed_wall_s": 32.95, "event": "goal_result", "status": 4, "error": 0}
+{"elapsed_wall_s": 34.978, "event": "goal_sent", "x": 2.2800745971831837, "y": 0.008926868709234648, "yaw": -0.08429957070729581, "frontier_cells": 258, "travel_distance": 1.700000025331974, "score": 4.777777804146088}
+{"elapsed_wall_s": 39.222, "event": "goal_result", "status": 4, "error": 0}
+{"elapsed_wall_s": 41.246, "event": "goal_sent", "x": 1.1300745800468484, "y": 0.9089268821202797, "yaw": 1.7300997470411208, "frontier_cells": 37, "travel_distance": 1.9500000290572643, "score": 0.627118647235524}
+{"elapsed_wall_s": 56.539, "event": "goal_result", "status": 4, "error": 0}
+{"elapsed_wall_s": 58.564, "event": "goal_sent", "x": 0.828055885373693, "y": 2.1312928283175707, "yaw": 2.084249673081181, "frontier_cells": 63, "travel_distance": 1.4500000216066837, "score": 1.285714293534137}
+{"elapsed_wall_s": 60.834, "event": "goal_result", "status": 6, "error": 102}
+{"elapsed_wall_s": 62.869, "event": "goal_sent", "x": 1.2780558920792155, "y": 2.0812928275725127, "yaw": 0.9075030813814672, "frontier_cells": 39, "travel_distance": 0.6500000096857548, "score": 1.1818181924911897}
+{"elapsed_wall_s": 64.75, "event": "goal_result", "status": 4, "error": 0}
+{"elapsed_wall_s": 66.779, "event": "goal_sent", "x": 1.1280558898440414, "y": 2.6812928365132094, "yaw": 0.9151007005533605, "frontier_cells": 6, "travel_distance": 0.7500000111758709, "score": 0.171428572888277}
+{"elapsed_wall_s": 71.26, "event": "goal_result", "status": 4, "error": 0}
+{"elapsed_wall_s": 73.291, "event": "goal_sent", "x": 0.6280558823934608, "y": 2.7312928372582674, "yaw": -2.5382066482616303, "frontier_cells": 26, "travel_distance": 0.5500000081956387, "score": 0.8387096854824181}
+{"elapsed_wall_s": 79.323, "event": "goal_result", "status": 4, "error": 0}
+{"elapsed_wall_s": 81.353, "event": "goal_sent", "x": 4.378055938272816, "y": 0.48129280373065475, "yaw": -0.22679884805388556, "frontier_cells": 19, "travel_distance": 5.950000088661909, "score": 0.13669064777508624}
+{"elapsed_wall_s": 93.064, "event": "goal_result", "status": 6, "error": 102}
+{"elapsed_wall_s": 95.099, "event": "goal_sent", "x": 3.378055923371654, "y": -0.4687072104254484, "yaw": -0.9739704228091958, "frontier_cells": 17, "travel_distance": 4.350000064820051, "score": 0.15887850511541574}
+{"elapsed_wall_s": 108.58, "event": "goal_result", "status": 4, "error": 0}
+{"elapsed_wall_s": 110.602, "event": "goal_sent", "x": 3.3143154536864596, "y": -0.9283541290211055, "yaw": -1.1243071952082417, "frontier_cells": 74, "travel_distance": 0.7500000111758709, "score": 2.11428573228875}
+{"elapsed_wall_s": 125.312, "event": "goal_result", "status": 6, "error": 102}
+{"elapsed_wall_s": 127.336, "event": "goal_sent", "x": 4.364315469332679, "y": 0.4716458918405202, "yaw": 1.061853940042328, "frontier_cells": 16, "travel_distance": 2.0500000305473804, "score": 0.26229508324868894}
+{"elapsed_wall_s": 141.437, "event": "goal_result", "status": 4, "error": 0}
+{"elapsed_wall_s": 143.461, "event": "goal_sent", "x": 3.8643154618820983, "y": -1.8783541431772086, "yaw": -1.3919132294149419, "frontier_cells": 151, "travel_distance": 2.9000000432133675, "score": 1.9358974432941332}
+{"elapsed_wall_s": 157.553, "event": "goal_result", "status": 6, "error": 102}
+{"elapsed_wall_s": 159.583, "event": "goal_sent", "x": 3.330200227210483, "y": -2.128354146902499, "yaw": -2.8842689386187046, "frontier_cells": 5, "travel_distance": 0.7000000104308128, "score": 0.14705882481843954}
+{"elapsed_wall_s": 162.622, "event": "goal_result", "status": 4, "error": 0}
+{"elapsed_wall_s": 164.646, "event": "goal_sent", "x": 4.6302002465819925, "y": 1.3216459045065072, "yaw": 0.909753157944211, "frontier_cells": 3, "travel_distance": 4.6000000685453415, "score": 0.026785714356988972}
+{"elapsed_wall_s": 189.819, "event": "goal_result", "status": 6, "error": 102}
+STOP: interrupted
+Traceback (most recent call last):
+  File "/mnt/c/Users/1/Desktop/IR project/C_Exploration_Mission/03_src/frontiers/baseline_explorer.py", line 238, in <module>
+    node.destroy_node(); rclpy.shutdown()
+                         ^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 134, in shutdown
+    _shutdown(context=context)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/utilities.py", line 82, in shutdown
+    context.shutdown()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/context.py", line 129, in shutdown
+    self.__context.shutdown()
+rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:333

@@ -1,0 +1,38 @@
+[
+  {
+    "source": "C_Exploration_Mission\\03_src\\frontiers\\baseline_explorer.py",
+    "sha256": "9562D1A0EAB24F6EEC75E855DEF4690F762C7C971CD2982D512BD66E0F531314"
+  },
+  {
+    "source": "C_Exploration_Mission\\03_src\\frontiers\\frontier_core.py",
+    "sha256": "A533F2FCA753AC25E28238AC3C338D46BC7A4F4E5A1AC7AD4CA36258DE4D4722"
+  },
+  {
+    "source": "C_Exploration_Mission\\03_src\\frontiers\\frontier_selector.py",
+    "sha256": "C5E5D570562B6808700F94FA5206398E9286647DC6886B6E78B81EAE9297BC62"
+  },
+  {
+    "source": "C_Exploration_Mission\\03_src\\frontiers\\frontier_cleanup.py",
+    "sha256": "DD15DB0F75CFEF822F73B241CD7F9C56E47BB90D0012D3FB7587908931F9D86C"
+  },
+  {
+    "source": "C_Exploration_Mission\\03_src\\frontiers\\start_layout_test.sh",
+    "sha256": "A5DA49CB2428C9D89C3760630C1368DBD35360594646480378B27FD6B871F88A"
+  },
+  {
+    "source": "C_Exploration_Mission\\04_config\\frontier_nav_tf.yaml",
+    "sha256": "19B843953DD4FD2021A34DC5B0234D13AE01382A66D4CADB52D0E212A17B5393"
+  },
+  {
+    "source": "C_Exploration_Mission\\04_config\\loop_validation.rviz",
+    "sha256": "96CE0850AB87E62B1946A3AB8ED82BE7D887EEDE027CFEFC52E0D1747DF76E81"
+  },
+  {
+    "source": "sheng_lin\\simulation\\config\\underground_loop.sdf.xacro",
+    "sha256": "74D40192861915783EBBBF1A972A0E2F27AAAC6427E2E6E29C318BD353D2674D"
+  },
+  {
+    "source": "sheng_lin\\simulation\\config\\underground_loop_obstacles.sdf.xacro",
+    "sha256": "D39176AE692684171F631C208172F1DF5B5272FE03EF1B415A90F1FC751F8FF0"
+  }
+]

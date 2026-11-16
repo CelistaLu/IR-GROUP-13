@@ -1,0 +1,20 @@
+{
+  "termination": "time_budget",
+  "goals_sent": 16,
+  "goals_succeeded": 9,
+  "goals_failed": 6,
+  "baseline_overlap_violations": 0,
+  "odom_distance_m": 16.43460767901699,
+  "initial_known_area_m2": 2.9050000865757473,
+  "final_known_area_m2": 15.707500468119983,
+  "matched_pose_samples": 180,
+  "pose_rmse_m": 0.038856374073984234,
+  "pose_max_error_m": 0.18302440573685475,
+  "occupied_cells": 688,
+  "occupied_to_wall_median_m": 0.013245436278891222,
+  "occupied_to_wall_p95_m": 0.05324545416028455,
+  "occupied_within_0_10m_of_wall_fraction": 1.0,
+  "free_inside_wall_interior_fraction": 0.0,
+  "alignment": "Fixed known spawn alignment for this test only: world_x=map_x-2, world_y=map_y; no fitted registration",
+  "limits": "One scene/run; pose samples matched within 0.3 simulation seconds; wall metric is one-sided for observed cells, not whole-world coverage. Signs are not included in wall geometry."
+}

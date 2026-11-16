@@ -1,0 +1,29 @@
+{
+  "termination": "frontiers_exhausted_after_cleanup",
+  "goals_sent": 2,
+  "goals_succeeded": 2,
+  "goals_failed": 0,
+  "goals_cancelled": 0,
+  "baseline_overlap_violations": 0,
+  "odom_distance_m": 13.57452983831055,
+  "gazebo_recorded_distance_m": 13.533414858670254,
+  "initial_known_area_m2": 21.45750063948334,
+  "final_known_area_m2": 21.77750064902008,
+  "matched_pose_samples": 75,
+  "pose_rmse_m": 0.024266300305202968,
+  "pose_max_error_m": 0.07539567413622636,
+  "occupied_cells": 1145,
+  "occupied_to_wall_median_m": 0.038847911022172055,
+  "occupied_to_wall_p95_m": 0.05382677939361426,
+  "occupied_within_0_10m_of_wall_fraction": 1.0,
+  "free_inside_wall_interior_fraction": 0.00013217023526301876,
+  "alignment": "Fixed known spawn alignment for this test only: world_x=map_x-2, world_y=map_y; no fitted registration",
+  "limits": "One scene/run; pose samples matched within 0.3 simulation seconds; wall metric is one-sided for observed cells, not whole-world coverage. Signs are not included in wall geometry.",
+  "tf_diagnostics": {
+    "sample_count": 75,
+    "odom_minus_map_stamp_median_s": -2.0060000000000855,
+    "odom_minus_map_stamp_max_s": -0.3889999999998963,
+    "fraction_map_stamp_covers_odom": 1.0,
+    "note": "Latest stamps received by evaluator; diagnostic only, not a proof of every controller lookup."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "window": "first Begin navigating to SIGINT; includes idle after stop",
+  "runtime_tf_extrapolation_lines": 0,
+  "runtime_error_lines": 600,
+  "runtime_world_to_map_error_lines": 600,
+  "other_error_lines": [],
+  "startup_tf_wait_lines": 7
+}

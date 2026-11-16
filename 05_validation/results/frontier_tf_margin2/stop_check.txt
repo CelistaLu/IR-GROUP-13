@@ -1,0 +1,4 @@
+After natural completion at approximately 264.98 wall seconds, one /odom sample showed:
+linear: x=0.0, y=0.0, z=0.0
+angular: x=0.0, y=0.0, z=0.0
+All 18 goals had already succeeded; no active navigation remained.

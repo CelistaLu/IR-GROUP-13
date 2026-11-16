@@ -1,0 +1,14 @@
+{
+  "runtime_tf_extrapolation_lines": 0,
+  "runtime_world_to_map_error_lines": 0,
+  "other_errors": [
+    "[controller_server-11] [ERROR] [1794692961.182027180] [controller_server]: Failed to make progress",
+    "[controller_server-11] [ERROR] [1794692971.293087670] [controller_server]: Failed to make progress",
+    "[controller_server-11] [ERROR] [1794692981.530091293] [controller_server]: Failed to make progress",
+    "[controller_server-11] [ERROR] [1794692991.743129119] [controller_server]: Failed to make progress",
+    "[controller_server-11] [ERROR] [1794693046.104632433] [controller_server]: Failed to make progress",
+    "[controller_server-11] [ERROR] [1794693056.298569928] [controller_server]: Failed to make progress",
+    "[controller_server-11] [ERROR] [1794693066.584678243] [controller_server]: Failed to make progress",
+    "[controller_server-11] [ERROR] [1794693076.698317312] [controller_server]: Failed to make progress"
+  ]
+}

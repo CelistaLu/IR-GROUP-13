@@ -1,0 +1,10 @@
+{
+  "late_position_error_m": [
+    -0.030241385321873704,
+    -0.06049266500077999
+  ],
+  "late_samples": 30,
+  "fixed_spawn_coverage": 0.9953165843740923,
+  "diagnostic_pose_translation_adjusted_coverage": 0.9840981702004066,
+  "note": "Diagnostic only: late pose-error median from independent Gazebo truth; not fitted to coverage, not the official metric, no online map correction or algorithm input. A single translation cannot explain rotation or all SLAM distortions."
+}

@@ -1,0 +1,10 @@
+{
+  "purpose": "Live Gazebo and RViz exploration demonstration",
+  "ros_domain_id": 88,
+  "gazebo_partition": "ir_live_tf_20261114",
+  "config": "C_Exploration_Mission/04_config/frontier_nav_tf.yaml",
+  "initial_attempt": "live_demo_20261114_01",
+  "initial_attempt_stop": "remaining_frontiers_unreachable_or_no_progress",
+  "recovery": "One Nav2 goal to map (1.0, 0.0), succeeded, before restarting automatic exploration",
+  "comparison_limit": "This demonstration includes a startup navigation intervention; do not treat as an independent from-spawn baseline trial"
+}

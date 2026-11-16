@@ -1,0 +1,1 @@
+After natural completion, one /odom sample showed all linear and angular velocity components equal to 0.0. TF Exception in transformPose / future extrapolation matches in simulation.log: 0.

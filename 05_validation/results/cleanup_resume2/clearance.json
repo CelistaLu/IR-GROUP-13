@@ -1,0 +1,7 @@
+{
+  "source": "Gazebo truth",
+  "samples": 294,
+  "minimum_centre_clearance_m": 0.3788847584105391,
+  "fraction_below_0_23m": 0.0,
+  "note": "Sampled centre-to-wall distance, not continuous swept-footprint collision proof. Other scene objects are not included."
+}

@@ -1,0 +1,55 @@
+{
+  "reference_resolution_m": 0.05,
+  "reference_interior_area_m2": 20.542500000000004,
+  "interior_known_fraction": 0.986126323475721,
+  "interior_unknown_area_m2": 0.28500000000000003,
+  "unknown_within_0_10m_of_true_wall_m2": 0.28500000000000003,
+  "unknown_within_0_23m_of_true_wall_m2": 0.28500000000000003,
+  "unknown_at_online_free_unknown_edge_m2": 0.0,
+  "reachable_center_area_m2": 13.867500000000003,
+  "reachable_center_known_fraction": 1.0,
+  "reachable_center_free_fraction": 1.0,
+  "largest_unknown_patches": [
+    {
+      "area_m2": 0.06500000000000002,
+      "world_x": 2.091371118624993,
+      "world_y": 1.4668978753288475
+    },
+    {
+      "area_m2": 0.035,
+      "world_x": -1.5086288813749944,
+      "world_y": 1.416897875328848
+    },
+    {
+      "area_m2": 0.030000000000000006,
+      "world_x": -1.9919622147083256,
+      "world_y": 1.9335645419955128
+    },
+    {
+      "area_m2": 0.027500000000000004,
+      "world_x": -3.340447063193169,
+      "world_y": -0.6399203064893269
+    },
+    {
+      "area_m2": 0.025000000000000005,
+      "world_x": -0.13362888137499906,
+      "world_y": 1.8918978753288456
+    },
+    {
+      "area_m2": 0.0175,
+      "world_x": -3.4086288813749874,
+      "world_y": 0.2918978753288517
+    },
+    {
+      "area_m2": 0.012500000000000002,
+      "world_x": -3.4086288813749874,
+      "world_y": -0.05810212467114706
+    },
+    {
+      "area_m2": 0.010000000000000002,
+      "world_x": -2.9336288813749896,
+      "world_y": -0.7081021246711448
+    }
+  ],
+  "definition": "Scene wall boxes rasterized at 0.05m; flood-filled enclosed free component containing spawn. Reachable centers have >=0.23m wall clearance. Fixed map/world spawn alignment, not fitted. Known includes occupied and free; this is cell coverage, not proof every physical point is observed."
+}

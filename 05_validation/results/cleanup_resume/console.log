@@ -1,0 +1,10 @@
+{"elapsed_wall_s": 5.417, "event": "cleanup_started", "distance_m": 0.0, "clearance": 0.35, "raw_frontier_cells": 31, "clusters": 0, "reachable_candidates": 0, "robot_in_safe_free_space": true, "safe_frontier_cells": 0, "cooldown_filtered": 0, "low_gain_filtered": 0, "history_filtered": 0, "eligible_candidates": 8, "cleanup_attempts": 0, "cleanup_unknown_edge_cells": 21, "cleanup_viewpoints": 8}
+{"elapsed_wall_s": 5.428, "event": "cancel", "acknowledged": true}
+STOP: exception: Explorer.event() got multiple values for argument 'kind'
+Traceback (most recent call last):
+  File "/mnt/c/Users/1/Desktop/IR project/C_Exploration_Mission/03_src/frontiers/baseline_explorer.py", line 263, in <module>
+    try: reason=node.run()
+                ^^^^^^^^^^
+  File "/mnt/c/Users/1/Desktop/IR project/C_Exploration_Mission/03_src/frontiers/baseline_explorer.py", line 198, in run
+    self.event('goal_sent',**asdict(c))
+TypeError: Explorer.event() got multiple values for argument 'kind'

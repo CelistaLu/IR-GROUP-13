@@ -1,0 +1,34 @@
+{"elapsed_wall_s": 0.599, "event": "goal_sent", "x": -0.3668271130676879, "y": 0.01743714093581461, "yaw": 3.0572163461663218, "frontier_cells": 189, "travel_distance": 0.3500000052154064, "score": 7.00000007726528}
+{"elapsed_wall_s": 5.051, "event": "goal_result", "status": 4, "error": 0}
+{"elapsed_wall_s": 7.069, "event": "goal_sent", "x": 0.8831729055587636, "y": 0.5174371483863952, "yaw": 0.043450895391530665, "frontier_cells": 3, "travel_distance": 1.750000026077032, "score": 0.054545454841014765}
+{"elapsed_wall_s": 8.03, "event": "goal_result", "status": 6, "error": 102}
+{"elapsed_wall_s": 10.04, "event": "goal_sent", "x": 0.08317289363783464, "y": -0.13256286129935957, "yaw": 0.29644125516673553, "frontier_cells": 153, "travel_distance": 0.45000000670552254, "score": 5.275862123183773}
+{"elapsed_wall_s": 13.842, "event": "goal_result", "status": 4, "error": 0}
+{"elapsed_wall_s": 39.966, "event": "goal_sent", "x": 0.8831729055587636, "y": 0.5174371483863952, "yaw": 0.043450895391530665, "frontier_cells": 3, "travel_distance": 1.5000000223517418, "score": 0.06000000035762786}
+{"elapsed_wall_s": 40.527, "event": "goal_result", "status": 6, "error": 102}
+{"elapsed_wall_s": 70.668, "event": "goal_sent", "x": 0.8831729055587636, "y": 0.5174371483863952, "yaw": 0.043450895391530665, "frontier_cells": 3, "travel_distance": 1.5000000223517418, "score": 0.06000000035762786}
+{"elapsed_wall_s": 72.657, "event": "goal_result", "status": 6, "error": 102}
+{"elapsed_wall_s": 74.674, "event": "goal_sent", "x": -0.06682710859733954, "y": -0.18256286204441763, "yaw": 2.8420196085606206, "frontier_cells": 189, "travel_distance": 0.7000000104308128, "score": 5.558823578137015}
+{"elapsed_wall_s": 79.765, "event": "goal_result", "status": 4, "error": 0}
+{"elapsed_wall_s": 83.792, "event": "goal_sent", "x": 0.2698620774436915, "y": 0.46743714764133715, "yaw": -0.04973860656027368, "frontier_cells": 400, "travel_distance": 0.9500000141561031, "score": 10.256410334785857}
+{"elapsed_wall_s": 90.593, "event": "goal_result", "status": 4, "error": 0}
+{"elapsed_wall_s": 92.61, "event": "goal_sent", "x": -0.43013793298712133, "y": 0.46743714764133715, "yaw": 2.966246751561988, "frontier_cells": 21, "travel_distance": 0.9000000134110451, "score": 0.5526315832815012}
+{"elapsed_wall_s": 99.641, "event": "goal_result", "status": 4, "error": 0}
+{"elapsed_wall_s": 101.672, "event": "goal_sent", "x": 1.4198620945800269, "y": -0.2208173317016311, "yaw": 0.0770317851217684, "frontier_cells": 505, "travel_distance": 2.2000000327825546, "score": 7.890625036743586}
+{"elapsed_wall_s": 104.983, "event": "goal_result", "status": 6, "error": 102}
+{"elapsed_wall_s": 107.007, "event": "goal_sent", "x": 2.8198621154416523, "y": 0.30718060692622196, "yaw": -0.2138892663198542, "frontier_cells": 574, "travel_distance": 2.7000000402331352, "score": 7.75675678799586}
+{"elapsed_wall_s": 118.107, "event": "goal_result", "status": 4, "error": 0}
+{"elapsed_wall_s": 120.127, "event": "goal_sent", "x": 1.0698620893646205, "y": 1.288777260836172, "yaw": 1.40838366687338, "frontier_cells": 229, "travel_distance": 2.9500000439584255, "score": 2.8987341881505073}
+{"elapsed_wall_s": 137.067, "event": "goal_result", "status": 6, "error": 102}
+{"elapsed_wall_s": 139.086, "event": "goal_sent", "x": 3.1698621206570587, "y": -0.36675458011238615, "yaw": -0.9409056067951655, "frontier_cells": 29, "travel_distance": 2.7500000409781933, "score": 0.38666666820314194}
+{"elapsed_wall_s": 149.566, "event": "goal_result", "status": 4, "error": 0}
+{"elapsed_wall_s": 151.585, "event": "goal_sent", "x": 1.1698620908547366, "y": 1.7832454519251104, "yaw": 1.850515379602318, "frontier_cells": 383, "travel_distance": 3.9500000588595867, "score": 3.8686868803329144}
+{"elapsed_wall_s": 167.836, "event": "goal_result", "status": 4, "error": 0}
+{"elapsed_wall_s": 169.853, "event": "goal_sent", "x": 4.16986213555822, "y": 0.4332454318085428, "yaw": 0.7733019792002689, "frontier_cells": 24, "travel_distance": 4.400000065565109, "score": 0.22222222283543872}
+{"elapsed_wall_s": 169.895, "event": "goal_result", "status": 6, "error": 102}
+{"elapsed_wall_s": 171.915, "event": "goal_sent", "x": 0.9698620878745043, "y": 2.883245468316388, "yaw": 1.5707963267948966, "frontier_cells": 4, "travel_distance": 1.2500000186264515, "score": 0.08888888947757673}
+{"elapsed_wall_s": 174.705, "event": "goal_result", "status": 4, "error": 0}
+{"elapsed_wall_s": 176.725, "event": "goal_sent", "x": 0.5198620811689818, "y": 2.6332454645910977, "yaw": 3.084102119106481, "frontier_cells": 37, "travel_distance": 0.5500000081956387, "score": 1.1935483985711335}
+{"elapsed_wall_s": 180.002, "event": "cancel", "acknowledged": true}
+{"elapsed_wall_s": 180.002, "event": "goal_timeout_or_input_loss"}
+STOP: time_budget

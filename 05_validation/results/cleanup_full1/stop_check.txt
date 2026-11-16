@@ -1,0 +1,1 @@
+After natural completion, one /odom sample showed all linear and angular velocity components 0.0.

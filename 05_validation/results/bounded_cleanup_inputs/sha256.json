@@ -1,0 +1,22 @@
+[
+  {
+    "source": "C_Exploration_Mission\\03_src\\frontiers\\frontier_core.py",
+    "sha256": "0D175ECB32A7932E46E1C19FFF80EC0D89F79170533BD96B9D48B3A652EF78F9"
+  },
+  {
+    "source": "C_Exploration_Mission\\03_src\\frontiers\\frontier_cleanup.py",
+    "sha256": "F3A8BDAC49FA6EFEC9E393AF03A777CB02AF212900E68468CD98C9F4C5D8AED4"
+  },
+  {
+    "source": "C_Exploration_Mission\\03_src\\frontiers\\frontier_selector.py",
+    "sha256": "E74DFC8D17C8BC1DC02B3DE55AEFC3B15C3A8423AD007B5FE0AE56B3902B20C9"
+  },
+  {
+    "source": "C_Exploration_Mission\\03_src\\frontiers\\baseline_explorer.py",
+    "sha256": "6D7765D63F9CFBACADCAF558ACD35C7AD27BF1945B1C0DB042C977E28BD1EC06"
+  },
+  {
+    "source": "C_Exploration_Mission\\04_config\\frontier_nav_tf.yaml",
+    "sha256": "19B843953DD4FD2021A34DC5B0234D13AE01382A66D4CADB52D0E212A17B5393"
+  }
+]

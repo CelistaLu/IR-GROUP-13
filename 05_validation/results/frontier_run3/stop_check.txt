@@ -1,0 +1,4 @@
+After frontier_run3 ended, /odom (nav_msgs/msg/Odometry) twist.twist was read once:
+linear: x=0.0, y=0.0, z=0.0
+angular: x=0.0, y=0.0, z=0.0
+This verifies one stationary sample after cancellation, not persistent stationarity.

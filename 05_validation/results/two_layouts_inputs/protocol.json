@@ -1,0 +1,35 @@
+{
+  "date_local": "2026-11-14",
+  "timezone": "Europe/London",
+  "maps": [
+    "underground_loop.sdf.xacro",
+    "underground_loop_obstacles.sdf.xacro"
+  ],
+  "spawn_world": [
+    -4.5,
+    0,
+    0
+  ],
+  "budget_wall_s": 600,
+  "goal_timeout_s": 60,
+  "ros_domains": [
+    97,
+    98
+  ],
+  "gazebo_partitions": [
+    "ir_loop_validation",
+    "ir_obstacles_validation"
+  ],
+  "algorithm_changed_for_validation": false,
+  "explicit_noise_seed": null,
+  "replicates_per_layout": 1,
+  "shared_settings_source": "../loop_validation/run.json:shared_frontier_settings",
+  "commands": "See 03_src/frontiers/README.md; domains differ only to isolate runs.",
+  "tests": {
+    "total": 30,
+    "passed": 30,
+    "new_geometry_tests": 4,
+    "command": "python3 -m unittest discover -s C_Exploration_Mission/03_src/frontiers -p 'test_*.py' -v"
+  },
+  "scope": "Simulation validation of shared Frontier only. No target detection, mission state machine or Baseline/Proposed comparison."
+}

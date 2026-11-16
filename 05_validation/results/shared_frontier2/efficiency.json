@@ -1,0 +1,13 @@
+{
+  "duration_s": 190.0435547240013,
+  "odom_distance_m": 21.20496807840038,
+  "sampled_path_m": 21.046054290850318,
+  "revisited_cell_distance_m": 5.425791461190873,
+  "revisited_cell_distance_fraction": 0.25780563834949877,
+  "goals_near_previous_goal": 0,
+  "goals_sent": 9,
+  "fresh_successful_viewpoints": 8,
+  "low_gain_viewpoints": 0,
+  "low_gain_viewpoint_travel_m": 0,
+  "definition": "0.25m cells, >=5s between entries, interpolated 1Hz SLAM poses; includes necessary corridor returns. Local gain uses 0.1m map-frame probes within 1.5m; low gain <0.12m2. Old runs lack local gain instrumentation."
+}

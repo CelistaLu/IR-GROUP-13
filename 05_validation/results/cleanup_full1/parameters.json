@@ -1,0 +1,12 @@
+{
+  "slam_toolbox": {
+    "restamp_tf": true,
+    "transform_timeout": 2.0,
+    "transform_publish_period": 0.02,
+    "use_sim_time": true
+  },
+  "controller_server": {
+    "FollowPath.transform_tolerance": 0.5,
+    "use_sim_time": true
+  }
+}

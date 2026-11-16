@@ -1,0 +1,35 @@
+{
+  "date_local": "2026-11-14",
+  "timezone": "Europe/London",
+  "acceptance_from_user": "Reachable area remains 100%; honestly report wall-adjacent interior coverage differences.",
+  "tests_passed": 41,
+  "maps": [
+    "underground_loop.sdf.xacro",
+    "underground_loop_obstacles.sdf.xacro"
+  ],
+  "spawn_world": [
+    -4.5,
+    0,
+    0
+  ],
+  "budget_wall_s": 600,
+  "goal_timeout_s": 60,
+  "ros_domains": [
+    102,
+    103
+  ],
+  "clearance_m": 0.23,
+  "cleanup_view_clearance_m": 0.35,
+  "low_gain_threshold_m2": 0.12,
+  "low_gain_max_distance_m": 4.0,
+  "wall_cleanup_travel_budget_m": 10.0,
+  "open_unknown_exempt": true,
+  "explicit_noise_seed": null,
+  "replicates_per_layout": 1,
+  "scope": "Shared Frontier only. No target detection, mission state machine or strategy implementation. Ground truth used offline only.",
+  "completed_runs": [
+    "bounded_loop",
+    "bounded_obstacles"
+  ],
+  "observed_acceptance": "Both reachable-center coverages exactly 1.0; zero low-gain long-distance cleanup visits; sampled center clearances >=0.23m; wall-adjacent coverage reported without fitting."
+}

@@ -1,0 +1,78 @@
+{
+  "reason": "exception: Explorer.event() got multiple values for argument 'kind'",
+  "parameters": {
+    "output": "C_Exploration_Mission/05_validation/results/cleanup_resume",
+    "budget": 300.0,
+    "goal_timeout": 60.0
+  },
+  "distance_m": 0.0,
+  "shared_frontier_settings": {
+    "clearance": 0.23,
+    "min_goal_distance": 0.65,
+    "candidate_spacing": 0.65,
+    "gain_radius": 1.5,
+    "minimum_gain_m2": 0.12,
+    "visit_radius": 0.65,
+    "local_change_m2": 0.2,
+    "low_gain_m2": 0.12,
+    "max_low_gain_visits": 2,
+    "cooldown_s": 30.0,
+    "cleanup_view_clearance": 0.35,
+    "cleanup_max_attempts": 6,
+    "cleanup_no_gain_limit": 2
+  },
+  "cancel_acknowledged": true,
+  "samples": [
+    {
+      "elapsed_wall_s": 5.418950004999715,
+      "sim_time_s": 1162.614,
+      "map_to_odom_stamp_s": 1164.599,
+      "odom_to_base_stamp_s": 1162.584,
+      "x": 0.5973407545775955,
+      "y": 2.4809623508924887,
+      "known_area_m2": 21.45750063948334,
+      "free_area_m2": 18.94000056445599
+    }
+  ],
+  "events": [
+    {
+      "elapsed_wall_s": 5.417,
+      "event": "cleanup_started",
+      "distance_m": 0.0,
+      "clearance": 0.35,
+      "raw_frontier_cells": 31,
+      "clusters": 0,
+      "reachable_candidates": 0,
+      "robot_in_safe_free_space": true,
+      "safe_frontier_cells": 0,
+      "cooldown_filtered": 0,
+      "low_gain_filtered": 0,
+      "history_filtered": 0,
+      "eligible_candidates": 8,
+      "cleanup_attempts": 0,
+      "cleanup_unknown_edge_cells": 21,
+      "cleanup_viewpoints": 8
+    },
+    {
+      "elapsed_wall_s": 5.428,
+      "event": "cancel",
+      "acknowledged": true
+    }
+  ],
+  "final_frontier_diagnostics": {
+    "raw_frontier_cells": 31,
+    "clusters": 0,
+    "reachable_candidates": 0,
+    "robot_in_safe_free_space": true,
+    "safe_frontier_cells": 0,
+    "cooldown_filtered": 0,
+    "low_gain_filtered": 0,
+    "history_filtered": 0,
+    "eligible_candidates": 8,
+    "cleanup_attempts": 0,
+    "cleanup_unknown_edge_cells": 21,
+    "cleanup_viewpoints": 8
+  },
+  "baseline_rule": "keep active goal until result or timeout; no mid-goal reassessment",
+  "scope": "exploration harness only; no target detection or mission state machine"
+}

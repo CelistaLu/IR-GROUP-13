@@ -1,0 +1,18 @@
+{
+  "scene": "sheng_lin/simulation/config/underground_loop.sdf.xacro",
+  "spawn_world": [
+    -4.5,
+    0
+  ],
+  "collision_models": 23,
+  "reference_interior_area_m2": 68.86000000000001,
+  "reachable_center_area_m2": 55.53000000000001,
+  "interior_known_fraction": 0.9986566947429567,
+  "reachable_center_known_fraction": 1.0,
+  "interior_unknown_area_m2": 0.09250000000000001,
+  "alignment": "Fixed known spawn translation, no fitted registration. Initial yaw=0.",
+  "definition": "0.05m grid, enclosed spawn-connected free area minus static collision footprints; centre reachability uses 0.23m margin. Inner island and equipment excluded. Horizontal cylinders use exact planar rectangular footprints. Single run; not statistical strategy comparison.",
+  "unknown_max_distance_to_obstacle_m": 0.01416458197445876,
+  "unknown_fraction_within_0_1m_of_obstacle": 1.0,
+  "unknown_reachable_center_area_m2": 0.0
+}

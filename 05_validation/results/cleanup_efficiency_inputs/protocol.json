@@ -1,0 +1,33 @@
+{
+  "date_local": "2026-11-14",
+  "timezone": "Europe/London",
+  "version": "local-first plus bounded on-route cleanup",
+  "unchanged": {
+    "clearance_m": 0.23,
+    "cleanup_view_clearance_m": 0.35,
+    "cleanup_attempt_limit": 6,
+    "budget_wall_s": 600,
+    "goal_timeout_s": 60,
+    "spawn_world": [
+      -4.5,
+      0,
+      0
+    ]
+  },
+  "added": {
+    "cleanup_local_distance": 3.0,
+    "cleanup_departure_distance": 4.0,
+    "cleanup_max_route_detour": 1.0,
+    "cleanup_opportunistic_limit": 2
+  },
+  "tests_passed": 36,
+  "new_regression_tests": 6,
+  "explicit_random_seed": null,
+  "note": "No mission state machine or strategy implementation. Keep all validation attempts, including regressions. Compare fixed-spawn coverage without fitting maps.",
+  "completed_runs": [
+    "efficient_loop",
+    "efficient_obstacles",
+    "efficient_loop_repeat"
+  ],
+  "strict_acceptance": "not fully passed: loop coverage and repeated-route regression retained"
+}

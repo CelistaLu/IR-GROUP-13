@@ -1,0 +1,10 @@
+{
+  "window": "first Begin navigating to post-run log snapshot",
+  "runtime_tf_extrapolation_lines": 0,
+  "runtime_error_lines": 3801,
+  "runtime_world_to_map_error_lines": 3800,
+  "other_error_lines": [
+    "[planner_server-13] [ERROR] [1794691621.874035335] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen."
+  ],
+  "startup_tf_wait_lines": 7
+}

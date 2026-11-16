@@ -1,0 +1,19 @@
+{
+  "duration_s": 257.62204107299976,
+  "odom_distance_m": 56.7042870678257,
+  "sampled_path_m": 56.411448467265615,
+  "revisited_cell_distance_m": 12.961899310790072,
+  "revisited_cell_distance_fraction": 0.22977426857442937,
+  "goals_near_previous_goal": 1,
+  "goals_sent": 16,
+  "fresh_successful_viewpoints": 16,
+  "cleanup_successful_viewpoints": 6,
+  "cleanup_attempted_viewpoints": 6,
+  "cleanup_opportunistic_viewpoints": 2,
+  "cleanup_travel_m": 19.36278874851255,
+  "cleanup_long_low_gain_visits": 1,
+  "low_gain_regular_viewpoints": 0,
+  "low_gain_viewpoints": 6,
+  "low_gain_viewpoint_travel_m": 19.36278874851255,
+  "definition": "0.25m cells, >=5s between entries, interpolated 1Hz SLAM poses; includes necessary corridor returns. Local gain uses 0.1m probes for regular goals and 0.05m probes for cleanup, within 1.5m. Overall low gain <0.12m2 includes intentionally small cleanup gains; report cleanup separately. Old runs lack local gain instrumentation."
+}

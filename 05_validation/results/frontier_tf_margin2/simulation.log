@@ -1,0 +1,738 @@
+[INFO] [launch]: All log files can be found below /home/user/.ros/log/2026-11-14-14-13-25-908762-DESKTOP-POC5UNJ-17588
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [xacro-1]: process started with pid [17613]
+[INFO] [parameter_bridge-2]: process started with pid [17614]
+[INFO] [create-3]: process started with pid [17615]
+[INFO] [gz-4]: process started with pid [17616]
+[INFO] [gazebo-5]: process started with pid [17617]
+[INFO] [robot_state_publisher-6]: process started with pid [17618]
+[INFO] [rviz2-7]: process started with pid [17620]
+[INFO] [map_saver_server-8]: process started with pid [17621]
+[INFO] [lifecycle_manager-9]: process started with pid [17622]
+[INFO] [sync_slam_toolbox_node-10]: process started with pid [17623]
+[INFO] [controller_server-11]: process started with pid [17624]
+[INFO] [smoother_server-12]: process started with pid [17625]
+[INFO] [planner_server-13]: process started with pid [17626]
+[INFO] [route_server-14]: process started with pid [17633]
+[INFO] [behavior_server-15]: process started with pid [17634]
+[INFO] [bt_navigator-16]: process started with pid [17635]
+[INFO] [waypoint_follower-17]: process started with pid [17636]
+[INFO] [velocity_smoother-18]: process started with pid [17637]
+[INFO] [collision_monitor-19]: process started with pid [17638]
+[INFO] [opennav_docking-20]: process started with pid [17643]
+[INFO] [lifecycle_manager-21]: process started with pid [17646]
+[robot_state_publisher-6] [INFO] [1794665607.021947992] [robot_state_publisher]: Robot initialized
+[lifecycle_manager-9] [INFO] [1794665607.076266064] [lifecycle_manager_slam]: Creating
+[lifecycle_manager-9] [INFO] [1794665607.080688749] [lifecycle_manager_slam]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[sync_slam_toolbox_node-10] [INFO] [1794665607.089455547] [slam_toolbox]: Node using stack size 40000000
+[INFO] [xacro-1]: process has finished cleanly [pid 17613]
+[route_server-14] [INFO] [1794665607.119795327] [route_server]: 
+[route_server-14] 	route_server lifecycle node launched. 
+[route_server-14] 	Waiting on external lifecycle transitions to activate
+[route_server-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[create-3] [INFO] [1794665607.144180318] [ros_gz_sim]: Requesting list of world names.
+[bt_navigator-16] [INFO] [1794665607.152114608] [bt_navigator]: 
+[bt_navigator-16] 	bt_navigator lifecycle node launched. 
+[bt_navigator-16] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-16] [INFO] [1794665607.153484767] [bt_navigator]: Creating
+[opennav_docking-20] [INFO] [1794665607.153062892] [docking_server]: 
+[opennav_docking-20] 	docking_server lifecycle node launched. 
+[opennav_docking-20] 	Waiting on external lifecycle transitions to activate
+[opennav_docking-20] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[opennav_docking-20] [INFO] [1794665607.153243210] [docking_server]: Creating docking_server
+[controller_server-11] [INFO] [1794665607.167806780] [controller_server]: 
+[controller_server-11] 	controller_server lifecycle node launched. 
+[controller_server-11] 	Waiting on external lifecycle transitions to activate
+[controller_server-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-11] [INFO] [1794665607.170706135] [controller_server]: Creating controller server
+[behavior_server-15] [INFO] [1794665607.212640662] [behavior_server]: 
+[behavior_server-15] 	behavior_server lifecycle node launched. 
+[behavior_server-15] 	Waiting on external lifecycle transitions to activate
+[behavior_server-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-12] [INFO] [1794665607.213171261] [smoother_server]: 
+[smoother_server-12] 	smoother_server lifecycle node launched. 
+[smoother_server-12] 	Waiting on external lifecycle transitions to activate
+[smoother_server-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[collision_monitor-19] [INFO] [1794665607.215695380] [collision_monitor]: 
+[collision_monitor-19] 	collision_monitor lifecycle node launched. 
+[collision_monitor-19] 	Waiting on external lifecycle transitions to activate
+[collision_monitor-19] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-12] [INFO] [1794665607.219158900] [smoother_server]: Creating smoother server
+[planner_server-13] [INFO] [1794665607.227090528] [planner_server]: 
+[planner_server-13] 	planner_server lifecycle node launched. 
+[planner_server-13] 	Waiting on external lifecycle transitions to activate
+[planner_server-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-13] [INFO] [1794665607.229300533] [planner_server]: Creating
+[sync_slam_toolbox_node-10] [INFO] [1794665607.232956832] [slam_toolbox]: Configuring
+[map_saver_server-8] [INFO] [1794665607.238428639] [map_saver]: 
+[map_saver_server-8] 	map_saver lifecycle node launched. 
+[map_saver_server-8] 	Waiting on external lifecycle transitions to activate
+[map_saver_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_saver_server-8] [INFO] [1794665607.238531615] [map_saver]: Creating
+[velocity_smoother-18] [INFO] [1794665607.241123599] [velocity_smoother]: 
+[velocity_smoother-18] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-18] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-18] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[sync_slam_toolbox_node-10] [INFO] [1794665607.248655885] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[controller_server-11] [INFO] [1794665607.248808979] [local_costmap.local_costmap]: 
+[controller_server-11] 	local_costmap lifecycle node launched. 
+[controller_server-11] 	Waiting on external lifecycle transitions to activate
+[controller_server-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-11] [INFO] [1794665607.249546017] [local_costmap.local_costmap]: Creating Costmap
+[waypoint_follower-17] [INFO] [1794665607.251048579] [waypoint_follower]: 
+[waypoint_follower-17] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-17] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-17] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-17] [INFO] [1794665607.251408296] [waypoint_follower]: Creating
+[sync_slam_toolbox_node-10] [INFO] [1794665607.254180693] [slam_toolbox]: CeresSolver: Using SCHUR_JACOBI preconditioner.
+[lifecycle_manager-21] [INFO] [1794665607.269931508] [lifecycle_manager_navigation]: Creating
+[planner_server-13] [INFO] [1794665607.275637417] [global_costmap.global_costmap]: 
+[planner_server-13] 	global_costmap lifecycle node launched. 
+[planner_server-13] 	Waiting on external lifecycle transitions to activate
+[planner_server-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-13] [INFO] [1794665607.276392351] [global_costmap.global_costmap]: Creating Costmap
+[lifecycle_manager-21] [INFO] [1794665607.287863756] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[sync_slam_toolbox_node-10] [INFO] [1794665607.331329910] [slam_toolbox]: Activating
+[rviz2-7] [INFO] [1794665607.418452075] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-7] [INFO] [1794665607.418555781] [rviz2]: OpenGl version: 4.5 (GLSL 4.5)
+[rviz2-7] [INFO] [1794665607.472152603] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-7] [INFO] [1794665607.578015668] [rviz]: Subscribing to: /mobile_base/sensors/bumper_pointcloud
+[rviz2-7] 
+[rviz2-7] [INFO] [1794665607.581115646] [rviz]: Subscribing to: /mobile_base/sensors/bumper_pointcloud
+[rviz2-7] 
+[rviz2-7] [INFO] [1794665607.630327713] [rviz]: Subscribing to: /local_costmap/voxel_marked_cloud
+[rviz2-7] 
+[rviz2-7] [INFO] [1794665607.664098904] [rviz]: Subscribing to: /global_costmap/voxel_marked_cloud
+[rviz2-7] 
+[rviz2-7] [INFO] [1794665607.704827767] [rviz]: Subscribing to: /mobile_base/sensors/bumper_pointcloud
+[rviz2-7] 
+[rviz2-7] [INFO] [1794665607.724701547] [rviz]: Subscribing to: /local_costmap/voxel_marked_cloud
+[rviz2-7] 
+[rviz2-7] [INFO] [1794665607.737759407] [rviz]: Subscribing to: /global_costmap/voxel_marked_cloud
+[rviz2-7] 
+[create-3] [INFO] [1794665608.028456513] [ros_gz_sim]: Entity creation successful.
+[parameter_bridge-2] [INFO] [1794665608.125401212] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1794665608.129472756] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/joint_states (gz.msgs.Model) -> joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1794665608.137950230] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/odom (gz.msgs.Odometry) -> odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1794665608.142608600] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/tf (gz.msgs.Pose_V) -> tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1794665608.147673114] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/imu (gz.msgs.IMU) -> imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1794665608.153722391] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/scan (gz.msgs.LaserScan) -> scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1794665608.158546739] [ros_gz_bridge]: Creating ROS->GZ Bridge: [cmd_vel (geometry_msgs/msg/Twist) -> /cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[INFO] [create-3]: process has finished cleanly [pid 17615]
+[lifecycle_manager-9] [INFO] [1794665608.229551440] [lifecycle_manager_slam]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-9] [INFO] [1794665608.229625886] [lifecycle_manager_slam]: [34m[1mConfiguring map_saver[0m[0m
+[map_saver_server-8] [INFO] [1794665608.230502714] [map_saver]: Configuring
+[lifecycle_manager-9] [INFO] [1794665608.237650877] [lifecycle_manager_slam]: [34m[1mActivating map_saver[0m[0m
+[map_saver_server-8] [INFO] [1794665608.237929784] [map_saver]: Activating
+[map_saver_server-8] [INFO] [1794665608.237956326] [map_saver]: Creating bond (map_saver) to lifecycle manager.
+[lifecycle_manager-9] [INFO] [1794665608.347740819] [lifecycle_manager_slam]: Server map_saver connected with bond.
+[lifecycle_manager-9] [INFO] [1794665608.347808666] [lifecycle_manager_slam]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-9] [INFO] [1794665608.347818184] [lifecycle_manager_slam]: [34m[1mCreating bond timer...[0m[0m
+[lifecycle_manager-21] [INFO] [1794665608.362858558] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-21] [INFO] [1794665608.362990937] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-11] [INFO] [1794665608.363422223] [controller_server]: Configuring controller interface
+[controller_server-11] [INFO] [1794665608.363448364] [controller_server]: getting progress checker plugins..
+[controller_server-11] [INFO] [1794665608.363722860] [controller_server]: getting goal checker plugins..
+[controller_server-11] [INFO] [1794665608.363838822] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-11] [INFO] [1794665608.363877303] [local_costmap.local_costmap]: Configuring
+[controller_server-11] [INFO] [1794665608.377147000] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[controller_server-11] [INFO] [1794665608.380547266] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-11] [INFO] [1794665608.399610505] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-11] [INFO] [1794665608.399653639] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-11] [INFO] [1794665608.400079036] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-11] [INFO] [1794665608.434430735] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-11] [INFO] [1794665608.436411799] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-11] [INFO] [1794665608.437028026] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-11] [INFO] [1794665608.437944107] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-11] [INFO] [1794665608.439270136] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[controller_server-11] [INFO] [1794665608.442403530] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-11] [INFO] [1794665608.444178050] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-11] [INFO] [1794665608.444206210] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-11] [INFO] [1794665608.445742589] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on circular cost.
+[controller_server-11] [INFO] [1794665608.445793052] [controller_server]: Critic loaded : mppi::critics::CostCritic
+[controller_server-11] [INFO] [1794665608.446430428] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-11] [INFO] [1794665608.446471394] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-11] [INFO] [1794665608.446877291] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[controller_server-11] [INFO] [1794665608.446900238] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-11] [INFO] [1794665608.448029197] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[controller_server-11] [INFO] [1794665608.448071802] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-11] [INFO] [1794665608.449135421] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-11] [INFO] [1794665608.449916729] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[controller_server-11] [INFO] [1794665608.449933976] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-11] [INFO] [1794665608.450690804] [controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-11] [INFO] [1794665608.450715696] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[controller_server-11] [INFO] [1794665608.455895421] [controller_server]: Optimizer reset
+[controller_server-11] [INFO] [1794665608.463432567] [MPPIController]: Configured MPPI Controller: FollowPath
+[controller_server-11] [INFO] [1794665608.463482998] [controller_server]: Controller Server has FollowPath  controllers available.
+[gazebo-5] [1;32m[Msg] [0m[1;32mGazebo Sim GUI    v[0m[1;32m8.15.0[0m[1;32m[0m
+[gazebo-5] [1;36m[Dbg] [Application.cc:96] [0m[1;36mInitializing application.[0m[1;36m[0m
+[gazebo-5] [1;36m[Dbg] [Application.cc:170] [0m[1;36mQt using OpenGL graphics interface[0m[1;36m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [Application.cc:657] [0m[1;36mCreate main window[0m[1;36m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [PathManager.cc:68] [0m[1;36mRequesting resource paths through [[0m[1;36m/gazebo/resource_paths/get[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [Gui.cc:356] [0m[1;36mGUI requesting list of world names. The server may be busy [0m[1;36mdownloading resources. Please be patient.[0m[1;36m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [PathManager.cc:57] [0m[1;36mReceived resource paths.[0m[1;36m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [Gui.cc:414] [0m[1;36mRequesting GUI from [[0m[1;36m/world/default/gui/info[0m[1;36m]...[0m[1;36m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [GuiRunner.cc:149] [0m[1;36mRequesting initial state from [[0m[1;36m/world/default/state[0m[1;36m]...[0m[1;36m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoading config [[0m[1;32m/home/user/.gz/sim/8/gui.config[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mMinimalScene[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [MinimalScene.cc:802] [0m[1;36mCreating gz-rendering interface for OpenGL[0m[1;36m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [MinimalScene.cc:802] [0m[1;36mCreating gz-rendering interface for OpenGL[0m[1;36m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [MinimalScene.cc:986] [0m[1;36mCreating render thread interface for OpenGL[0m[1;36m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [MinimalScene.cc:802] [0m[1;36mCreating gz-rendering interface for OpenGL[0m[1;36m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [MinimalScene.cc:986] [0m[1;36mCreating render thread interface for OpenGL[0m[1;36m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32m3D View[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mMinimalScene[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libMinimalScene.so[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mEntityContextMenuPlugin[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCurrently tracking topic on [[0m[1;32m/gui/currently_tracked[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mEntity Context Menu[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mEntityContextMenuPlugin[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libEntityContextMenuPlugin.so[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mGzSceneManager[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mScene Manager[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mGzSceneManager[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libGzSceneManager.so[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mInteractiveViewControl[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCamera view controller topic advertised on [[0m[1;32m/gui/camera/view_control[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCamera reference visual topic advertised on [[0m[1;32m/gui/camera/view_control/reference_visual[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCamera view control sensitivity advertised on [[0m[1;32m/gui/camera/view_control/sensitivity[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mInteractive view control[0m[1;32m] to main window[0m[1;32m[0m
+[lifecycle_manager-21] [INFO] [1794665608.481997433] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-12] [INFO] [1794665608.482774580] [smoother_server]: Configuring smoother server
+[smoother_server-12] [INFO] [1794665608.517613813] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-12] [INFO] [1794665608.518011969] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-21] [INFO] [1794665608.538509954] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-13] [INFO] [1794665608.538862957] [planner_server]: Configuring
+[planner_server-13] [INFO] [1794665608.538899979] [global_costmap.global_costmap]: Configuring
+[planner_server-13] [INFO] [1794665608.567179274] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-13] [INFO] [1794665608.570842351] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-13] [INFO] [1794665608.575316674] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-13] [INFO] [1794665608.575350016] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-13] [INFO] [1794665608.577445811] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-13] [INFO] [1794665608.584274275] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-13] [INFO] [1794665608.584323108] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-13] [INFO] [1794665608.586926680] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-13] [INFO] [1794665608.634315032] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-13] [INFO] [1794665608.634408538] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-13] [INFO] [1794665608.635254780] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-21] [INFO] [1794665608.654460702] [lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[route_server-14] [INFO] [1794665608.654810371] [route_server]: Configuring
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mInteractiveViewControl[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libInteractiveViewControl.so[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mCameraTracking[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mCamera tracking[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mCameraTracking[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libCameraTracking.so[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mMarkerManager[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mListening to stats on [[0m[1;32m/world/default/stats[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mMarker Manager[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mMarkerManager[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libMarkerManager.so[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mSelectEntities[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mSelect entities[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mSelectEntities[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libSelectEntities.so[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mSpawn[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mSpawn[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mSpawn[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libSpawn.so[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mVisualizationCapabilities[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView as transparent service on [[0m[1;32m/gui/view/transparent[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView as wireframes service on [[0m[1;32m/gui/view/wireframes[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView center of mass service on [[0m[1;32m/gui/view/com[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView inertia service on [[0m[1;32m/gui/view/inertia[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView collisions service on [[0m[1;32m/gui/view/collisions[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView joints service on [[0m[1;32m/gui/view/joints[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView frames service on [[0m[1;32m/gui/view/frames[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mVisualization capabilities[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mVisualizationCapabilities[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libVisualizationCapabilities.so[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mWorldControl[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mUsing world control service [[0m[1;32m/world/default/control[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mListening to stats on [[0m[1;32m/world/default/stats[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [WorldControl.cc:237] [0m[1;36mUsing an event to share WorldControl msgs with the server[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mWorld control[0m[1;32m] to main window[0m[1;32m[0m
+[route_server-14] [INFO] [1794665608.710649337] [route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[route_server-14] [INFO] [1794665608.710713324] [route_server]: Configuring geojson graph file loader
+[route_server-14] [INFO] [1794665608.710721943] [route_server]: No graph file provided to load yet.
+[route_server-14] [INFO] [1794665608.712228756] [route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[route_server-14] [INFO] [1794665608.712446234] [route_server]: Configuring distance scorer.
+[route_server-14] [INFO] [1794665608.714448998] [route_server]: Created edge cost function plugin CostmapScorer of type nav2_route::CostmapScorer
+[route_server-14] [INFO] [1794665608.714537074] [route_server]: Configuring costmap scorer.
+[route_server-14] [INFO] [1794665608.721400324] [route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[route_server-14] [INFO] [1794665608.721454414] [route_server]: Configuring Adjust speed limit operation.
+[route_server-14] [INFO] [1794665608.724997236] [route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[route_server-14] [INFO] [1794665608.725022795] [route_server]: Configuring Rerouting service operation.
+[route_server-14] [INFO] [1794665608.728184534] [route_server]: Created route operation CollisionMonitor of type nav2_route::CollisionMonitor
+[route_server-14] [INFO] [1794665608.728526973] [route_server]: Using costmap topic: local_costmap/costmap_raw instead of server costmap topic: global_costmap/costmap_raw for CollisionMonitor.
+[lifecycle_manager-21] [INFO] [1794665608.738829007] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-15] [INFO] [1794665608.739253511] [behavior_server]: Configuring
+[behavior_server-15] [INFO] [1794665608.747917364] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[behavior_server-15] [INFO] [1794665608.750575492] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[behavior_server-15] [INFO] [1794665608.752120510] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[behavior_server-15] [INFO] [1794665608.753547823] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[behavior_server-15] [INFO] [1794665608.755495973] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-15] [INFO] [1794665608.768918861] [behavior_server]: Configuring spin
+[behavior_server-15] [INFO] [1794665608.785049222] [behavior_server]: Configuring backup
+[behavior_server-15] [INFO] [1794665608.797982382] [behavior_server]: Configuring drive_on_heading
+[behavior_server-15] [INFO] [1794665608.817752175] [behavior_server]: Configuring assisted_teleop
+[behavior_server-15] [INFO] [1794665608.831334924] [behavior_server]: Configuring wait
+[lifecycle_manager-21] [INFO] [1794665608.844936571] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-18] [INFO] [1794665608.845350716] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-21] [INFO] [1794665608.858188641] [lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[collision_monitor-19] [INFO] [1794665608.858538958] [collision_monitor]: Configuring
+[collision_monitor-19] [INFO] [1794665608.866879229] [collision_monitor]: [scan]: Creating Scan
+[collision_monitor-19] [INFO] [1794665608.874837487] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[collision_monitor-19] [INFO] [1794665608.875643237] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[collision_monitor-19] [INFO] [1794665608.878055266] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on /local_costmap/published_footprint topic
+[lifecycle_manager-21] [INFO] [1794665608.901163180] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-16] [INFO] [1794665608.902208854] [bt_navigator]: Configuring
+[bt_navigator-16] [INFO] [1794665608.920973638] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-16] [INFO] [1794665609.031275364] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mWorldControl[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libWorldControl.so[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mWorldStats[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mListening to stats on [[0m[1;32m/world/default/stats[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mWorld stats[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mWorldStats[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libWorldStats.so[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mShapes[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mShapes[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mShapes[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libShapes.so[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mLights[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mLights[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mLights[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libLights.so[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mTransformControl[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mTransform control[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mTransformControl[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libTransformControl.so[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mScreenshot[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mScreenshot service on [[0m[1;32m/gui/screenshot[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mScreenshot[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mScreenshot[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libScreenshot.so[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mCopyPaste[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mCopy/Paste[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mCopyPaste[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libCopyPaste.so[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mComponentInspector[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mComponent inspector[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mComponentInspector[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libComponentInspector.so[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [Application.cc:528] [0m[1;36mLoading plugin [[0m[1;36mEntityTree[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCurrently tracking topic on [[0m[1;32m/gui/currently_tracked[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mEntity tree[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-5] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/WorldStats/WorldStats.qml:53:3: QML RowLayout: Binding loop detected for property "x"[0m[1;33m[0m
+[lifecycle_manager-21] [INFO] [1794665609.087706285] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-17] [INFO] [1794665609.088340045] [waypoint_follower]: Configuring
+[waypoint_follower-17] [INFO] [1794665609.131272296] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-21] [INFO] [1794665609.133791112] [lifecycle_manager_navigation]: [34m[1mConfiguring docking_server[0m[0m
+[opennav_docking-20] [INFO] [1794665609.134181761] [docking_server]: Configuring docking_server
+[opennav_docking-20] [INFO] [1794665609.134230817] [docking_server]: Controller frequency set to 50.0000Hz
+[opennav_docking-20] [INFO] [1794665609.189625931] [docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[opennav_docking-20] [WARN] [1794665609.201658701] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[opennav_docking-20] [INFO] [1794665609.201702089] [docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[lifecycle_manager-21] [INFO] [1794665609.204833738] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-11] [INFO] [1794665609.206123263] [controller_server]: Activating
+[controller_server-11] [INFO] [1794665609.206188234] [local_costmap.local_costmap]: Activating
+[controller_server-11] [INFO] [1794665609.206202827] [local_costmap.local_costmap]: Checking transform
+[controller_server-11] [INFO] [1794665609.206247325] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gz-4] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="turtlebot3_waffle"]/link[@name="imu_link"]/sensor[@name="tb3_imu"]/gz_frame_id:<data-string>:L49]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gz-4] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="turtlebot3_waffle"]/link[@name="base_scan"]/sensor[@name="hls_lfcd_lds"]/gz_frame_id:<data-string>:L134]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[controller_server-11] [INFO] [1794665609.706771785] [local_costmap.local_costmap]: start
+[gazebo-5] [1;33m[GUI] [Wrn] [Ogre2RenderTarget.cc:668] [0m[1;33mAnti-aliasing level of '[0m[1;33m[0m[1;33m' [0m[1;33mis not supported; valid FSAA levels are: [0m[1;33m[ 0 4 ][0m[1;33m. Setting to 1[0m[1;33m[0m
+[sync_slam_toolbox_node-10] Registering sensor: [Custom Described Lidar]
+[controller_server-11] [WARN] [1794665609.909896335] [controller_server]: Parameter controller_server.verbose not found
+[controller_server-11] [INFO] [1794665609.911894276] [controller_server]: Optimizer reset
+[controller_server-11] [INFO] [1794665609.912357017] [MPPIController]: Activated MPPI Controller: FollowPath
+[controller_server-11] [INFO] [1794665609.912431262] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1794665610.030868278] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-21] [INFO] [1794665610.030996274] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-12] [INFO] [1794665610.031523029] [smoother_server]: Activating
+[smoother_server-12] [INFO] [1794665610.031614478] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1794665610.139648006] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-21] [INFO] [1794665610.139739065] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-13] [INFO] [1794665610.140331107] [planner_server]: Activating
+[planner_server-13] [INFO] [1794665610.140399991] [global_costmap.global_costmap]: Activating
+[planner_server-13] [INFO] [1794665610.140409064] [global_costmap.global_costmap]: Checking transform
+[planner_server-13] [INFO] [1794665610.140508053] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.396000 but the earliest data is at time 2.225000, when looking up transform from frame [base_link] to frame [map]
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mEntityTree[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libEntityTree.so[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [Application.cc:398] [0m[1;36mLoading window config[0m[1;36m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mUsing server control service [[0m[1;32m/server_control[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [Application.cc:671] [0m[1;36mApplying config[0m[1;36m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [MinimalScene.cc:802] [0m[1;36mCreating gz-rendering interface for OpenGL[0m[1;36m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [MinimalScene.cc:986] [0m[1;36mCreating render thread interface for OpenGL[0m[1;36m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoading plugin [[0m[1;32mgz-rendering-ogre2[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [MinimalScene.cc:749] [0m[1;36mCreate scene [[0m[1;36mscene[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [MinimalScene.cc:1037] [0m[1;36mCreating texture node render interface for OpenGL[0m[1;36m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [TransformControl.cc:453] [0m[1;36mTransformControl plugin is using camera [[0m[1;36mscene::Camera(65527)[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [Spawn.cc:308] [0m[1;36mSpawn plugin is using camera [[0m[1;36mscene::Camera(65527)[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [SelectEntities.cc:452] [0m[1;36mSelectEntities plugin is using camera [[0m[1;36mscene::Camera(65527)[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [MarkerManager.cc:169] [0m[1;36mAdvertise [0m[1;36m/marker[0m[1;36m/list service.[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [MarkerManager.cc:179] [0m[1;36mAdvertise [0m[1;36m/marker[0m[1;36m/list.[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [MarkerManager.cc:189] [0m[1;36mAdvertise [0m[1;36m/marker[0m[1;36m_array.[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [CameraTracking.cc:205] [0m[1;36mCameraTrackingPrivate plugin is moving camera [[0m[1;36mscene::Camera(65527)[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mMove to service on [[0m[1;32m/gui/move_to[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mFollow service on [[0m[1;32m/gui/follow[0m[1;32m] (deprecated)[0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mTracking topic on [[0m[1;32m/gui/track[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mTracking status topic on [[0m[1;32m/gui/currently_tracked[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mMove to pose service on [[0m[1;32m/gui/move_to/pose[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCamera pose topic advertised on [[0m[1;32m/gui/camera/pose[0m[1;32m][0m[1;32m[0m
+[gazebo-5] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mFollow offset service on [[0m[1;32m/gui/follow/offset[0m[1;32m] (deprecated)[0m[1;32m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [InteractiveViewControl.cc:176] [0m[1;36mInteractiveViewControl plugin is moving camera [[0m[1;36mscene::Camera(65527)[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;36m[GUI] [Dbg] [EntityContextMenuPlugin.cc:79] [0m[1;36mEntity context menu plugin is using camera [[0m[1;36mscene::Camera(65527)[0m[1;36m][0m[1;36m[0m
+[gazebo-5] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="turtlebot3_waffle"]/link[@name="imu_link"]/sensor[@name="tb3_imu"]/gz_frame_id:<data-string>:L92]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-5] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="turtlebot3_waffle"]/link[@name="base_scan"]/sensor[@name="hls_lfcd_lds"]/gz_frame_id:<data-string>:L162]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[planner_server-13] [INFO] [1794665610.640670164] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.900000 but the earliest data is at time 2.225000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-13] [INFO] [1794665611.140880516] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.368000 but the earliest data is at time 2.225000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-13] [INFO] [1794665611.640616004] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.872000 but the earliest data is at time 2.225000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-13] [INFO] [1794665612.140892987] [global_costmap.global_costmap]: start
+[rviz2-7] [INFO] [1794665612.209928313] [rviz2]: Trying to create a map of size 60 x 60 using 1 swatches
+[rviz2-7] [ERROR] [1794665612.305472428] [rviz2]: rviz/glsl120/indexed_8bit_image.vert
+[rviz2-7] rviz/glsl120/indexed_8bit_image.frag
+[rviz2-7]  GLSL link result : 
+[rviz2-7] active samplers with a different type refer to the same texture image unit
+[planner_server-13] [INFO] [1794665612.365975149] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 137 X 75 at 0.050000 m/pix
+[rviz2-7] [INFO] [1794665612.405723575] [rviz2]: Trying to create a map of size 137 x 75 using 1 swatches
+[rviz2-7] [INFO] [1794665611.461188432] [rviz2]: Trying to create a map of size 137 x 75 using 1 swatches
+[planner_server-13] [INFO] [1794665612.943248878] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-13] [INFO] [1794665612.945640145] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1794665613.064443184] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-21] [INFO] [1794665613.064513349] [lifecycle_manager_navigation]: [34m[1mActivating route_server[0m[0m
+[route_server-14] [INFO] [1794665613.064986057] [route_server]: Activating
+[route_server-14] [INFO] [1794665613.065169523] [route_server]: Creating bond (route_server) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1794665613.182206435] [lifecycle_manager_navigation]: Server route_server connected with bond.
+[lifecycle_manager-21] [INFO] [1794665613.182263053] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-15] [INFO] [1794665613.182657459] [behavior_server]: Activating
+[behavior_server-15] [INFO] [1794665613.182690861] [behavior_server]: Activating spin
+[behavior_server-15] [INFO] [1794665613.182703616] [behavior_server]: Activating backup
+[behavior_server-15] [INFO] [1794665613.182711404] [behavior_server]: Activating drive_on_heading
+[behavior_server-15] [INFO] [1794665613.182718811] [behavior_server]: Activating assisted_teleop
+[behavior_server-15] [INFO] [1794665613.182725733] [behavior_server]: Activating wait
+[behavior_server-15] [INFO] [1794665613.182736342] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1794665613.294408427] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-21] [INFO] [1794665613.294457691] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-18] [INFO] [1794665613.294965909] [velocity_smoother]: Activating
+[velocity_smoother-18] [INFO] [1794665613.295068558] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1794665613.405574845] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-21] [INFO] [1794665613.405630977] [lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[collision_monitor-19] [INFO] [1794665613.406072765] [collision_monitor]: Activating
+[collision_monitor-19] [INFO] [1794665613.406189426] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1794665613.527940281] [lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[lifecycle_manager-21] [INFO] [1794665613.528011302] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-16] [INFO] [1794665613.528578755] [bt_navigator]: Activating
+[bt_navigator-16] [INFO] [1794665613.628826868] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1794665613.738847894] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-21] [INFO] [1794665613.738977446] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-17] [INFO] [1794665613.739874676] [waypoint_follower]: Activating
+[waypoint_follower-17] [INFO] [1794665613.739923813] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1794665613.854290032] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-21] [INFO] [1794665613.854344674] [lifecycle_manager_navigation]: [34m[1mActivating docking_server[0m[0m
+[opennav_docking-20] [INFO] [1794665613.856844380] [docking_server]: Activating docking_server
+[opennav_docking-20] [INFO] [1794665613.879901823] [docking_server]: Creating bond (docking_server) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1794665614.000754646] [lifecycle_manager_navigation]: Server docking_server connected with bond.
+[lifecycle_manager-21] [INFO] [1794665614.000810440] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-21] [INFO] [1794665614.000829218] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[rviz2-7] [INFO] [1794665616.784570176] [rviz]: Message Filter dropping message: frame 'odom' at time 0.576 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-7] [INFO] [1794665616.785069893] [rviz]: Message Filter dropping message: frame 'odom' at time 0.591 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-7] [INFO] [1794665618.857900585] [rviz]: Message Filter dropping message: frame 'base_scan' at time 0.600 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[bt_navigator-16] [INFO] [1794665650.137123246] [bt_navigator]: Begin navigating from current location (0.00, 0.00) to (0.34, 0.02)
+[controller_server-11] [INFO] [1794665650.163991550] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-11] [WARN] [1794665650.164048168] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-11] [WARN] [1794665650.164060880] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[parameter_bridge-2] [INFO] [1794665650.234026125] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[controller_server-11] [INFO] [1794665650.964306605] [controller_server]: Reached the goal!
+[controller_server-11] [INFO] [1794665650.965769804] [controller_server]: Optimizer reset
+[bt_navigator-16] [INFO] [1794665650.988013171] [bt_navigator]: Goal succeeded
+[bt_navigator-16] [INFO] [1794665653.009027424] [bt_navigator]: Begin navigating from current location (0.14, 0.01) to (-0.36, 0.02)
+[controller_server-11] [INFO] [1794665653.040344572] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-11] [INFO] [1794665654.090659760] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665655.092768838] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665656.140654051] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665657.140707856] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665657.441051959] [controller_server]: Reached the goal!
+[controller_server-11] [INFO] [1794665657.441376332] [controller_server]: Optimizer reset
+[bt_navigator-16] [INFO] [1794665657.469481107] [bt_navigator]: Goal succeeded
+[bt_navigator-16] [INFO] [1794665659.490317594] [bt_navigator]: Begin navigating from current location (-0.34, 0.01) to (1.09, 0.27)
+[controller_server-11] [INFO] [1794665659.515086760] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-11] [INFO] [1794665660.566585527] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665661.565889285] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665662.615331514] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665663.615370637] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665664.665711563] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665665.715850167] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665666.715399846] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665667.715351497] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665668.765427385] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665669.515470598] [controller_server]: Reached the goal!
+[controller_server-11] [INFO] [1794665669.517110407] [controller_server]: Optimizer reset
+[bt_navigator-16] [INFO] [1794665669.541301609] [bt_navigator]: Goal succeeded
+[bt_navigator-16] [INFO] [1794665671.564407603] [bt_navigator]: Begin navigating from current location (1.01, 0.11) to (-0.01, 0.32)
+[controller_server-11] [INFO] [1794665671.567457608] [controller_server]: Received a goal, begin computing control effort.
+[rviz2-7] [INFO] [1794665672.430592401] [rviz2]: Trying to create a map of size 138 x 90 using 1 swatches
+[controller_server-11] [INFO] [1794665672.619926669] [controller_server]: Passing new path to controller.
+[planner_server-13] [INFO] [1794665672.651751849] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 138 X 90 at 0.050000 m/pix
+[rviz2-7] [INFO] [1794665672.728772092] [rviz2]: Trying to create a map of size 138 x 90 using 1 swatches
+[controller_server-11] [INFO] [1794665673.617661711] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665674.641720187] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665675.691781718] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665676.691720307] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665677.441777168] [controller_server]: Reached the goal!
+[controller_server-11] [INFO] [1794665677.442266386] [controller_server]: Optimizer reset
+[rviz2-7] [INFO] [1794665677.451075808] [rviz2]: Trying to create a map of size 138 x 91 using 1 swatches
+[bt_navigator-16] [INFO] [1794665677.458929435] [bt_navigator]: Goal succeeded
+[planner_server-13] [INFO] [1794665677.875670546] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 138 X 91 at 0.050000 m/pix
+[rviz2-7] [INFO] [1794665678.947279457] [rviz2]: Trying to create a map of size 138 x 91 using 1 swatches
+[bt_navigator-16] [INFO] [1794665679.493781710] [bt_navigator]: Begin navigating from current location (0.11, 0.13) to (2.58, 0.23)
+[controller_server-11] [INFO] [1794665679.496488028] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-11] [INFO] [1794665680.546733335] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665681.546789366] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665682.596858523] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665683.596724556] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665684.646744896] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665685.646736652] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665686.697107683] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665687.702920053] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665688.698913126] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665689.746702068] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665690.748235629] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665691.796880964] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665691.949662749] [controller_server]: Reached the goal!
+[controller_server-11] [INFO] [1794665691.950494601] [controller_server]: Optimizer reset
+[bt_navigator-16] [INFO] [1794665691.977665862] [bt_navigator]: Goal succeeded
+[rviz2-7] [INFO] [1794665692.445700339] [rviz2]: Trying to create a map of size 138 x 96 using 1 swatches
+[planner_server-13] [INFO] [1794665692.875891895] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 138 X 96 at 0.050000 m/pix
+[rviz2-7] [INFO] [1794665692.944527177] [rviz2]: Trying to create a map of size 138 x 96 using 1 swatches
+[bt_navigator-16] [INFO] [1794665694.007307535] [bt_navigator]: Begin navigating from current location (2.50, 0.05) to (1.27, 1.69)
+[controller_server-11] [INFO] [1794665694.028533528] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-11] [INFO] [1794665695.078837290] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665696.129029934] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665697.128891454] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665698.128930450] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665699.181244062] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665700.178894143] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665701.178847800] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665702.228843925] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665703.228827219] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665704.278937158] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665705.284549011] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665706.334736767] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665707.334612939] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665708.384510810] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665709.384555589] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665709.384857521] [controller_server]: Reached the goal!
+[controller_server-11] [INFO] [1794665709.385450766] [controller_server]: Optimizer reset
+[bt_navigator-16] [INFO] [1794665709.423921778] [bt_navigator]: Goal succeeded
+[bt_navigator-16] [INFO] [1794665711.452072255] [bt_navigator]: Begin navigating from current location (1.02, 1.69) to (0.82, 2.19)
+[controller_server-11] [INFO] [1794665711.463340494] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-11] [INFO] [1794665712.513597130] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665713.513570497] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665713.613615487] [controller_server]: Reached the goal!
+[controller_server-11] [INFO] [1794665713.614494787] [controller_server]: Optimizer reset
+[bt_navigator-16] [INFO] [1794665713.642701721] [bt_navigator]: Goal succeeded
+[bt_navigator-16] [INFO] [1794665715.670743028] [bt_navigator]: Begin navigating from current location (0.88, 2.12) to (1.27, 2.14)
+[controller_server-11] [INFO] [1794665715.676732787] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-11] [INFO] [1794665716.726921296] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665717.726979872] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665718.783263063] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665719.227235341] [controller_server]: Reached the goal!
+[controller_server-11] [INFO] [1794665719.227717480] [controller_server]: Optimizer reset
+[bt_navigator-16] [INFO] [1794665719.251201317] [bt_navigator]: Goal succeeded
+[bt_navigator-16] [INFO] [1794665721.273813527] [bt_navigator]: Begin navigating from current location (1.04, 2.14) to (3.37, -0.46)
+[controller_server-11] [INFO] [1794665721.284741293] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-11] [INFO] [1794665722.335256466] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665723.335274520] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665724.385309457] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665725.393104159] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665726.435269477] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665727.437029145] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665728.485158437] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665729.485049240] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665730.485274101] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665731.535065304] [controller_server]: Passing new path to controller.
+[rviz2-7] [INFO] [1794665732.458245401] [rviz2]: Trying to create a map of size 139 x 98 using 1 swatches
+[controller_server-11] [INFO] [1794665732.538951166] [controller_server]: Passing new path to controller.
+[planner_server-13] [INFO] [1794665733.081462267] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 139 X 98 at 0.050000 m/pix
+[rviz2-7] [INFO] [1794665733.158142983] [rviz2]: Trying to create a map of size 139 x 98 using 1 swatches
+[controller_server-11] [INFO] [1794665733.585713653] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665734.585170445] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665735.649526095] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665736.649437566] [controller_server]: Passing new path to controller.
+[rviz2-7] [INFO] [1794665737.423501396] [rviz2]: Trying to create a map of size 139 x 102 using 1 swatches
+[controller_server-11] [INFO] [1794665737.651858103] [controller_server]: Passing new path to controller.
+[planner_server-13] [INFO] [1794665738.348143112] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 139 X 102 at 0.050000 m/pix
+[controller_server-11] [INFO] [1794665738.549469084] [controller_server]: Reached the goal!
+[controller_server-11] [INFO] [1794665738.550182493] [controller_server]: Optimizer reset
+[bt_navigator-16] [INFO] [1794665738.579581668] [bt_navigator]: Goal succeeded
+[rviz2-7] [INFO] [1794665739.415454092] [rviz2]: Trying to create a map of size 139 x 102 using 1 swatches
+[bt_navigator-16] [INFO] [1794665740.601213231] [bt_navigator]: Begin navigating from current location (3.35, -0.24) to (4.32, 0.46)
+[controller_server-11] [INFO] [1794665740.610128695] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-11] [INFO] [1794665741.661319470] [controller_server]: Passing new path to controller.
+[rviz2-7] [INFO] [1794665742.431082607] [rviz2]: Trying to create a map of size 139 x 138 using 1 swatches
+[controller_server-11] [INFO] [1794665742.663110490] [controller_server]: Passing new path to controller.
+[planner_server-13] [INFO] [1794665743.345586353] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 139 X 138 at 0.050000 m/pix
+[rviz2-7] [INFO] [1794665743.415567987] [rviz2]: Trying to create a map of size 139 x 138 using 1 swatches
+[controller_server-11] [INFO] [1794665743.661300252] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665744.711453649] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665745.711403023] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665746.761256722] [controller_server]: Passing new path to controller.
+[rviz2-7] [INFO] [1794665747.425069353] [rviz2]: Trying to create a map of size 139 x 139 using 1 swatches
+[controller_server-11] [INFO] [1794665747.763740718] [controller_server]: Passing new path to controller.
+[planner_server-13] [INFO] [1794665748.345690268] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 139 X 139 at 0.050000 m/pix
+[controller_server-11] [INFO] [1794665748.812929644] [controller_server]: Passing new path to controller.
+[rviz2-7] [INFO] [1794665749.425630565] [rviz2]: Trying to create a map of size 139 x 139 using 1 swatches
+[controller_server-11] [INFO] [1794665749.811214650] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665750.062417021] [controller_server]: Reached the goal!
+[controller_server-11] [INFO] [1794665750.063363537] [controller_server]: Optimizer reset
+[bt_navigator-16] [INFO] [1794665750.091578517] [bt_navigator]: Goal succeeded
+[bt_navigator-16] [INFO] [1794665752.127591746] [bt_navigator]: Begin navigating from current location (4.45, 0.26) to (3.82, -1.37)
+[controller_server-11] [INFO] [1794665752.131483190] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-11] [INFO] [1794665753.181815604] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665754.181803855] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665755.231704397] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665756.231682672] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665757.281712486] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665758.282082336] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665759.331725440] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665760.331878678] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665761.331719317] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665762.381808204] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665763.381786316] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665764.431696118] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665765.455813290] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665766.456197664] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665767.455907595] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665768.505949978] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665768.855908554] [controller_server]: Reached the goal!
+[controller_server-11] [INFO] [1794665768.856443644] [controller_server]: Optimizer reset
+[bt_navigator-16] [INFO] [1794665768.884723296] [bt_navigator]: Goal succeeded
+[bt_navigator-16] [INFO] [1794665770.911010239] [bt_navigator]: Begin navigating from current location (3.65, -1.29) to (3.42, -2.07)
+[controller_server-11] [INFO] [1794665770.931996929] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-11] [INFO] [1794665771.982255068] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665772.982263942] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665773.435831838] [controller_server]: Reached the goal!
+[controller_server-11] [INFO] [1794665773.436685994] [controller_server]: Optimizer reset
+[bt_navigator-16] [INFO] [1794665773.461512753] [bt_navigator]: Goal succeeded
+[bt_navigator-16] [INFO] [1794665775.491944450] [bt_navigator]: Begin navigating from current location (3.50, -1.96) to (3.92, -2.12)
+[controller_server-11] [INFO] [1794665775.503047342] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-11] [INFO] [1794665776.553228216] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665777.553296712] [controller_server]: Passing new path to controller.
+[planner_server-13] [INFO] [1794665777.569678288] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 139 X 139 at 0.050000 m/pix
+[controller_server-11] [INFO] [1794665778.603335193] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665779.454359390] [controller_server]: Reached the goal!
+[controller_server-11] [INFO] [1794665779.454777202] [controller_server]: Optimizer reset
+[bt_navigator-16] [INFO] [1794665779.482607984] [bt_navigator]: Goal succeeded
+[bt_navigator-16] [INFO] [1794665781.520288695] [bt_navigator]: Begin navigating from current location (3.69, -2.19) to (4.47, 0.78)
+[controller_server-11] [INFO] [1794665781.534107907] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-11] [INFO] [1794665782.584613434] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665783.584585946] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665784.636301197] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665785.634653937] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665786.634704657] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665787.684616979] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665788.684589398] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665789.684593140] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665790.734695953] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665791.734718590] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665792.784657571] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665793.785090114] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665794.784674972] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665795.834706638] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665796.844555301] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665797.894617861] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665798.894722770] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665799.944553467] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665800.944699158] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665801.044615924] [controller_server]: Reached the goal!
+[controller_server-11] [INFO] [1794665801.045944964] [controller_server]: Optimizer reset
+[bt_navigator-16] [INFO] [1794665801.071087563] [bt_navigator]: Goal succeeded
+[rviz2-7] [INFO] [1794665802.399916909] [rviz2]: Trying to create a map of size 141 x 139 using 1 swatches
+[planner_server-13] [INFO] [1794665802.829597671] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 141 X 139 at 0.050000 m/pix
+[bt_navigator-16] [INFO] [1794665803.096236071] [bt_navigator]: Begin navigating from current location (4.58, 0.58) to (1.36, 2.13)
+[controller_server-11] [INFO] [1794665803.107483024] [controller_server]: Received a goal, begin computing control effort.
+[rviz2-7] [INFO] [1794665803.924225518] [rviz2]: Trying to create a map of size 141 x 139 using 1 swatches
+[controller_server-11] [INFO] [1794665804.157923021] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665805.161725788] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665806.207864791] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665807.207719174] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665808.257737432] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665809.257912765] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665810.308327256] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665811.308208419] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665812.357883458] [controller_server]: Passing new path to controller.
+[planner_server-13] [INFO] [1794665812.829770144] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 141 X 139 at 0.050000 m/pix
+[controller_server-11] [INFO] [1794665813.357874589] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665814.358066819] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665815.407790014] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665816.407769064] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665817.407838033] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665818.457852809] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665819.457726710] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665820.507756809] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665821.507763754] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665822.510085515] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665823.557855319] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665824.557787154] [controller_server]: Passing new path to controller.
+[sync_slam_toolbox_node-10] WARNING: Logging before InitGoogleLogging() is written to STDERR
+[sync_slam_toolbox_node-10] W20261114 14:17:04.665500 17945 preprocessor.cc:67] Specified options.num_threads: 50 exceeds maximum available from the threading model Ceres was compiled with: 16.  Bounding to maximum number available.
+[controller_server-11] [INFO] [1794665825.557848934] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665825.027476733] [controller_server]: Reached the goal!
+[controller_server-11] [INFO] [1794665825.028002719] [controller_server]: Optimizer reset
+[bt_navigator-16] [INFO] [1794665825.056303459] [bt_navigator]: Goal succeeded
+[bt_navigator-16] [INFO] [1794665827.077716585] [bt_navigator]: Begin navigating from current location (1.21, 2.06) to (0.71, 2.12)
+[controller_server-11] [INFO] [1794665827.079182628] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-13] [INFO] [1794665828.049851479] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 141 X 139 at 0.050000 m/pix
+[controller_server-11] [INFO] [1794665828.129511034] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665829.129700241] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665830.180623282] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665830.929551056] [controller_server]: Reached the goal!
+[controller_server-11] [INFO] [1794665830.930164101] [controller_server]: Optimizer reset
+[bt_navigator-16] [INFO] [1794665830.958323603] [bt_navigator]: Goal succeeded
+[bt_navigator-16] [INFO] [1794665832.982395514] [bt_navigator]: Begin navigating from current location (0.92, 2.09) to (4.05, -2.08)
+[controller_server-11] [INFO] [1794665833.003939363] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-11] [INFO] [1794665834.054231733] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665835.054356878] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665836.109858957] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665837.104273228] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665838.154349039] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665839.154173130] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665840.204203819] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665841.204227154] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665842.254363829] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665843.254196510] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665844.254130588] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665845.304198327] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665846.304430422] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665847.304244174] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665848.354215038] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665849.354537252] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665850.404220143] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665851.404210780] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665852.454226431] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665853.454278320] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665854.504190842] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665855.504220284] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665856.554305518] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665857.543749068] [controller_server]: Passing new path to controller.
+[planner_server-13] [INFO] [1794665858.238721607] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 141 X 139 at 0.050000 m/pix
+[controller_server-11] [INFO] [1794665858.243672476] [controller_server]: Reached the goal!
+[controller_server-11] [INFO] [1794665858.244113927] [controller_server]: Optimizer reset
+[bt_navigator-16] [INFO] [1794665858.272690816] [bt_navigator]: Goal succeeded
+[bt_navigator-16] [INFO] [1794665860.297222701] [bt_navigator]: Begin navigating from current location (3.90, -2.23) to (0.55, 2.17)
+[controller_server-11] [INFO] [1794665860.318275010] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-11] [INFO] [1794665861.368571461] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665862.368486311] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665863.418602265] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665864.418559832] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665865.468734129] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665866.468827881] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665867.518788634] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665868.518566521] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665869.518582326] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665870.568465453] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665871.568675064] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665872.618539723] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665873.618496313] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665874.671398443] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665875.668511049] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665876.718577456] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665877.718593210] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665878.718605409] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665879.768475588] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665880.818623468] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665881.818540036] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665882.818706562] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665883.868468903] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665884.868457187] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665885.868591214] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665886.918584524] [controller_server]: Passing new path to controller.
+[controller_server-11] [INFO] [1794665886.335762227] [controller_server]: Reached the goal!
+[controller_server-11] [INFO] [1794665886.337102322] [controller_server]: Optimizer reset
+[bt_navigator-16] [INFO] [1794665886.365473333] [bt_navigator]: Goal succeeded
