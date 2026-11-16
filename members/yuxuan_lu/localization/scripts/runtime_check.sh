@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Read-only diagnostics. Run AFTER starting B's simulation in another terminal.
-set -u
+set +u
 cd "$(dirname "$0")/.."
 source /opt/ros/jazzy/setup.bash
 source install/setup.bash
+set -u
 check() {
   printf '\n%s\n' "$*"
   timeout 8 "$@" || echo 'CHECK FAILED or timed out: inspect this item before continuing.'

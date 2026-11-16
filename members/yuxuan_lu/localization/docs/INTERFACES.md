@@ -20,8 +20,8 @@ not the earlier unimplemented numeric-ArUco scaffold. A/B/C must build the same
 
 - `header.stamp`: original Image acquisition stamp, never callback time.
 - `header.frame_id`: `inspection_camera_optical_frame` (x right, y down, z forward).
-- `target_id`: `sign_electric`, `sign_valve`, `sign_exit`.
-- `class_label`: `ELECTRIC`, `VALVE`, `EXIT` respectively.
+- `target_id`: scene-specific string from `config/scenarios.yaml`; branch uses `sign_electric`, `sign_valve`, `sign_exit`. Loop/blocked use six `loop_sign_*` IDs. An allowlist is not visual identity evidence.
+- `class_label`: `ELECTRIC`, `VALVE`, `EXIT`, matching the selected inventory.
 - `camera_pose`: physical board centre from image geometry/PnP, in metres, relative to optical camera.
 - `camera_pose.orientation`: finite, nonzero quaternion from PnP rotation. Do not put an all-zero default.
 - `reprojection_error_px`: actual corner reprojection RMS, not confidence or arbitrary zero.
@@ -72,3 +72,21 @@ duplicates/nonfinite records cause validation errors rather than being silently 
 D/B supply independent world_from_map alignment JSON (`x,y,z,yaw,method`) and frozen position tolerance.
 The evaluator does NOT claim mission success from positions alone: C/D must also verify budget, termination,
 stop behaviour and evidence. Live known grid area is not true traversable-map coverage.
+
+## Observation preview and recorder update (16 November)
+
+`/inspection/observation_markers` is `visualization_msgs/MarkerArray`. Orange markers
+labelled `OBS ... (unconfirmed)` expire after five simulation seconds. They are not
+C's confirmed records and must never drive success/counting. Invalid observations,
+unknown ID/class pairs and non-increasing image stamps do not create/refresh previews.
+
+`mapped_observations.csv` records valid and invalid mapper output, acquisition time,
+receipt time, frame names and evidence reference. Invalid map coordinates are blank.
+`poses.csv` preserves its previous columns and appends `invalid_reason`; consumers
+must read by column name. Exact-time pose TF is retried for 0.4 simulation seconds,
+with a bounded queue. A later available transform is evaluated at the original stamp,
+not substituted as latest TF. Rows may complete out of order: sort by stamp offline.
+
+Recording metadata `closed` only means the recorder shut down cleanly. It does not
+mean the mission succeeded. An abrupt kill may leave `recording`, and clock reversal
+marks the run invalid. C still owns termination reason and verified stopped state.

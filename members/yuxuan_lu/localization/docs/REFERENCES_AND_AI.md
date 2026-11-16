@@ -22,3 +22,12 @@ Primary references consulted for ROS/Gazebo integration:
 Online sources clarify APIs; they do not verify the group's installed package versions or establish that this delivery ran on their machine.
 The integration launch is new code, not a copied Nav2 launch file. A's existing package provenance remains in A's original docs.
 No third-party detector was added. No target detection accuracy, SLAM accuracy, mission completion rate or strategy improvement was measured here.
+
+## 16 November integration update
+
+ChatGPT/Codex assisted with inspecting the connected repository, scenario configuration,
+launch adaptation, telemetry retries/closure, temporary observation markers, tests and
+English documentation. A's simulation assets were included unchanged at the recorded
+revision. Offline tests were executed; ROS/Gazebo and real detector validation remain
+pending. B must review and understand these changes before claiming them in assessment.
+No experimental measurements were generated or invented by this update.

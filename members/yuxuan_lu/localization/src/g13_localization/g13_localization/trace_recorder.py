@@ -1,89 +1,171 @@
-"""Exclusive run directory; measured odom + map TF + known-area traces.
+"""Estimated poses, grid area and mapped observations with explicit validity.
 
-Known area is NOT ground-truth coverage. Invalid TF produces explicit empty fields.
+TF retries use the original odometry stamp. No truth input or mission scoring.
 """
-import csv
+from collections import Counter
 import json
-import re
-from pathlib import Path
+import math
 import rclpy
 from rclpy.node import Node
 from rclpy.time import Time
 from rclpy.duration import Duration
+from rclpy.clock import ClockType
+from rclpy.executors import ExternalShutdownException
 from rclpy.qos import QoSProfile, DurabilityPolicy, ReliabilityPolicy
 from nav_msgs.msg import Odometry, OccupancyGrid
+from g13_interfaces.msg import MappedObservation
 from tf2_ros import Buffer, TransformListener, TransformException
 from .core import map_area
+from .telemetry import PendingTransforms, RunLog
+
+
+def seconds(stamp):
+    return stamp.sec + stamp.nanosec / 1e9
 
 
 class TraceRecorder(Node):
-    def __init__(self):
-        super().__init__('trace_recorder')
-        root = self.declare_parameter('output_root','results').value
-        run = self.declare_parameter('run_id','').value
-        self.base_frame = self.declare_parameter('base_frame','base_footprint').value
-        if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,79}',run):
-            raise ValueError('supply a new simple run_id')
-        self.path = Path(root).expanduser()/run
-        self.path.mkdir(parents=True,exist_ok=False)
-        (self.path/'metadata.json').write_text(json.dumps({'run_id':run,'status':'recording',
-            'note':'B telemetry only; not independent mission scoring or truth coverage'},indent=2))
-        self.files = []
-        self.poses = self.writer('poses.csv',['stamp','odom_x','odom_y','odom_qz','odom_qw',
-            'linear','angular','map_valid','map_x','map_y','map_qz','map_qw'])
-        self.areas = self.writer('map_area.csv',['stamp','known_area_m2','known_free_area_m2'])
-        self.buffer = Buffer(cache_time=Duration(seconds=20.0),node=self)
-        self.listener = TransformListener(self.buffer,self)
-        self.create_subscription(Odometry,'/odom',self.pose,10)
-        self.create_subscription(OccupancyGrid,'/map',self.grid,QoSProfile(depth=1,
-            durability=DurabilityPolicy.TRANSIENT_LOCAL,reliability=ReliabilityPolicy.RELIABLE))
+    def __init__(self, parameter_overrides=None):
+        super().__init__('trace_recorder', parameter_overrides=parameter_overrides)
+        root = self.declare_parameter('output_root', 'results').value
+        run = self.declare_parameter('run_id', '').value
+        self.base_frame = self.declare_parameter('base_frame', 'base_footprint').value
+        context = json.loads(self.declare_parameter('run_context', '{}').value)
+        if not isinstance(context, dict):
+            raise ValueError('run_context must be a JSON object')
+        wait = self.declare_parameter('pose_tf_wait', 0.4).value
+        capacity = self.declare_parameter('pose_queue_size', 500).value
+        self.pending = PendingTransforms(wait, capacity)
+        context.update(pose_tf_wait=wait, pose_queue_size=capacity)
+        self.log = RunLog(root, run, context)
+        self.path = self.log.path
+        self.status, self.reason = 'closed', 'recorder_shutdown'
+        self.counts = Counter()
         self.last_stamp = {}
+        self.last_clock = None
+        self.start_sim = None
+        self.poses = self.log.writer('poses.csv', [
+            'stamp', 'odom_x', 'odom_y', 'odom_qz', 'odom_qw', 'linear', 'angular',
+            'map_valid', 'map_x', 'map_y', 'map_qz', 'map_qw', 'invalid_reason'])
+        self.areas = self.log.writer('map_area.csv', ['stamp', 'known_area_m2', 'known_free_area_m2'])
+        self.observations = self.log.writer('mapped_observations.csv', [
+            'image_stamp', 'received_sim_stamp', 'latency_sim_s', 'target_id', 'class_label',
+            'map_frame', 'camera_frame', 'valid', 'invalid_reason',
+            'map_x', 'map_y', 'map_z', 'map_qx', 'map_qy', 'map_qz', 'map_qw', 'image_ref'])
+        self.buffer = Buffer(cache_time=Duration(seconds=20.0), node=self)
+        self.listener = TransformListener(self.buffer, self)
+        self.create_subscription(Odometry, '/odom', self.pose, 10)
+        self.create_subscription(OccupancyGrid, '/map', self.grid, QoSProfile(depth=1,
+            durability=DurabilityPolicy.TRANSIENT_LOCAL, reliability=ReliabilityPolicy.RELIABLE))
+        self.create_subscription(MappedObservation, '/inspection/mapped_observations', self.observation, 10)
+        self.timer = self.create_timer(0.02, self.flush_pending)
 
-    def writer(self,name,fields):
-        f = (self.path/name).open('x',newline=''); self.files.append(f)
-        writer = csv.writer(f); writer.writerow(fields); f.flush(); return writer
+    def now_seconds(self):
+        return self.get_clock().now().nanoseconds / 1e9
 
-    def check_stamp(self,key,stamp):
+    def clock_check(self):
+        now = self.now_seconds()
+        if self.last_clock is not None and now < self.last_clock:
+            self.invalidate_clock()
+        self.last_clock = now
+        if self.start_sim is None and now > 0:
+            self.start_sim = now
+        return now
+
+    def invalidate_clock(self):
+        self.status, self.reason = 'invalid', 'clock_reversed_restart_run'
+        (self.path / 'CLOCK_RESET_INVALID').write_text('Restart all nodes and use a new run ID.\n')
+        raise RuntimeError(self.reason)
+
+    def check_stamp(self, key, stamp):
         previous = self.last_stamp.get(key)
         if previous is not None and stamp < previous:
-            (self.path/'CLOCK_RESET_INVALID').write_text('Restart all nodes and use a new run ID.\n')
-            raise RuntimeError('simulation clock reversed; run invalid')
+            self.invalidate_clock()
         self.last_stamp[key] = stamp
 
-    def pose(self,msg):
-        stamp = msg.header.stamp.sec+msg.header.stamp.nanosec/1e9
-        self.check_stamp('odom',stamp)
-        p,q = msg.pose.pose.position,msg.pose.pose.orientation
-        row = [stamp,p.x,p.y,q.z,q.w,msg.twist.twist.linear.x,msg.twist.twist.angular.z]
-        try:
-            t = self.buffer.lookup_transform('map',self.base_frame,Time.from_msg(msg.header.stamp)).transform
-            row += [True,t.translation.x,t.translation.y,t.rotation.z,t.rotation.w]
-        except TransformException:
-            row += [False,'','','','']
-        self.poses.writerow(row)
-        for f in self.files: f.flush()
+    def pose(self, msg):
+        now = self.clock_check()
+        self.check_stamp('odom', seconds(msg.header.stamp))
+        self.write_poses(self.pending.add(msg, now))
+        self.flush_pending()
 
-    def grid(self,msg):
-        stamp = msg.header.stamp.sec+msg.header.stamp.nanosec/1e9
-        self.check_stamp('map',stamp)
+    def lookup(self, msg):
         try:
-            a = map_area(msg.info.width,msg.info.height,msg.info.resolution,msg.data)
+            return self.buffer.lookup_transform('map', self.base_frame,
+                Time.from_msg(msg.header.stamp, clock_type=ClockType.ROS_TIME)).transform
+        except TransformException:
+            return None
+
+    def write_poses(self, results):
+        for msg, tf, reason in results:
+            p, q = msg.pose.pose.position, msg.pose.pose.orientation
+            row = [seconds(msg.header.stamp), p.x, p.y, q.z, q.w,
+                   msg.twist.twist.linear.x, msg.twist.twist.angular.z]
+            if tf is not None:
+                row += [True, tf.translation.x, tf.translation.y, tf.rotation.z, tf.rotation.w, '']
+                self.counts['pose_map_valid'] += 1
+            else:
+                row += [False, '', '', '', '', reason]
+                self.counts['pose_map_invalid'] += 1
+            self.poses.writerow(row)
+        self.log.flush()
+
+    def flush_pending(self):
+        self.write_poses(self.pending.poll(self.clock_check(), self.lookup))
+
+    def grid(self, msg):
+        self.clock_check()
+        stamp = seconds(msg.header.stamp)
+        self.check_stamp('map', stamp)
+        try:
+            a = map_area(msg.info.width, msg.info.height, msg.info.resolution, msg.data)
         except ValueError as exc:
-            self.get_logger().error(str(exc)); return
-        self.areas.writerow([stamp,a['known_area_m2'],a['known_free_area_m2']])
-        for f in self.files: f.flush()
+            self.counts['invalid_grids'] += 1
+            self.get_logger().error(str(exc))
+            return
+        self.areas.writerow([stamp, a['known_area_m2'], a['known_free_area_m2']])
+        self.counts['maps'] += 1
+        self.log.flush()
+
+    def observation(self, msg):
+        now = self.clock_check()
+        stamp = seconds(msg.observation_header.stamp)
+        # Mapped observations can arrive out of timestamp order after TF retries.
+        # Never treat that as a simulation reset; check /clock instead.
+        p, q = msg.map_pose.position, msg.map_pose.orientation
+        coordinates = [p.x, p.y, p.z, q.x, q.y, q.z, q.w]
+        valid, reason = bool(msg.valid), msg.invalid_reason
+        if valid and (msg.header.frame_id != 'map' or
+                      not all(math.isfinite(x) for x in coordinates)):
+            valid, reason = False, 'invalid_mapped_pose_or_frame'
+        self.observations.writerow([stamp, now, now - stamp, msg.target_id, msg.class_label,
+            msg.header.frame_id, msg.observation_header.frame_id, valid, reason,
+            *(coordinates if valid else [''] * 7), msg.image_ref])
+        self.counts['observations_valid' if valid else 'observations_invalid'] += 1
+        self.log.flush()
 
     def destroy_node(self):
-        for f in self.files: f.close()
+        if not self.log.closed:
+            self.write_poses(self.pending.drain('recorder_stopped_before_tf'))
+            self.log.finish(self.status, stop_reason=self.reason,
+                start_sim_stamp=self.start_sim, end_sim_stamp=self.now_seconds(),
+                counts=dict(self.counts))
         return super().destroy_node()
 
 
 def main(args=None):
-    rclpy.init(args=args); node = TraceRecorder()
+    rclpy.init(args=args)
+    node = None
     try:
+        node = TraceRecorder()
         rclpy.spin(node)
-    except KeyboardInterrupt:
+    except (KeyboardInterrupt, ExternalShutdownException):
         pass
+    except Exception:
+        if node is not None and node.status != 'invalid':
+            node.status, node.reason = 'error', 'recorder_exception'
+        raise
     finally:
-        node.destroy_node()
-        if rclpy.ok(): rclpy.shutdown()
+        if node is not None:
+            node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
