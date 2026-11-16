@@ -1,13 +1,25 @@
-# Implementation provenance and limits
+# References and development record
 
-A's world, robot and signs are the user's uploaded branch snapshot. They are kept byte-for-byte.
-B's code, tests and documentation in this delivery were drafted with ChatGPT/Codex assistance on 2026-11-13.
-Yuxuan and the group should review, understand, run and amend them before claiming project implementation results.
-Keep this record for the course Responsible AI statement; do not present generated code or synthetic tests as independently measured experimental results.
+## AI assistance disclosure
+
+ChatGPT/Codex assisted with B's implementation, tests and documentation:
+
+- **13 November 2026:** drafting localisation code, tests and documentation.
+- **16 November 2026:** repository inspection, three-scene configuration, launch
+  adaptation, telemetry retries and closure, temporary observation markers,
+  tests and English documentation.
+
+A's simulation assets were included unchanged at the revisions recorded in the
+README. The runtime observations reported there came from Yuxuan's VM session;
+the 56-test result came from the offline test run. New ROS/Gazebo checks and real
+detector evaluation are pending. This file records assistance for the course's
+required disclosure; measured results are documented separately with test evidence.
+
+## Implementation and references
 
 Implemented mathematics: differential-drive wheel-increment odometry (classroom motion-model topic),
 constant-curvature SE(2) integration, first-order wheel-noise covariance propagation and rigid-body pose composition.
-SLAM and navigation are existing libraries. This is not a new SLAM algorithm or a paper reproduction claim.
+SLAM uses slam_toolbox; navigation uses Nav2.
 
 Primary references consulted for ROS/Gazebo integration:
 
@@ -19,15 +31,6 @@ Primary references consulted for ROS/Gazebo integration:
 - slam_toolbox online async launch: https://github.com/SteveMacenski/slam_toolbox/blob/ros2/launch/online_async_launch.py
 - Camera optical frame specification: https://sdformat.org/spec/1.9/sensor/
 
-Online sources clarify APIs; they do not verify the group's installed package versions or establish that this delivery ran on their machine.
-The integration launch is new code, not a copied Nav2 launch file. A's existing package provenance remains in A's original docs.
-No third-party detector was added. No target detection accuracy, SLAM accuracy, mission completion rate or strategy improvement was measured here.
-
-## 16 November integration update
-
-ChatGPT/Codex assisted with inspecting the connected repository, scenario configuration,
-launch adaptation, telemetry retries/closure, temporary observation markers, tests and
-English documentation. A's simulation assets were included unchanged at the recorded
-revision. Offline tests were executed; ROS/Gazebo and real detector validation remain
-pending. B must review and understand these changes before claiming them in assessment.
-No experimental measurements were generated or invented by this update.
+The integration launch was written for this project. A's asset provenance is documented
+in A's original files. Validation status and remaining runtime checks are recorded in
+README.md and THREE_MAP_INTEGRATION.md.

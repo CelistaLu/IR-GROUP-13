@@ -4,8 +4,8 @@
 
 This update adapts B to A commit `9ca4ac3482d88f1f495f071b6e038f19c37c24ac`,
 based on B `92d9b05acce593fdc15b9d9184505b5247b2b4a4`.
-A's simulation subtree is included unchanged. This is an integration candidate,
-not a validated complete inspection system. A's map completion does not complete B.
+A's simulation subtree is included unchanged. Scenario adaptation is implemented;
+ROS/Gazebo validation and real detector integration are the next steps.
 
 | Scene | Spawn x/y (m) | Inventory | Intended check |
 |---|---|---|---|
@@ -15,8 +15,8 @@ not a validated complete inspection system. A's map completion does not complete
 
 The blocked world's north VALVE target remains in the inventory. Physical inability
 to approach it is not proof that it cannot be seen. Visibility and usable pose
-estimation must be tested. Do not delete it or declare success at a reduced count
-just to make blocked runs pass. Each world is a separate run, not a combined map.
+estimation must be tested. Keep it in the inventory and record partial completion if the mission cannot find
+all targets. Each world is a separate run, not a combined map.
 
 ## Build and run in Ubuntu 24.04 / ROS 2 Jazzy
 
@@ -108,13 +108,13 @@ pending in the VM. See `test_results_20261116.txt`.
 | A + B | Test A's detector using B's bridged camera and actual CameraInfo. Agree original image timestamp, optical frame, metric camera pose, corner ordering, image evidence and measured reprojection RMS. A 2D box alone is insufficient. |
 | A + B + C | Resolve identity for two instances of each class in loop/blocked. Current message IDs are strings. World model names are an evaluation inventory, not camera-derived identity. Do not assign IDs by reading true world positions. If anonymous detections are required, agree a versioned interface before changing it. |
 | A + B | Verify board geometry: templates use 0.48 m width, 0.32 m height and 0.02 m thickness. Agree whether pose origin is board centre or graphic plane (offset 0.011 m), and verify camera extrinsics in the integrated model. |
-| A + C + D | Confirm blocked target visibility and the intended failure/time-budget case; retain all six targets and report partial completion honestly. |
+| A + C + D | Confirm blocked target visibility and the intended failure/time-budget case; retain all six targets and record the achieved count and termination reason. |
 | B | Run the new ROS tests and all three scenes; validate real camera-to-map observations; provide preview markers and telemetry. Persistent confirmed markers await C's final-record contract. |
 | C + B | Align string IDs, simulation clock and shared SLAM configuration. Agree confirmed-record topic/message and time semantics; C owns association, deduplication, counts, autonomous goals and termination. |
 | D + all | Run repeatable system checks using this README, save revision/config hashes and failure evidence, then coordinate paired experiments. Each owner fixes their own module. |
 
 For submission, keep reproducible code/configuration and actual results together.
 Use the four-page report for quantitative comparison, interpretation and limitations.
-Record actual personal contributions separately and disclose AI assistance. The
+Keep personal contribution reports separate. The
 report submission deadline remains unconfirmed in the supplied teacher email;
 the viva date is not the report deadline.

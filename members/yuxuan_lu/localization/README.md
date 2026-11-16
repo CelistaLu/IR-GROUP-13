@@ -12,7 +12,7 @@ for commands, limitations and the A/B/C/D handoff checklist.
 - B base: `92d9b05acce593fdc15b9d9184505b5247b2b4a4`.
 - New validation: **56 offline tests passed**; Python syntax, package XML and shell syntax checked.
 - The new ROS smoke tests and three-scene Gazebo runs have **not** been executed in the development environment, which has no ROS installation.
-- No real detector, instance association or autonomous mission completion is claimed.
+- Next steps: connect real detections, agree instance association with A/C, and validate autonomous missions.
 
 ## Historical runtime evidence: 13 November 2026
 
@@ -29,7 +29,7 @@ The initial package was based on `IR-GROUP-13-features-A_simulation.zip`. Subseq
 | Camera-to-map TF | After initial discovery warnings, `tf2_echo` continuously returned transforms with advancing timestamps. This verifies connectivity, not extrinsic calibration or image-time lookup under motion. |
 | Timestamped mapper test | Yuxuan reported `OK` for `RosSmoke.test_timestamped_map_transform_and_missing_tf`, run separately from the simulation. It uses synthetic detections and a test transform. |
 | Real detector integration | Pending. At the last check, `/inspection/detections` had zero publishers and one subscriber, `target_mapper`. |
-| Target confirmation, display and mission evaluation | Pending integration with A and C. There is no completed confirmed-target RViz marker publisher in this version. No paired mission experiments or target-position accuracy results are claimed. |
+| Target confirmation, display and mission evaluation | Pending integration with A and C. There is no completed confirmed-target RViz marker publisher in this version. Paired mission experiments and target-position accuracy evaluation are still to be run. |
 
 The full build transcript and new runtime logs are not included in the original `test_results.txt`; do not describe that file as evidence for all the checks above. Preserve logs and screenshots with the tested revision for subsequent runs.
 
@@ -162,4 +162,4 @@ The three-map update is on `feature/b-three-map-integration`, proposed for `feat
 
 Use one canonical repository working copy for future edits. Changes made in a separate extracted simulation directory are not automatically included in Git commits. Exclude build/install/log outputs and large experiment recordings from source commits.
 
-See [REFERENCES_AND_AI.md](docs/REFERENCES_AND_AI.md) for implementation provenance and AI assistance. Documentation translation and status updates do not change algorithm behaviour or establish new test results.
+See [References and development record](docs/REFERENCES_AND_AI.md) for sources and the project disclosure.
