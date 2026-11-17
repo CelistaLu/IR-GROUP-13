@@ -1,0 +1,60 @@
+{
+  "sample": "electric05",
+  "input_sha256": "b64dc42a4ce7e68227225fbd0937b8415a590f94916eee362ba3cfc3c3aefe3b",
+  "expected_class": "ELECTRIC",
+  "accepted_classes": [
+    "ELECTRIC"
+  ],
+  "passed": true,
+  "elapsed_ms": 0.8921220014599385,
+  "detections": [
+    {
+      "color_proposal": "ELECTRIC",
+      "class_label": "ELECTRIC",
+      "bbox_xywh": [
+        9,
+        66,
+        99,
+        65
+      ],
+      "valid": true,
+      "reason": "accepted_2d",
+      "corners_tl_tr_br_bl": [
+        [
+          10.0,
+          66.0
+        ],
+        [
+          107.0,
+          70.0
+        ],
+        [
+          107.0,
+          129.0
+        ],
+        [
+          9.0,
+          130.0
+        ]
+      ],
+      "artwork_scores": {
+        "EXIT": {
+          "icon": 0.5323170382480656,
+          "text": 0.6144892139604674,
+          "combined": 0.5734031261042665
+        },
+        "VALVE": {
+          "icon": 0.6258242677397287,
+          "text": 0.6745277072722008,
+          "combined": 0.6501759875059647
+        },
+        "ELECTRIC": {
+          "icon": 0.9988982739625413,
+          "text": 0.9953959484346224,
+          "combined": 0.9971471111985819
+        }
+      },
+      "board_value": 102.0
+    }
+  ]
+}

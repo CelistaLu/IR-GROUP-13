@@ -1,0 +1,60 @@
+{
+  "sample": "camera_fixed",
+  "input_sha256": "018e237f06118b5f994eabd7fdfa8db5150aa0c173259c5444be05a3cedfab87",
+  "expected_class": "VALVE",
+  "accepted_classes": [
+    "VALVE"
+  ],
+  "passed": true,
+  "elapsed_ms": 0.921120999919367,
+  "detections": [
+    {
+      "color_proposal": "VALVE",
+      "class_label": "VALVE",
+      "bbox_xywh": [
+        110,
+        36,
+        144,
+        100
+      ],
+      "valid": true,
+      "reason": "accepted_2d",
+      "corners_tl_tr_br_bl": [
+        [
+          110.0,
+          42.0
+        ],
+        [
+          253.0,
+          36.0
+        ],
+        [
+          253.0,
+          135.0
+        ],
+        [
+          110.0,
+          133.0
+        ]
+      ],
+      "artwork_scores": {
+        "EXIT": {
+          "icon": 0.39481851149892105,
+          "text": 0.7517822423849643,
+          "combined": 0.5733003769419427
+        },
+        "VALVE": {
+          "icon": 1.0,
+          "text": 1.0,
+          "combined": 1.0
+        },
+        "ELECTRIC": {
+          "icon": 0.6008269299752675,
+          "text": 0.6236259116472868,
+          "combined": 0.6122264208112771
+        }
+      },
+      "board_value": 82.0
+    }
+  ]
+}

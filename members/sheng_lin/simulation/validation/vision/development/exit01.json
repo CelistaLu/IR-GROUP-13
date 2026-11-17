@@ -1,0 +1,60 @@
+{
+  "sample": "exit01",
+  "input_sha256": "9a6524e08daccd6463a9635143e32f39ddd0cce4d176eb7d8b2ec637221f5b67",
+  "expected_class": "EXIT",
+  "accepted_classes": [
+    "EXIT"
+  ],
+  "passed": true,
+  "elapsed_ms": 1.107953999962774,
+  "detections": [
+    {
+      "color_proposal": "EXIT",
+      "class_label": "EXIT",
+      "bbox_xywh": [
+        73,
+        60,
+        106,
+        72
+      ],
+      "valid": true,
+      "reason": "accepted_2d",
+      "corners_tl_tr_br_bl": [
+        [
+          73.0,
+          60.0
+        ],
+        [
+          178.0,
+          62.0
+        ],
+        [
+          178.0,
+          130.0
+        ],
+        [
+          73.0,
+          131.0
+        ]
+      ],
+      "artwork_scores": {
+        "EXIT": {
+          "icon": 1.0,
+          "text": 1.0,
+          "combined": 1.0
+        },
+        "VALVE": {
+          "icon": 0.3990995006459118,
+          "text": 0.7864258776139175,
+          "combined": 0.5927626891299147
+        },
+        "ELECTRIC": {
+          "icon": 0.5307317600116126,
+          "text": 0.5937343192297133,
+          "combined": 0.562233039620663
+        }
+      },
+      "board_value": 56.0
+    }
+  ]
+}

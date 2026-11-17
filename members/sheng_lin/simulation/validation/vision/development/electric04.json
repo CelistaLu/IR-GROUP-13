@@ -1,0 +1,23 @@
+{
+  "sample": "electric04",
+  "input_sha256": "2c125317d0d13adb24e2723bdca7e65821be8481d9b1eb263c582b2fece6e01d",
+  "expected_class": null,
+  "accepted_classes": [],
+  "passed": true,
+  "elapsed_ms": 0.21420699886220973,
+  "detections": [
+    {
+      "color_proposal": "ELECTRIC",
+      "class_label": null,
+      "bbox_xywh": [
+        0,
+        49,
+        62,
+        84
+      ],
+      "valid": false,
+      "reason": "clipped_at_image_border",
+      "corners_tl_tr_br_bl": null
+    }
+  ]
+}

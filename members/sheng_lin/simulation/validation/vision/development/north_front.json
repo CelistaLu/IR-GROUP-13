@@ -1,0 +1,9 @@
+{
+  "sample": "north_front",
+  "input_sha256": "51a0ba85bde31dd669118c41b1afddaab62c0e42c0a1d54090a8412975f685fc",
+  "expected_class": null,
+  "accepted_classes": [],
+  "passed": true,
+  "elapsed_ms": 0.21004100017307792,
+  "detections": []
+}

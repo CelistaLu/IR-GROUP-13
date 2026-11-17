@@ -1,0 +1,14 @@
+test_clipped_real_board (__main__.DetectorTests.test_clipped_real_board) ... ok
+test_color_alone_is_insufficient (__main__.DetectorTests.test_color_alone_is_insufficient) ... ok
+test_color_artwork_disagreement (__main__.DetectorTests.test_color_artwork_disagreement) ... ok
+test_invalid_inputs (__main__.DetectorTests.test_invalid_inputs) ... ok
+test_missing_text_or_icon_rejected (__main__.DetectorTests.test_missing_text_or_icon_rejected) ... ok
+test_mixed_icon_and_text (__main__.DetectorTests.test_mixed_icon_and_text) ... ok
+test_occluded_target_negative (__main__.DetectorTests.test_occluded_target_negative) ... ok
+test_perspective_and_brightness (__main__.DetectorTests.test_perspective_and_brightness) ... ok
+test_real_development_positives (__main__.DetectorTests.test_real_development_positives) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.037s
+
+OK

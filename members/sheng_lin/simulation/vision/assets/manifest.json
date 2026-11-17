@@ -1,0 +1,25 @@
+{
+  "board_size_m": [
+    0.48,
+    0.32
+  ],
+  "canonical_size_px": [
+    192,
+    128
+  ],
+  "source": "Known sign artwork only; no instance positions.",
+  "meshes": {
+    "EXIT": {
+      "sha256": "fbcb8fc2f6d3d249a128a64c267d56df93f75160ab8ae64514a775c6df9a1443",
+      "vertices": 351
+    },
+    "VALVE": {
+      "sha256": "e1a6a014233595d48fa8698879d090c8e4435e5fff1ee8ca920ed7f5e7e7db0d",
+      "vertices": 582
+    },
+    "ELECTRIC": {
+      "sha256": "c8bc2c20168db2c1b71daf868949c24dff3076cef0ab45e72477827f3f26828f",
+      "vertices": 714
+    }
+  }
+}
