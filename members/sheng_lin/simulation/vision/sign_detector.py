@@ -80,10 +80,22 @@ class SignDetector:
                 foreground[-4:] = False
                 foreground[:, :4] = False
                 foreground[:, -4:] = False
+                text_mask = foreground[102:125, 8:184].astype(np.uint8)
+                height, width = text_mask.shape
+                shifted_masks = []
+                for dx in range(-8, 9):
+                    transform = np.float32([[1, 0, dx], [0, 1, 0]])
+                    shifted = cv2.warpAffine(
+                        text_mask, transform, (width, height),
+                        flags=cv2.INTER_NEAREST,
+                    )
+                    shifted_masks.append(shifted > 0)
+
                 scores = {}
                 for label, expected in self.templates.items():
                     icon = tolerant_f1(foreground[8:101, 8:184], expected[8:101, 8:184])
-                    text = tolerant_f1(foreground[102:125, 8:184], expected[102:125, 8:184])
+                    text_template = expected[102:125, 8:184]
+                    text = max(tolerant_f1(mask, text_template) for mask in shifted_masks)
                     scores[label] = {'icon': icon, 'text': text, 'combined': (icon + text) / 2}
                 ranking = sorted(LABELS, key=lambda label: scores[label]['combined'], reverse=True)
                 best = ranking[0]
