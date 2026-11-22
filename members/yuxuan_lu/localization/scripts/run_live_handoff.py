@@ -65,6 +65,7 @@ def main():
                 w.remove(model)
         board = w.find("model[@name='sign_exit']")
         board.find('pose').text = '-0.8 0.12 0.34 0 0 '+str(math.pi+0.45)
+        ET.register_namespace('xacro','http://www.ros.org/wiki/xacro')
         tree.write(world,encoding='utf-8',xml_declaration=True)
         report['fixture'] = {'base_world':'branch','changed_exit_pose':[-0.8,0.12,0.34,0,0,math.pi+0.45],
                              'removed_signs':['sign_valve','sign_electric'],
