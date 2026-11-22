@@ -1,0 +1,56 @@
+name: B live single-board handoff
+on:
+  pull_request:
+    branches: [feature/b-three-map-integration]
+    paths:
+      - '.github/workflows/b-live-handoff.yml'
+      - 'members/yuxuan_lu/localization/scripts/*live*'
+permissions:
+  contents: read
+jobs:
+  live-handoff:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: members/yuxuan_lu/localization
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 6306b80a61f9e86d7f803a6d7b9be2dfcb774863
+          path: _a_live
+          sparse-checkout: members/sheng_lin/simulation/vision
+          persist-credentials: false
+      - uses: ros-tooling/setup-ros@v0.7
+        with:
+          required-ros-distributions: jazzy
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri python3-numpy python3-yaml python3-opencv ros-jazzy-cv-bridge ros-jazzy-message-filters ros-jazzy-rosbag2-py
+          rosdep update --rosdistro jazzy
+          rosdep install --from-paths src --ignore-src --rosdistro jazzy -r -y
+      - name: Build and module checks
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --symlink-install --base-paths src
+          bash scripts/test_offline.sh
+      - name: Real camera single-board handoff
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          xvfb-run -a -s '-screen 0 1280x720x24' python3 scripts/run_live_handoff.py --a-simulation "$GITHUB_WORKSPACE/_a_live/members/sheng_lin/simulation" --output "$PWD/results/live_single_board"
+      - name: Preserve every result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: b-live-handoff-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            members/yuxuan_lu/localization/results/
+            members/yuxuan_lu/localization/log/
+          if-no-files-found: warn
+          retention-days: 14
