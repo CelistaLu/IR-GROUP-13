@@ -1,0 +1,168 @@
+Type: nav_msgs/msg/Odometry
+
+Publisher count: 1
+
+Node name: wheel_odometry
+Node namespace: /
+Topic type: nav_msgs/msg/Odometry
+Topic type hash: RIHS01_3cc97dc7fb7502f8714462c526d369e35b603cfc34d946e3f2eda2766dfec6e0
+Endpoint type: PUBLISHER
+GID: 01.0f.c2.bb.94.15.f0.f4.00.00.00.00.00.00.14.03
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 3
+
+Node name: controller_server
+Node namespace: /
+Topic type: nav_msgs/msg/Odometry
+Topic type hash: RIHS01_3cc97dc7fb7502f8714462c526d369e35b603cfc34d946e3f2eda2766dfec6e0
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.c2.bb.97.15.48.b6.00.00.00.00.00.00.62.04
+QoS profile:
+  Reliability: BEST_EFFORT
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: bt_navigator
+Node namespace: /
+Topic type: nav_msgs/msg/Odometry
+Topic type hash: RIHS01_3cc97dc7fb7502f8714462c526d369e35b603cfc34d946e3f2eda2766dfec6e0
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.c2.bb.9c.15.e8.ce.00.00.00.00.00.00.22.04
+QoS profile:
+  Reliability: BEST_EFFORT
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: trace_recorder
+Node namespace: /
+Topic type: nav_msgs/msg/Odometry
+Topic type hash: RIHS01_3cc97dc7fb7502f8714462c526d369e35b603cfc34d946e3f2eda2766dfec6e0
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.c2.bb.a6.15.60.93.00.00.00.00.00.00.18.04
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+header:
+  stamp:
+    sec: 261
+    nanosec: 540000000
+  frame_id: odom
+child_frame_id: base_footprint
+pose:
+  pose:
+    position:
+      x: -3.958169292409822e-18
+      y: -4.58040371750183e-36
+      z: 0.0
+    orientation:
+      x: 0.0
+      y: 0.0
+      z: 3.81487554671342e-18
+      w: 1.0
+  covariance:
+  - 1.0000000000000019e-06
+  - 1.0112249863486613e-38
+  - 0.0
+  - 0.0
+  - 0.0
+  - -3.873847633248463e-21
+  - 1.0112249863486613e-38
+  - 1.0e-06
+  - 0.0
+  - 0.0
+  - 0.0
+  - -3.958169292409991e-24
+  - 0.0
+  - 0.0
+  - 1000000.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1000000.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1000000.0
+  - 0.0
+  - -3.873847633248463e-21
+  - -3.958169292409991e-24
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0000000000001283e-06
+twist:
+  twist:
+    linear:
+      x: -5.0469046440566815e-21
+      y: 0.0
+      z: 0.0
+    angular:
+      x: 0.0
+      y: 0.0
+      z: 2.434850806567147e-20
+  covariance:
+  - 1.4019179566823585e-22
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - -6.763474462686264e-22
+  - 0.0
+  - 1000000.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1000000.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1000000.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1000000.0
+  - 0.0
+  - -6.763474462686264e-22
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 6.807988231894807e-21
+---
