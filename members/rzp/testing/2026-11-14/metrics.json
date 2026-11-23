@@ -1,0 +1,20 @@
+{
+  "pose_rows": 22202,
+  "map_valid_rows": 9308,
+  "map_valid_percent": 41.924150977389424,
+  "sim_start_s": 2.232,
+  "sim_end_s": 801.468,
+  "recording_duration_sim_s": 799.236,
+  "odom_path_length_m": 0.32007338930305,
+  "final_odom_x_m": 0.32007258131140015,
+  "final_odom_y_m": -0.00043783381471101376,
+  "map_rows": 800,
+  "initial_known_area_m2": 2.9575000881403692,
+  "final_known_area_m2": 10.735000319927932,
+  "final_known_free_area_m2": 9.827500292882325,
+  "max_abs_linear_m_s": 0.2750211358070264,
+  "clock_reversals": 0,
+  "final_map_x_m": 0.31007258131140025,
+  "final_map_y_m": -0.0004378338147111078,
+  "last_valid_map_distance_to_goal_m": 0.18992792335031722
+}

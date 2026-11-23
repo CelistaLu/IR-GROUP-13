@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "scope": "startup, sensors, TF, short navigation and measured stop",
+  "goal_map_xy": [
+    4.485716698911475e-17,
+    0.8
+  ],
+  "odom_displacement_m": 0.8442157915281745,
+  "counts": {
+    "map": 29,
+    "camera_info": 139,
+    "image": 138,
+    "scan": 138,
+    "odom": 743
+  },
+  "elapsed_sim_s": 26.523000000000025,
+  "camera_size": [
+    320,
+    240
+  ],
+  "not_tested": [
+    "full-map exploration",
+    "real sign detection",
+    "all-target completion",
+    "blocked-route detour"
+  ]
+}

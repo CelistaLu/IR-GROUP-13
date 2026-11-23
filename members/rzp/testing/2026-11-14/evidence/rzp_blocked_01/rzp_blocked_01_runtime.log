@@ -1,0 +1,249 @@
+
+ros2 node list
+
+ros2 topic info /odom --verbose
+Type: nav_msgs/msg/Odometry
+
+Publisher count: 0
+
+Subscription count: 1
+
+Node name: trace_recorder
+Node namespace: /
+Topic type: nav_msgs/msg/Odometry
+Topic type hash: RIHS01_3cc97dc7fb7502f8714462c526d369e35b603cfc34d946e3f2eda2766dfec6e0
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.c2.bb.a6.15.60.93.00.00.00.00.00.00.18.04
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+
+ros2 topic echo /joint_states --once
+header:
+  stamp:
+    sec: 86
+    nanosec: 184000000
+  frame_id: ''
+name:
+- wheel_left_joint
+- wheel_right_joint
+position:
+- 6.784302554579631e-06
+- 6.810206009870219e-06
+velocity:
+- -1.8951897063204787e-18
+- -1.6087746451428908e-18
+effort:
+- 0.0
+- 0.0
+---
+
+ros2 topic echo /inspection_camera/camera_info --once
+header:
+  stamp:
+    sec: 87
+    nanosec: 600000000
+  frame_id: inspection_camera_optical_frame
+height: 240
+width: 320
+distortion_model: plumb_bob
+d:
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+k:
+- 277.1913528442383
+- 0.0
+- 160.0
+- 0.0
+- 277.1913528442383
+- 120.0
+- 0.0
+- 0.0
+- 1.0
+r:
+- 1.0
+- 0.0
+- 0.0
+- 0.0
+- 1.0
+- 0.0
+- 0.0
+- 0.0
+- 1.0
+p:
+- 277.1913528442383
+- 0.0
+- 160.0
+- 0.0
+- 0.0
+- 277.1913528442383
+- 120.0
+- 0.0
+- 0.0
+- 0.0
+- 1.0
+- 0.0
+binning_x: 0
+binning_y: 0
+roi:
+  x_offset: 0
+  y_offset: 0
+  height: 0
+  width: 0
+  do_rectify: false
+---
+
+ros2 topic echo /inspection_camera/image --field header --once
+stamp:
+  sec: 89
+  nanosec: 400000000
+frame_id: inspection_camera_optical_frame
+---
+
+ros2 topic echo /diagnostics --once
+header:
+  stamp:
+    sec: 93
+    nanosec: 0
+  frame_id: ''
+status:
+- level: "\0"
+  name: 'lifecycle_manager_navigation: Nav2 Health'
+  message: Managed nodes are active
+  hardware_id: Nav2
+  values: []
+---
+
+ros2 run tf2_ros tf2_echo odom base_footprint
+[INFO] [1795308517.207689356] [tf2_echo]: Waiting for transform odom ->  base_footprint: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+At time 94.644000000
+- Translation: [-0.000, -0.000, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.000, 1.000]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.000]
+- Rotation: in RPY (degree) [0.000, -0.000, 0.000]
+- Matrix:
+  1.000 -0.000  0.000 -0.000
+  0.000  1.000  0.000 -0.000
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 95.580000000
+- Translation: [-0.000, -0.000, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.000, 1.000]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.000]
+- Rotation: in RPY (degree) [0.000, -0.000, 0.000]
+- Matrix:
+  1.000 -0.000  0.000 -0.000
+  0.000  1.000  0.000 -0.000
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 96.552000000
+- Translation: [-0.000, -0.000, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.000, 1.000]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.000]
+- Rotation: in RPY (degree) [0.000, -0.000, 0.000]
+- Matrix:
+  1.000 -0.000  0.000 -0.000
+  0.000  1.000  0.000 -0.000
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 97.524000000
+- Translation: [-0.000, -0.000, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.000, 1.000]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.000]
+- Rotation: in RPY (degree) [0.000, -0.000, 0.000]
+- Matrix:
+  1.000 -0.000  0.000 -0.000
+  0.000  1.000  0.000 -0.000
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 98.532000000
+- Translation: [-0.000, -0.000, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.000, 1.000]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.000]
+- Rotation: in RPY (degree) [0.000, -0.000, 0.000]
+- Matrix:
+  1.000 -0.000  0.000 -0.000
+  0.000  1.000  0.000 -0.000
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 99.432000000
+- Translation: [-0.000, -0.000, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.000, 1.000]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.000]
+- Rotation: in RPY (degree) [0.000, -0.000, 0.000]
+- Matrix:
+  1.000 -0.000  0.000 -0.000
+  0.000  1.000  0.000 -0.000
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+At time 100.404000000
+- Translation: [-0.000, -0.000, 0.000]
+- Rotation: in Quaternion (xyzw) [0.000, 0.000, 0.000, 1.000]
+- Rotation: in RPY (radian) [0.000, -0.000, 0.000]
+- Rotation: in RPY (degree) [0.000, -0.000, 0.000]
+- Matrix:
+  1.000 -0.000  0.000 -0.000
+  0.000  1.000  0.000 -0.000
+  0.000  0.000  1.000  0.000
+  0.000  0.000  0.000  1.000
+[INFO] [1795308524.672824480] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+CHECK FAILED or timed out: inspect this item before continuing.
+
+ros2 run tf2_ros tf2_echo map inspection_camera_optical_frame
+[INFO] [1795308524.997463523] [tf2_echo]: Waiting for transform map ->  inspection_camera_optical_frame: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[INFO] [1795308526.974907225] [tf2_echo]: Waiting for transform map ->  inspection_camera_optical_frame: Invalid frame ID "inspection_camera_optical_frame" passed to canTransform argument source_frame - frame does not exist
+[INFO] [1795308527.974925649] [tf2_echo]: Waiting for transform map ->  inspection_camera_optical_frame: Invalid frame ID "inspection_camera_optical_frame" passed to canTransform argument source_frame - frame does not exist
+At time 105.156000000
+- Translation: [0.064, -0.047, 0.107]
+- Rotation: in Quaternion (xyzw) [-0.500, 0.500, -0.500, 0.500]
+- Rotation: in RPY (radian) [-1.571, -0.000, -1.571]
+- Rotation: in RPY (degree) [-90.000, -0.000, -90.000]
+- Matrix:
+  0.000  0.000  1.000  0.064
+ -1.000  0.000  0.000 -0.047
+  0.000 -1.000  0.000  0.107
+  0.000  0.000  0.000  1.000
+At time 106.164000000
+- Translation: [0.064, -0.047, 0.107]
+- Rotation: in Quaternion (xyzw) [-0.500, 0.500, -0.500, 0.500]
+- Rotation: in RPY (radian) [-1.571, -0.000, -1.571]
+- Rotation: in RPY (degree) [-90.000, -0.000, -90.000]
+- Matrix:
+  0.000  0.000  1.000  0.064
+ -1.000  0.000  0.000 -0.047
+  0.000 -1.000  0.000  0.107
+  0.000  0.000  0.000  1.000
+At time 107.136000000
+- Translation: [0.064, -0.047, 0.107]
+- Rotation: in Quaternion (xyzw) [-0.500, 0.500, -0.500, 0.500]
+- Rotation: in RPY (radian) [-1.571, -0.000, -1.571]
+- Rotation: in RPY (degree) [-90.000, -0.000, -90.000]
+- Matrix:
+  0.000  0.000  1.000  0.064
+ -1.000  0.000  0.000 -0.047
+  0.000 -1.000  0.000  0.107
+  0.000  0.000  0.000  1.000
+At time 108.144000000
+- Translation: [0.064, -0.047, 0.107]
+- Rotation: in Quaternion (xyzw) [-0.500, 0.500, -0.500, 0.500]
+- Rotation: in RPY (radian) [-1.571, -0.000, -1.571]
+- Rotation: in RPY (degree) [-90.000, -0.000, -90.000]
+- Matrix:
+  0.000  0.000  1.000  0.064
+ -1.000  0.000  0.000 -0.047
+  0.000 -1.000  0.000  0.107
+  0.000  0.000  0.000  1.000
+[INFO] [1795308532.685182560] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+CHECK FAILED or timed out: inspect this item before continuing.
+
+ros2 lifecycle get /slam_toolbox
+active [3]

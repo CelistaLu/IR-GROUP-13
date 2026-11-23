@@ -1,0 +1,51 @@
+[INFO] [launch]: All log files can be found below /home/rzp/.ros/log/2026-11-14-19-53-51-680303-rzp-VMware-Virtual-Platform-4178
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gz-1]: process started with pid [4215]
+[INFO] [create-2]: process started with pid [4216]
+[INFO] [parameter_bridge-3]: process started with pid [4217]
+[INFO] [robot_state_publisher-4]: process started with pid [4218]
+[INFO] [wheel_odometry-5]: process started with pid [4219]
+[INFO] [target_mapper-6]: process started with pid [4220]
+[INFO] [async_slam_toolbox_node-7]: process started with pid [4221]
+[INFO] [rviz2-8]: process started with pid [4222]
+[robot_state_publisher-4] [INFO] [1794686032.571439248] [robot_state_publisher]: Robot initialized
+[async_slam_toolbox_node-7] [INFO] [1794686032.726170177] [slam_toolbox]: Configuring
+[async_slam_toolbox_node-7] [INFO] [1794686032.755088838] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node-7] [INFO] [1794686032.832768411] [slam_toolbox]: Activating
+[rviz2-8] [INFO] [1794686033.493402073] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-8] [INFO] [1794686033.493535271] [rviz2]: OpenGl version: 4.5 (GLSL 4.5)
+[rviz2-8] [INFO] [1794686033.579794625] [rviz2]: Stereo is NOT SUPPORTED
+[parameter_bridge-3] [INFO] [1794686033.689955494] [g13_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1794686033.692570833] [g13_bridge]: Creating GZ->ROS Bridge: [/joint_states (gz.msgs.Model) -> /joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1794686033.697931281] [g13_bridge]: Creating GZ->ROS Bridge: [/scan (gz.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1794686033.698799341] [g13_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/Twist) -> /cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1794686033.700397769] [g13_bridge]: Creating GZ->ROS Bridge: [/inspection_camera/image (gz.msgs.Image) -> /inspection_camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1794686033.702950424] [g13_bridge]: Creating GZ->ROS Bridge: [/inspection_camera/camera_info (gz.msgs.CameraInfo) -> /inspection_camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[rviz2-8] [INFO] [1794686033.742832566] [rviz]: Subscribing to: /global_costmap/voxel_marked_cloud
+[rviz2-8] 
+[rviz2-8] [INFO] [1794686033.746435092] [rviz]: Subscribing to: /local_costmap/voxel_marked_cloud
+[rviz2-8] 
+[rviz2-8] [INFO] [1794686033.752934258] [rviz]: Subscribing to: /mobile_base/sensors/bumper_pointcloud
+[rviz2-8] 
+[rviz2-8] [INFO] [1794686033.753411765] [rviz]: Subscribing to: /mobile_base/sensors/bumper_pointcloud
+[rviz2-8] 
+[rviz2-8] [INFO] [1794686033.771963764] [rviz]: Subscribing to: /global_costmap/voxel_marked_cloud
+[rviz2-8] 
+[rviz2-8] [INFO] [1794686033.775276568] [rviz]: Subscribing to: /local_costmap/voxel_marked_cloud
+[rviz2-8] 
+[rviz2-8] [INFO] [1794686033.776484881] [rviz]: Subscribing to: /mobile_base/sensors/bumper_pointcloud
+[rviz2-8] 
+[create-2] [INFO] [1794686033.868877729] [spawn_robot]: Entity creation successful.
+[INFO] [create-2]: process has finished cleanly [pid 4216]
+[gz-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="turtlebot3_waffle"]/link[@name="imu_link"]/sensor[@name="tb3_imu"]/gz_frame_id:/tmp/g13_b_ok876aun/robot.sdf:L49]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gz-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="turtlebot3_waffle"]/link[@name="base_scan"]/sensor[@name="hls_lfcd_lds"]/gz_frame_id:/tmp/g13_b_ok876aun/robot.sdf:L134]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gz-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="turtlebot3_waffle"]/link[@name="camera_link"]/sensor[@name="inspection_rgb"]/gz_frame_id:/tmp/g13_b_ok876aun/robot.sdf:L376]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[async_slam_toolbox_node-7] Registering sensor: [Custom Described Lidar]
+[rviz2-8] [INFO] [1794686036.952859913] [rviz2]: Trying to create a map of size 138 x 74 using 1 swatches
+[rviz2-8] [ERROR] [1794686037.048752808] [rviz2]: rviz/glsl120/indexed_8bit_image.vert
+[rviz2-8] rviz/glsl120/indexed_8bit_image.frag
+[rviz2-8]  GLSL link result : 
+[rviz2-8] active samplers with a different type refer to the same texture image unit
+[rviz2-8] [INFO] [1794686045.810620607] [rviz]: Message Filter dropping message: frame 'base_scan' at time 0.006 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[async_slam_toolbox_node-7] [INFO] [1794686247.836446693] [slam_toolbox]: Message Filter dropping message: frame 'base_scan' at time 211.800 for reason 'the timestamp on the message is earlier than all the data in the transform cache'

@@ -1,0 +1,49 @@
+{
+  "run_id": "rzp_shutdown_20261123_222749",
+  "status": "closed",
+  "context": {
+    "scenario": "blocked",
+    "spawn_world_xyz_yaw": [
+      -4.5,
+      0.0,
+      0.01,
+      0.0
+    ],
+    "world_file": "config/underground_blocked.sdf.xacro",
+    "world_sha256": "b1e7af47e1a1269ca729d04552ee13ac80ed9c00d21a3f350a6d905717649567",
+    "robot_sha256": "87cae74ce5025ed875f437d208d0329b0c1949ce35349b08625bf9916c13b6e8",
+    "navigation_params_sha256": "a3d7dc912d342f84c634e5c5d80e4c1260d3fbb235494d9c68ee2c914121658f",
+    "slam_params_sha256": "ad3801b9a84e59914513c6c12968a1a477cdf262e2443cd21a85f1964e98dd43",
+    "localization_params_sha256": "d1396f8ccafbba6fa9b48f9298848c2dedb87cabb5ce2822549d1371d0a7439a",
+    "scenarios_sha256": "4c6c49ec8fccf29e0158b5a97a806ae9ac2a188de91a93509f3d78a4243d2dbb",
+    "required_ids": [
+      "loop_sign_exit_00",
+      "loop_sign_exit_01",
+      "loop_sign_valve_02",
+      "loop_sign_valve_03",
+      "loop_sign_electric_04",
+      "loop_sign_electric_05"
+    ],
+    "required_classes": [
+      "EXIT",
+      "EXIT",
+      "VALVE",
+      "VALVE",
+      "ELECTRIC",
+      "ELECTRIC"
+    ],
+    "clock": "ROS simulation time",
+    "navigation": true,
+    "pose_tf_wait": 0.4,
+    "pose_queue_size": 500
+  },
+  "note": "B telemetry; not mission success or truth coverage",
+  "stop_reason": "recorder_shutdown",
+  "start_sim_stamp": 0.021,
+  "end_sim_stamp": 90.237,
+  "counts": {
+    "pose_map_valid": 2494,
+    "pose_map_invalid": 10,
+    "maps": 90
+  }
+}

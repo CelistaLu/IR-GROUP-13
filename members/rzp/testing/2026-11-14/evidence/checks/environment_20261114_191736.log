@@ -1,0 +1,79 @@
+Environment and offline tests only; no simulation results are claimed.
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+/usr/bin/colcon
+/usr/bin/rosdep
+NumPy: 1.26.4 PyYAML: 6.0.1
+ROS dependency availability:
+/opt/ros/jazzy
+AVAILABLE: ros_gz_sim
+/opt/ros/jazzy
+AVAILABLE: ros_gz_bridge
+Package not found
+MISSING: nav2_bringup
+Package not found
+MISSING: nav2_minimal_tb3_sim
+Package not found
+MISSING: slam_toolbox
+/opt/ros/jazzy
+AVAILABLE: robot_state_publisher
+/opt/ros/jazzy
+AVAILABLE: xacro
+/opt/ros/jazzy
+AVAILABLE: rviz2
+Running upstream offline tests against the combined A/B source:
+test_area_not_coverage_ratio (test_core.DetectionTests.test_area_not_coverage_ratio) ... ok
+test_invalid_grid (test_core.DetectionTests.test_invalid_grid) ... ok
+test_rejected_conditions (test_core.DetectionTests.test_rejected_conditions) ... ok
+test_valid (test_core.DetectionTests.test_valid) ... ok
+test_absolute_encoder_offsets_do_not_move_robot (test_core.OdometryTests.test_absolute_encoder_offsets_do_not_move_robot) ... ok
+test_clock_reset_latches_fault (test_core.OdometryTests.test_clock_reset_latches_fault) ... ok
+test_closed_circle (test_core.OdometryTests.test_closed_circle) ... ok
+test_covariance_symmetric_positive (test_core.OdometryTests.test_covariance_symmetric_positive) ... ok
+test_duplicate_stamp_rejected_without_motion (test_core.OdometryTests.test_duplicate_stamp_rejected_without_motion) ... ok
+test_encoder_gap_latches_fault (test_core.OdometryTests.test_encoder_gap_latches_fault) ... ok
+test_encoder_reset_jump_latches_fault (test_core.OdometryTests.test_encoder_reset_jump_latches_fault) ... ok
+test_exact_arc (test_core.OdometryTests.test_exact_arc) ... ok
+test_in_place_left_turn (test_core.OdometryTests.test_in_place_left_turn) ... ok
+test_invalid_geometry (test_core.OdometryTests.test_invalid_geometry) ... ok
+test_nonfinite_does_not_change_anchor (test_core.OdometryTests.test_nonfinite_does_not_change_anchor) ... ok
+test_reverse (test_core.OdometryTests.test_reverse) ... ok
+test_small_turn_stable (test_core.OdometryTests.test_small_turn_stable) ... ok
+test_straight_measured_angle (test_core.OdometryTests.test_straight_measured_angle) ... ok
+test_wrap_sampling_ambiguity_rejected (test_core.OdometryTests.test_wrap_sampling_ambiguity_rejected) ... ok
+test_wrapped_encoders (test_core.OdometryTests.test_wrapped_encoders) ... ok
+test_bad_quaternion (test_core.PoseTests.test_bad_quaternion) ... ok
+test_map_camera_rotation_and_translation (test_core.PoseTests.test_map_camera_rotation_and_translation) ... ok
+test_nonfinite_position (test_core.PoseTests.test_nonfinite_position) ... ok
+test_optical_forward_is_robot_forward (test_core.PoseTests.test_optical_forward_is_robot_forward) ... ok
+test_scaled_quaternion_normalizes (test_core.PoseTests.test_scaled_quaternion_normalizes) ... ok
+test_sign_position_not_camera_position (test_core.PoseTests.test_sign_position_not_camera_position) ... ok
+test_alignment_not_identity (test_evaluation.EvaluationTests.test_alignment_not_identity) ... ok
+test_bad_class_fails (test_evaluation.EvaluationTests.test_bad_class_fails) ... ok
+test_duplicate_does_not_inflate_count (test_evaluation.EvaluationTests.test_duplicate_does_not_inflate_count) ... ok
+test_invalid_rows_raise (test_evaluation.EvaluationTests.test_invalid_rows_raise) ... ok
+test_missing_target_fails (test_evaluation.EvaluationTests.test_missing_target_fails) ... ok
+test_positive_tolerance (test_evaluation.EvaluationTests.test_positive_tolerance) ... ok
+test_all_python_syntax (test_integration.IntegrationTests.test_all_python_syntax) ... ok
+test_all_xml_and_yaml_syntax (test_integration.IntegrationTests.test_all_xml_and_yaml_syntax) ... ok
+test_generated_robot_isolated_odom_and_camera (test_integration.IntegrationTests.test_generated_robot_isolated_odom_and_camera) ... ok
+test_nav_copy_keeps_planner (test_integration.IntegrationTests.test_nav_copy_keeps_planner) ... ok
+test_no_truth_or_gazebo_odom_bridge (test_integration.IntegrationTests.test_no_truth_or_gazebo_odom_bridge) ... ok
+test_original_sdf_geometry_matches_odom_parameters (test_integration.IntegrationTests.test_original_sdf_geometry_matches_odom_parameters) ... ok
+test_tf_tree_has_unique_parents (test_integration.IntegrationTests.test_tf_tree_has_unique_parents) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 0.114s
+
+OK
