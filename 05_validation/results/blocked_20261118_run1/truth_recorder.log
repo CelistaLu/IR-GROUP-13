@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/record_truth.py", line 11, in <module>
+    for line in process.stdout:
+KeyboardInterrupt

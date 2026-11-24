@@ -1,0 +1,13 @@
+{
+  "collision_count": 49,
+  "connected_interior_m2": 62.2025,
+  "reachable_center_m2": 44.9475,
+  "north_valve": {
+    "in_connected_interior": false,
+    "reachable_center": false
+  },
+  "spawn": {
+    "in_connected_interior": true,
+    "reachable_center": true
+  }
+}

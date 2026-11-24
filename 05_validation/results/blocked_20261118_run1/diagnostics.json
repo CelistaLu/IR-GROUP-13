@@ -1,0 +1,53 @@
+{
+  "reachable_center_free_fraction": 0.41303743256020914,
+  "reachable_center_occupied_fraction": 0.0,
+  "observed_occupied_to_collision_surface_median_m": 0.022564854785299474,
+  "observed_occupied_to_collision_surface_p95_m": 0.052564938976860265,
+  "observed_occupied_cells": 893,
+  "surface_metric_limit": "One-sided observed occupied cells to planar static collision footprints, including signs and pipes; not unseen-region accuracy.",
+  "initial_known_area_m2": 3.8525001148134477,
+  "final_known_area_m2": 26.6075007929653,
+  "goal_failures": [
+    {
+      "elapsed_wall_s": 22.546,
+      "event": "goal_result",
+      "status": 6,
+      "error": 102
+    }
+  ],
+  "goal_successes": 5,
+  "goals_sent": 6,
+  "navigation_tf_exception_lines": 2,
+  "startup_tf_extrapolation_lines": 4,
+  "world_to_map_error_lines": 0,
+  "failed_progress_lines": 0,
+  "zero_speed_sample_count": 137,
+  "stopped_max_abs_linear": 0.0,
+  "stopped_max_abs_angular": 0.0,
+  "inputs_unchanged": true,
+  "last_sample_replay": {
+    "note": "Last logged pose with final saved map; not an exact synchronized snapshot of the termination check.",
+    "map_xy": [
+      3.867670753852087,
+      -2.689214648158881
+    ],
+    "world_xy": [
+      -0.6323292461479131,
+      -2.689214648158881
+    ],
+    "grid_value": 0,
+    "online_clearance_m": 0.22360680108197992,
+    "connected_safe_cells": 0,
+    "final_frontier_diagnostics": {
+      "raw_frontier_cells": 643,
+      "clusters": 0,
+      "reachable_candidates": 0,
+      "robot_in_safe_free_space": false,
+      "cooldown_filtered": 0,
+      "low_gain_filtered": 0,
+      "history_filtered": 0,
+      "eligible_candidates": 0
+    },
+    "nearest_safe_cell_distance_m": 0.0349826966225418
+  }
+}

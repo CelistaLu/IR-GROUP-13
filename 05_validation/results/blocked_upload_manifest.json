@@ -1,0 +1,48 @@
+{
+  "publication_date": "2026-11-24",
+  "test_date": "2026-11-18",
+  "source_commit": "9ca4ac3482d88f1f495f071b6e038f19c37c24ac",
+  "sanitization": "Only user directory prefixes in the listed logs/JSON replaced; original local artifacts retained.",
+  "sanitized_files": [
+    {
+      "path": "05_validation/results/blocked_20261118_run1/scene.log",
+      "original_sha256": "a3bb5b7267470001dea2dad0daf7b51f88edf70137d69d6f9a8b038340f96a32",
+      "published_sha256": "307c09f3358bc8e7c1ec7e3176c980cf12fd97a6b99761b752f1b22d44754aa1"
+    },
+    {
+      "path": "05_validation/results/blocked_20261118_run1/truth_recorder.log",
+      "original_sha256": "00994c13fe836acbae0897e6f8bca11a203be24d1d07f37c8f239fbbb91d1f8a",
+      "published_sha256": "f82aecd5340963bf21be4b8c8522c01447bc5206efb662e87120584ceb793bed"
+    },
+    {
+      "path": "05_validation/results/blocked_20261118_run1/exploration/final_layout_evaluation.json",
+      "original_sha256": "1d79e01287bc34b9f405a82de0ed1253bcf0656c71b52ec8b3c03198b0979d54",
+      "published_sha256": "7cccd744c3283ff77cc41694b02859678aca0d74a0c498740d2d5f29dba7bb69"
+    },
+    {
+      "path": "05_validation/results/blocked_20261118_run1/exploration/run.json",
+      "original_sha256": "542e0192700aae9f78f58c0e9c2c3c8785cd8780ee6d11ffe456044b93218504",
+      "published_sha256": "5c15b95b8275cd90cb3923935044cf7afa8c0416a0017e4b61733a9c4488c7b8"
+    },
+    {
+      "path": "05_validation/results/blocked_20261118_run2/scene.log",
+      "original_sha256": "708bc59f6e686495126b49468c2c378d49d2dfb3ff3db9d32bdf50648c1abe65",
+      "published_sha256": "ebcf5152bc2fc12f1a5076cc3c78af756641ed04781e1e91822fb96f5dfdf70f"
+    },
+    {
+      "path": "05_validation/results/blocked_20261118_run2/truth_recorder.log",
+      "original_sha256": "00994c13fe836acbae0897e6f8bca11a203be24d1d07f37c8f239fbbb91d1f8a",
+      "published_sha256": "f82aecd5340963bf21be4b8c8522c01447bc5206efb662e87120584ceb793bed"
+    },
+    {
+      "path": "05_validation/results/blocked_20261118_run2/exploration/final_layout_evaluation.json",
+      "original_sha256": "9220fb03693693ae372c02c4029ebae824ac12dffa8b69093b6bee645423595f",
+      "published_sha256": "f3c9f78722660df1142e7bdb6235a9ed09ecd0e3a94f24724cf0b94db4a61fdd"
+    },
+    {
+      "path": "05_validation/results/blocked_20261118_run2/exploration/run.json",
+      "original_sha256": "2c2c7497b774cf1634f51bd49ceee72d8216f14c86ed7a88b2161bf3a5855b1d",
+      "published_sha256": "c6bf33b165d047c9c4936f4b8aaf5b788d630586ff99b3f0576a53e772bc3305"
+    }
+  ]
+}

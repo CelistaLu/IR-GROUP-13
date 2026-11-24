@@ -1,0 +1,3 @@
+# Preserve exact archived test evidence and frozen input hashes.
+05_validation/results/blocked_20261118_run1/** -text -whitespace
+05_validation/results/blocked_20261118_run2/** -text -whitespace
