@@ -64,14 +64,31 @@ Paused simulation time is not elapsed mission time. C uses `/clock` for the miss
 
 ## Offline evaluation
 
-C exports one final accepted record per target to CSV:
+C exports one final accepted record per run-local instance to CSV:
 `target_id,class_label,stamp,x,y,z,frame_id,image_ref`.
-`stamp` is confirmation simulation time. Frame must be `map`. A wrong class fails correctness;
-duplicates/nonfinite records cause validation errors rather than being silently dropped.
+`target_id` is C's unique run-local string (for example `C_VALVE_1`), not a required
+truth/model name. `stamp` is confirmation simulation time; frame is `map`, and
+x/y/z refer to the measured board-face centre. Export final confirmed instances,
+not every observation.
 
-D/B supply independent world_from_map alignment JSON (`x,y,z,yaw,method`) and frozen position tolerance.
-The evaluator does NOT claim mission success from positions alone: C/D must also verify budget, termination,
-stop behaviour and evidence. Live known grid area is not true traversable-map coverage.
+The evaluator defaults to offline one-to-one same-class/position matching after
+independent world_from_map alignment. It retains the runtime ID and reports a
+separate matched truth ID. Missing truth boards and unmatched extra predictions
+remain explicit failures; duplicate runtime IDs and malformed records raise.
+Wrong classes cannot pass the joint class/location score. Use `matching='id'`
+(or CLI `--matching id`) only for the legacy fixed-ID contract.
+
+D/B supply independent world_from_map alignment JSON (`x,y,z,yaw,method`) and a
+frozen 3-D position tolerance shared by both strategies. Never fit alignment to
+the target detections. All required truth boards remain in the denominator.
+Target matching and truth access are offline only; runtime ID association remains
+C's responsibility. This offline update does not change the mapper/marker
+allowlists described above. See [runtime-ID evaluation](RUNTIME_ID_EVALUATION.md)
+for matching, result fields, errors, and the remaining runtime interface work.
+
+The evaluator does not determine mission success from positions alone: C/D must
+also verify budget, termination, stop behaviour and evidence. Live known grid
+area is not true traversable-map coverage.
 
 ## Observation preview and recorder update (16 November)
 
