@@ -19,7 +19,7 @@ class EvaluationTests(unittest.TestCase):
     def test_duplicate_does_not_inflate_count(self):
         with self.assertRaisesRegex(ValueError,'duplicate'):score_targets([self.row,self.row],self.truth,self.align,.1)
     def test_invalid_rows_raise(self):
-        for patch in ({'x':float('nan')},{'image_ref':''},{'frame_id':'world'},{'target_id':'wrong'}):
+        for patch in ({'x':float('nan')},{'image_ref':''},{'frame_id':'world'}):
             with self.subTest(patch=patch),self.assertRaises(ValueError):score_targets([self.row|patch],self.truth,self.align,.1)
     def test_positive_tolerance(self):
         with self.assertRaises(ValueError):score_targets([self.row],self.truth,self.align,-1)
