@@ -58,8 +58,10 @@ rule and ambiguity handling; its distance gate is not this evaluation tolerance.
 Each truth board and each prediction can match at most once. Consequently:
 
 - Two VALVE boards discovered in reverse order can both pass under arbitrary IDs.
-- One physical board exported under two different IDs can score at most one
-  correct instance; the extra prediction remains a false positive.
+- Each truth board can score at most once. If two runtime IDs compete only for
+  that same board, the extra prediction remains a false positive. This position-
+  gated score does not independently prove physical identity when different truth
+  boards fall within the same tolerance region.
 - A wrong class, distant prediction or unsupported category remains unmatched,
   rather than being silently discarded. It contributes a false positive, while
   its unmatched truth board contributes a false negative.
