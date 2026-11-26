@@ -1,0 +1,44 @@
+[
+  {
+    "run": "tf_restamp_03_launch.log",
+    "simulation_interval_s": 32.22,
+    "log_system_interval_s": 29.756049,
+    "difference_s": 2.463951
+  },
+  {
+    "run": "tf_restamp_03_launch.log",
+    "simulation_interval_s": 32.256,
+    "log_system_interval_s": 29.755613,
+    "difference_s": 2.500387
+  },
+  {
+    "run": "tf_default_03_launch.log",
+    "simulation_interval_s": 32.436,
+    "log_system_interval_s": 29.942316,
+    "difference_s": 2.493684
+  },
+  {
+    "run": "tf_restamp_01_launch.log",
+    "simulation_interval_s": 32.256,
+    "log_system_interval_s": 29.7583,
+    "difference_s": 2.4977
+  },
+  {
+    "run": "tf_default_02_launch.log",
+    "simulation_interval_s": 32.184,
+    "log_system_interval_s": 29.679252,
+    "difference_s": 2.504748
+  },
+  {
+    "run": "tf_default_02_launch.log",
+    "simulation_interval_s": 32.436,
+    "log_system_interval_s": 29.959078,
+    "difference_s": 2.476922
+  },
+  {
+    "run": "tf_default_02_launch.log",
+    "simulation_interval_s": 32.148,
+    "log_system_interval_s": 29.677242,
+    "difference_s": 2.470758
+  }
+]

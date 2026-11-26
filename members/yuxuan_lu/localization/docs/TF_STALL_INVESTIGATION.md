@@ -100,6 +100,11 @@ or perception, and does not change another node's parameters. It adds observable
 load, so a cloud result is a reproduction attempt, not a matched formal run.
 Image lookup success is availability only, not independent position accuracy.
 
+For CPU analysis on another machine, check the recorded SLAM PID against the
+PID in the launch log. Automatic discovery assumes one active SLAM process; if
+several instances are running, the CPU attribution must not be accepted without
+that check. A wait channel of `0` can indicate unavailable kernel information.
+
 ## Reuse on the original machine
 
 In B's workspace, source the same ROS and workspace as C's existing run. This
@@ -132,4 +137,86 @@ configuration just from pose-row validity. Freeze the common file and source
 versions after navigation stability and original-image-time mapping are checked.
 All startup invalid rows, mission failures and cleanup errors remain explicit.
 
-Cloud results are added below after the run completes.
+## Cloud validation provenance
+
+- Run 45879952360: B+C built. Default exploration had 6/6 successful navigation
+  goals and restamp had 5/5, with no controller future-extrapolation errors.
+  Both passive probes failed at the first TF callback because this Jazzy binding
+  supplies a dictionary instead of an object. This run is not valid synchronized
+  diagnostic evidence. Logs, mission outputs and the partial probes are retained.
+- Run 45881622743: the added synthetic ROS API smoke test received all required
+  streams but rejected a missing per-message publisher GID. Upstream Jazzy rclpy
+  source confirms that this field is not exposed in the message-info dictionary.
+  No long simulator runs started in this attempt. Unavailable identity is now
+  explicit instead of being inferred from the topic endpoint list.
+- Run 45882339418: actual ROS API smoke passed. Complete simulator diagnostic
+  results are recorded below after analysis.
+
+These synthetic API checks are not camera detection or navigation experiments.
+
+## Valid complete diagnostic results
+
+Run: https://github.com/CelistaLu/IR-GROUP-13/actions/runs/45882339418
+
+Both probes exited 0, both harnesses exited 0, and actual node parameters matched
+their requested configurations. The observed SLAM PIDs matched the launch logs
+(25087 and 25712). Artifact SHA256:
+`bea654c105d88b831ae60bf3ddb72ecde3488315fb5878d88b84faab3b9968d1`.
+
+| Metric | Default | Restamp / 2.0 |
+| --- | ---: | ---: |
+| Mission simulation interval (s) | 2.805–140.400 | 5.400–171.201 |
+| NavigateToPose goals succeeded / sent | 6/6 | 5/6 |
+| Controller future-extrapolation messages | 1 | 0 |
+| Maximum map→odom receipt gap in mission (wall ms) | 64.859 | 110.884 |
+| Maximum map→odom receipt gap over whole launch (wall ms) | 86.683 | 198.228 |
+| Valid sampled image-time map TF queries in mission, image stamp ≥ 5 s | 228/228 | 279/279 |
+| Valid sampled image-time odom TF queries in same window | 228/228 | 279/279 |
+| Mission pose rows with map_valid=false | 0/3823 | 0/4606 |
+| SLAM CPU median / maximum sampled percentage of one core, whole launch | 5.18 / 39.18 | 5.05 / 31.11 |
+
+No map→odom inter-receipt gaps over 0.2 s were observed. No system-versus-monotonic
+clock steps exceeding 0.1 s were detected between recorded heartbeats. The average
+simulation/wall ratios were approximately 0.837 and 0.880; these unseeded cloud
+runs are not a controlled performance comparison with each other or C's host.
+
+The default TF message is a distinct, smaller symptom: at simulation time 91.620,
+controller wanted a map/odom transform while its latest stamp was 91.601 (19 ms
+short). Raw map→odom messages continued arriving with stamp 91.601 until the next
+scan-based update. FollowPath aborted and retried internally, and the overall
+NavigateToPose goal succeeded. Therefore 6/6 final goal success does NOT mean
+there were zero lower-level TF errors, and a raw-message-gap check alone would
+miss this case.
+
+The failed restamp goal aborted at simulation time 9.039 with action status 6
+and result error=0. The launch log shows a ComputePathToPose acknowledgement
+timeout and FollowPath halt/cancel errors. It is not a TF102 failure. Later
+controller progress-check failures recovered internally. All are retained.
+
+Both mission stops were verified, all actions terminal, and both recorder
+metadata files closed. SIGINT-related node exit -2 messages remain in the cleanup
+logs; this is not a claim that every process returned exit code 0.
+
+Long intervals between SLAM `/pose` messages alone are not evidence of a stall:
+SLAM can skip scans that do not meet motion thresholds. Raw scan receipts,
+transform values, stamps, thread information and robot motion must be considered
+together.
+
+## Current conclusion and required handoff
+
+The cloud run did not reproduce C's 1–3 s map→odom receipt gaps. It did reproduce
+one short default timestamp-availability error without any raw TF receipt gap.
+This does not validate a final SLAM configuration or identify the original cause.
+Image checks establish sampled TF availability only: A's detector, independent
+sign-position error, loop/blocked maps and a full sign-finding task were outside
+this diagnostic run.
+
+Next, capture one default run on C's original machine using the new probe, with
+the same ROS domain as the mission. Confirm the installed SLAM/rclcpp versions
+and selected SLAM PID. Preserve the synchronized scan, raw TF, CPU and two-clock
+recording before deciding whether the next change belongs in the host clock,
+publication scheduling, SLAM processing or configuration. Do not promote an
+untested timeout or restamp setting to the shared 36-run configuration yet.
+
+Machine-readable evidence is in `docs/tf_evidence/` next to this document. Full
+cloud raw records are in the Actions artifact linked above (30-day retention).

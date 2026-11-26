@@ -1,0 +1,110 @@
+{
+  "source_commit": "9a4cea561d5b24878c4c3e68c6824eab79157db4",
+  "source_root": "05_validation/results/tf_comparison_20261126",
+  "raw_default_receipt_blob": "fcb2a39e0a7f07031de49f3113cbecf2bd3d45a8",
+  "verified_default_gaps": [
+    {
+      "start": 48,
+      "end": 50.403,
+      "gap_wall_s": 2.402360890999944,
+      "odom_received_during_gap": 67
+    },
+    {
+      "start": 80.241,
+      "end": 81.453,
+      "gap_wall_s": 1.2120849429998088,
+      "odom_received_during_gap": 34
+    },
+    {
+      "start": 116.751,
+      "end": 120.192,
+      "gap_wall_s": 3.4421024600001147,
+      "odom_received_during_gap": 95
+    }
+  ],
+  "reported_run_summary": [
+    {
+      "id": "tf_default_01",
+      "condition": "default",
+      "diagnostic": false,
+      "goals": 6,
+      "tf_failures": 0,
+      "termination": "exploration_exhausted_incomplete",
+      "invalid_pct": 4.421475739305194
+    },
+    {
+      "id": "tf_restamp_01",
+      "condition": "restamp",
+      "diagnostic": false,
+      "goals": 6,
+      "tf_failures": 2,
+      "termination": "exploration_exhausted_incomplete",
+      "invalid_pct": 0.19150973507819913
+    },
+    {
+      "id": "tf_default_02",
+      "condition": "default",
+      "diagnostic": false,
+      "goals": 8,
+      "tf_failures": 4,
+      "termination": "recovery_limit",
+      "invalid_pct": 7.124518613607194
+    },
+    {
+      "id": "tf_restamp_02",
+      "condition": "restamp",
+      "diagnostic": false,
+      "goals": 4,
+      "tf_failures": 1,
+      "termination": "recovery_limit",
+      "invalid_pct": 0.3277711561382546
+    },
+    {
+      "id": "tf_default_03",
+      "condition": "default",
+      "diagnostic": false,
+      "goals": 6,
+      "tf_failures": 2,
+      "termination": "exploration_exhausted_incomplete",
+      "invalid_pct": 4.847768253029855
+    },
+    {
+      "id": "tf_restamp_03",
+      "condition": "restamp",
+      "diagnostic": false,
+      "goals": 7,
+      "tf_failures": 3,
+      "termination": "exploration_exhausted_incomplete",
+      "invalid_pct": 0.35865666775350746
+    },
+    {
+      "id": "tf_default_diag_01",
+      "condition": "default",
+      "diagnostic": true,
+      "goals": 7,
+      "tf_failures": 2,
+      "termination": "exploration_exhausted_incomplete",
+      "invalid_pct": 4.6629046629046655,
+      "future_stamps": 5238,
+      "max_gap_ms": 3442.1024600001147
+    },
+    {
+      "id": "tf_restamp_diag_01",
+      "condition": "restamp",
+      "diagnostic": true,
+      "goals": 7,
+      "tf_failures": 0,
+      "termination": "exploration_exhausted_incomplete",
+      "invalid_pct": 0,
+      "future_stamps": 10020,
+      "max_gap_ms": 24.06365999991067
+    }
+  ],
+  "limitations": [
+    "Original data contains no synchronized scan receipt or SLAM thread CPU trace.",
+    "Original C installed slam_toolbox package version is not recorded here.",
+    "Receiver gaps alone do not prove a publisher-side stall.",
+    "Formal restamp failures do not include raw TF receipt diagnostics.",
+    "No independent image-to-map position accuracy ground truth was measured."
+  ]
+}
