@@ -1,0 +1,289 @@
+{
+  "runs": 8,
+  "formal_summary": {
+    "default": {
+      "n": 3,
+      "metrics": {
+        "elapsed_sim_s": {
+          "n": 3,
+          "mean": 119.8,
+          "median": 121.80000000000001,
+          "min": 112.2,
+          "max": 125.39999999999999,
+          "p95": 125.39999999999999
+        },
+        "distance_m": {
+          "n": 3,
+          "mean": 15.54095058430551,
+          "median": 15.357729756864119,
+          "min": 14.024160219584843,
+          "max": 17.240961776467568,
+          "p95": 17.240961776467568
+        },
+        "goals_sent": {
+          "n": 3,
+          "mean": 6.666666666666667,
+          "median": 6,
+          "min": 6,
+          "max": 8,
+          "p95": 8
+        },
+        "goals_succeeded": {
+          "n": 3,
+          "mean": 4.333333333333333,
+          "median": 4,
+          "min": 4,
+          "max": 5,
+          "p95": 5
+        },
+        "goals_aborted": {
+          "n": 3,
+          "mean": 2,
+          "median": 2,
+          "min": 0,
+          "max": 4,
+          "p95": 4
+        },
+        "goals_tf102": {
+          "n": 3,
+          "mean": 2,
+          "median": 2,
+          "min": 0,
+          "max": 4,
+          "p95": 4
+        },
+        "goals_cancelled": {
+          "n": 3,
+          "mean": 0.3333333333333333,
+          "median": 0,
+          "min": 0,
+          "max": 1,
+          "p95": 1
+        },
+        "tf_future": {
+          "n": 3,
+          "mean": 2,
+          "median": 2,
+          "min": 0,
+          "max": 4,
+          "p95": 4
+        },
+        "tf_past": {
+          "n": 3,
+          "mean": 0,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "p95": 0
+        },
+        "interior_known_pct": {
+          "n": 3,
+          "mean": 99.46858139629224,
+          "median": 99.44018498235366,
+          "min": 99.05074844833881,
+          "max": 99.91481075818425,
+          "p95": 99.91481075818425
+        },
+        "reachable_known_pct": {
+          "n": 3,
+          "mean": 100.0,
+          "median": 100.0,
+          "min": 100.0,
+          "max": 100.0,
+          "p95": 100.0
+        },
+        "poses_rows": {
+          "n": 3,
+          "mean": 3420,
+          "median": 3470,
+          "min": 3206,
+          "max": 3584,
+          "p95": 3584
+        },
+        "poses_invalid": {
+          "n": 3,
+          "mean": 187.33333333333334,
+          "median": 172,
+          "min": 160,
+          "max": 230,
+          "p95": 230
+        },
+        "mission_pose_invalid_pct": {
+          "n": 3,
+          "mean": 5.464587535314081,
+          "median": 4.847768253029855,
+          "min": 4.421475739305194,
+          "max": 7.124518613607194,
+          "p95": 7.124518613607194
+        },
+        "recoveries": {
+          "n": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 2,
+          "max": 4,
+          "p95": 4
+        },
+        "tf_data_too_old": {
+          "n": 3,
+          "mean": 0.3333333333333333,
+          "median": 0,
+          "min": 0,
+          "max": 1,
+          "p95": 1
+        }
+      },
+      "pooled": {
+        "goals_sent": 20,
+        "goals_succeeded": 13,
+        "goals_aborted": 6,
+        "goals_tf102": 6,
+        "goals_cancelled": 1,
+        "tf_future": 6,
+        "tf_past": 0
+      }
+    },
+    "restamp": {
+      "n": 3,
+      "metrics": {
+        "elapsed_sim_s": {
+          "n": 3,
+          "mean": 114.666,
+          "median": 112.8,
+          "min": 110.4,
+          "max": 120.798,
+          "p95": 120.798
+        },
+        "distance_m": {
+          "n": 3,
+          "mean": 12.207139636484776,
+          "median": 14.364816484987744,
+          "min": 6.653091733135732,
+          "max": 15.60351069133085,
+          "p95": 15.60351069133085
+        },
+        "goals_sent": {
+          "n": 3,
+          "mean": 5.666666666666667,
+          "median": 6,
+          "min": 4,
+          "max": 7,
+          "p95": 7
+        },
+        "goals_succeeded": {
+          "n": 3,
+          "mean": 3.6666666666666665,
+          "median": 4,
+          "min": 3,
+          "max": 4,
+          "p95": 4
+        },
+        "goals_aborted": {
+          "n": 3,
+          "mean": 2,
+          "median": 2,
+          "min": 1,
+          "max": 3,
+          "p95": 3
+        },
+        "goals_tf102": {
+          "n": 3,
+          "mean": 2,
+          "median": 2,
+          "min": 1,
+          "max": 3,
+          "p95": 3
+        },
+        "goals_cancelled": {
+          "n": 3,
+          "mean": 0,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "p95": 0
+        },
+        "tf_future": {
+          "n": 3,
+          "mean": 2,
+          "median": 2,
+          "min": 1,
+          "max": 3,
+          "p95": 3
+        },
+        "tf_past": {
+          "n": 3,
+          "mean": 4,
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "p95": 4
+        },
+        "interior_known_pct": {
+          "n": 3,
+          "mean": 97.84592917123037,
+          "median": 99.59839357429718,
+          "min": 94.28015090665693,
+          "max": 99.65924303273701,
+          "p95": 99.65924303273701
+        },
+        "reachable_known_pct": {
+          "n": 3,
+          "mean": 99.38104681209062,
+          "median": 100.0,
+          "min": 98.14314043627186,
+          "max": 100.0,
+          "p95": 100.0
+        },
+        "poses_rows": {
+          "n": 3,
+          "mean": 3344,
+          "median": 3291,
+          "min": 3225,
+          "max": 3516,
+          "p95": 3516
+        },
+        "poses_invalid": {
+          "n": 3,
+          "mean": 68.33333333333333,
+          "median": 70,
+          "min": 65,
+          "max": 70,
+          "p95": 70
+        },
+        "mission_pose_invalid_pct": {
+          "n": 3,
+          "mean": 0.2926458529899871,
+          "median": 0.3277711561382546,
+          "min": 0.19150973507819913,
+          "max": 0.35865666775350746,
+          "p95": 0.35865666775350746
+        },
+        "recoveries": {
+          "n": 3,
+          "mean": 1.3333333333333333,
+          "median": 0,
+          "min": 0,
+          "max": 4,
+          "p95": 4
+        },
+        "tf_data_too_old": {
+          "n": 3,
+          "mean": 0,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "p95": 0
+        }
+      },
+      "pooled": {
+        "goals_sent": 17,
+        "goals_succeeded": 11,
+        "goals_aborted": 6,
+        "goals_tf102": 6,
+        "goals_cancelled": 0,
+        "tf_future": 6,
+        "tf_past": 12
+      }
+    }
+  }
+}

@@ -705,15 +705,103 @@ class MissionTests(unittest.TestCase):
             h.send(E.NAV_FAILED, h.navigate(Goal(index)), at=h.at + 8)
         self.assertTerminal(h.send(E.TICK, at=31.), "persistent_stagnation")
 
-    def test_sweep_and_selection_timeout_are_bounded(self):
+    def test_selection_timeout_is_bounded_by_recovery(self):
         h = Harness()
         h.send(E.SYSTEM_READY)
         h.send(E.TICK, at=h.m.selection_deadline)
         self.assertEqual(h.m.state, State.HALT_RECOVER)
-        h = Harness()
+
+    # Sweep outcomes (2026-11-26): a refused or timed-out rotation is an ordinary
+    # exploration outcome. It never uses recovery and is never repeated in place.
+    def sweeping(self, h):
         h.send(E.NAV_ARRIVED, h.navigate())
+        self.assertEqual(h.m.state, State.VIEWPOINT_SWEEP)
+        return h.m.operation_token
+
+    def test_failed_sweep_selects_next_goal_without_recovery(self):
+        h = Harness()
+        result = h.send(E.SWEEP_FAILED, self.sweeping(h), status=6, error=703)
+        self.assertEqual((result.state, result.phase), (State.EXPLORE, Phase.SELECTING))
+        self.assertNotIn("failed_goal", h.action(A.SELECT_GOAL).data)  # Selector already deferred it.
+        self.assertNotIn(A.START_SWEEP, [a.kind for a in result.actions])
+        self.assertEqual(result.records[-1].reason, "sweep_failed_skipped")
+        self.assertEqual(h.m.recovery_count, 0)
+
+    def test_repeated_blocked_sweeps_never_reach_recovery_limit(self):
+        # tf_restamp_02: Spin refused four times (703) ended the run by recovery_limit.
+        h = Harness(config=replace(Config(), recovery_limit=1))
+        h.send(E.SYSTEM_READY)
+        for index in range(6):
+            h.send(E.GOAL_SELECTED, h.m.selection_token, goal=Goal(index))
+            h.send(E.NAV_ARRIVED, h.m.nav_token)
+            h.send(E.SWEEP_FAILED, h.m.operation_token, status=6, error=703)
+            self.assertEqual((h.m.state, h.m.phase), (State.EXPLORE, Phase.SELECTING))
+        self.assertEqual(h.m.recovery_count, 0)
+
+    def test_failed_sweep_does_not_count_as_progress(self):
+        h = Harness(config=replace(Config(), stagnation_timeout_s=30))
+        h.send(E.SYSTEM_READY)
+        h.send(E.GOAL_SELECTED, h.m.selection_token, goal=Goal(0))
+        h.send(E.NAV_ARRIVED, h.m.nav_token, at=5.)
+        h.send(E.SWEEP_FAILED, h.m.operation_token, at=6.)
+        self.assertEqual(h.m.last_progress, 5.)
+        self.assertTerminal(h.send(E.TICK, at=35.), "persistent_stagnation")
+
+    def test_stale_or_tokenless_sweep_failure_is_ignored(self):
+        h = Harness()
+        token = self.sweeping(h)
+        h.send(E.SWEEP_FAILED, token + 100)
+        h.send(E.SWEEP_FAILED)
+        self.assertEqual(h.m.state, State.VIEWPOINT_SWEEP)
+        self.assertEqual(h.m.operation_token, token)
+
+    def test_sweep_timeout_cancels_then_selects_without_recovery(self):
+        h = Harness()
+        old = self.sweeping(h)
+        result = h.send(E.TICK, at=h.m.operation_deadline)
+        self.assertEqual(result.state, State.VIEWPOINT_SWEEP)
+        self.assertAction(result, A.STOP)
+        self.assertAction(result, A.CANCEL_NAV)
+        h.send(E.SWEEP_DONE, old)  # Late completion behind the barrier is ignored.
+        self.assertEqual(h.m.state, State.VIEWPOINT_SWEEP)
+        result = h.send(E.CANCEL_ACK, h.m.cancel_token)
+        self.assertEqual((result.state, result.phase), (State.EXPLORE, Phase.SELECTING))
+        self.assertNotIn("failed_goal", h.action(A.SELECT_GOAL).data)
+        self.assertEqual(h.m.recovery_count, 0)
+
+    def test_sweep_timeout_without_cancel_ack_enters_recovery(self):
+        h = Harness()
+        self.sweeping(h)
         h.send(E.TICK, at=h.m.operation_deadline)
+        h.send(E.CANCEL_FAILED, h.m.cancel_token)
         self.assertEqual(h.m.state, State.HALT_RECOVER)
+        self.assertEqual(h.m.recovery_count, 1)
+
+    def test_late_sweep_done_moves_on_without_recovery(self):
+        h = Harness()
+        token = self.sweeping(h)
+        result = h.send(E.SWEEP_DONE, token, at=h.m.operation_deadline)
+        self.assertEqual((result.state, result.phase), (State.EXPLORE, Phase.SELECTING))
+        self.assertEqual(result.records[-1].reason, "sweep_done_after_deadline")
+        self.assertEqual(h.m.recovery_count, 0)
+
+    def test_blocked_resweep_after_confirmation_moves_on(self):
+        h = Harness()
+        self.sweeping(h)
+        h.send(E.CONFIRM_FAILED, h.confirm())  # Candidate interrupted the sweep.
+        self.assertEqual(h.m.state, State.VIEWPOINT_SWEEP)
+        result = h.send(E.SWEEP_FAILED, h.m.operation_token, status=6, error=703)
+        self.assertEqual((result.state, result.phase), (State.EXPLORE, Phase.SELECTING))
+
+    def test_blocked_resweep_after_sensor_recovery_moves_on(self):
+        h = Harness()
+        self.sweeping(h)
+        h.send(E.SENSOR_STALE)
+        h.recovered()
+        self.assertEqual(h.m.state, State.VIEWPOINT_SWEEP)
+        result = h.send(E.SWEEP_FAILED, h.m.operation_token, status=6, error=703)
+        self.assertEqual((result.state, result.phase), (State.EXPLORE, Phase.SELECTING))
+        self.assertEqual(h.m.recovery_count, 1)  # Only the sensor fault used recovery.
 
 
 if __name__ == "__main__":

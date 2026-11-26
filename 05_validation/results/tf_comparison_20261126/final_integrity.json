@@ -1,0 +1,297 @@
+{
+  "checks": {
+    "only_requested_harness_source_change": true,
+    "work_progress_unchanged": true,
+    "all_36_installed_files_still_match": true,
+    "all_107_teammate_sources_unchanged": true,
+    "parameter_files_frozen": true,
+    "default_is_byte_copy_of_b": true,
+    "six_formal_two_diagnostics": true,
+    "all_actual_parameters_valid": true,
+    "both_diagnostic_edges_sampled": true,
+    "all_extrapolation_lags_parsed": true,
+    "mission_parameters_otherwise_identical": true,
+    "no_overlapping_or_unfinished_motion": true,
+    "stops_verified_against_b_odometry": true,
+    "world_nav_localization_inventory_identical": true,
+    "robot_xml_directory_difference_only_comments": true
+  },
+  "all_passed": true,
+  "changed_existing_files": [
+    "03_src/ros/g13_mission/scripts/run_live_test.py"
+  ],
+  "teammate_changes": [],
+  "stop_checks": {
+    "tf_default_01": [
+      {
+        "event": "verified_stop",
+        "at": 49.002,
+        "samples": 34,
+        "dwell_s": 1.1880000000000024,
+        "max_linear_m_s": 0.0,
+        "max_angular_rad_s": 0.0,
+        "max_gap_s": 0.036000000000001364,
+        "passed": true
+      },
+      {
+        "event": "verified_stop",
+        "at": 114.402,
+        "samples": 32,
+        "dwell_s": 1.1159999999999997,
+        "max_linear_m_s": 1.3026651456504076e-13,
+        "max_angular_rad_s": 0.033000000170314986,
+        "max_gap_s": 0.036000000000001364,
+        "passed": true
+      },
+      {
+        "event": "final_stop_check",
+        "at": 129.402,
+        "samples": 33,
+        "dwell_s": 1.1519999999999868,
+        "max_linear_m_s": 0.0,
+        "max_angular_rad_s": 0.0,
+        "max_gap_s": 0.036000000000001364,
+        "passed": true
+      }
+    ],
+    "tf_restamp_01": [
+      {
+        "event": "final_stop_check",
+        "at": 118.002,
+        "samples": 33,
+        "dwell_s": 1.152000000000001,
+        "max_linear_m_s": 0.0,
+        "max_angular_rad_s": 0.0,
+        "max_gap_s": 0.036000000000001364,
+        "passed": true
+      }
+    ],
+    "tf_default_02": [
+      {
+        "event": "verified_stop",
+        "at": 20.601,
+        "samples": 29,
+        "dwell_s": 1.0079999999999991,
+        "max_linear_m_s": 0.0,
+        "max_angular_rad_s": 0.0,
+        "max_gap_s": 0.036000000000001364,
+        "passed": true
+      },
+      {
+        "event": "verified_stop",
+        "at": 51.801,
+        "samples": 33,
+        "dwell_s": 1.152000000000001,
+        "max_linear_m_s": 0.0,
+        "max_angular_rad_s": 0.0,
+        "max_gap_s": 0.036000000000001364,
+        "passed": true
+      },
+      {
+        "event": "verified_stop",
+        "at": 84.201,
+        "samples": 33,
+        "dwell_s": 1.152000000000001,
+        "max_linear_m_s": 0.0,
+        "max_angular_rad_s": 0.0,
+        "max_gap_s": 0.036000000000001364,
+        "passed": true
+      },
+      {
+        "event": "final_stop_check",
+        "at": 116.202,
+        "samples": 33,
+        "dwell_s": 1.152000000000001,
+        "max_linear_m_s": 0.0,
+        "max_angular_rad_s": 0.0,
+        "max_gap_s": 0.036000000000001364,
+        "passed": true
+      }
+    ],
+    "tf_restamp_02": [
+      {
+        "event": "verified_stop",
+        "at": 77.4,
+        "samples": 33,
+        "dwell_s": 1.152000000000001,
+        "max_linear_m_s": 0.0,
+        "max_angular_rad_s": 0.0,
+        "max_gap_s": 0.036000000000001364,
+        "passed": true
+      },
+      {
+        "event": "verified_stop",
+        "at": 93.6,
+        "samples": 33,
+        "dwell_s": 1.1519999999999868,
+        "max_linear_m_s": 0.0,
+        "max_angular_rad_s": 0.0,
+        "max_gap_s": 0.036000000000001364,
+        "passed": true
+      },
+      {
+        "event": "verified_stop",
+        "at": 109.8,
+        "samples": 33,
+        "dwell_s": 1.152000000000001,
+        "max_linear_m_s": 0.0,
+        "max_angular_rad_s": 0.0,
+        "max_gap_s": 0.036000000000001364,
+        "passed": true
+      },
+      {
+        "event": "final_stop_check",
+        "at": 126.0,
+        "samples": 33,
+        "dwell_s": 1.152000000000001,
+        "max_linear_m_s": 0.0,
+        "max_angular_rad_s": 0.0,
+        "max_gap_s": 0.036000000000001364,
+        "passed": true
+      }
+    ],
+    "tf_default_03": [
+      {
+        "event": "verified_stop",
+        "at": 27.402,
+        "samples": 34,
+        "dwell_s": 1.1880000000000024,
+        "max_linear_m_s": 0.0,
+        "max_angular_rad_s": 0.0,
+        "max_gap_s": 0.036000000000001364,
+        "passed": true
+      },
+      {
+        "event": "verified_stop",
+        "at": 59.802,
+        "samples": 34,
+        "dwell_s": 1.1880000000000024,
+        "max_linear_m_s": 0.0,
+        "max_angular_rad_s": 0.0,
+        "max_gap_s": 0.036000000000001364,
+        "passed": true
+      },
+      {
+        "event": "verified_stop",
+        "at": 124.401,
+        "samples": 33,
+        "dwell_s": 1.152000000000001,
+        "max_linear_m_s": 0.0,
+        "max_angular_rad_s": 0.0,
+        "max_gap_s": 0.036000000000001364,
+        "passed": true
+      },
+      {
+        "event": "final_stop_check",
+        "at": 125.802,
+        "samples": 33,
+        "dwell_s": 1.152000000000001,
+        "max_linear_m_s": 0.0,
+        "max_angular_rad_s": 0.0,
+        "max_gap_s": 0.036000000000001364,
+        "passed": true
+      }
+    ],
+    "tf_restamp_03": [
+      {
+        "event": "final_stop_check",
+        "at": 115.602,
+        "samples": 34,
+        "dwell_s": 1.1880000000000024,
+        "max_linear_m_s": 0.0,
+        "max_angular_rad_s": 0.0,
+        "max_gap_s": 0.036000000000001364,
+        "passed": true
+      }
+    ],
+    "tf_default_diag_01": [
+      {
+        "event": "verified_stop",
+        "at": 51.402,
+        "samples": 33,
+        "dwell_s": 1.152000000000001,
+        "max_linear_m_s": 0.0,
+        "max_angular_rad_s": 0.0,
+        "max_gap_s": 0.036000000000001364,
+        "passed": true
+      },
+      {
+        "event": "verified_stop",
+        "at": 120.201,
+        "samples": 33,
+        "dwell_s": 1.152000000000001,
+        "max_linear_m_s": 0.0,
+        "max_angular_rad_s": 0.0,
+        "max_gap_s": 0.036000000000001364,
+        "passed": true
+      },
+      {
+        "event": "final_stop_check",
+        "at": 124.002,
+        "samples": 33,
+        "dwell_s": 1.152000000000001,
+        "max_linear_m_s": 0.0,
+        "max_angular_rad_s": 0.0,
+        "max_gap_s": 0.036000000000001364,
+        "passed": true
+      }
+    ],
+    "tf_restamp_diag_01": [
+      {
+        "event": "final_stop_check",
+        "at": 205.602,
+        "samples": 34,
+        "dwell_s": 1.1880000000000166,
+        "max_linear_m_s": 0.0,
+        "max_angular_rad_s": 0.0,
+        "max_gap_s": 0.036000000000001364,
+        "passed": true
+      }
+    ]
+  },
+  "motion_checks": {
+    "tf_default_01": {
+      "overlap": [],
+      "unfinished": []
+    },
+    "tf_restamp_01": {
+      "overlap": [],
+      "unfinished": []
+    },
+    "tf_default_02": {
+      "overlap": [],
+      "unfinished": []
+    },
+    "tf_restamp_02": {
+      "overlap": [],
+      "unfinished": []
+    },
+    "tf_default_03": {
+      "overlap": [],
+      "unfinished": []
+    },
+    "tf_restamp_03": {
+      "overlap": [],
+      "unfinished": []
+    },
+    "tf_default_diag_01": {
+      "overlap": [],
+      "unfinished": []
+    },
+    "tf_restamp_diag_01": {
+      "overlap": [],
+      "unfinished": []
+    }
+  },
+  "robot_replay": {
+    "raw_sha256": [
+      "d452482b4a1998279f0d09a2c3dbc6c0c5b82498aa967355fe1416145b124acd",
+      "eeb04058800db67536f67ce0f6cb94249ef1e19fec3bd7f7b4370a689a1f110b"
+    ],
+    "without_comments_sha256": [
+      "5cb18dfeaebd0a8710f40caeab2cc78a6473832be30eb93b3014d8ffdf701e31",
+      "5cb18dfeaebd0a8710f40caeab2cc78a6473832be30eb93b3014d8ffdf701e31"
+    ],
+    "note": "Offline deterministic replay of identical B robot inputs in two paths; actual per-run raw hashes remain in B metadata."
+  }
+}

@@ -106,6 +106,36 @@ class ActionAdapterTests(unittest.TestCase):
         MissionNode.update_cancel(h, 5.)
         self.assertEqual(h.events[0][0], (EventKind.FATAL,))
 
+    def spin(self, h, cancel_requested=False):
+        h.sweep_failures = 0
+        return {'kind': 'spin', 'token': 9, 'goal': None, 'terminal': False,
+                'cancel_requested': cancel_requested}
+
+    def test_refused_spin_reports_sweep_failure_immediately(self):
+        h = self.harness()
+        op = self.spin(h)
+        MissionNode.motion_finished(h, op, 6, 703)  # Spin COLLISION_AHEAD
+        self.assertEqual(h.events, [((EventKind.SWEEP_FAILED, 9), {'status': 6, 'error': 703})])
+        self.assertEqual(h.sweep_failures, 1)
+        self.assertTrue(op['terminal'])
+
+    def test_rejected_spin_goal_reports_sweep_failure(self):
+        h = self.harness()
+        MissionNode.motion_finished(h, self.spin(h), 6, 'goal_rejected')
+        self.assertEqual(h.events[0][0], (EventKind.SWEEP_FAILED, 9))
+
+    def test_cancelled_spin_reports_nothing(self):
+        h = self.harness()
+        MissionNode.motion_finished(h, self.spin(h, cancel_requested=True), 5, 0)
+        self.assertFalse(h.events)
+        self.assertEqual(h.sweep_failures, 0)
+
+    def test_completed_spin_reports_done(self):
+        h = self.harness()
+        MissionNode.motion_finished(h, self.spin(h), 4, 0)
+        self.assertEqual(h.events, [((EventKind.SWEEP_DONE, 9), {})])
+        self.assertEqual(h.sweep_failures, 0)
+
     def test_existing_lifecycle_service_must_be_active(self):
         responses = iter([2, 3])
         def call_async(request):

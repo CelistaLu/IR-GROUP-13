@@ -1,0 +1,27 @@
+[WARN] [1795697130.657695036] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1795697130.658078660] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [1795697131.121387042] [g13_mission]: Waiting for healthy inputs and Nav2; no mission budget consumed yet
+[INFO] [1795697140.377465326] [g13_mission]: Ready at simulation time 5.202
+[INFO] [1795697140.396175339] [g13_mission]: {"at": 5.202, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697140.775818372] [g13_mission]: {"at": 5.601, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697144.174271012] [g13_mission]: {"at": 9.0, "state": "VIEWPOINT_SWEEP", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697150.975298861] [g13_mission]: {"at": 15.801, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697151.374894812] [g13_mission]: {"at": 16.2, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697163.176909103] [g13_mission]: {"at": 28.002, "state": "VIEWPOINT_SWEEP", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697170.174002863] [g13_mission]: {"at": 35.001, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697170.571947531] [g13_mission]: {"at": 35.4, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697177.574247474] [g13_mission]: {"at": 42.402, "state": "VIEWPOINT_SWEEP", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697184.576340824] [g13_mission]: {"at": 49.401, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697184.976527368] [g13_mission]: {"at": 49.8, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697200.976916869] [g13_mission]: {"at": 65.802, "state": "VIEWPOINT_SWEEP", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697207.774096734] [g13_mission]: {"at": 72.6, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697208.176362259] [g13_mission]: {"at": 73.002, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697264.981404202] [g13_mission]: {"at": 129.801, "state": "VIEWPOINT_SWEEP", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697271.780842633] [g13_mission]: {"at": 136.602, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697272.181093151] [g13_mission]: {"at": 137.001, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697291.581955487] [g13_mission]: {"at": 156.402, "state": "VIEWPOINT_SWEEP", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697298.379414812] [g13_mission]: {"at": 163.2, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697298.781891428] [g13_mission]: {"at": 163.602, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697325.782512973] [g13_mission]: {"at": 190.602, "state": "VIEWPOINT_SWEEP", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697332.580379980] [g13_mission]: {"at": 197.4, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697339.581522551] [g13_mission]: {"at": 204.402, "state": "TERMINATED", "phase": null, "registered_ids": [], "association_mode": "trust_id"}

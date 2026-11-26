@@ -1,0 +1,8 @@
+{"at": 5.4, "event": "frontier_selection", "token": 1, "info": {"raw_frontier_cells": 371, "clusters": 3, "reachable_candidates": 3, "robot_in_safe_free_space": true, "safe_frontier_cells": 244, "cooldown_filtered": 0, "low_gain_filtered": 0, "history_filtered": 0, "eligible_candidates": 3}}
+{"at": 17.802, "event": "frontier_selection", "token": 4, "info": {"raw_frontier_cells": 127, "clusters": 4, "reachable_candidates": 9, "robot_in_safe_free_space": true, "safe_frontier_cells": 57, "cooldown_filtered": 0, "low_gain_filtered": 0, "history_filtered": 0, "eligible_candidates": 11, "cleanup_attempts": 0, "cleanup_opportunistic_attempts": 0, "cleanup_wall_travel_m": 0.0, "cleanup_unknown_edge_cells": 65, "cleanup_viewpoints": 11, "cleanup_cost_filtered": 2, "cleanup_open_unknown_candidates": 0, "cleanup_on_route_candidates": 2}}
+{"at": 36.801, "event": "frontier_selection", "token": 7, "info": {"raw_frontier_cells": 220, "clusters": 7, "reachable_candidates": 18, "robot_in_safe_free_space": true, "safe_frontier_cells": 154, "cooldown_filtered": 0, "low_gain_filtered": 0, "history_filtered": 0, "eligible_candidates": 18}}
+{"at": 44.601, "event": "frontier_selection", "token": 9, "info": {"raw_frontier_cells": 147, "clusters": 5, "reachable_candidates": 12, "robot_in_safe_free_space": true, "safe_frontier_cells": 89, "cooldown_filtered": 2, "low_gain_filtered": 0, "history_filtered": 0, "eligible_candidates": 10}}
+{"at": 62.022, "event": "sweep_failed_waiting_for_core_timeout", "token": 11}
+{"at": 77.823, "event": "sweep_failed_waiting_for_core_timeout", "token": 13}
+{"at": 96.222, "event": "sweep_failed_waiting_for_core_timeout", "token": 15}
+{"at": 111.219, "event": "sweep_failed_waiting_for_core_timeout", "token": 17}

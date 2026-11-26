@@ -1,0 +1,9 @@
+run_id,condition,diagnostic,needs_review,termination_reason,verified_stop,elapsed_sim_s,distance_m,goals_sent,goals_succeeded,goals_aborted,goals_tf102,goals_cancelled,tf_future,tf_past,interior_known_pct,reachable_known_pct,poses_rows,poses_invalid,mission_pose_invalid_pct,recoveries,tf_data_too_old
+tf_default_01,default,False,False,exploration_exhausted_incomplete,True,125.39999999999999,17.240961776467568,6,5,0,0,1,0,0,99.91481075818425,100.0,3584,160,4.421475739305194,2,1
+tf_restamp_01,restamp,False,False,exploration_exhausted_incomplete,True,112.8,15.60351069133085,6,4,2,2,0,2,4,99.65924303273701,100.0,3291,65,0.19150973507819913,0,0
+tf_default_02,default,False,False,recovery_limit,True,112.2,15.357729756864119,8,4,4,4,0,4,0,99.05074844833881,100.0,3206,230,7.124518613607194,4,0
+tf_restamp_02,restamp,False,False,recovery_limit,True,120.798,6.653091733135732,4,3,1,1,0,1,4,94.28015090665693,98.14314043627186,3516,70,0.3277711561382546,4,0
+tf_default_03,default,False,False,exploration_exhausted_incomplete,True,121.80000000000001,14.024160219584843,6,4,2,2,0,2,0,99.44018498235366,100.0,3470,172,4.847768253029855,3,0
+tf_restamp_03,restamp,False,False,exploration_exhausted_incomplete,True,110.4,14.364816484987744,7,4,3,3,0,3,4,99.59839357429718,100.0,3225,70,0.35865666775350746,0,0
+tf_default_diag_01,default,True,False,exploration_exhausted_incomplete,True,121.19999999999999,15.30180163779153,7,5,2,2,0,2,0,99.8661311914324,100.0,3454,167,4.6629046629046655,2,0
+tf_restamp_diag_01,restamp,True,False,exploration_exhausted_incomplete,True,200.4,19.898454541258314,7,7,0,0,0,0,3,99.76877205792869,100.0,5730,59,0.0,0,0

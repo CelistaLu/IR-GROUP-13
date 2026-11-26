@@ -1,0 +1,8 @@
+{
+  "tests": 159,
+  "installed_files_equal": 36,
+  "build_command": [
+    "bash",
+    "/workspace/IR_project/C_Exploration_Mission/03_src/ros/g13_mission/scripts/rebuild.sh"
+  ]
+}

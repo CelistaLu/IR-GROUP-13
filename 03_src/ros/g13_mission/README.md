@@ -162,8 +162,15 @@ single-EXIT confirmation and camera-delivery dropout protocols. The branch run
 still had three Nav2 TF-error results under B's default SLAM configuration; the
 report preserves these and all earlier failed runs.
 
-Known core gaps retained: sweep failure has no dedicated event; it is logged and
-the core timeout handles it. Sweep/selection timeouts consume recovery attempts.
+Sweep outcomes (changed 26 November 2026): a Spin that is refused or aborted
+without a cancel request (for example error 703, collision ahead) is sent to the
+core as `SWEEP_FAILED` with its status and error, and the core selects another
+goal at once. A sweep timeout cancels the rotation behind the stop barrier and
+then selects another goal. Neither uses a recovery attempt or repeats the sweep at
+that viewpoint; `summary.json` counts them as `sweeps_failed`. This replaces the
+earlier behaviour, which waited for the core timeout, entered recovery and retried
+the same blocked sweep (run `tf_restamp_02` ended by `recovery_limit` this way).
+Selection timeouts still consume recovery attempts.
 A accepts one configured-class sign per frame, uses a manually configured ID and
 publishes at most once per real second. No truth-based identity or runtime target
 positions are introduced to work around these limits.

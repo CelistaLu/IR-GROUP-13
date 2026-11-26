@@ -1,0 +1,25 @@
+[WARN] [1795668898.231525932] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1795668898.231930436] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [1795668898.814892899] [g13_mission]: Waiting for healthy inputs and Nav2; no mission budget consumed yet
+[INFO] [1795668907.015806086] [g13_mission]: Ready at simulation time 4.002
+[INFO] [1795668907.035133995] [g13_mission]: {"at": 4.002, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795668907.416303302] [g13_mission]: {"at": 4.401, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795668910.816875571] [g13_mission]: {"at": 7.8, "state": "VIEWPOINT_SWEEP", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795668917.616437907] [g13_mission]: {"at": 14.601, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795668918.015838897] [g13_mission]: {"at": 15.0, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795668929.415163705] [g13_mission]: {"at": 26.4, "state": "VIEWPOINT_SWEEP", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795668936.418807966] [g13_mission]: {"at": 33.402, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795668936.814260014] [g13_mission]: {"at": 33.801, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795668943.416260344] [g13_mission]: {"at": 40.401, "state": "VIEWPOINT_SWEEP", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795668947.708087619] [g13_mission]: {"at": 47.202, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795668948.107512107] [g13_mission]: {"at": 47.601, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795668948.308867864] [g13_mission]: {"at": 47.802, "state": "HALT_RECOVER", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795668949.905278415] [g13_mission]: {"at": 49.401, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795668973.704705328] [g13_mission]: {"at": 73.2, "state": "VIEWPOINT_SWEEP", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795668978.521078034] [g13_mission]: {"at": 80.001, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795668978.919191559] [g13_mission]: {"at": 80.4, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795669005.321014396] [g13_mission]: {"at": 106.8, "state": "VIEWPOINT_SWEEP", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795669008.641501766] [g13_mission]: {"at": 112.602, "state": "HALT_RECOVER", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795669010.440744005] [g13_mission]: {"at": 114.402, "state": "VIEWPOINT_SWEEP", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795669017.237706670] [g13_mission]: {"at": 121.2, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795669024.239409524] [g13_mission]: {"at": 128.202, "state": "TERMINATED", "phase": null, "registered_ids": [], "association_mode": "trust_id"}

@@ -1,0 +1,78 @@
+[
+  {
+    "suite": "mission_control",
+    "count": 60,
+    "expected": 60,
+    "exit_code": 0,
+    "passed_gate": true,
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/workspace/IR_project/C_Exploration_Mission/03_src/mission_control",
+      "-p",
+      "test_*.py",
+      "-v"
+    ]
+  },
+  {
+    "suite": "frontiers",
+    "count": 41,
+    "expected": 41,
+    "exit_code": 0,
+    "passed_gate": true,
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers",
+      "-p",
+      "test_*.py",
+      "-v"
+    ]
+  },
+  {
+    "suite": "target_register",
+    "count": 16,
+    "expected": 16,
+    "exit_code": 0,
+    "passed_gate": true,
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/workspace/IR_project/C_Exploration_Mission/03_src/target_register",
+      "-p",
+      "test_*.py",
+      "-v"
+    ]
+  },
+  {
+    "suite": "mission_adapter",
+    "count": 42,
+    "expected": 42,
+    "exit_code": 0,
+    "passed_gate": true,
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "/workspace/IR_project/C_Exploration_Mission/03_src/ros/g13_mission/tests",
+      "-p",
+      "test_*.py",
+      "-v"
+    ]
+  }
+]

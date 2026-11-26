@@ -1,0 +1,7 @@
+我用同一 B 轮式里程计栈，只改 restamp_tf 和 transform_timeout，交替完成每组 3 次正式运行。
+102 中止为 default 6/19、restamp 6/17（分母排除主动取消），本次没有观察到减少。
+default 有 9 次 TF 健康告警；restamp 没有，但一次因 Spin 703 碰撞预警达到恢复上限。
+独立诊断中 default 的 map→odom 最大接收间隔为 3.441 s，odom→base 为 45 ms；restamp 分别为 21/39 ms。
+restamp 的 map→odom 时间戳约领先 2 s；这不是定位精度或真实处理延迟改善的证明。
+B 记录器任务段地图位姿无效率中位数为 4.848%/0.328%，但 restamp 启动缺失更多；定位误差未测量。
+八次均验证停稳；样本少、种子不受控，诊断线索偏向 map→odom 可用性，尚未确认内部根因。

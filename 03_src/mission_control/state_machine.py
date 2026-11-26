@@ -37,6 +37,9 @@ class EventKind(str, Enum):
     CANCEL_ACK = "CANCEL_ACK"
     CANCEL_FAILED = "CANCEL_FAILED"
     SWEEP_DONE = "SWEEP_DONE"
+    # The rotation action ended without completing (refused, aborted, e.g.
+    # "collision ahead"). Ordinary exploration outcome, not a sensor fault.
+    SWEEP_FAILED = "SWEEP_FAILED"
     CANDIDATE = "CANDIDATE"
     CONFIRM_SUCCEEDED = "CONFIRM_SUCCEEDED"
     CONFIRM_FAILED = "CONFIRM_FAILED"
@@ -511,12 +514,19 @@ class MissionMachine:
                 if k in (EventKind.NAV_FAILED, EventKind.NAV_TIMEOUT):
                     return self._navigation_failed(k.value.lower(),
                                                    active=k == EventKind.NAV_TIMEOUT)
-        if self.state == State.VIEWPOINT_SWEEP and k == EventKind.SWEEP_DONE and e.token == self.operation_token:
-            if self.now >= self.operation_deadline:
-                return self._halt("sweep_timeout")
-            self.last_progress = self.now
-            self._select()
-            return "sweep_done"
+        if (self.state == State.VIEWPOINT_SWEEP and e.token is not None
+                and e.token == self.operation_token):
+            # The rotation action has already ended in both cases, so no cancel
+            # barrier is needed and no recovery episode is used. A failed sweep
+            # is never repeated at the same viewpoint: it would fail again.
+            if k == EventKind.SWEEP_DONE:
+                self.last_progress = self.now
+                self._select()
+                return ("sweep_done" if self.now < self.operation_deadline
+                        else "sweep_done_after_deadline")
+            if k == EventKind.SWEEP_FAILED:
+                self._select()
+                return "sweep_failed_skipped"
         if self.state == State.CONFIRM and e.token == self.operation_token:
             if k in (EventKind.CONFIRM_SUCCEEDED, EventKind.CONFIRM_FAILED, EventKind.CONFIRM_TIMEOUT):
                 success = k == EventKind.CONFIRM_SUCCEEDED and self.now < self.operation_deadline
@@ -595,7 +605,12 @@ class MissionMachine:
             return "confirming"
         if self.state == State.VIEWPOINT_SWEEP:
             if self.now >= self.operation_deadline:
-                return self._halt("sweep_timeout")
+                # The rotation may still be running: stop it behind the cancel
+                # barrier, then select another goal. Only an unacknowledged
+                # cancel enters recovery (as for a navigation timeout).
+                self.failed_goal = None
+                self._cancel("reselect")
+                return "sweep_timeout_reselect"
             return "sweeping"
         if self.state == State.EXPLORE and self.phase == Phase.SELECTING:
             if self.recheck_at is not None and self.now >= self.recheck_at:

@@ -1,0 +1,16 @@
+{
+  "schema_version": 2,
+  "required_ids": [
+    "sign_electric",
+    "sign_exit",
+    "sign_valve"
+  ],
+  "min_valid_detections": 3,
+  "runtime_complete": false,
+  "missing_ids": [
+    "sign_electric",
+    "sign_exit",
+    "sign_valve"
+  ],
+  "records": []
+}

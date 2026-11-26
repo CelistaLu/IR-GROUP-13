@@ -1,0 +1,29 @@
+[WARN] [1795669761.868573363] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1795669761.868913914] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [1795669762.310068305] [g13_mission]: Waiting for healthy inputs and Nav2; no mission budget consumed yet
+[INFO] [1795669769.121528748] [g13_mission]: Ready at simulation time 2.802
+[INFO] [1795669769.136861258] [g13_mission]: {"at": 2.802, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795669769.525386190] [g13_mission]: {"at": 3.201, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795669772.922687007] [g13_mission]: {"at": 6.6, "state": "VIEWPOINT_SWEEP", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795669779.725181306] [g13_mission]: {"at": 13.401, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795669780.124544085] [g13_mission]: {"at": 13.8, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795669792.348158290] [g13_mission]: {"at": 25.002, "state": "VIEWPOINT_SWEEP", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795669799.145456834] [g13_mission]: {"at": 31.8, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795669799.546639494] [g13_mission]: {"at": 32.202, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795669813.362374419] [g13_mission]: {"at": 48.402, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795669815.163146177] [g13_mission]: {"at": 50.202, "state": "HALT_RECOVER", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795669816.364157277] [g13_mission]: {"at": 51.402, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795669816.762886967] [g13_mission]: {"at": 51.801, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795669826.366149634] [g13_mission]: {"at": 61.401, "state": "VIEWPOINT_SWEEP", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795669833.165341573] [g13_mission]: {"at": 68.202, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795669833.564992474] [g13_mission]: {"at": 68.601, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795669844.042607365] [g13_mission]: {"at": 80.601, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697079.123417456] [g13_mission]: {"at": 82.002, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697088.464067377] [g13_mission]: {"at": 91.8, "state": "VIEWPOINT_SWEEP", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697095.263985914] [g13_mission]: {"at": 98.601, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697095.664941013] [g13_mission]: {"at": 99.0, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697104.664705670] [g13_mission]: {"at": 108.0, "state": "VIEWPOINT_SWEEP", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697111.666239810] [g13_mission]: {"at": 115.002, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697112.242543693] [g13_mission]: {"at": 119.001, "state": "HALT_RECOVER", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697113.441795673] [g13_mission]: {"at": 120.201, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795697116.044236551] [g13_mission]: {"at": 122.802, "state": "TERMINATED", "phase": null, "registered_ids": [], "association_mode": "trust_id"}

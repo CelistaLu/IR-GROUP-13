@@ -1,0 +1,112 @@
+{
+  "run_id": "tf_default_01",
+  "condition": "default",
+  "diagnostic": false,
+  "domain": 201,
+  "command": [
+    "bash",
+    "/workspace/IR_project/C_Exploration_Mission/03_src/ros/g13_mission/scripts/live.sh",
+    "--test",
+    "exploration",
+    "--run-id",
+    "tf_default_01",
+    "--slam-params-file",
+    "/workspace/IR_project/C_Exploration_Mission/05_validation/results/tf_comparison_20261126/inputs/slam_b_default.yaml",
+    "--log-root",
+    "/workspace/IR_project/C_Exploration_Mission/05_validation/results/tf_comparison_20261126",
+    "--domain",
+    "201"
+  ],
+  "status": "finished",
+  "harness_exit_code": 0,
+  "expected_parameters": {
+    "restamp_tf": false,
+    "transform_timeout": 0.2
+  },
+  "actual_parameters": {
+    "use_sim_time": true,
+    "mode": "mapping",
+    "base_frame": "base_footprint",
+    "resolution": 0.05,
+    "transform_timeout": 0.2,
+    "restamp_tf": false,
+    "map_update_interval": 1.0,
+    "transform_publish_period": 0.02,
+    "tf_buffer_duration": 30.0
+  },
+  "parameter_valid": true,
+  "summary": {
+    "run_id": "tf_default_01",
+    "strategy": "baseline",
+    "scene": "branch",
+    "association_mode": "trust_id",
+    "b_evaluator_compatible": true,
+    "b_evaluator_matching": "id",
+    "b_evaluator_min_revision": null,
+    "spawn_pose": [
+      -2.0,
+      0.0,
+      0.01,
+      0.0
+    ],
+    "seed": null,
+    "requested_seed_metadata": 0,
+    "seed_controlled": false,
+    "start_sim_time": 4.002,
+    "end_sim_time": 129.402,
+    "termination_reason": "exploration_exhausted_incomplete",
+    "core_termination_reason": "exploration_exhausted_incomplete",
+    "core_completed": false,
+    "completed": false,
+    "registered_ids": [],
+    "missing_ids": [
+      "sign_electric",
+      "sign_exit",
+      "sign_valve"
+    ],
+    "required_class_counts": {
+      "ELECTRIC": 1,
+      "VALVE": 1,
+      "EXIT": 1
+    },
+    "registered_class_counts": {},
+    "missing_class_counts": {
+      "ELECTRIC": 1,
+      "VALVE": 1,
+      "EXIT": 1
+    },
+    "recoveries": 2,
+    "confirmation_attempts": 0,
+    "goal_switches": 0,
+    "navigation_goals": 6,
+    "distance_m": 17.240961776467568,
+    "known_area_m2": 21.99750065557659,
+    "verified_stop": true,
+    "all_actions_terminal": true,
+    "final_frontier_diagnostics": {
+      "raw_frontier_cells": 17,
+      "clusters": 0,
+      "reachable_candidates": 0,
+      "robot_in_safe_free_space": true,
+      "safe_frontier_cells": 0,
+      "cooldown_filtered": 0,
+      "low_gain_filtered": 0,
+      "history_filtered": 0,
+      "eligible_candidates": 0,
+      "cleanup_attempts": 0,
+      "cleanup_opportunistic_attempts": 0,
+      "cleanup_wall_travel_m": 0.0,
+      "cleanup_unknown_edge_cells": 24,
+      "cleanup_viewpoints": 2,
+      "cleanup_cost_filtered": 2,
+      "cleanup_open_unknown_candidates": 0,
+      "cleanup_stop_reason": "cleanup_cost_limit"
+    },
+    "elapsed_sim_s": 125.39999999999999,
+    "identity_rule_open": "Group decision pending; B's offline class/position matching exists on an unmerged branch",
+    "output_errors": []
+  },
+  "needs_review": false,
+  "harness_timeout_or_launcher_exit": false,
+  "coverage_exit_code": 0
+}

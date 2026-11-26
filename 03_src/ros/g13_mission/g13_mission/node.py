@@ -133,7 +133,7 @@ class MissionNode(Node):
         self.save_future = None
         self.done = False
         self.final_stop_verified = False
-        self.confirm_attempts = self.goal_count = self.goal_switches = 0
+        self.confirm_attempts = self.goal_count = self.goal_switches = self.sweep_failures = 0
         self.last_state = None
         self.last_now = 0.
         self.last_telemetry = -1.
@@ -614,7 +614,10 @@ class MissionNode(Node):
         elif success and not op["cancel_requested"]:
             self.enqueue(E.SWEEP_DONE, op["token"])
         elif not op["cancel_requested"]:
-            self.output.log("adapter", {"at": self.now(), "event": "sweep_failed_waiting_for_core_timeout", "token": op["token"]})
+            # Refused/aborted rotation (e.g. Spin 703 collision ahead): the core
+            # moves on to another goal instead of waiting for its timeout.
+            self.sweep_failures += 1
+            self.enqueue(E.SWEEP_FAILED, op["token"], status=status, error=error)
 
     def update_finish(self, now):
         waiting = []
@@ -719,7 +722,7 @@ class MissionNode(Node):
             "missing_class_counts": {c: max(0, n-counts[c]) for c, n in self.association.counts.items()},
             "recoveries": self.machine.recovery_count if self.machine else 0,
             "confirmation_attempts": self.confirm_attempts, "goal_switches": self.goal_switches,
-            "navigation_goals": self.goal_count, "distance_m": self.distance,
+            "navigation_goals": self.goal_count, "sweeps_failed": self.sweep_failures, "distance_m": self.distance,
             "known_area_m2": float(np.count_nonzero(self.grid[0] >= 0)*self.grid[1]**2) if self.grid else None,
             "verified_stop": self.final_stop_verified, "all_actions_terminal": self.all_terminal(),
             "final_frontier_diagnostics": self.final_frontier,

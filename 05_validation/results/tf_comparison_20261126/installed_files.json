@@ -1,0 +1,257 @@
+{
+  "files": [
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/ros/g13_mission/g13_mission/node.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_mission/node.py",
+      "source_sha256": "89b30fe54359583081ae333e779fdf0875fb40705ccab72ad1cd283fa070f628",
+      "installed_sha256": "89b30fe54359583081ae333e779fdf0875fb40705ccab72ad1cd283fa070f628",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/ros/g13_mission/g13_mission/output.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_mission/output.py",
+      "source_sha256": "34ba6275d2bd7c010a82c5daeb80aa322726451b1463fd369df483355b93b23e",
+      "installed_sha256": "34ba6275d2bd7c010a82c5daeb80aa322726451b1463fd369df483355b93b23e",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/ros/g13_mission/g13_mission/support.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_mission/support.py",
+      "source_sha256": "7bddf9f4bcd35c06b5f95b758edde1e7aef63bb4239e8d5411bb047fefb64a99",
+      "installed_sha256": "7bddf9f4bcd35c06b5f95b758edde1e7aef63bb4239e8d5411bb047fefb64a99",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/ros/g13_mission/g13_mission/__init__.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_mission/__init__.py",
+      "source_sha256": "10a95a0f8dd70f3a5675c978c39c8aae6d4728342a691445c94d3e6c68d9b9dc",
+      "installed_sha256": "10a95a0f8dd70f3a5675c978c39c8aae6d4728342a691445c94d3e6c68d9b9dc",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/mission_control/state_machine.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_mission_logic/state_machine.py",
+      "source_sha256": "7d8cd14a3a0a927f483cc19e0ad2be15aefbe5f95eb5b31221c4ecbc09a12c51",
+      "installed_sha256": "7d8cd14a3a0a927f483cc19e0ad2be15aefbe5f95eb5b31221c4ecbc09a12c51",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/mission_control/strategies.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_mission_logic/strategies.py",
+      "source_sha256": "475774e9df474f5732600c8991ef94abb17f14cad7fbd608a17026dbdfa8b5bb",
+      "installed_sha256": "475774e9df474f5732600c8991ef94abb17f14cad7fbd608a17026dbdfa8b5bb",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/mission_control/test_state_machine.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_mission_logic/test_state_machine.py",
+      "source_sha256": "b74c9bf2c251e74fb711b98a03bf220d07a1d94a69b197f54689c9b66d91abf7",
+      "installed_sha256": "b74c9bf2c251e74fb711b98a03bf220d07a1d94a69b197f54689c9b66d91abf7",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/mission_control/__init__.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_mission_logic/__init__.py",
+      "source_sha256": "90e7bc39f68d27b73e4af831851f194ee24392c1f9cbcac1c0f289530fd741c6",
+      "installed_sha256": "90e7bc39f68d27b73e4af831851f194ee24392c1f9cbcac1c0f289530fd741c6",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/baseline_explorer.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_frontiers/baseline_explorer.py",
+      "source_sha256": "6d7765d63f9cfbacadcaf558acd35c7ad27bf1945b1c0db042c977e28bd1ec06",
+      "installed_sha256": "6d7765d63f9cfbacadcaf558acd35c7ad27bf1945b1c0db042c977e28bd1ec06",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/check_tf_parameters.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_frontiers/check_tf_parameters.py",
+      "source_sha256": "04920481c32c2640ac746e9f6b11f8c143b66cc0e04bf7c6024f3479508192e8",
+      "installed_sha256": "04920481c32c2640ac746e9f6b11f8c143b66cc0e04bf7c6024f3479508192e8",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/evaluate_clearance.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_frontiers/evaluate_clearance.py",
+      "source_sha256": "7e3aa50d4f3b276791c7c22fc5e610e922ca5716c3eafa608640af50fa34bc59",
+      "installed_sha256": "7e3aa50d4f3b276791c7c22fc5e610e922ca5716c3eafa608640af50fa34bc59",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/evaluate_coverage.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_frontiers/evaluate_coverage.py",
+      "source_sha256": "5e293abae5468dd0af377c6f924f4a23751a2db94b51201fe5f11fde3123fe80",
+      "installed_sha256": "5e293abae5468dd0af377c6f924f4a23751a2db94b51201fe5f11fde3123fe80",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/evaluate_efficiency.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_frontiers/evaluate_efficiency.py",
+      "source_sha256": "832af9e989c8911ae381c5262ecfe475d79acc41b715161ce8d481ae411c7e35",
+      "installed_sha256": "832af9e989c8911ae381c5262ecfe475d79acc41b715161ce8d481ae411c7e35",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/evaluate_layout.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_frontiers/evaluate_layout.py",
+      "source_sha256": "11fb2b3d24b6079a8772744d5616ed114b7ce63c74061a2c08b767cade0eca53",
+      "installed_sha256": "11fb2b3d24b6079a8772744d5616ed114b7ce63c74061a2c08b767cade0eca53",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/evaluate_run.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_frontiers/evaluate_run.py",
+      "source_sha256": "2ac9f714aa761bdd0ab860d7b61beed46a82e55f80350657dc294c99c69f267a",
+      "installed_sha256": "2ac9f714aa761bdd0ab860d7b61beed46a82e55f80350657dc294c99c69f267a",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/frontier_cleanup.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_frontiers/frontier_cleanup.py",
+      "source_sha256": "9455d6157d7f30dede6978e5e354d8434fb426adb438e8a87e4eba34d8f3923a",
+      "installed_sha256": "9455d6157d7f30dede6978e5e354d8434fb426adb438e8a87e4eba34d8f3923a",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/frontier_core.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_frontiers/frontier_core.py",
+      "source_sha256": "0d175ecb32a7932e46e1c19fff80ec0d89f79170533bd96b9d48b3a652ef78f9",
+      "installed_sha256": "0d175ecb32a7932e46e1c19fff80ec0d89f79170533bd96b9d48b3a652ef78f9",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/frontier_selector.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_frontiers/frontier_selector.py",
+      "source_sha256": "a69941cfa5eda68cf71f3e28b60b39e27331cc83bc9a9cb6c27a07711c05812d",
+      "installed_sha256": "a69941cfa5eda68cf71f3e28b60b39e27331cc83bc9a9cb6c27a07711c05812d",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/record_truth.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_frontiers/record_truth.py",
+      "source_sha256": "25ddbb5c422ca3596216f565eda7f19258b9861e722b65b75134d281bd7d4b75",
+      "installed_sha256": "25ddbb5c422ca3596216f565eda7f19258b9861e722b65b75134d281bd7d4b75",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/test_cleanup_efficiency.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_frontiers/test_cleanup_efficiency.py",
+      "source_sha256": "aae9a1d61ee22355206d26127683ee60ab0a0453ae39717d7e468ab4ba8e19dd",
+      "installed_sha256": "aae9a1d61ee22355206d26127683ee60ab0a0453ae39717d7e468ab4ba8e19dd",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/test_clearance.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_frontiers/test_clearance.py",
+      "source_sha256": "77a7bbc100eecab232cc96190c2c1d95f35a539c4c7aa22c3145a01404a0a389",
+      "installed_sha256": "77a7bbc100eecab232cc96190c2c1d95f35a539c4c7aa22c3145a01404a0a389",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/test_coverage.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_frontiers/test_coverage.py",
+      "source_sha256": "0deeace2ddd2f6daa1002e587e1ccb31fc7c61cddeedc98be323f9b92c428d9a",
+      "installed_sha256": "0deeace2ddd2f6daa1002e587e1ccb31fc7c61cddeedc98be323f9b92c428d9a",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/test_frontier_cleanup.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_frontiers/test_frontier_cleanup.py",
+      "source_sha256": "7e8eb8c1e36dfa339d5973e11816385fcff4fb124dd3ff74aa85db3970cb5569",
+      "installed_sha256": "7e8eb8c1e36dfa339d5973e11816385fcff4fb124dd3ff74aa85db3970cb5569",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/test_frontier_core.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_frontiers/test_frontier_core.py",
+      "source_sha256": "6dd9230644e90421b543d6dfcff7efa490d6da7ecd70db341ff65f99a5292e53",
+      "installed_sha256": "6dd9230644e90421b543d6dfcff7efa490d6da7ecd70db341ff65f99a5292e53",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/test_frontier_selector.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_frontiers/test_frontier_selector.py",
+      "source_sha256": "014832ffa4c5ca305ec05744d02c0e856834ac50be0b2c429f1cab8706035a33",
+      "installed_sha256": "014832ffa4c5ca305ec05744d02c0e856834ac50be0b2c429f1cab8706035a33",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/test_layout_evaluation.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_frontiers/test_layout_evaluation.py",
+      "source_sha256": "82dde6626c172560c05339ff0a78581c7c15190c4f1be5506d738434fd63f245",
+      "installed_sha256": "82dde6626c172560c05339ff0a78581c7c15190c4f1be5506d738434fd63f245",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/__init__.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_frontiers/__init__.py",
+      "source_sha256": "61d62ba64286e90bfa209a78707e86b8db7535facbf660a457b6c7e71440b4a2",
+      "installed_sha256": "61d62ba64286e90bfa209a78707e86b8db7535facbf660a457b6c7e71440b4a2",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/target_register/demo.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_target_register/demo.py",
+      "source_sha256": "f42f15e83792626592bb34afbb4d264f5bc317983477eea96b79ef60503f2b32",
+      "installed_sha256": "f42f15e83792626592bb34afbb4d264f5bc317983477eea96b79ef60503f2b32",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/target_register/target_register.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_target_register/target_register.py",
+      "source_sha256": "2814a7669a37f17e75ba4347cea8b3eb439a6d3286c8d988c322794d2bf129e8",
+      "installed_sha256": "2814a7669a37f17e75ba4347cea8b3eb439a6d3286c8d988c322794d2bf129e8",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/target_register/test_semantic_register.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_target_register/test_semantic_register.py",
+      "source_sha256": "2d79274321d393572dc1925537fe0e4a1aebc025070f931c68867390ea2af4f2",
+      "installed_sha256": "2d79274321d393572dc1925537fe0e4a1aebc025070f931c68867390ea2af4f2",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/target_register/test_target_register.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_target_register/test_target_register.py",
+      "source_sha256": "a5c1ce118abba745255f2c9771eed178055a510ed7d703831c07165592d6eade",
+      "installed_sha256": "a5c1ce118abba745255f2c9771eed178055a510ed7d703831c07165592d6eade",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/target_register/__init__.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_target_register/__init__.py",
+      "source_sha256": "de177735fdf551d5a6d390a756301217fc9948144f0b7b9e88b9bcf7dfd30930",
+      "installed_sha256": "de177735fdf551d5a6d390a756301217fc9948144f0b7b9e88b9bcf7dfd30930",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/ros/g13_mission/package.xml",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/share/g13_mission/package.xml",
+      "source_sha256": "b27632f80d0fb291c9e5c791c46fb5a904ec601305767060c867de1a5d311b1c",
+      "installed_sha256": "b27632f80d0fb291c9e5c791c46fb5a904ec601305767060c867de1a5d311b1c",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/ros/g13_mission/config/mission.yaml",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/share/g13_mission/config/mission.yaml",
+      "source_sha256": "1c540ad2c3da2d70732b86b6aea2dd48771cf6f23f279ca5d0e41363daf205a7",
+      "installed_sha256": "1c540ad2c3da2d70732b86b6aea2dd48771cf6f23f279ca5d0e41363daf205a7",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/ros/g13_mission/launch/mission.launch.py",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/share/g13_mission/launch/mission.launch.py",
+      "source_sha256": "d972512cbc957ed9b31ea9c221359d0695deba7e21b4ccbc42e3b2d7afdc6c98",
+      "installed_sha256": "d972512cbc957ed9b31ea9c221359d0695deba7e21b4ccbc42e3b2d7afdc6c98",
+      "equal": true
+    },
+    {
+      "source": "/workspace/IR_project/C_Exploration_Mission/03_src/ros/g13_mission/resource/g13_mission",
+      "installed": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/share/ament_index/resource_index/packages/g13_mission",
+      "source_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "installed_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "equal": true
+    }
+  ],
+  "extra_python_files": []
+}

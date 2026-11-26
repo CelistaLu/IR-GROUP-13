@@ -1,0 +1,11 @@
+{
+  "raw_sha256": [
+    "d452482b4a1998279f0d09a2c3dbc6c0c5b82498aa967355fe1416145b124acd",
+    "eeb04058800db67536f67ce0f6cb94249ef1e19fec3bd7f7b4370a689a1f110b"
+  ],
+  "without_comments_sha256": [
+    "5cb18dfeaebd0a8710f40caeab2cc78a6473832be30eb93b3014d8ffdf701e31",
+    "5cb18dfeaebd0a8710f40caeab2cc78a6473832be30eb93b3014d8ffdf701e31"
+  ],
+  "note": "Offline deterministic replay of identical B robot inputs in two paths; actual per-run raw hashes remain in B metadata."
+}

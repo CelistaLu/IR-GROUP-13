@@ -76,6 +76,7 @@ assert step.phase.value == "NAVIGATING"
 | `NAV_ARRIVED / NAV_FAILED / NAV_TIMEOUT` | 导航 token | 当前导航结果 |
 | `CANCEL_ACK / CANCEL_FAILED` | 取消 token | 取消完成或无法确认取消 |
 | `SWEEP_DONE` | 扫描 token | 扫描完成 |
+| `SWEEP_FAILED` | 扫描 token；可带 `status, error` | 旋转动作已结束但未完成（被拒绝或中止，例如 Nav2 Spin 703 前方碰撞） |
 | `CANDIDATE` | `target_id` | 外部发现所需标志候选 |
 | `CONFIRM_SUCCEEDED` | 确认 token；可带 `evidence` | 外部完成确认，证据原样传给登记执行器 |
 | `CONFIRM_FAILED / CONFIRM_TIMEOUT` | 确认 token | 确认失败或超时 |
@@ -113,7 +114,9 @@ assert step.phase.value == "NAVIGATING"
 | SELECTING | 无目标，尚有复查次数 | 保持；到复查时间后请求选点 |
 | SELECTING | 初次检查及有限复查均无目标 | TERMINATED；`exploration_exhausted_incomplete` |
 | NAVIGATING | 到达 | VIEWPOINT_SWEEP；开始扫描 |
-| VIEWPOINT_SWEEP | 扫描完成 | EXPLORE/SELECTING；请求选点 |
+| VIEWPOINT_SWEEP | 扫描完成（含超过期限后才到的完成） | EXPLORE/SELECTING；请求选点 |
+| VIEWPOINT_SWEEP | 扫描失败 | EXPLORE/SELECTING；请求选点，不重试本视点扫描，不进入恢复 |
+| VIEWPOINT_SWEEP | 扫描超时 | STOP、取消；回执后 EXPLORE/SELECTING。回执未确认才进入恢复 |
 | EXPLORE 或 VIEWPOINT_SWEEP | 新的可确认候选 | 保存目标、STOP、取消；等待回执 |
 | 等待候选取消 | 取消已确认 | CONFIRM；此时才开始确认计时 |
 | 等待取消 | 取消失败/到期 | HALT_RECOVER；STOP、重新建立取消屏障 |
@@ -135,7 +138,7 @@ assert step.phase.value == "NAVIGATING"
 | 任意非终态 | 预算用尽/不可恢复故障 | TERMINATED；STOP、保存未完成结果 |
 | 任意终态 | 任意事件 | 保持终态；无新动作 |
 
-导航失败和导航超时属于普通探索结果：不进入 HALT_RECOVER，不占用 `recovery_limit`，也不需要 `SENSOR_RECOVERED`；失败目标不会被隐式重试。连续失败仍受停滞计时与总预算约束。导航超时的取消若未确认，才进入恢复，恢复后经 RESUME 重新选点。扫描超时和选点接口超时仍进入有限恢复。传感器失效前仍在正常执行的目标需外部验证后才能恢复。重复 SENSOR_STALE 不增加同一恢复周期的计数，也不延长恢复期限。
+导航失败和导航超时属于普通探索结果：不进入 HALT_RECOVER，不占用 `recovery_limit`，也不需要 `SENSOR_RECOVERED`；失败目标不会被隐式重试。连续失败仍受停滞计时与总预算约束。导航超时的取消若未确认，才进入恢复，恢复后经 RESUME 重新选点。扫描失败和扫描超时同样属于普通探索结果，不进入恢复、不重试本视点（2026-11-26 修改，见约定 9）；选点接口超时仍进入有限恢复。传感器失效前仍在正常执行的目标需外部验证后才能恢复。重复 SENSOR_STALE 不增加同一恢复周期的计数，也不延长恢复期限。
 
 ## 同时事件的优先级
 
@@ -166,7 +169,7 @@ assert step.phase.value == "NAVIGATING"
 | `mission_budget_s` | 600 | 从 start_time 开始的总预算 |
 | `navigation_timeout_s` | 60 | 每次导航请求时限 |
 | `cancel_timeout_s` | 5 | 取消完成等待时限 |
-| `sweep_timeout_s` | 15 | 每次扫描上限 |
+| `sweep_timeout_s` | 15 | 每次扫描上限；超时后取消并重新选点 |
 | `confirmation_timeout_s` | 10 | 从取消完成后开始的确认上限 |
 | `confirmation_retries` | 2 | 初次失败后仍使用短冷却的额外尝试数；累计失败达到 1+该值后改用长冷却 |
 | `confirmation_cooldown_s` | 10 | 前几次确认失败后该 ID 的短冷却 |
@@ -184,7 +187,7 @@ assert step.phase.value == "NAVIGATING"
 
 三个次数字段允许 0，其余时限必须为正的有限数。成功恢复不清空全程恢复次数。重试不是自动重复确认：需要冷却到期后再次收到该 ID 的候选。失败次数不清零，但不会永久放弃所需 ID：累计失败达到 `1 + confirmation_retries` 后，每次失败改用长冷却，冷却结束后仍可再次确认。已登记、待登记回执、冷却中、非任务 ID 均不会开始确认。
 
-这里的“进展”采用保守的任务级定义：系统就绪、导航到达、扫描完成、接受登记回执会更新计时；切换目标、重试和发送导航不重置停滞计时。核心没有距离或里程进展判断，未来可另行定义进展事件。
+这里的“进展”采用保守的任务级定义：系统就绪、导航到达、扫描完成、接受登记回执会更新计时；扫描失败不算进展；切换目标、重试和发送导航不重置停滞计时。核心没有距离或里程进展判断，未来可另行定义进展事件。
 
 ## 策略边界
 
@@ -214,3 +217,4 @@ assert step.phase.value == "NAVIGATING"
 6. 同时事件使用批量处理与上述压制规则；并列优先级按输入顺序。传感器失效时保留登记事实但把完成转换延后到下一输入。
 7. 停滞以任务级事件衡量；恢复次数按全程累计（普通导航失败/超时自 2026-11-15 起不再进入恢复、不计入次数），无目标次数为“初次加额外复查”。这些属于本次实现选择，默认数值尚不是实验结论。
 8. 本次没有 ROS 节点、真实 Proposed、地图导航验证、视觉/TF 处理或目标登记模块集成，也未修改 `frontiers`、`target_register` 和 `01_planning/work_progress.md`。
+9. 扫描失败与扫描超时（2026-11-26 修改）：原实现中扫描失败没有专用事件，只能等扫描期限到期后进入 HALT_RECOVER，恢复后又在同一视点重新扫描。tf_comparison_20261126 的 tf_restamp_02 中，视点 (4.88, 1.63) 的 Spin 四次以 703（前方碰撞）被拒，三次进入恢复后以 `recovery_limit` 终止。现新增 `SWEEP_FAILED`：动作已结束，直接重新选点；扫描超时先经取消屏障再重新选点；两者都不占用 `recovery_limit`，也不在原视点重试。失败的视点已由选点器的到访记录推迟，因此不再随 `SELECT_GOAL` 附带 `failed_goal`。因传感器故障中断的扫描，恢复后仍重新扫描一次；若再次被拒，同样直接选点。连续失败仍受停滞计时与总预算约束。

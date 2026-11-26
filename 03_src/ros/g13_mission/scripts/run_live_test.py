@@ -44,6 +44,7 @@ def main():
     parser.add_argument('--run-id', required=True)
     parser.add_argument('--domain', type=int, default=183)
     parser.add_argument('--slam-params-file', type=Path)
+    parser.add_argument('--log-root', type=Path, help='Parent directory for per-run test logs')
     parser.add_argument('--wall-limit', type=float, default=1200.)
     args = parser.parse_args()
     c_root = Path(__file__).resolve().parents[4]
@@ -51,7 +52,7 @@ def main():
     workspace = integration/'members/yuxuan_lu/localization'
     sim = integration/'members/sheng_lin/simulation'
     a_sim = integration/'a_live/members/sheng_lin/simulation'
-    logs = c_root/'05_validation/results/mission_node_20261124'/args.run_id
+    logs = (args.log_root or c_root/'05_validation/results/mission_node_20261124')/args.run_id
     logs.mkdir(parents=True, exist_ok=False)
     results = c_root/'results'
     if (results/args.run_id).exists():

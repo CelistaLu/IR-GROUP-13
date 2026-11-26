@@ -1,0 +1,12 @@
+--- inputs/slam_b_default.yaml
++++ inputs/slam_restamp.yaml
+@@ -15,7 +15,8 @@
+     minimum_travel_heading: 0.05
+     transform_publish_period: 0.02
+     map_update_interval: 1.0
+-    transform_timeout: 0.2
++    restamp_tf: true
++    transform_timeout: 2.0
+     tf_buffer_duration: 30.0
+     throttle_scans: 1
+     do_loop_closing: true

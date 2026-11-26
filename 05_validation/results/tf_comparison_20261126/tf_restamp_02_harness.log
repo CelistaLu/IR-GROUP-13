@@ -1,0 +1,73 @@
+{
+  "test": "exploration",
+  "run_id": "tf_restamp_02",
+  "status": "failed",
+  "domain": 204,
+  "partition": "c_mission_tf_restamp_02",
+  "runtime_truth": false,
+  "elapsed_wall_s": 133.63938002499992,
+  "mission_exit_before_cleanup": 0,
+  "summary": {
+    "run_id": "tf_restamp_02",
+    "strategy": "baseline",
+    "scene": "branch",
+    "association_mode": "trust_id",
+    "b_evaluator_compatible": true,
+    "b_evaluator_matching": "id",
+    "b_evaluator_min_revision": null,
+    "spawn_pose": [
+      -2.0,
+      0.0,
+      0.01,
+      0.0
+    ],
+    "seed": null,
+    "requested_seed_metadata": 0,
+    "seed_controlled": false,
+    "start_sim_time": 5.202,
+    "end_sim_time": 126.0,
+    "termination_reason": "recovery_limit",
+    "core_termination_reason": "recovery_limit",
+    "core_completed": false,
+    "completed": false,
+    "registered_ids": [],
+    "missing_ids": [
+      "sign_electric",
+      "sign_exit",
+      "sign_valve"
+    ],
+    "required_class_counts": {
+      "ELECTRIC": 1,
+      "VALVE": 1,
+      "EXIT": 1
+    },
+    "registered_class_counts": {},
+    "missing_class_counts": {
+      "ELECTRIC": 1,
+      "VALVE": 1,
+      "EXIT": 1
+    },
+    "recoveries": 4,
+    "confirmation_attempts": 0,
+    "goal_switches": 0,
+    "navigation_goals": 4,
+    "distance_m": 6.653091733135732,
+    "known_area_m2": 20.425000608712438,
+    "verified_stop": true,
+    "all_actions_terminal": true,
+    "final_frontier_diagnostics": {
+      "raw_frontier_cells": 147,
+      "clusters": 5,
+      "reachable_candidates": 12,
+      "robot_in_safe_free_space": true,
+      "safe_frontier_cells": 89,
+      "cooldown_filtered": 2,
+      "low_gain_filtered": 0,
+      "history_filtered": 0,
+      "eligible_candidates": 10
+    },
+    "elapsed_sim_s": 120.798,
+    "identity_rule_open": "Group decision pending; B's offline class/position matching exists on an unmerged branch",
+    "output_errors": []
+  }
+}

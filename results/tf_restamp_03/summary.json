@@ -1,0 +1,71 @@
+{
+  "run_id": "tf_restamp_03",
+  "strategy": "baseline",
+  "scene": "branch",
+  "association_mode": "trust_id",
+  "b_evaluator_compatible": true,
+  "b_evaluator_matching": "id",
+  "b_evaluator_min_revision": null,
+  "spawn_pose": [
+    -2.0,
+    0.0,
+    0.01,
+    0.0
+  ],
+  "seed": null,
+  "requested_seed_metadata": 0,
+  "seed_controlled": false,
+  "start_sim_time": 5.202,
+  "end_sim_time": 115.602,
+  "termination_reason": "exploration_exhausted_incomplete",
+  "core_termination_reason": "exploration_exhausted_incomplete",
+  "core_completed": false,
+  "completed": false,
+  "registered_ids": [],
+  "missing_ids": [
+    "sign_electric",
+    "sign_exit",
+    "sign_valve"
+  ],
+  "required_class_counts": {
+    "ELECTRIC": 1,
+    "VALVE": 1,
+    "EXIT": 1
+  },
+  "registered_class_counts": {},
+  "missing_class_counts": {
+    "ELECTRIC": 1,
+    "VALVE": 1,
+    "EXIT": 1
+  },
+  "recoveries": 0,
+  "confirmation_attempts": 0,
+  "goal_switches": 0,
+  "navigation_goals": 7,
+  "distance_m": 14.364816484987744,
+  "known_area_m2": 22.02250065632165,
+  "verified_stop": true,
+  "all_actions_terminal": true,
+  "final_frontier_diagnostics": {
+    "raw_frontier_cells": 8,
+    "clusters": 0,
+    "reachable_candidates": 0,
+    "robot_in_safe_free_space": true,
+    "safe_frontier_cells": 0,
+    "cooldown_filtered": 0,
+    "low_gain_filtered": 0,
+    "history_filtered": 0,
+    "eligible_candidates": 0,
+    "cleanup_attempts": 2,
+    "cleanup_opportunistic_attempts": 0,
+    "cleanup_wall_travel_m": 1.489183138687471,
+    "cleanup_unknown_edge_cells": 11,
+    "cleanup_viewpoints": 1,
+    "cleanup_cost_filtered": 1,
+    "cleanup_open_unknown_candidates": 0,
+    "cleanup_stop_reason": "cleanup_cost_limit"
+  },
+  "elapsed_sim_s": 110.4,
+  "identity_rule_open": "Group decision pending; B's offline class/position matching exists on an unmerged branch",
+  "output_errors": []
+}

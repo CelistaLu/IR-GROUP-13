@@ -1,0 +1,4983 @@
+{
+  "runs": [
+    {
+      "run_id": "tf_default_01",
+      "condition": "default",
+      "diagnostic": false,
+      "valid_parameters": true,
+      "needs_review": false,
+      "actual_parameters": {
+        "use_sim_time": true,
+        "mode": "mapping",
+        "base_frame": "base_footprint",
+        "resolution": 0.05,
+        "transform_timeout": 0.2,
+        "restamp_tf": false,
+        "map_update_interval": 1.0,
+        "transform_publish_period": 0.02,
+        "tf_buffer_duration": 30.0
+      },
+      "summary": {
+        "run_id": "tf_default_01",
+        "strategy": "baseline",
+        "scene": "branch",
+        "association_mode": "trust_id",
+        "b_evaluator_compatible": true,
+        "b_evaluator_matching": "id",
+        "b_evaluator_min_revision": null,
+        "spawn_pose": [
+          -2.0,
+          0.0,
+          0.01,
+          0.0
+        ],
+        "seed": null,
+        "requested_seed_metadata": 0,
+        "seed_controlled": false,
+        "start_sim_time": 4.002,
+        "end_sim_time": 129.402,
+        "termination_reason": "exploration_exhausted_incomplete",
+        "core_termination_reason": "exploration_exhausted_incomplete",
+        "core_completed": false,
+        "completed": false,
+        "registered_ids": [],
+        "missing_ids": [
+          "sign_electric",
+          "sign_exit",
+          "sign_valve"
+        ],
+        "required_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "registered_class_counts": {},
+        "missing_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "recoveries": 2,
+        "confirmation_attempts": 0,
+        "goal_switches": 0,
+        "navigation_goals": 6,
+        "distance_m": 17.240961776467568,
+        "known_area_m2": 21.99750065557659,
+        "verified_stop": true,
+        "all_actions_terminal": true,
+        "final_frontier_diagnostics": {
+          "raw_frontier_cells": 17,
+          "clusters": 0,
+          "reachable_candidates": 0,
+          "robot_in_safe_free_space": true,
+          "safe_frontier_cells": 0,
+          "cooldown_filtered": 0,
+          "low_gain_filtered": 0,
+          "history_filtered": 0,
+          "eligible_candidates": 0,
+          "cleanup_attempts": 0,
+          "cleanup_opportunistic_attempts": 0,
+          "cleanup_wall_travel_m": 0.0,
+          "cleanup_unknown_edge_cells": 24,
+          "cleanup_viewpoints": 2,
+          "cleanup_cost_filtered": 2,
+          "cleanup_open_unknown_candidates": 0,
+          "cleanup_stop_reason": "cleanup_cost_limit"
+        },
+        "elapsed_sim_s": 125.39999999999999,
+        "identity_rule_open": "Group decision pending; B's offline class/position matching exists on an unmerged branch",
+        "output_errors": []
+      },
+      "termination_reason": "exploration_exhausted_incomplete",
+      "verified_stop": true,
+      "elapsed_sim_s": 125.39999999999999,
+      "distance_m": 17.240961776467568,
+      "recoveries": 2,
+      "goals_sent": 6,
+      "goals_succeeded": 5,
+      "goals_aborted": 0,
+      "aborted_by_error": {},
+      "goals_tf102": 0,
+      "goals_cancelled": 1,
+      "cancel_requests": 1,
+      "other_nav_results": [],
+      "unfinished_nav": 0,
+      "spin_results": {
+        "status=4,error=0,cancel_requested=False": 5,
+        "status=5,error=0,cancel_requested=True": 1
+      },
+      "tf_events": [
+        {
+          "line": 240,
+          "node": "controller_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID \"odom\" passed to canTransform argument target_frame - frame does not exist",
+          "during_shutdown": false,
+          "type": "frame_missing"
+        },
+        {
+          "line": 244,
+          "node": "controller_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID \"odom\" passed to canTransform argument target_frame - frame does not exist",
+          "during_shutdown": false,
+          "type": "frame_missing"
+        },
+        {
+          "line": 245,
+          "node": "controller_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID \"odom\" passed to canTransform argument target_frame - frame does not exist",
+          "during_shutdown": false,
+          "type": "frame_missing"
+        },
+        {
+          "line": 246,
+          "node": "controller_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID \"odom\" passed to canTransform argument target_frame - frame does not exist",
+          "during_shutdown": false,
+          "type": "frame_missing"
+        },
+        {
+          "line": 366,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Transform data too old when converting from map to odom",
+          "during_shutdown": false,
+          "type": "data_too_old"
+        },
+        {
+          "line": 367,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Data time: 47s 802000000ns, Transform time: 45s 800000000ns",
+          "during_shutdown": false,
+          "type": "age_detail",
+          "requested_sim_s": 47.802,
+          "available_sim_s": 45.8,
+          "lag_ms": 2002.0,
+          "signed_request_minus_available_ms": 2002.0
+        },
+        {
+          "line": 368,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Failed to transform end pose to global frame",
+          "during_shutdown": false,
+          "type": "other_tf"
+        }
+      ],
+      "other_error_events": [
+        {
+          "line": 370,
+          "node": "controller_server",
+          "severity": "WARN",
+          "message": "[follow_path] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[follow_path] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 561,
+          "node": "gz",
+          "severity": "ERROR",
+          "message": "[ERROR] [gz-1]: process has died [pid 550, exit code -11, cmd 'gz sim -r -s /tmp/g13_b_9ho41fs9/world.sdf'].",
+          "during_shutdown": true,
+          "normalized": "process exit -11 (shutdown=True)"
+        }
+      ],
+      "tf_filter_events": [
+        {
+          "line": 362,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Message Filter dropping message: frame 'base_scan' at time 45.801 for reason 'the timestamp on the message is earlier than all the data in the transform cache'",
+          "during_shutdown": false,
+          "type": "filter_before_cache"
+        },
+        {
+          "line": 407,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Message Filter dropping message: frame 'base_scan' at time 78.201 for reason 'the timestamp on the message is earlier than all the data in the transform cache'",
+          "during_shutdown": false,
+          "type": "filter_before_cache"
+        },
+        {
+          "line": 443,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Message Filter dropping message: frame 'base_scan' at time 110.400 for reason 'the timestamp on the message is earlier than all the data in the transform cache'",
+          "during_shutdown": false,
+          "type": "filter_before_cache"
+        }
+      ],
+      "tf_counts_by_node_type": {
+        "controller_server:frame_missing": 4,
+        "controller_server:data_too_old": 1,
+        "controller_server:age_detail": 1,
+        "controller_server:other_tf": 1
+      },
+      "tf_future": 0,
+      "tf_past": 0,
+      "tf_data_too_old": 1,
+      "other_errors_grouped": {
+        "controller_server: [follow_path] [ActionServer] Aborting handle.": 1,
+        "gz: process exit -11 (shutdown=True)": 1
+      },
+      "filter_counts": {
+        "planner_server:filter_before_cache": 3
+      },
+      "coverage": {
+        "reference_resolution_m": 0.05,
+        "reference_interior_area_m2": 20.542500000000004,
+        "interior_known_fraction": 0.9991481075818425,
+        "interior_unknown_area_m2": 0.0175,
+        "unknown_within_0_10m_of_true_wall_m2": 0.0175,
+        "unknown_within_0_23m_of_true_wall_m2": 0.0175,
+        "unknown_at_online_free_unknown_edge_m2": 0.0,
+        "reachable_center_area_m2": 13.867500000000003,
+        "reachable_center_known_fraction": 1.0,
+        "reachable_center_free_fraction": 1.0,
+        "largest_unknown_patches": [
+          {
+            "area_m2": 0.0075000000000000015,
+            "world_x": 2.091371118624993,
+            "world_y": 1.9418978753288458
+          },
+          {
+            "area_m2": 0.0025000000000000005,
+            "world_x": 2.091371118624993,
+            "world_y": 1.7918978753288464
+          },
+          {
+            "area_m2": 0.0025000000000000005,
+            "world_x": -2.108628881374992,
+            "world_y": 1.891897875328846
+          },
+          {
+            "area_m2": 0.0025000000000000005,
+            "world_x": 2.091371118624993,
+            "world_y": 2.0918978753288453
+          },
+          {
+            "area_m2": 0.0025000000000000005,
+            "world_x": -2.108628881374992,
+            "world_y": 2.691897875328843
+          }
+        ],
+        "definition": "Scene wall boxes rasterized at 0.05m; flood-filled enclosed free component containing spawn. Reachable centers have >=0.23m wall clearance. Fixed map/world spawn alignment, not fitted. Known includes occupied and free; this is cell coverage, not proof every physical point is observed."
+      },
+      "interior_known_pct": 99.91481075818425,
+      "reachable_known_pct": 100.0,
+      "recorder": {
+        "file_exists": true,
+        "all": {
+          "rows": 3584,
+          "map_valid": 3424,
+          "map_invalid": 160,
+          "map_valid_pct": 95.53571428571429,
+          "invalid_reasons": {
+            "tf_unavailable_at_sample_stamp": 159,
+            "recorder_stopped_before_tf": 1
+          }
+        },
+        "mission_window": {
+          "rows": 3483,
+          "map_valid": 3329,
+          "map_invalid": 154,
+          "map_valid_pct": 95.5785242606948,
+          "invalid_reasons": {
+            "tf_unavailable_at_sample_stamp": 154
+          }
+        },
+        "malformed_rows": [],
+        "before_mission": {
+          "rows": 78,
+          "map_valid": 73,
+          "map_invalid": 5,
+          "map_valid_pct": 93.58974358974359,
+          "invalid_reasons": {
+            "tf_unavailable_at_sample_stamp": 5
+          }
+        },
+        "after_mission": {
+          "rows": 23,
+          "map_valid": 22,
+          "map_invalid": 1,
+          "map_valid_pct": 95.65217391304348,
+          "invalid_reasons": {
+            "recorder_stopped_before_tf": 1
+          }
+        },
+        "status": "closed",
+        "metadata": {
+          "run_id": "tf_default_01",
+          "status": "closed",
+          "context": {
+            "scenario": "branch",
+            "spawn_world_xyz_yaw": [
+              -2.0,
+              0.0,
+              0.01,
+              0.0
+            ],
+            "world_file": "config/underground_branch_signs.sdf.xacro",
+            "world_sha256": "78cfc80a8fc7bcd3285fa42cfed9314455da576628d0d018bbb6a3815ffdb005",
+            "robot_sha256": "a5fb49c779d81b60457ee66f141a9bc870258fd78cc90fe1f2536bc6be44a64a",
+            "navigation_params_sha256": "a3d7dc912d342f84c634e5c5d80e4c1260d3fbb235494d9c68ee2c914121658f",
+            "slam_params_sha256": "82a98a92d71f0b91265bfcef85ce75e9384e2bda36c9005257d8f49fc3908027",
+            "localization_params_sha256": "69fc3a7326a7f98d68f0af70e4a597e1de31a029b88397ba3a788d9f6b0a9d60",
+            "scenarios_sha256": "d3a9a76d59322d8e6318f095c612c4a92cdbdc1f10c320737986a2e15495f831",
+            "required_ids": [
+              "sign_electric",
+              "sign_valve",
+              "sign_exit"
+            ],
+            "required_classes": [
+              "ELECTRIC",
+              "VALVE",
+              "EXIT"
+            ],
+            "clock": "ROS simulation time",
+            "navigation": true,
+            "pose_tf_wait": 0.4,
+            "pose_queue_size": 500
+          },
+          "note": "B telemetry; not mission success or truth coverage",
+          "stop_reason": "recorder_shutdown",
+          "start_sim_stamp": 0.021,
+          "end_sim_stamp": 130.215,
+          "counts": {
+            "pose_map_invalid": 160,
+            "pose_map_valid": 3424,
+            "maps": 122
+          }
+        },
+        "tf_log_events": [],
+        "note": "trace_recorder catches TransformException silently; inspect map_valid and invalid_reason, not logs alone."
+      },
+      "poses_rows": 3584,
+      "poses_invalid": 160,
+      "mission_pose_invalid_pct": 4.421475739305194,
+      "slam_hash_matches_b": true,
+      "health_faults": [
+        {
+          "kind": "SENSOR_STALE",
+          "at": 47.802,
+          "token": null,
+          "data": {
+            "reasons": [
+              "tf:stale_or_future"
+            ],
+            "received_sim_s": 47.802
+          }
+        },
+        {
+          "kind": "SENSOR_STALE",
+          "at": 112.602,
+          "token": null,
+          "data": {
+            "reasons": [
+              "tf:stale_or_future"
+            ],
+            "received_sim_s": 112.602
+          }
+        }
+      ],
+      "recovery_entries": [
+        {
+          "at": 47.802,
+          "old_state": "EXPLORE",
+          "old_phase": "NAVIGATING",
+          "event": "SENSOR_STALE",
+          "new_state": "HALT_RECOVER",
+          "new_phase": null,
+          "actions": [
+            {
+              "kind": "STOP",
+              "token": null,
+              "data": {}
+            },
+            {
+              "kind": "CANCEL_NAV",
+              "token": 12,
+              "data": {
+                "nav_token": 11
+              }
+            }
+          ],
+          "reason": "sensor_or_tf_stale"
+        },
+        {
+          "at": 112.602,
+          "old_state": "VIEWPOINT_SWEEP",
+          "old_phase": null,
+          "event": "SENSOR_STALE",
+          "new_state": "HALT_RECOVER",
+          "new_phase": null,
+          "actions": [
+            {
+              "kind": "STOP",
+              "token": null,
+              "data": {}
+            },
+            {
+              "kind": "CANCEL_NAV",
+              "token": 19,
+              "data": {
+                "nav_token": null
+              }
+            }
+          ],
+          "reason": "sensor_or_tf_stale"
+        }
+      ]
+    },
+    {
+      "run_id": "tf_restamp_01",
+      "condition": "restamp",
+      "diagnostic": false,
+      "valid_parameters": true,
+      "needs_review": false,
+      "actual_parameters": {
+        "use_sim_time": true,
+        "mode": "mapping",
+        "base_frame": "base_footprint",
+        "resolution": 0.05,
+        "transform_timeout": 2.0,
+        "restamp_tf": true,
+        "map_update_interval": 1.0,
+        "transform_publish_period": 0.02,
+        "tf_buffer_duration": 30.0
+      },
+      "summary": {
+        "run_id": "tf_restamp_01",
+        "strategy": "baseline",
+        "scene": "branch",
+        "association_mode": "trust_id",
+        "b_evaluator_compatible": true,
+        "b_evaluator_matching": "id",
+        "b_evaluator_min_revision": null,
+        "spawn_pose": [
+          -2.0,
+          0.0,
+          0.01,
+          0.0
+        ],
+        "seed": null,
+        "requested_seed_metadata": 0,
+        "seed_controlled": false,
+        "start_sim_time": 5.202,
+        "end_sim_time": 118.002,
+        "termination_reason": "exploration_exhausted_incomplete",
+        "core_termination_reason": "exploration_exhausted_incomplete",
+        "core_completed": false,
+        "completed": false,
+        "registered_ids": [],
+        "missing_ids": [
+          "sign_electric",
+          "sign_exit",
+          "sign_valve"
+        ],
+        "required_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "registered_class_counts": {},
+        "missing_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "recoveries": 0,
+        "confirmation_attempts": 0,
+        "goal_switches": 0,
+        "navigation_goals": 6,
+        "distance_m": 15.60351069133085,
+        "known_area_m2": 22.115000659078365,
+        "verified_stop": true,
+        "all_actions_terminal": true,
+        "final_frontier_diagnostics": {
+          "raw_frontier_cells": 18,
+          "clusters": 0,
+          "reachable_candidates": 0,
+          "robot_in_safe_free_space": true,
+          "safe_frontier_cells": 0,
+          "cooldown_filtered": 0,
+          "low_gain_filtered": 0,
+          "history_filtered": 0,
+          "eligible_candidates": 0,
+          "cleanup_attempts": 3,
+          "cleanup_opportunistic_attempts": 2,
+          "cleanup_wall_travel_m": 4.291154053715126,
+          "cleanup_unknown_edge_cells": 19,
+          "cleanup_viewpoints": 4,
+          "cleanup_cost_filtered": 4,
+          "cleanup_open_unknown_candidates": 0,
+          "cleanup_stop_reason": "cleanup_cost_limit"
+        },
+        "elapsed_sim_s": 112.8,
+        "identity_rule_open": "Group decision pending; B's offline class/position matching exists on an unmerged branch",
+        "output_errors": []
+      },
+      "termination_reason": "exploration_exhausted_incomplete",
+      "verified_stop": true,
+      "elapsed_sim_s": 112.8,
+      "distance_m": 15.60351069133085,
+      "recoveries": 0,
+      "goals_sent": 6,
+      "goals_succeeded": 4,
+      "goals_aborted": 2,
+      "aborted_by_error": {
+        "102": 2
+      },
+      "goals_tf102": 2,
+      "goals_cancelled": 0,
+      "cancel_requests": 0,
+      "other_nav_results": [],
+      "unfinished_nav": 0,
+      "spin_results": {
+        "status=4,error=0,cancel_requested=False": 4
+      },
+      "tf_events": [
+        {
+          "line": 240,
+          "node": "controller_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID \"odom\" passed to canTransform argument target_frame - frame does not exist",
+          "during_shutdown": false,
+          "type": "frame_missing"
+        },
+        {
+          "line": 241,
+          "node": "controller_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID \"odom\" passed to canTransform argument target_frame - frame does not exist",
+          "during_shutdown": false,
+          "type": "frame_missing"
+        },
+        {
+          "line": 260,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.504000 but the earliest data is at time 2.219000, when looking up transform from frame [base_link] to frame [map]",
+          "during_shutdown": false,
+          "type": "past",
+          "requested_sim_s": 0.504,
+          "available_sim_s": 2.219,
+          "lag_ms": 1715.0,
+          "signed_request_minus_available_ms": -1715.0,
+          "lookup_frames": [
+            "base_link",
+            "map"
+          ]
+        },
+        {
+          "line": 262,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.008000 but the earliest data is at time 2.219000, when looking up transform from frame [base_link] to frame [map]",
+          "during_shutdown": false,
+          "type": "past",
+          "requested_sim_s": 1.008,
+          "available_sim_s": 2.219,
+          "lag_ms": 1211.0,
+          "signed_request_minus_available_ms": -1211.0,
+          "lookup_frames": [
+            "base_link",
+            "map"
+          ]
+        },
+        {
+          "line": 263,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.512000 but the earliest data is at time 2.219000, when looking up transform from frame [base_link] to frame [map]",
+          "during_shutdown": false,
+          "type": "past",
+          "requested_sim_s": 1.512,
+          "available_sim_s": 2.219,
+          "lag_ms": 707.0,
+          "signed_request_minus_available_ms": -707.0,
+          "lookup_frames": [
+            "base_link",
+            "map"
+          ]
+        },
+        {
+          "line": 264,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 2.016000 but the earliest data is at time 2.219000, when looking up transform from frame [base_link] to frame [map]",
+          "during_shutdown": false,
+          "type": "past",
+          "requested_sim_s": 2.016,
+          "available_sim_s": 2.219,
+          "lag_ms": 203.0,
+          "signed_request_minus_available_ms": -203.0,
+          "lookup_frames": [
+            "base_link",
+            "map"
+          ]
+        },
+        {
+          "line": 339,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 27.180000 but the latest data is at time 27.158000, when looking up transform from frame [map] to frame [odom]",
+          "during_shutdown": false,
+          "type": "future",
+          "requested_sim_s": 27.18,
+          "available_sim_s": 27.158,
+          "lag_ms": 22.0,
+          "signed_request_minus_available_ms": 22.0,
+          "lookup_frames": [
+            "map",
+            "odom"
+          ]
+        },
+        {
+          "line": 340,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Unable to transform goal pose into costmap frame",
+          "during_shutdown": false,
+          "type": "goal_transform_failed"
+        },
+        {
+          "line": 377,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 59.436000 but the latest data is at time 59.414000, when looking up transform from frame [map] to frame [odom]",
+          "during_shutdown": false,
+          "type": "future",
+          "requested_sim_s": 59.436,
+          "available_sim_s": 59.414,
+          "lag_ms": 22.0,
+          "signed_request_minus_available_ms": 22.0,
+          "lookup_frames": [
+            "map",
+            "odom"
+          ]
+        },
+        {
+          "line": 378,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Unable to transform goal pose into costmap frame",
+          "during_shutdown": false,
+          "type": "goal_transform_failed"
+        }
+      ],
+      "other_error_events": [
+        {
+          "line": 342,
+          "node": "controller_server",
+          "severity": "WARN",
+          "message": "[follow_path] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[follow_path] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 343,
+          "node": "bt_navigator",
+          "severity": "WARN",
+          "message": "[navigate_to_pose] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[navigate_to_pose] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 344,
+          "node": "bt_navigator",
+          "severity": "ERROR",
+          "message": "Goal failed",
+          "during_shutdown": false,
+          "normalized": "Goal failed"
+        },
+        {
+          "line": 380,
+          "node": "controller_server",
+          "severity": "WARN",
+          "message": "[follow_path] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[follow_path] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 381,
+          "node": "bt_navigator",
+          "severity": "WARN",
+          "message": "[navigate_to_pose] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[navigate_to_pose] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 382,
+          "node": "bt_navigator",
+          "severity": "ERROR",
+          "message": "Goal failed",
+          "during_shutdown": false,
+          "normalized": "Goal failed"
+        },
+        {
+          "line": 550,
+          "node": "gz",
+          "severity": "ERROR",
+          "message": "[ERROR] [gz-1]: process has died [pid 1212, exit code -11, cmd 'gz sim -r -s /tmp/g13_b_015kpc2x/world.sdf'].",
+          "during_shutdown": true,
+          "normalized": "process exit -11 (shutdown=True)"
+        }
+      ],
+      "tf_filter_events": [
+        {
+          "line": 345,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Message Filter dropping message: frame 'base_scan' at time 27.201 for reason 'the timestamp on the message is earlier than all the data in the transform cache'",
+          "during_shutdown": false,
+          "type": "filter_before_cache"
+        },
+        {
+          "line": 383,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Message Filter dropping message: frame 'base_scan' at time 59.400 for reason 'the timestamp on the message is earlier than all the data in the transform cache'",
+          "during_shutdown": false,
+          "type": "filter_before_cache"
+        },
+        {
+          "line": 418,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Message Filter dropping message: frame 'base_scan' at time 91.800 for reason 'the timestamp on the message is earlier than all the data in the transform cache'",
+          "during_shutdown": false,
+          "type": "filter_before_cache"
+        }
+      ],
+      "tf_counts_by_node_type": {
+        "controller_server:frame_missing": 2,
+        "planner_server:past": 4,
+        "controller_server:future": 2,
+        "controller_server:goal_transform_failed": 2
+      },
+      "tf_future": 2,
+      "tf_past": 4,
+      "tf_data_too_old": 0,
+      "other_errors_grouped": {
+        "controller_server: [follow_path] [ActionServer] Aborting handle.": 2,
+        "bt_navigator: [navigate_to_pose] [ActionServer] Aborting handle.": 2,
+        "bt_navigator: Goal failed": 2,
+        "gz: process exit -11 (shutdown=True)": 1
+      },
+      "filter_counts": {
+        "planner_server:filter_before_cache": 3
+      },
+      "coverage": {
+        "reference_resolution_m": 0.05,
+        "reference_interior_area_m2": 20.542500000000004,
+        "interior_known_fraction": 0.9965924303273701,
+        "interior_unknown_area_m2": 0.07,
+        "unknown_within_0_10m_of_true_wall_m2": 0.07,
+        "unknown_within_0_23m_of_true_wall_m2": 0.07,
+        "unknown_at_online_free_unknown_edge_m2": 0.037500000000000006,
+        "reachable_center_area_m2": 13.867500000000003,
+        "reachable_center_known_fraction": 1.0,
+        "reachable_center_free_fraction": 1.0,
+        "largest_unknown_patches": [
+          {
+            "area_m2": 0.06500000000000002,
+            "world_x": 2.091371118624993,
+            "world_y": 1.4668978753288475
+          },
+          {
+            "area_m2": 0.005000000000000001,
+            "world_x": 0.06637111862500022,
+            "world_y": 1.891897875328846
+          }
+        ],
+        "definition": "Scene wall boxes rasterized at 0.05m; flood-filled enclosed free component containing spawn. Reachable centers have >=0.23m wall clearance. Fixed map/world spawn alignment, not fitted. Known includes occupied and free; this is cell coverage, not proof every physical point is observed."
+      },
+      "interior_known_pct": 99.65924303273701,
+      "reachable_known_pct": 100.0,
+      "recorder": {
+        "file_exists": true,
+        "all": {
+          "rows": 3291,
+          "map_valid": 3226,
+          "map_invalid": 65,
+          "map_valid_pct": 98.02491643877241,
+          "invalid_reasons": {
+            "tf_unavailable_at_sample_stamp": 65
+          }
+        },
+        "mission_window": {
+          "rows": 3133,
+          "map_valid": 3127,
+          "map_invalid": 6,
+          "map_valid_pct": 99.8084902649218,
+          "invalid_reasons": {
+            "tf_unavailable_at_sample_stamp": 6
+          }
+        },
+        "malformed_rows": [],
+        "before_mission": {
+          "rows": 142,
+          "map_valid": 83,
+          "map_invalid": 59,
+          "map_valid_pct": 58.45070422535211,
+          "invalid_reasons": {
+            "tf_unavailable_at_sample_stamp": 59
+          }
+        },
+        "after_mission": {
+          "rows": 16,
+          "map_valid": 16,
+          "map_invalid": 0,
+          "map_valid_pct": 100.0,
+          "invalid_reasons": {}
+        },
+        "status": "closed",
+        "metadata": {
+          "run_id": "tf_restamp_01",
+          "status": "closed",
+          "context": {
+            "scenario": "branch",
+            "spawn_world_xyz_yaw": [
+              -2.0,
+              0.0,
+              0.01,
+              0.0
+            ],
+            "world_file": "config/underground_branch_signs.sdf.xacro",
+            "world_sha256": "78cfc80a8fc7bcd3285fa42cfed9314455da576628d0d018bbb6a3815ffdb005",
+            "robot_sha256": "0e75316acf2c81f4aa44eb6bedda0860a662dc231c56d37e3ad7ef8548193a96",
+            "navigation_params_sha256": "a3d7dc912d342f84c634e5c5d80e4c1260d3fbb235494d9c68ee2c914121658f",
+            "slam_params_sha256": "53a662cf41d05df9b22d42d92d7c8ea1f54333f0fd77a31f79101f1dee70ab5c",
+            "localization_params_sha256": "69fc3a7326a7f98d68f0af70e4a597e1de31a029b88397ba3a788d9f6b0a9d60",
+            "scenarios_sha256": "d3a9a76d59322d8e6318f095c612c4a92cdbdc1f10c320737986a2e15495f831",
+            "required_ids": [
+              "sign_electric",
+              "sign_valve",
+              "sign_exit"
+            ],
+            "required_classes": [
+              "ELECTRIC",
+              "VALVE",
+              "EXIT"
+            ],
+            "clock": "ROS simulation time",
+            "navigation": true,
+            "pose_tf_wait": 0.4,
+            "pose_queue_size": 500
+          },
+          "note": "B telemetry; not mission success or truth coverage",
+          "stop_reason": "recorder_shutdown",
+          "start_sim_stamp": 0.021,
+          "end_sim_stamp": 118.572,
+          "counts": {
+            "pose_map_invalid": 65,
+            "maps": 111,
+            "pose_map_valid": 3226
+          }
+        },
+        "tf_log_events": [],
+        "note": "trace_recorder catches TransformException silently; inspect map_valid and invalid_reason, not logs alone."
+      },
+      "poses_rows": 3291,
+      "poses_invalid": 65,
+      "mission_pose_invalid_pct": 0.19150973507819913,
+      "slam_hash_matches_b": true,
+      "health_faults": [],
+      "recovery_entries": []
+    },
+    {
+      "run_id": "tf_default_02",
+      "condition": "default",
+      "diagnostic": false,
+      "valid_parameters": true,
+      "needs_review": false,
+      "actual_parameters": {
+        "use_sim_time": true,
+        "mode": "mapping",
+        "base_frame": "base_footprint",
+        "resolution": 0.05,
+        "transform_timeout": 0.2,
+        "restamp_tf": false,
+        "map_update_interval": 1.0,
+        "transform_publish_period": 0.02,
+        "tf_buffer_duration": 30.0
+      },
+      "summary": {
+        "run_id": "tf_default_02",
+        "strategy": "baseline",
+        "scene": "branch",
+        "association_mode": "trust_id",
+        "b_evaluator_compatible": true,
+        "b_evaluator_matching": "id",
+        "b_evaluator_min_revision": null,
+        "spawn_pose": [
+          -2.0,
+          0.0,
+          0.01,
+          0.0
+        ],
+        "seed": null,
+        "requested_seed_metadata": 0,
+        "seed_controlled": false,
+        "start_sim_time": 4.002,
+        "end_sim_time": 116.202,
+        "termination_reason": "recovery_limit",
+        "core_termination_reason": "recovery_limit",
+        "core_completed": false,
+        "completed": false,
+        "registered_ids": [],
+        "missing_ids": [
+          "sign_electric",
+          "sign_exit",
+          "sign_valve"
+        ],
+        "required_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "registered_class_counts": {},
+        "missing_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "recoveries": 4,
+        "confirmation_attempts": 0,
+        "goal_switches": 0,
+        "navigation_goals": 8,
+        "distance_m": 15.357729756864119,
+        "known_area_m2": 21.86250065155328,
+        "verified_stop": true,
+        "all_actions_terminal": true,
+        "final_frontier_diagnostics": {
+          "raw_frontier_cells": 30,
+          "clusters": 1,
+          "reachable_candidates": 2,
+          "robot_in_safe_free_space": true,
+          "safe_frontier_cells": 18,
+          "cooldown_filtered": 0,
+          "low_gain_filtered": 0,
+          "history_filtered": 0,
+          "eligible_candidates": 3,
+          "cleanup_attempts": 1,
+          "cleanup_opportunistic_attempts": 1,
+          "cleanup_wall_travel_m": 2.885785231957282,
+          "cleanup_unknown_edge_cells": 13,
+          "cleanup_viewpoints": 6,
+          "cleanup_cost_filtered": 3,
+          "cleanup_open_unknown_candidates": 0,
+          "cleanup_on_route_candidates": 1
+        },
+        "elapsed_sim_s": 112.2,
+        "identity_rule_open": "Group decision pending; B's offline class/position matching exists on an unmerged branch",
+        "output_errors": []
+      },
+      "termination_reason": "recovery_limit",
+      "verified_stop": true,
+      "elapsed_sim_s": 112.2,
+      "distance_m": 15.357729756864119,
+      "recoveries": 4,
+      "goals_sent": 8,
+      "goals_succeeded": 4,
+      "goals_aborted": 4,
+      "aborted_by_error": {
+        "102": 4
+      },
+      "goals_tf102": 4,
+      "goals_cancelled": 0,
+      "cancel_requests": 0,
+      "other_nav_results": [],
+      "unfinished_nav": 0,
+      "spin_results": {
+        "status=4,error=0,cancel_requested=False": 4
+      },
+      "tf_events": [
+        {
+          "line": 240,
+          "node": "controller_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID \"odom\" passed to canTransform argument target_frame - frame does not exist",
+          "during_shutdown": false,
+          "type": "frame_missing"
+        },
+        {
+          "line": 241,
+          "node": "controller_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID \"odom\" passed to canTransform argument target_frame - frame does not exist",
+          "during_shutdown": false,
+          "type": "frame_missing"
+        },
+        {
+          "line": 245,
+          "node": "controller_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID \"odom\" passed to canTransform argument target_frame - frame does not exist",
+          "during_shutdown": false,
+          "type": "frame_missing"
+        },
+        {
+          "line": 246,
+          "node": "controller_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID \"odom\" passed to canTransform argument target_frame - frame does not exist",
+          "during_shutdown": false,
+          "type": "frame_missing"
+        },
+        {
+          "line": 247,
+          "node": "controller_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID \"odom\" passed to canTransform argument target_frame - frame does not exist",
+          "during_shutdown": false,
+          "type": "frame_missing"
+        },
+        {
+          "line": 322,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 16.236000 but the latest data is at time 16.202000, when looking up transform from frame [map] to frame [odom]",
+          "during_shutdown": false,
+          "type": "future",
+          "requested_sim_s": 16.236,
+          "available_sim_s": 16.202,
+          "lag_ms": 34.0,
+          "signed_request_minus_available_ms": 34.0,
+          "lookup_frames": [
+            "map",
+            "odom"
+          ]
+        },
+        {
+          "line": 323,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Unable to transform goal pose into costmap frame",
+          "during_shutdown": false,
+          "type": "goal_transform_failed"
+        },
+        {
+          "line": 360,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 48.420000 but the latest data is at time 48.401000, when looking up transform from frame [map] to frame [odom]",
+          "during_shutdown": false,
+          "type": "future",
+          "requested_sim_s": 48.42,
+          "available_sim_s": 48.401,
+          "lag_ms": 19.0,
+          "signed_request_minus_available_ms": 19.0,
+          "lookup_frames": [
+            "map",
+            "odom"
+          ]
+        },
+        {
+          "line": 361,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Unable to transform goal pose into costmap frame",
+          "during_shutdown": false,
+          "type": "goal_transform_failed"
+        },
+        {
+          "line": 403,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 80.856000 but the latest data is at time 80.801000, when looking up transform from frame [map] to frame [odom]",
+          "during_shutdown": false,
+          "type": "future",
+          "requested_sim_s": 80.856,
+          "available_sim_s": 80.801,
+          "lag_ms": 55.0,
+          "signed_request_minus_available_ms": 55.0,
+          "lookup_frames": [
+            "map",
+            "odom"
+          ]
+        },
+        {
+          "line": 404,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Unable to transform goal pose into costmap frame",
+          "during_shutdown": false,
+          "type": "goal_transform_failed"
+        },
+        {
+          "line": 440,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 113.004000 but the latest data is at time 113.000000, when looking up transform from frame [map] to frame [odom]",
+          "during_shutdown": false,
+          "type": "future",
+          "requested_sim_s": 113.004,
+          "available_sim_s": 113.0,
+          "lag_ms": 4.0,
+          "signed_request_minus_available_ms": 4.0,
+          "lookup_frames": [
+            "map",
+            "odom"
+          ]
+        },
+        {
+          "line": 441,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Unable to transform goal pose into costmap frame",
+          "during_shutdown": false,
+          "type": "goal_transform_failed"
+        }
+      ],
+      "other_error_events": [
+        {
+          "line": 325,
+          "node": "controller_server",
+          "severity": "WARN",
+          "message": "[follow_path] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[follow_path] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 326,
+          "node": "bt_navigator",
+          "severity": "WARN",
+          "message": "[navigate_to_pose] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[navigate_to_pose] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 327,
+          "node": "bt_navigator",
+          "severity": "ERROR",
+          "message": "Goal failed",
+          "during_shutdown": false,
+          "normalized": "Goal failed"
+        },
+        {
+          "line": 363,
+          "node": "controller_server",
+          "severity": "WARN",
+          "message": "[follow_path] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[follow_path] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 364,
+          "node": "bt_navigator",
+          "severity": "WARN",
+          "message": "[navigate_to_pose] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[navigate_to_pose] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 365,
+          "node": "bt_navigator",
+          "severity": "ERROR",
+          "message": "Goal failed",
+          "during_shutdown": false,
+          "normalized": "Goal failed"
+        },
+        {
+          "line": 406,
+          "node": "controller_server",
+          "severity": "WARN",
+          "message": "[follow_path] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[follow_path] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 407,
+          "node": "bt_navigator",
+          "severity": "WARN",
+          "message": "[navigate_to_pose] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[navigate_to_pose] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 408,
+          "node": "bt_navigator",
+          "severity": "ERROR",
+          "message": "Goal failed",
+          "during_shutdown": false,
+          "normalized": "Goal failed"
+        },
+        {
+          "line": 443,
+          "node": "controller_server",
+          "severity": "WARN",
+          "message": "[follow_path] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[follow_path] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 444,
+          "node": "bt_navigator",
+          "severity": "WARN",
+          "message": "[navigate_to_pose] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[navigate_to_pose] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 445,
+          "node": "bt_navigator",
+          "severity": "ERROR",
+          "message": "Goal failed",
+          "during_shutdown": false,
+          "normalized": "Goal failed"
+        },
+        {
+          "line": 472,
+          "node": "lifecycle_manager",
+          "severity": "ERROR",
+          "message": "[ERROR] [lifecycle_manager-18]: process has died [pid 2331, exit code 255, cmd '/opt/ros/jazzy/lib/nav2_lifecycle_manager/lifecycle_manager --ros-args --log-level info --ros-args -r __node:=lifecycle_manager_navigation -p use_sim_time:=True --params-file /tmp/launch_params_15lrjhej --params-file /tmp/launch_params_36f60_5f'].",
+          "during_shutdown": true,
+          "normalized": "process exit 255 (shutdown=True)"
+        },
+        {
+          "line": 475,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "[ERROR] [controller_server-8]: process has died [pid 2314, exit code -2, cmd '/opt/ros/jazzy/lib/nav2_controller/controller_server --ros-args --log-level info --ros-args -p use_sim_time:=True --params-file /tmp/launch_params_cui0owju -r /tf:=tf -r /tf_static:=tf_static -r cmd_vel:=cmd_vel_nav'].",
+          "during_shutdown": true,
+          "normalized": "process exit -2 (shutdown=True)"
+        },
+        {
+          "line": 563,
+          "node": "gz",
+          "severity": "ERROR",
+          "message": "[ERROR] [gz-1]: process has died [pid 2300, exit code -11, cmd 'gz sim -r -s /tmp/g13_b_8f41a8vt/world.sdf'].",
+          "during_shutdown": true,
+          "normalized": "process exit -11 (shutdown=True)"
+        }
+      ],
+      "tf_filter_events": [
+        {
+          "line": 328,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Message Filter dropping message: frame 'base_scan' at time 16.200 for reason 'the timestamp on the message is earlier than all the data in the transform cache'",
+          "during_shutdown": false,
+          "type": "filter_before_cache"
+        },
+        {
+          "line": 366,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Message Filter dropping message: frame 'base_scan' at time 48.402 for reason 'the timestamp on the message is earlier than all the data in the transform cache'",
+          "during_shutdown": false,
+          "type": "filter_before_cache"
+        },
+        {
+          "line": 409,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Message Filter dropping message: frame 'base_scan' at time 80.802 for reason 'the timestamp on the message is earlier than all the data in the transform cache'",
+          "during_shutdown": false,
+          "type": "filter_before_cache"
+        },
+        {
+          "line": 446,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Message Filter dropping message: frame 'base_scan' at time 113.001 for reason 'the timestamp on the message is earlier than all the data in the transform cache'",
+          "during_shutdown": false,
+          "type": "filter_before_cache"
+        }
+      ],
+      "tf_counts_by_node_type": {
+        "controller_server:frame_missing": 5,
+        "controller_server:future": 4,
+        "controller_server:goal_transform_failed": 4
+      },
+      "tf_future": 4,
+      "tf_past": 0,
+      "tf_data_too_old": 0,
+      "other_errors_grouped": {
+        "controller_server: [follow_path] [ActionServer] Aborting handle.": 4,
+        "bt_navigator: [navigate_to_pose] [ActionServer] Aborting handle.": 4,
+        "bt_navigator: Goal failed": 4,
+        "lifecycle_manager: process exit 255 (shutdown=True)": 1,
+        "controller_server: process exit -2 (shutdown=True)": 1,
+        "gz: process exit -11 (shutdown=True)": 1
+      },
+      "filter_counts": {
+        "planner_server:filter_before_cache": 4
+      },
+      "coverage": {
+        "reference_resolution_m": 0.05,
+        "reference_interior_area_m2": 20.542500000000004,
+        "interior_known_fraction": 0.9905074844833881,
+        "interior_unknown_area_m2": 0.19500000000000003,
+        "unknown_within_0_10m_of_true_wall_m2": 0.18000000000000005,
+        "unknown_within_0_23m_of_true_wall_m2": 0.19500000000000003,
+        "unknown_at_online_free_unknown_edge_m2": 0.06750000000000002,
+        "reachable_center_area_m2": 13.867500000000003,
+        "reachable_center_known_fraction": 1.0,
+        "reachable_center_free_fraction": 1.0,
+        "largest_unknown_patches": [
+          {
+            "area_m2": 0.14,
+            "world_x": 2.124406832910707,
+            "world_y": 1.5660050181859901
+          },
+          {
+            "area_m2": 0.030000000000000006,
+            "world_x": -1.8336288813749932,
+            "world_y": 1.8918978753288453
+          },
+          {
+            "area_m2": 0.025000000000000005,
+            "world_x": -0.13362888137499906,
+            "world_y": 1.8918978753288456
+          }
+        ],
+        "definition": "Scene wall boxes rasterized at 0.05m; flood-filled enclosed free component containing spawn. Reachable centers have >=0.23m wall clearance. Fixed map/world spawn alignment, not fitted. Known includes occupied and free; this is cell coverage, not proof every physical point is observed."
+      },
+      "interior_known_pct": 99.05074844833881,
+      "reachable_known_pct": 100.0,
+      "recorder": {
+        "file_exists": true,
+        "all": {
+          "rows": 3206,
+          "map_valid": 2976,
+          "map_invalid": 230,
+          "map_valid_pct": 92.82595134123518,
+          "invalid_reasons": {
+            "tf_unavailable_at_sample_stamp": 229,
+            "recorder_stopped_before_tf": 1
+          }
+        },
+        "mission_window": {
+          "rows": 3116,
+          "map_valid": 2894,
+          "map_invalid": 222,
+          "map_valid_pct": 92.8754813863928,
+          "invalid_reasons": {
+            "tf_unavailable_at_sample_stamp": 222
+          }
+        },
+        "malformed_rows": [],
+        "before_mission": {
+          "rows": 74,
+          "map_valid": 67,
+          "map_invalid": 7,
+          "map_valid_pct": 90.54054054054055,
+          "invalid_reasons": {
+            "tf_unavailable_at_sample_stamp": 7
+          }
+        },
+        "after_mission": {
+          "rows": 16,
+          "map_valid": 15,
+          "map_invalid": 1,
+          "map_valid_pct": 93.75,
+          "invalid_reasons": {
+            "recorder_stopped_before_tf": 1
+          }
+        },
+        "status": "closed",
+        "metadata": {
+          "run_id": "tf_default_02",
+          "status": "closed",
+          "context": {
+            "scenario": "branch",
+            "spawn_world_xyz_yaw": [
+              -2.0,
+              0.0,
+              0.01,
+              0.0
+            ],
+            "world_file": "config/underground_branch_signs.sdf.xacro",
+            "world_sha256": "78cfc80a8fc7bcd3285fa42cfed9314455da576628d0d018bbb6a3815ffdb005",
+            "robot_sha256": "c85c64982e2078150e7f88cc87ef431186be1d7ef84de69e2e6f700e3b285240",
+            "navigation_params_sha256": "a3d7dc912d342f84c634e5c5d80e4c1260d3fbb235494d9c68ee2c914121658f",
+            "slam_params_sha256": "82a98a92d71f0b91265bfcef85ce75e9384e2bda36c9005257d8f49fc3908027",
+            "localization_params_sha256": "69fc3a7326a7f98d68f0af70e4a597e1de31a029b88397ba3a788d9f6b0a9d60",
+            "scenarios_sha256": "d3a9a76d59322d8e6318f095c612c4a92cdbdc1f10c320737986a2e15495f831",
+            "required_ids": [
+              "sign_electric",
+              "sign_valve",
+              "sign_exit"
+            ],
+            "required_classes": [
+              "ELECTRIC",
+              "VALVE",
+              "EXIT"
+            ],
+            "clock": "ROS simulation time",
+            "navigation": true,
+            "pose_tf_wait": 0.4,
+            "pose_queue_size": 500
+          },
+          "note": "B telemetry; not mission success or truth coverage",
+          "stop_reason": "recorder_shutdown",
+          "start_sim_stamp": 0.021,
+          "end_sim_stamp": 116.751,
+          "counts": {
+            "pose_map_valid": 2976,
+            "pose_map_invalid": 230,
+            "maps": 105
+          }
+        },
+        "tf_log_events": [],
+        "note": "trace_recorder catches TransformException silently; inspect map_valid and invalid_reason, not logs alone."
+      },
+      "poses_rows": 3206,
+      "poses_invalid": 230,
+      "mission_pose_invalid_pct": 7.124518613607194,
+      "slam_hash_matches_b": true,
+      "health_faults": [
+        {
+          "kind": "SENSOR_STALE",
+          "at": 18.402,
+          "token": null,
+          "data": {
+            "reasons": [
+              "tf:stale_or_future"
+            ],
+            "received_sim_s": 18.402
+          }
+        },
+        {
+          "kind": "SENSOR_STALE",
+          "at": 50.601,
+          "token": null,
+          "data": {
+            "reasons": [
+              "tf:stale_or_future"
+            ],
+            "received_sim_s": 50.601
+          }
+        },
+        {
+          "kind": "SENSOR_STALE",
+          "at": 83.001,
+          "token": null,
+          "data": {
+            "reasons": [
+              "tf:stale_or_future"
+            ],
+            "received_sim_s": 83.001
+          }
+        },
+        {
+          "kind": "SENSOR_STALE",
+          "at": 115.002,
+          "token": null,
+          "data": {
+            "reasons": [
+              "tf:stale_or_future"
+            ],
+            "received_sim_s": 115.002
+          }
+        }
+      ],
+      "recovery_entries": [
+        {
+          "at": 18.402,
+          "old_state": "EXPLORE",
+          "old_phase": "SELECTING",
+          "event": "SENSOR_STALE",
+          "new_state": "HALT_RECOVER",
+          "new_phase": null,
+          "actions": [
+            {
+              "kind": "STOP",
+              "token": null,
+              "data": {}
+            },
+            {
+              "kind": "CANCEL_NAV",
+              "token": 7,
+              "data": {
+                "nav_token": null
+              }
+            }
+          ],
+          "reason": "sensor_or_tf_stale"
+        },
+        {
+          "at": 50.601,
+          "old_state": "EXPLORE",
+          "old_phase": "SELECTING",
+          "event": "SENSOR_STALE",
+          "new_state": "HALT_RECOVER",
+          "new_phase": null,
+          "actions": [
+            {
+              "kind": "STOP",
+              "token": null,
+              "data": {}
+            },
+            {
+              "kind": "CANCEL_NAV",
+              "token": 14,
+              "data": {
+                "nav_token": null
+              }
+            }
+          ],
+          "reason": "sensor_or_tf_stale"
+        },
+        {
+          "at": 83.001,
+          "old_state": "EXPLORE",
+          "old_phase": "SELECTING",
+          "event": "SENSOR_STALE",
+          "new_state": "HALT_RECOVER",
+          "new_phase": null,
+          "actions": [
+            {
+              "kind": "STOP",
+              "token": null,
+              "data": {}
+            },
+            {
+              "kind": "CANCEL_NAV",
+              "token": 21,
+              "data": {
+                "nav_token": null
+              }
+            }
+          ],
+          "reason": "sensor_or_tf_stale"
+        },
+        {
+          "at": 115.002,
+          "old_state": "EXPLORE",
+          "old_phase": "SELECTING",
+          "event": "SENSOR_STALE",
+          "new_state": "TERMINATED",
+          "new_phase": null,
+          "actions": [
+            {
+              "kind": "STOP",
+              "token": null,
+              "data": {}
+            },
+            {
+              "kind": "SAVE_RESULT",
+              "token": null,
+              "data": {
+                "completed": false,
+                "reason": "recovery_limit",
+                "registered_ids": [],
+                "missing_ids": [
+                  "sign_electric",
+                  "sign_valve",
+                  "sign_exit"
+                ]
+              }
+            }
+          ],
+          "reason": "recovery_limit"
+        }
+      ]
+    },
+    {
+      "run_id": "tf_restamp_02",
+      "condition": "restamp",
+      "diagnostic": false,
+      "valid_parameters": true,
+      "needs_review": false,
+      "actual_parameters": {
+        "use_sim_time": true,
+        "mode": "mapping",
+        "base_frame": "base_footprint",
+        "resolution": 0.05,
+        "transform_timeout": 2.0,
+        "restamp_tf": true,
+        "map_update_interval": 1.0,
+        "transform_publish_period": 0.02,
+        "tf_buffer_duration": 30.0
+      },
+      "summary": {
+        "run_id": "tf_restamp_02",
+        "strategy": "baseline",
+        "scene": "branch",
+        "association_mode": "trust_id",
+        "b_evaluator_compatible": true,
+        "b_evaluator_matching": "id",
+        "b_evaluator_min_revision": null,
+        "spawn_pose": [
+          -2.0,
+          0.0,
+          0.01,
+          0.0
+        ],
+        "seed": null,
+        "requested_seed_metadata": 0,
+        "seed_controlled": false,
+        "start_sim_time": 5.202,
+        "end_sim_time": 126.0,
+        "termination_reason": "recovery_limit",
+        "core_termination_reason": "recovery_limit",
+        "core_completed": false,
+        "completed": false,
+        "registered_ids": [],
+        "missing_ids": [
+          "sign_electric",
+          "sign_exit",
+          "sign_valve"
+        ],
+        "required_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "registered_class_counts": {},
+        "missing_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "recoveries": 4,
+        "confirmation_attempts": 0,
+        "goal_switches": 0,
+        "navigation_goals": 4,
+        "distance_m": 6.653091733135732,
+        "known_area_m2": 20.425000608712438,
+        "verified_stop": true,
+        "all_actions_terminal": true,
+        "final_frontier_diagnostics": {
+          "raw_frontier_cells": 147,
+          "clusters": 5,
+          "reachable_candidates": 12,
+          "robot_in_safe_free_space": true,
+          "safe_frontier_cells": 89,
+          "cooldown_filtered": 2,
+          "low_gain_filtered": 0,
+          "history_filtered": 0,
+          "eligible_candidates": 10
+        },
+        "elapsed_sim_s": 120.798,
+        "identity_rule_open": "Group decision pending; B's offline class/position matching exists on an unmerged branch",
+        "output_errors": []
+      },
+      "termination_reason": "recovery_limit",
+      "verified_stop": true,
+      "elapsed_sim_s": 120.798,
+      "distance_m": 6.653091733135732,
+      "recoveries": 4,
+      "goals_sent": 4,
+      "goals_succeeded": 3,
+      "goals_aborted": 1,
+      "aborted_by_error": {
+        "102": 1
+      },
+      "goals_tf102": 1,
+      "goals_cancelled": 0,
+      "cancel_requests": 0,
+      "other_nav_results": [],
+      "unfinished_nav": 0,
+      "spin_results": {
+        "status=4,error=0,cancel_requested=False": 2,
+        "status=6,error=703,cancel_requested=False": 4
+      },
+      "tf_events": [
+        {
+          "line": 240,
+          "node": "controller_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID \"odom\" passed to canTransform argument target_frame - frame does not exist",
+          "during_shutdown": false,
+          "type": "frame_missing"
+        },
+        {
+          "line": 260,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.540000 but the earliest data is at time 2.222000, when looking up transform from frame [base_link] to frame [map]",
+          "during_shutdown": false,
+          "type": "past",
+          "requested_sim_s": 0.54,
+          "available_sim_s": 2.222,
+          "lag_ms": 1682.0,
+          "signed_request_minus_available_ms": -1682.0,
+          "lookup_frames": [
+            "base_link",
+            "map"
+          ]
+        },
+        {
+          "line": 261,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.044000 but the earliest data is at time 2.222000, when looking up transform from frame [base_link] to frame [map]",
+          "during_shutdown": false,
+          "type": "past",
+          "requested_sim_s": 1.044,
+          "available_sim_s": 2.222,
+          "lag_ms": 1178.0,
+          "signed_request_minus_available_ms": -1178.0,
+          "lookup_frames": [
+            "base_link",
+            "map"
+          ]
+        },
+        {
+          "line": 262,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.548000 but the earliest data is at time 2.222000, when looking up transform from frame [base_link] to frame [map]",
+          "during_shutdown": false,
+          "type": "past",
+          "requested_sim_s": 1.548,
+          "available_sim_s": 2.222,
+          "lag_ms": 674.0,
+          "signed_request_minus_available_ms": -674.0,
+          "lookup_frames": [
+            "base_link",
+            "map"
+          ]
+        },
+        {
+          "line": 263,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 2.052000 but the earliest data is at time 2.222000, when looking up transform from frame [base_link] to frame [map]",
+          "during_shutdown": false,
+          "type": "past",
+          "requested_sim_s": 2.052,
+          "available_sim_s": 2.222,
+          "lag_ms": 170.0,
+          "signed_request_minus_available_ms": -170.0,
+          "lookup_frames": [
+            "base_link",
+            "map"
+          ]
+        },
+        {
+          "line": 355,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 43.128000 but the latest data is at time 43.103000, when looking up transform from frame [map] to frame [odom]",
+          "during_shutdown": false,
+          "type": "future",
+          "requested_sim_s": 43.128,
+          "available_sim_s": 43.103,
+          "lag_ms": 25.0,
+          "signed_request_minus_available_ms": 25.0,
+          "lookup_frames": [
+            "map",
+            "odom"
+          ]
+        },
+        {
+          "line": 356,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Unable to transform goal pose into costmap frame",
+          "during_shutdown": false,
+          "type": "goal_transform_failed"
+        }
+      ],
+      "other_error_events": [
+        {
+          "line": 358,
+          "node": "controller_server",
+          "severity": "WARN",
+          "message": "[follow_path] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[follow_path] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 359,
+          "node": "bt_navigator",
+          "severity": "WARN",
+          "message": "[navigate_to_pose] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[navigate_to_pose] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 360,
+          "node": "bt_navigator",
+          "severity": "ERROR",
+          "message": "Goal failed",
+          "during_shutdown": false,
+          "normalized": "Goal failed"
+        },
+        {
+          "line": 389,
+          "node": "behavior_server",
+          "severity": "WARN",
+          "message": "Collision Ahead - Exiting Spin",
+          "during_shutdown": false,
+          "normalized": "Collision Ahead - Exiting Spin"
+        },
+        {
+          "line": 390,
+          "node": "behavior_server",
+          "severity": "WARN",
+          "message": "spin failed",
+          "during_shutdown": false,
+          "normalized": "spin failed"
+        },
+        {
+          "line": 391,
+          "node": "behavior_server",
+          "severity": "WARN",
+          "message": "[spin] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[spin] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 395,
+          "node": "behavior_server",
+          "severity": "WARN",
+          "message": "Collision Ahead - Exiting Spin",
+          "during_shutdown": false,
+          "normalized": "Collision Ahead - Exiting Spin"
+        },
+        {
+          "line": 396,
+          "node": "behavior_server",
+          "severity": "WARN",
+          "message": "spin failed",
+          "during_shutdown": false,
+          "normalized": "spin failed"
+        },
+        {
+          "line": 397,
+          "node": "behavior_server",
+          "severity": "WARN",
+          "message": "[spin] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[spin] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 400,
+          "node": "behavior_server",
+          "severity": "WARN",
+          "message": "Collision Ahead - Exiting Spin",
+          "during_shutdown": false,
+          "normalized": "Collision Ahead - Exiting Spin"
+        },
+        {
+          "line": 401,
+          "node": "behavior_server",
+          "severity": "WARN",
+          "message": "spin failed",
+          "during_shutdown": false,
+          "normalized": "spin failed"
+        },
+        {
+          "line": 402,
+          "node": "behavior_server",
+          "severity": "WARN",
+          "message": "[spin] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[spin] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 406,
+          "node": "behavior_server",
+          "severity": "WARN",
+          "message": "Collision Ahead - Exiting Spin",
+          "during_shutdown": false,
+          "normalized": "Collision Ahead - Exiting Spin"
+        },
+        {
+          "line": 407,
+          "node": "behavior_server",
+          "severity": "WARN",
+          "message": "spin failed",
+          "during_shutdown": false,
+          "normalized": "spin failed"
+        },
+        {
+          "line": 408,
+          "node": "behavior_server",
+          "severity": "WARN",
+          "message": "[spin] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[spin] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 523,
+          "node": "gz",
+          "severity": "ERROR",
+          "message": "[ERROR] [gz-1]: process has died [pid 2921, exit code -11, cmd 'gz sim -r -s /tmp/g13_b_r7stzyl5/world.sdf'].",
+          "during_shutdown": true,
+          "normalized": "process exit -11 (shutdown=True)"
+        }
+      ],
+      "tf_filter_events": [
+        {
+          "line": 320,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Message Filter dropping message: frame 'base_scan' at time 11.001 for reason 'the timestamp on the message is earlier than all the data in the transform cache'",
+          "during_shutdown": false,
+          "type": "filter_before_cache"
+        },
+        {
+          "line": 361,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Message Filter dropping message: frame 'base_scan' at time 43.200 for reason 'the timestamp on the message is earlier than all the data in the transform cache'",
+          "during_shutdown": false,
+          "type": "filter_before_cache"
+        },
+        {
+          "line": 392,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Message Filter dropping message: frame 'base_scan' at time 75.402 for reason 'the timestamp on the message is earlier than all the data in the transform cache'",
+          "during_shutdown": false,
+          "type": "filter_before_cache"
+        },
+        {
+          "line": 403,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Message Filter dropping message: frame 'base_scan' at time 107.601 for reason 'the timestamp on the message is earlier than all the data in the transform cache'",
+          "during_shutdown": false,
+          "type": "filter_before_cache"
+        }
+      ],
+      "tf_counts_by_node_type": {
+        "controller_server:frame_missing": 1,
+        "planner_server:past": 4,
+        "controller_server:future": 1,
+        "controller_server:goal_transform_failed": 1
+      },
+      "tf_future": 1,
+      "tf_past": 4,
+      "tf_data_too_old": 0,
+      "other_errors_grouped": {
+        "controller_server: [follow_path] [ActionServer] Aborting handle.": 1,
+        "bt_navigator: [navigate_to_pose] [ActionServer] Aborting handle.": 1,
+        "bt_navigator: Goal failed": 1,
+        "behavior_server: Collision Ahead - Exiting Spin": 4,
+        "behavior_server: spin failed": 4,
+        "behavior_server: [spin] [ActionServer] Aborting handle.": 4,
+        "gz: process exit -11 (shutdown=True)": 1
+      },
+      "filter_counts": {
+        "planner_server:filter_before_cache": 4
+      },
+      "coverage": {
+        "reference_resolution_m": 0.05,
+        "reference_interior_area_m2": 20.542500000000004,
+        "interior_known_fraction": 0.9428015090665693,
+        "interior_unknown_area_m2": 1.1750000000000003,
+        "unknown_within_0_10m_of_true_wall_m2": 0.5700000000000001,
+        "unknown_within_0_23m_of_true_wall_m2": 0.9175000000000002,
+        "unknown_at_online_free_unknown_edge_m2": 0.18500000000000003,
+        "reachable_center_area_m2": 13.867500000000003,
+        "reachable_center_known_fraction": 0.9814314043627186,
+        "reachable_center_free_fraction": 0.9814314043627186,
+        "largest_unknown_patches": [
+          {
+            "area_m2": 0.4225000000000001,
+            "world_x": 2.6674066215835714,
+            "world_y": -2.26283585248179
+          },
+          {
+            "area_m2": 0.3600000000000001,
+            "world_x": -1.9280733258194371,
+            "world_y": 2.2783562086621783
+          },
+          {
+            "area_m2": 0.22500000000000003,
+            "world_x": -0.0758511035972215,
+            "world_y": 2.128564541995512
+          },
+          {
+            "area_m2": 0.13000000000000003,
+            "world_x": 0.8048326570865361,
+            "world_y": -2.092717509286525
+          },
+          {
+            "area_m2": 0.020000000000000004,
+            "world_x": -3.1836288813749882,
+            "world_y": -0.7081021246711448
+          },
+          {
+            "area_m2": 0.010000000000000002,
+            "world_x": 2.091371118624993,
+            "world_y": 2.0168978753288456
+          },
+          {
+            "area_m2": 0.0025000000000000005,
+            "world_x": 2.5913711186249913,
+            "world_y": -2.558102124671138
+          },
+          {
+            "area_m2": 0.0025000000000000005,
+            "world_x": 2.391371118624992,
+            "world_y": -2.2581021246711392
+          }
+        ],
+        "definition": "Scene wall boxes rasterized at 0.05m; flood-filled enclosed free component containing spawn. Reachable centers have >=0.23m wall clearance. Fixed map/world spawn alignment, not fitted. Known includes occupied and free; this is cell coverage, not proof every physical point is observed."
+      },
+      "interior_known_pct": 94.28015090665693,
+      "reachable_known_pct": 98.14314043627186,
+      "recorder": {
+        "file_exists": true,
+        "all": {
+          "rows": 3516,
+          "map_valid": 3446,
+          "map_invalid": 70,
+          "map_valid_pct": 98.00910125142207,
+          "invalid_reasons": {
+            "tf_unavailable_at_sample_stamp": 70
+          }
+        },
+        "mission_window": {
+          "rows": 3356,
+          "map_valid": 3345,
+          "map_invalid": 11,
+          "map_valid_pct": 99.67222884386175,
+          "invalid_reasons": {
+            "tf_unavailable_at_sample_stamp": 11
+          }
+        },
+        "malformed_rows": [],
+        "before_mission": {
+          "rows": 142,
+          "map_valid": 83,
+          "map_invalid": 59,
+          "map_valid_pct": 58.45070422535211,
+          "invalid_reasons": {
+            "tf_unavailable_at_sample_stamp": 59
+          }
+        },
+        "after_mission": {
+          "rows": 18,
+          "map_valid": 18,
+          "map_invalid": 0,
+          "map_valid_pct": 100.0,
+          "invalid_reasons": {}
+        },
+        "status": "closed",
+        "metadata": {
+          "run_id": "tf_restamp_02",
+          "status": "closed",
+          "context": {
+            "scenario": "branch",
+            "spawn_world_xyz_yaw": [
+              -2.0,
+              0.0,
+              0.01,
+              0.0
+            ],
+            "world_file": "config/underground_branch_signs.sdf.xacro",
+            "world_sha256": "78cfc80a8fc7bcd3285fa42cfed9314455da576628d0d018bbb6a3815ffdb005",
+            "robot_sha256": "ecc9ff8f302d5a69221e0e75c751b4b8d1fd09a1f7446e6c2b583783f8a42753",
+            "navigation_params_sha256": "a3d7dc912d342f84c634e5c5d80e4c1260d3fbb235494d9c68ee2c914121658f",
+            "slam_params_sha256": "53a662cf41d05df9b22d42d92d7c8ea1f54333f0fd77a31f79101f1dee70ab5c",
+            "localization_params_sha256": "69fc3a7326a7f98d68f0af70e4a597e1de31a029b88397ba3a788d9f6b0a9d60",
+            "scenarios_sha256": "d3a9a76d59322d8e6318f095c612c4a92cdbdc1f10c320737986a2e15495f831",
+            "required_ids": [
+              "sign_electric",
+              "sign_valve",
+              "sign_exit"
+            ],
+            "required_classes": [
+              "ELECTRIC",
+              "VALVE",
+              "EXIT"
+            ],
+            "clock": "ROS simulation time",
+            "navigation": true,
+            "pose_tf_wait": 0.4,
+            "pose_queue_size": 500
+          },
+          "note": "B telemetry; not mission success or truth coverage",
+          "stop_reason": "recorder_shutdown",
+          "start_sim_stamp": 1.308,
+          "end_sim_stamp": 126.672,
+          "counts": {
+            "maps": 119,
+            "pose_map_invalid": 70,
+            "pose_map_valid": 3446
+          }
+        },
+        "tf_log_events": [],
+        "note": "trace_recorder catches TransformException silently; inspect map_valid and invalid_reason, not logs alone."
+      },
+      "poses_rows": 3516,
+      "poses_invalid": 70,
+      "mission_pose_invalid_pct": 0.3277711561382546,
+      "slam_hash_matches_b": true,
+      "health_faults": [],
+      "recovery_entries": [
+        {
+          "at": 76.2,
+          "old_state": "VIEWPOINT_SWEEP",
+          "old_phase": null,
+          "event": "TICK",
+          "new_state": "HALT_RECOVER",
+          "new_phase": null,
+          "actions": [
+            {
+              "kind": "STOP",
+              "token": null,
+              "data": {}
+            },
+            {
+              "kind": "CANCEL_NAV",
+              "token": 12,
+              "data": {
+                "nav_token": null
+              }
+            }
+          ],
+          "reason": "sweep_timeout"
+        },
+        {
+          "at": 92.4,
+          "old_state": "VIEWPOINT_SWEEP",
+          "old_phase": null,
+          "event": "TICK",
+          "new_state": "HALT_RECOVER",
+          "new_phase": null,
+          "actions": [
+            {
+              "kind": "STOP",
+              "token": null,
+              "data": {}
+            },
+            {
+              "kind": "CANCEL_NAV",
+              "token": 14,
+              "data": {
+                "nav_token": null
+              }
+            }
+          ],
+          "reason": "sweep_timeout"
+        },
+        {
+          "at": 108.6,
+          "old_state": "VIEWPOINT_SWEEP",
+          "old_phase": null,
+          "event": "TICK",
+          "new_state": "HALT_RECOVER",
+          "new_phase": null,
+          "actions": [
+            {
+              "kind": "STOP",
+              "token": null,
+              "data": {}
+            },
+            {
+              "kind": "CANCEL_NAV",
+              "token": 16,
+              "data": {
+                "nav_token": null
+              }
+            }
+          ],
+          "reason": "sweep_timeout"
+        },
+        {
+          "at": 124.8,
+          "old_state": "VIEWPOINT_SWEEP",
+          "old_phase": null,
+          "event": "TICK",
+          "new_state": "TERMINATED",
+          "new_phase": null,
+          "actions": [
+            {
+              "kind": "STOP",
+              "token": null,
+              "data": {}
+            },
+            {
+              "kind": "SAVE_RESULT",
+              "token": null,
+              "data": {
+                "completed": false,
+                "reason": "recovery_limit",
+                "registered_ids": [],
+                "missing_ids": [
+                  "sign_electric",
+                  "sign_valve",
+                  "sign_exit"
+                ]
+              }
+            }
+          ],
+          "reason": "recovery_limit"
+        }
+      ]
+    },
+    {
+      "run_id": "tf_default_03",
+      "condition": "default",
+      "diagnostic": false,
+      "valid_parameters": true,
+      "needs_review": false,
+      "actual_parameters": {
+        "use_sim_time": true,
+        "mode": "mapping",
+        "base_frame": "base_footprint",
+        "resolution": 0.05,
+        "transform_timeout": 0.2,
+        "restamp_tf": false,
+        "map_update_interval": 1.0,
+        "transform_publish_period": 0.02,
+        "tf_buffer_duration": 30.0
+      },
+      "summary": {
+        "run_id": "tf_default_03",
+        "strategy": "baseline",
+        "scene": "branch",
+        "association_mode": "trust_id",
+        "b_evaluator_compatible": true,
+        "b_evaluator_matching": "id",
+        "b_evaluator_min_revision": null,
+        "spawn_pose": [
+          -2.0,
+          0.0,
+          0.01,
+          0.0
+        ],
+        "seed": null,
+        "requested_seed_metadata": 0,
+        "seed_controlled": false,
+        "start_sim_time": 4.002,
+        "end_sim_time": 125.802,
+        "termination_reason": "exploration_exhausted_incomplete",
+        "core_termination_reason": "exploration_exhausted_incomplete",
+        "core_completed": false,
+        "completed": false,
+        "registered_ids": [],
+        "missing_ids": [
+          "sign_electric",
+          "sign_exit",
+          "sign_valve"
+        ],
+        "required_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "registered_class_counts": {},
+        "missing_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "recoveries": 3,
+        "confirmation_attempts": 0,
+        "goal_switches": 0,
+        "navigation_goals": 6,
+        "distance_m": 14.024160219584843,
+        "known_area_m2": 21.982500655129556,
+        "verified_stop": true,
+        "all_actions_terminal": true,
+        "final_frontier_diagnostics": {
+          "raw_frontier_cells": 8,
+          "clusters": 0,
+          "reachable_candidates": 0,
+          "robot_in_safe_free_space": true,
+          "safe_frontier_cells": 0,
+          "cooldown_filtered": 0,
+          "low_gain_filtered": 0,
+          "history_filtered": 0,
+          "eligible_candidates": 0,
+          "cleanup_attempts": 1,
+          "cleanup_opportunistic_attempts": 0,
+          "cleanup_wall_travel_m": 1.133131153020729,
+          "cleanup_unknown_edge_cells": 8,
+          "cleanup_viewpoints": 1,
+          "cleanup_cost_filtered": 1,
+          "cleanup_open_unknown_candidates": 0,
+          "cleanup_stop_reason": "cleanup_cost_limit"
+        },
+        "elapsed_sim_s": 121.80000000000001,
+        "identity_rule_open": "Group decision pending; B's offline class/position matching exists on an unmerged branch",
+        "output_errors": []
+      },
+      "termination_reason": "exploration_exhausted_incomplete",
+      "verified_stop": true,
+      "elapsed_sim_s": 121.80000000000001,
+      "distance_m": 14.024160219584843,
+      "recoveries": 3,
+      "goals_sent": 6,
+      "goals_succeeded": 4,
+      "goals_aborted": 2,
+      "aborted_by_error": {
+        "102": 2
+      },
+      "goals_tf102": 2,
+      "goals_cancelled": 0,
+      "cancel_requests": 0,
+      "other_nav_results": [],
+      "unfinished_nav": 0,
+      "spin_results": {
+        "status=4,error=0,cancel_requested=False": 4
+      },
+      "tf_events": [
+        {
+          "line": 243,
+          "node": "controller_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID \"odom\" passed to canTransform argument target_frame - frame does not exist",
+          "during_shutdown": false,
+          "type": "frame_missing"
+        },
+        {
+          "line": 244,
+          "node": "controller_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID \"odom\" passed to canTransform argument target_frame - frame does not exist",
+          "during_shutdown": false,
+          "type": "frame_missing"
+        },
+        {
+          "line": 245,
+          "node": "controller_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID \"odom\" passed to canTransform argument target_frame - frame does not exist",
+          "during_shutdown": false,
+          "type": "frame_missing"
+        },
+        {
+          "line": 246,
+          "node": "controller_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID \"odom\" passed to canTransform argument target_frame - frame does not exist",
+          "during_shutdown": false,
+          "type": "frame_missing"
+        },
+        {
+          "line": 339,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 24.228000 but the latest data is at time 24.200000, when looking up transform from frame [map] to frame [odom]",
+          "during_shutdown": false,
+          "type": "future",
+          "requested_sim_s": 24.228,
+          "available_sim_s": 24.2,
+          "lag_ms": 28.0,
+          "signed_request_minus_available_ms": 28.0,
+          "lookup_frames": [
+            "map",
+            "odom"
+          ]
+        },
+        {
+          "line": 340,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Unable to transform goal pose into costmap frame",
+          "during_shutdown": false,
+          "type": "goal_transform_failed"
+        },
+        {
+          "line": 381,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 56.664000 but the latest data is at time 56.600000, when looking up transform from frame [map] to frame [odom]",
+          "during_shutdown": false,
+          "type": "future",
+          "requested_sim_s": 56.664,
+          "available_sim_s": 56.6,
+          "lag_ms": 64.0,
+          "signed_request_minus_available_ms": 64.0,
+          "lookup_frames": [
+            "map",
+            "odom"
+          ]
+        },
+        {
+          "line": 382,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Unable to transform goal pose into costmap frame",
+          "during_shutdown": false,
+          "type": "goal_transform_failed"
+        }
+      ],
+      "other_error_events": [
+        {
+          "line": 331,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Failed to make progress",
+          "during_shutdown": false,
+          "normalized": "Failed to make progress"
+        },
+        {
+          "line": 333,
+          "node": "controller_server",
+          "severity": "WARN",
+          "message": "[follow_path] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[follow_path] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 342,
+          "node": "controller_server",
+          "severity": "WARN",
+          "message": "[follow_path] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[follow_path] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 343,
+          "node": "bt_navigator",
+          "severity": "WARN",
+          "message": "[navigate_to_pose] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[navigate_to_pose] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 344,
+          "node": "bt_navigator",
+          "severity": "ERROR",
+          "message": "Goal failed",
+          "during_shutdown": false,
+          "normalized": "Goal failed"
+        },
+        {
+          "line": 384,
+          "node": "controller_server",
+          "severity": "WARN",
+          "message": "[follow_path] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[follow_path] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 385,
+          "node": "bt_navigator",
+          "severity": "WARN",
+          "message": "[navigate_to_pose] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[navigate_to_pose] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 386,
+          "node": "bt_navigator",
+          "severity": "ERROR",
+          "message": "Goal failed",
+          "during_shutdown": false,
+          "normalized": "Goal failed"
+        },
+        {
+          "line": 483,
+          "node": "planner_server",
+          "severity": "ERROR",
+          "message": "[ERROR] [planner_server-10]: process has died [pid 3539, exit code -2, cmd '/opt/ros/jazzy/lib/nav2_planner/planner_server --ros-args --log-level info --ros-args -r __node:=planner_server -p use_sim_time:=True --params-file /tmp/launch_params_cq_b5ht_ -r /tf:=tf -r /tf_static:=tf_static'].",
+          "during_shutdown": true,
+          "normalized": "process exit -2 (shutdown=True)"
+        },
+        {
+          "line": 559,
+          "node": "gz",
+          "severity": "ERROR",
+          "message": "[ERROR] [gz-1]: process has died [pid 3502, exit code -11, cmd 'gz sim -r -s /tmp/g13_b_2611_xdv/world.sdf'].",
+          "during_shutdown": true,
+          "normalized": "process exit -11 (shutdown=True)"
+        }
+      ],
+      "tf_filter_events": [
+        {
+          "line": 345,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Message Filter dropping message: frame 'base_scan' at time 24.201 for reason 'the timestamp on the message is earlier than all the data in the transform cache'",
+          "during_shutdown": false,
+          "type": "filter_before_cache"
+        },
+        {
+          "line": 387,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Message Filter dropping message: frame 'base_scan' at time 56.601 for reason 'the timestamp on the message is earlier than all the data in the transform cache'",
+          "during_shutdown": false,
+          "type": "filter_before_cache"
+        },
+        {
+          "line": 446,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Message Filter dropping message: frame 'base_scan' at time 121.002 for reason 'the timestamp on the message is earlier than all the data in the transform cache'",
+          "during_shutdown": false,
+          "type": "filter_before_cache"
+        }
+      ],
+      "tf_counts_by_node_type": {
+        "controller_server:frame_missing": 4,
+        "controller_server:future": 2,
+        "controller_server:goal_transform_failed": 2
+      },
+      "tf_future": 2,
+      "tf_past": 0,
+      "tf_data_too_old": 0,
+      "other_errors_grouped": {
+        "controller_server: Failed to make progress": 1,
+        "controller_server: [follow_path] [ActionServer] Aborting handle.": 3,
+        "bt_navigator: [navigate_to_pose] [ActionServer] Aborting handle.": 2,
+        "bt_navigator: Goal failed": 2,
+        "planner_server: process exit -2 (shutdown=True)": 1,
+        "gz: process exit -11 (shutdown=True)": 1
+      },
+      "filter_counts": {
+        "planner_server:filter_before_cache": 3
+      },
+      "coverage": {
+        "reference_resolution_m": 0.05,
+        "reference_interior_area_m2": 20.542500000000004,
+        "interior_known_fraction": 0.9944018498235365,
+        "interior_unknown_area_m2": 0.11500000000000002,
+        "unknown_within_0_10m_of_true_wall_m2": 0.11500000000000002,
+        "unknown_within_0_23m_of_true_wall_m2": 0.11500000000000002,
+        "unknown_at_online_free_unknown_edge_m2": 0.0175,
+        "reachable_center_area_m2": 13.867500000000003,
+        "reachable_center_known_fraction": 1.0,
+        "reachable_center_free_fraction": 1.0,
+        "largest_unknown_patches": [
+          {
+            "area_m2": 0.06500000000000002,
+            "world_x": 2.091371118624993,
+            "world_y": 1.4668978753288475
+          },
+          {
+            "area_m2": 0.030000000000000006,
+            "world_x": -1.8336288813749932,
+            "world_y": 1.8918978753288453
+          },
+          {
+            "area_m2": 0.0175,
+            "world_x": -2.108628881374992,
+            "world_y": 3.241897875328841
+          },
+          {
+            "area_m2": 0.0025000000000000005,
+            "world_x": -2.108628881374992,
+            "world_y": 2.991897875328842
+          }
+        ],
+        "definition": "Scene wall boxes rasterized at 0.05m; flood-filled enclosed free component containing spawn. Reachable centers have >=0.23m wall clearance. Fixed map/world spawn alignment, not fitted. Known includes occupied and free; this is cell coverage, not proof every physical point is observed."
+      },
+      "interior_known_pct": 99.44018498235366,
+      "reachable_known_pct": 100.0,
+      "recorder": {
+        "file_exists": true,
+        "all": {
+          "rows": 3470,
+          "map_valid": 3298,
+          "map_invalid": 172,
+          "map_valid_pct": 95.04322766570606,
+          "invalid_reasons": {
+            "tf_unavailable_at_sample_stamp": 171,
+            "recorder_stopped_before_tf": 1
+          }
+        },
+        "mission_window": {
+          "rows": 3383,
+          "map_valid": 3219,
+          "map_invalid": 164,
+          "map_valid_pct": 95.15223174697014,
+          "invalid_reasons": {
+            "tf_unavailable_at_sample_stamp": 164
+          }
+        },
+        "malformed_rows": [],
+        "before_mission": {
+          "rows": 74,
+          "map_valid": 67,
+          "map_invalid": 7,
+          "map_valid_pct": 90.54054054054055,
+          "invalid_reasons": {
+            "tf_unavailable_at_sample_stamp": 7
+          }
+        },
+        "after_mission": {
+          "rows": 13,
+          "map_valid": 12,
+          "map_invalid": 1,
+          "map_valid_pct": 92.3076923076923,
+          "invalid_reasons": {
+            "recorder_stopped_before_tf": 1
+          }
+        },
+        "status": "closed",
+        "metadata": {
+          "run_id": "tf_default_03",
+          "status": "closed",
+          "context": {
+            "scenario": "branch",
+            "spawn_world_xyz_yaw": [
+              -2.0,
+              0.0,
+              0.01,
+              0.0
+            ],
+            "world_file": "config/underground_branch_signs.sdf.xacro",
+            "world_sha256": "78cfc80a8fc7bcd3285fa42cfed9314455da576628d0d018bbb6a3815ffdb005",
+            "robot_sha256": "dbb20f8dede2a8ae1fbdb1da3a12284359b2787249bc15ead8fa347b17e26555",
+            "navigation_params_sha256": "a3d7dc912d342f84c634e5c5d80e4c1260d3fbb235494d9c68ee2c914121658f",
+            "slam_params_sha256": "82a98a92d71f0b91265bfcef85ce75e9384e2bda36c9005257d8f49fc3908027",
+            "localization_params_sha256": "69fc3a7326a7f98d68f0af70e4a597e1de31a029b88397ba3a788d9f6b0a9d60",
+            "scenarios_sha256": "d3a9a76d59322d8e6318f095c612c4a92cdbdc1f10c320737986a2e15495f831",
+            "required_ids": [
+              "sign_electric",
+              "sign_valve",
+              "sign_exit"
+            ],
+            "required_classes": [
+              "ELECTRIC",
+              "VALVE",
+              "EXIT"
+            ],
+            "clock": "ROS simulation time",
+            "navigation": true,
+            "pose_tf_wait": 0.4,
+            "pose_queue_size": 500
+          },
+          "note": "B telemetry; not mission success or truth coverage",
+          "stop_reason": "recorder_shutdown",
+          "start_sim_stamp": 1.305,
+          "end_sim_stamp": 126.252,
+          "counts": {
+            "pose_map_valid": 3298,
+            "pose_map_invalid": 172,
+            "maps": 115
+          }
+        },
+        "tf_log_events": [],
+        "note": "trace_recorder catches TransformException silently; inspect map_valid and invalid_reason, not logs alone."
+      },
+      "poses_rows": 3470,
+      "poses_invalid": 172,
+      "mission_pose_invalid_pct": 4.847768253029855,
+      "slam_hash_matches_b": true,
+      "health_faults": [
+        {
+          "kind": "SENSOR_STALE",
+          "at": 26.202,
+          "token": null,
+          "data": {
+            "reasons": [
+              "tf:stale_or_future"
+            ],
+            "received_sim_s": 26.202
+          }
+        },
+        {
+          "kind": "SENSOR_STALE",
+          "at": 58.602,
+          "token": null,
+          "data": {
+            "reasons": [
+              "tf:stale_or_future"
+            ],
+            "received_sim_s": 58.602
+          }
+        },
+        {
+          "kind": "SENSOR_STALE",
+          "at": 123.201,
+          "token": null,
+          "data": {
+            "reasons": [
+              "tf:stale_or_future"
+            ],
+            "received_sim_s": 123.201
+          }
+        }
+      ],
+      "recovery_entries": [
+        {
+          "at": 26.202,
+          "old_state": "EXPLORE",
+          "old_phase": "SELECTING",
+          "event": "SENSOR_STALE",
+          "new_state": "HALT_RECOVER",
+          "new_phase": null,
+          "actions": [
+            {
+              "kind": "STOP",
+              "token": null,
+              "data": {}
+            },
+            {
+              "kind": "CANCEL_NAV",
+              "token": 4,
+              "data": {
+                "nav_token": null
+              }
+            }
+          ],
+          "reason": "sensor_or_tf_stale"
+        },
+        {
+          "at": 58.602,
+          "old_state": "EXPLORE",
+          "old_phase": "SELECTING",
+          "event": "SENSOR_STALE",
+          "new_state": "HALT_RECOVER",
+          "new_phase": null,
+          "actions": [
+            {
+              "kind": "STOP",
+              "token": null,
+              "data": {}
+            },
+            {
+              "kind": "CANCEL_NAV",
+              "token": 11,
+              "data": {
+                "nav_token": null
+              }
+            }
+          ],
+          "reason": "sensor_or_tf_stale"
+        },
+        {
+          "at": 123.201,
+          "old_state": "EXPLORE",
+          "old_phase": "SELECTING",
+          "event": "SENSOR_STALE",
+          "new_state": "HALT_RECOVER",
+          "new_phase": null,
+          "actions": [
+            {
+              "kind": "STOP",
+              "token": null,
+              "data": {}
+            },
+            {
+              "kind": "CANCEL_NAV",
+              "token": 24,
+              "data": {
+                "nav_token": null
+              }
+            }
+          ],
+          "reason": "sensor_or_tf_stale"
+        }
+      ]
+    },
+    {
+      "run_id": "tf_restamp_03",
+      "condition": "restamp",
+      "diagnostic": false,
+      "valid_parameters": true,
+      "needs_review": false,
+      "actual_parameters": {
+        "use_sim_time": true,
+        "mode": "mapping",
+        "base_frame": "base_footprint",
+        "resolution": 0.05,
+        "transform_timeout": 2.0,
+        "restamp_tf": true,
+        "map_update_interval": 1.0,
+        "transform_publish_period": 0.02,
+        "tf_buffer_duration": 30.0
+      },
+      "summary": {
+        "run_id": "tf_restamp_03",
+        "strategy": "baseline",
+        "scene": "branch",
+        "association_mode": "trust_id",
+        "b_evaluator_compatible": true,
+        "b_evaluator_matching": "id",
+        "b_evaluator_min_revision": null,
+        "spawn_pose": [
+          -2.0,
+          0.0,
+          0.01,
+          0.0
+        ],
+        "seed": null,
+        "requested_seed_metadata": 0,
+        "seed_controlled": false,
+        "start_sim_time": 5.202,
+        "end_sim_time": 115.602,
+        "termination_reason": "exploration_exhausted_incomplete",
+        "core_termination_reason": "exploration_exhausted_incomplete",
+        "core_completed": false,
+        "completed": false,
+        "registered_ids": [],
+        "missing_ids": [
+          "sign_electric",
+          "sign_exit",
+          "sign_valve"
+        ],
+        "required_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "registered_class_counts": {},
+        "missing_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "recoveries": 0,
+        "confirmation_attempts": 0,
+        "goal_switches": 0,
+        "navigation_goals": 7,
+        "distance_m": 14.364816484987744,
+        "known_area_m2": 22.02250065632165,
+        "verified_stop": true,
+        "all_actions_terminal": true,
+        "final_frontier_diagnostics": {
+          "raw_frontier_cells": 8,
+          "clusters": 0,
+          "reachable_candidates": 0,
+          "robot_in_safe_free_space": true,
+          "safe_frontier_cells": 0,
+          "cooldown_filtered": 0,
+          "low_gain_filtered": 0,
+          "history_filtered": 0,
+          "eligible_candidates": 0,
+          "cleanup_attempts": 2,
+          "cleanup_opportunistic_attempts": 0,
+          "cleanup_wall_travel_m": 1.489183138687471,
+          "cleanup_unknown_edge_cells": 11,
+          "cleanup_viewpoints": 1,
+          "cleanup_cost_filtered": 1,
+          "cleanup_open_unknown_candidates": 0,
+          "cleanup_stop_reason": "cleanup_cost_limit"
+        },
+        "elapsed_sim_s": 110.4,
+        "identity_rule_open": "Group decision pending; B's offline class/position matching exists on an unmerged branch",
+        "output_errors": []
+      },
+      "termination_reason": "exploration_exhausted_incomplete",
+      "verified_stop": true,
+      "elapsed_sim_s": 110.4,
+      "distance_m": 14.364816484987744,
+      "recoveries": 0,
+      "goals_sent": 7,
+      "goals_succeeded": 4,
+      "goals_aborted": 3,
+      "aborted_by_error": {
+        "102": 3
+      },
+      "goals_tf102": 3,
+      "goals_cancelled": 0,
+      "cancel_requests": 0,
+      "other_nav_results": [],
+      "unfinished_nav": 0,
+      "spin_results": {
+        "status=4,error=0,cancel_requested=False": 4
+      },
+      "tf_events": [
+        {
+          "line": 240,
+          "node": "controller_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID \"odom\" passed to canTransform argument target_frame - frame does not exist",
+          "during_shutdown": false,
+          "type": "frame_missing"
+        },
+        {
+          "line": 259,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.576000 but the earliest data is at time 2.222000, when looking up transform from frame [base_link] to frame [map]",
+          "during_shutdown": false,
+          "type": "past",
+          "requested_sim_s": 0.576,
+          "available_sim_s": 2.222,
+          "lag_ms": 1646.0,
+          "signed_request_minus_available_ms": -1646.0,
+          "lookup_frames": [
+            "base_link",
+            "map"
+          ]
+        },
+        {
+          "line": 260,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.080000 but the earliest data is at time 2.222000, when looking up transform from frame [base_link] to frame [map]",
+          "during_shutdown": false,
+          "type": "past",
+          "requested_sim_s": 1.08,
+          "available_sim_s": 2.222,
+          "lag_ms": 1142.0,
+          "signed_request_minus_available_ms": -1142.0,
+          "lookup_frames": [
+            "base_link",
+            "map"
+          ]
+        },
+        {
+          "line": 262,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.584000 but the earliest data is at time 2.222000, when looking up transform from frame [base_link] to frame [map]",
+          "during_shutdown": false,
+          "type": "past",
+          "requested_sim_s": 1.584,
+          "available_sim_s": 2.222,
+          "lag_ms": 638.0,
+          "signed_request_minus_available_ms": -638.0,
+          "lookup_frames": [
+            "base_link",
+            "map"
+          ]
+        },
+        {
+          "line": 263,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 2.088000 but the earliest data is at time 2.222000, when looking up transform from frame [base_link] to frame [map]",
+          "during_shutdown": false,
+          "type": "past",
+          "requested_sim_s": 2.088,
+          "available_sim_s": 2.222,
+          "lag_ms": 134.0,
+          "signed_request_minus_available_ms": -134.0,
+          "lookup_frames": [
+            "base_link",
+            "map"
+          ]
+        },
+        {
+          "line": 349,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 41.868000 but the latest data is at time 41.843000, when looking up transform from frame [map] to frame [odom]",
+          "during_shutdown": false,
+          "type": "future",
+          "requested_sim_s": 41.868,
+          "available_sim_s": 41.843,
+          "lag_ms": 25.0,
+          "signed_request_minus_available_ms": 25.0,
+          "lookup_frames": [
+            "map",
+            "odom"
+          ]
+        },
+        {
+          "line": 350,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Unable to transform goal pose into costmap frame",
+          "during_shutdown": false,
+          "type": "goal_transform_failed"
+        },
+        {
+          "line": 393,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 74.088000 but the latest data is at time 74.084000, when looking up transform from frame [map] to frame [odom]",
+          "during_shutdown": false,
+          "type": "future",
+          "requested_sim_s": 74.088,
+          "available_sim_s": 74.084,
+          "lag_ms": 4.0,
+          "signed_request_minus_available_ms": 4.0,
+          "lookup_frames": [
+            "map",
+            "odom"
+          ]
+        },
+        {
+          "line": 394,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Unable to transform goal pose into costmap frame",
+          "during_shutdown": false,
+          "type": "goal_transform_failed"
+        },
+        {
+          "line": 437,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 106.344000 but the latest data is at time 106.328000, when looking up transform from frame [map] to frame [odom]",
+          "during_shutdown": false,
+          "type": "future",
+          "requested_sim_s": 106.344,
+          "available_sim_s": 106.328,
+          "lag_ms": 16.0,
+          "signed_request_minus_available_ms": 16.0,
+          "lookup_frames": [
+            "map",
+            "odom"
+          ]
+        },
+        {
+          "line": 438,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Unable to transform goal pose into costmap frame",
+          "during_shutdown": false,
+          "type": "goal_transform_failed"
+        }
+      ],
+      "other_error_events": [
+        {
+          "line": 352,
+          "node": "controller_server",
+          "severity": "WARN",
+          "message": "[follow_path] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[follow_path] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 353,
+          "node": "bt_navigator",
+          "severity": "WARN",
+          "message": "[navigate_to_pose] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[navigate_to_pose] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 354,
+          "node": "bt_navigator",
+          "severity": "ERROR",
+          "message": "Goal failed",
+          "during_shutdown": false,
+          "normalized": "Goal failed"
+        },
+        {
+          "line": 396,
+          "node": "controller_server",
+          "severity": "WARN",
+          "message": "[follow_path] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[follow_path] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 397,
+          "node": "bt_navigator",
+          "severity": "WARN",
+          "message": "[navigate_to_pose] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[navigate_to_pose] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 398,
+          "node": "bt_navigator",
+          "severity": "ERROR",
+          "message": "Goal failed",
+          "during_shutdown": false,
+          "normalized": "Goal failed"
+        },
+        {
+          "line": 427,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Failed to make progress",
+          "during_shutdown": false,
+          "normalized": "Failed to make progress"
+        },
+        {
+          "line": 429,
+          "node": "controller_server",
+          "severity": "WARN",
+          "message": "[follow_path] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[follow_path] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 440,
+          "node": "controller_server",
+          "severity": "WARN",
+          "message": "[follow_path] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[follow_path] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 441,
+          "node": "bt_navigator",
+          "severity": "WARN",
+          "message": "[navigate_to_pose] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[navigate_to_pose] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 442,
+          "node": "bt_navigator",
+          "severity": "ERROR",
+          "message": "Goal failed",
+          "during_shutdown": false,
+          "normalized": "Goal failed"
+        },
+        {
+          "line": 480,
+          "node": "trace_recorder",
+          "severity": "ERROR",
+          "message": "[ERROR] [trace_recorder-20]: process has died [pid 4169, exit code -2, cmd '/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_localization/lib/g13_localization/trace_recorder --ros-args -r __node:=trace_recorder --params-file /tmp/launch_params_j0ynhnuh'].",
+          "during_shutdown": true,
+          "normalized": "process exit -2 (shutdown=True)"
+        },
+        {
+          "line": 482,
+          "node": "observation_markers",
+          "severity": "ERROR",
+          "message": "[ERROR] [observation_markers-19]: process has died [pid 4168, exit code -2, cmd '/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_localization/lib/g13_localization/observation_markers --ros-args -r __node:=observation_markers --params-file /tmp/launch_params_9xw4us4d'].",
+          "during_shutdown": true,
+          "normalized": "process exit -2 (shutdown=True)"
+        },
+        {
+          "line": 484,
+          "node": "opennav_docking",
+          "severity": "ERROR",
+          "message": "[ERROR] [opennav_docking-17]: process has died [pid 4166, exit code -2, cmd '/opt/ros/jazzy/lib/opennav_docking/opennav_docking --ros-args --log-level info --ros-args -r __node:=docking_server -p use_sim_time:=True --params-file /tmp/launch_params_bd444osr -r /tf:=tf -r /tf_static:=tf_static'].",
+          "during_shutdown": true,
+          "normalized": "process exit -2 (shutdown=True)"
+        },
+        {
+          "line": 485,
+          "node": "collision_monitor",
+          "severity": "ERROR",
+          "message": "[ERROR] [collision_monitor-16]: process has died [pid 4165, exit code -2, cmd '/opt/ros/jazzy/lib/nav2_collision_monitor/collision_monitor --ros-args --log-level info --ros-args -r __node:=collision_monitor -p use_sim_time:=True --params-file /tmp/launch_params_bd444osr -r /tf:=tf -r /tf_static:=tf_static'].",
+          "during_shutdown": true,
+          "normalized": "process exit -2 (shutdown=True)"
+        },
+        {
+          "line": 488,
+          "node": "velocity_smoother",
+          "severity": "ERROR",
+          "message": "[ERROR] [velocity_smoother-15]: process has died [pid 4164, exit code -2, cmd '/opt/ros/jazzy/lib/nav2_velocity_smoother/velocity_smoother --ros-args --log-level info --ros-args -r __node:=velocity_smoother -p use_sim_time:=True --params-file /tmp/launch_params_bd444osr -r /tf:=tf -r /tf_static:=tf_static -r cmd_vel:=cmd_vel_nav'].",
+          "during_shutdown": true,
+          "normalized": "process exit -2 (shutdown=True)"
+        },
+        {
+          "line": 490,
+          "node": "waypoint_follower",
+          "severity": "ERROR",
+          "message": "[ERROR] [waypoint_follower-14]: process has died [pid 4163, exit code -2, cmd '/opt/ros/jazzy/lib/nav2_waypoint_follower/waypoint_follower --ros-args --log-level info --ros-args -r __node:=waypoint_follower -p use_sim_time:=True --params-file /tmp/launch_params_bd444osr -r /tf:=tf -r /tf_static:=tf_static'].",
+          "during_shutdown": true,
+          "normalized": "process exit -2 (shutdown=True)"
+        },
+        {
+          "line": 493,
+          "node": "behavior_server",
+          "severity": "ERROR",
+          "message": "[ERROR] [behavior_server-12]: process has died [pid 4161, exit code -2, cmd '/opt/ros/jazzy/lib/nav2_behaviors/behavior_server --ros-args --log-level info --ros-args -r __node:=behavior_server -p use_sim_time:=True --params-file /tmp/launch_params_bd444osr -r /tf:=tf -r /tf_static:=tf_static -r cmd_vel:=cmd_vel_nav'].",
+          "during_shutdown": true,
+          "normalized": "process exit -2 (shutdown=True)"
+        },
+        {
+          "line": 495,
+          "node": "route_server",
+          "severity": "ERROR",
+          "message": "[ERROR] [route_server-11]: process has died [pid 4160, exit code -2, cmd '/opt/ros/jazzy/lib/nav2_route/route_server --ros-args --log-level info --ros-args -r __node:=route_server -p use_sim_time:=True --params-file /tmp/launch_params_bd444osr -r /tf:=tf -r /tf_static:=tf_static'].",
+          "during_shutdown": true,
+          "normalized": "process exit -2 (shutdown=True)"
+        },
+        {
+          "line": 498,
+          "node": "smoother_server",
+          "severity": "ERROR",
+          "message": "[ERROR] [smoother_server-9]: process has died [pid 4156, exit code -2, cmd '/opt/ros/jazzy/lib/nav2_smoother/smoother_server --ros-args --log-level info --ros-args -r __node:=smoother_server -p use_sim_time:=True --params-file /tmp/launch_params_bd444osr -r /tf:=tf -r /tf_static:=tf_static'].",
+          "during_shutdown": true,
+          "normalized": "process exit -2 (shutdown=True)"
+        },
+        {
+          "line": 501,
+          "node": "async_slam_toolbox_node",
+          "severity": "ERROR",
+          "message": "[ERROR] [async_slam_toolbox_node-7]: process has died [pid 4154, exit code -2, cmd '/opt/ros/jazzy/lib/slam_toolbox/async_slam_toolbox_node --ros-args -r __node:=slam_toolbox -r __ns:=/ --params-file /workspace/IR_project/C_Exploration_Mission/05_validation/results/tf_comparison_20261126/inputs/slam_restamp.yaml --params-file /tmp/launch_params_tycaf6b5'].",
+          "during_shutdown": true,
+          "normalized": "process exit -2 (shutdown=True)"
+        },
+        {
+          "line": 504,
+          "node": "wheel_odometry",
+          "severity": "ERROR",
+          "message": "[ERROR] [wheel_odometry-5]: process has died [pid 4152, exit code -2, cmd '/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_localization/lib/g13_localization/wheel_odometry --ros-args -r __node:=wheel_odometry --params-file /workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_localization/share/g13_localization/config/localization.yaml'].",
+          "during_shutdown": true,
+          "normalized": "process exit -2 (shutdown=True)"
+        },
+        {
+          "line": 505,
+          "node": "target_mapper",
+          "severity": "ERROR",
+          "message": "[ERROR] [target_mapper-6]: process has died [pid 4153, exit code -2, cmd '/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_localization/lib/g13_localization/target_mapper --ros-args -r __node:=target_mapper --params-file /workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_localization/share/g13_localization/config/localization.yaml --params-file /tmp/launch_params_lzc1s7gg'].",
+          "during_shutdown": true,
+          "normalized": "process exit -2 (shutdown=True)"
+        },
+        {
+          "line": 507,
+          "node": "robot_state_publisher",
+          "severity": "ERROR",
+          "message": "[ERROR] [robot_state_publisher-4]: process has died [pid 4147, exit code -2, cmd '/opt/ros/jazzy/lib/robot_state_publisher/robot_state_publisher --ros-args -r __node:=robot_state_publisher --params-file /tmp/launch_params_62rdlo3x'].",
+          "during_shutdown": true,
+          "normalized": "process exit -2 (shutdown=True)"
+        },
+        {
+          "line": 579,
+          "node": "gz",
+          "severity": "ERROR",
+          "message": "[ERROR] [gz-1]: process has died [pid 4144, exit code -11, cmd 'gz sim -r -s /tmp/g13_b_q633ks8_/world.sdf'].",
+          "during_shutdown": true,
+          "normalized": "process exit -11 (shutdown=True)"
+        }
+      ],
+      "tf_filter_events": [
+        {
+          "line": 316,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Message Filter dropping message: frame 'base_scan' at time 9.600 for reason 'the timestamp on the message is earlier than all the data in the transform cache'",
+          "during_shutdown": false,
+          "type": "filter_before_cache"
+        },
+        {
+          "line": 355,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Message Filter dropping message: frame 'base_scan' at time 41.802 for reason 'the timestamp on the message is earlier than all the data in the transform cache'",
+          "during_shutdown": false,
+          "type": "filter_before_cache"
+        },
+        {
+          "line": 399,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Message Filter dropping message: frame 'base_scan' at time 74.202 for reason 'the timestamp on the message is earlier than all the data in the transform cache'",
+          "during_shutdown": false,
+          "type": "filter_before_cache"
+        },
+        {
+          "line": 443,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Message Filter dropping message: frame 'base_scan' at time 106.401 for reason 'the timestamp on the message is earlier than all the data in the transform cache'",
+          "during_shutdown": false,
+          "type": "filter_before_cache"
+        }
+      ],
+      "tf_counts_by_node_type": {
+        "controller_server:frame_missing": 1,
+        "planner_server:past": 4,
+        "controller_server:future": 3,
+        "controller_server:goal_transform_failed": 3
+      },
+      "tf_future": 3,
+      "tf_past": 4,
+      "tf_data_too_old": 0,
+      "other_errors_grouped": {
+        "controller_server: [follow_path] [ActionServer] Aborting handle.": 4,
+        "bt_navigator: [navigate_to_pose] [ActionServer] Aborting handle.": 3,
+        "bt_navigator: Goal failed": 3,
+        "controller_server: Failed to make progress": 1,
+        "trace_recorder: process exit -2 (shutdown=True)": 1,
+        "observation_markers: process exit -2 (shutdown=True)": 1,
+        "opennav_docking: process exit -2 (shutdown=True)": 1,
+        "collision_monitor: process exit -2 (shutdown=True)": 1,
+        "velocity_smoother: process exit -2 (shutdown=True)": 1,
+        "waypoint_follower: process exit -2 (shutdown=True)": 1,
+        "behavior_server: process exit -2 (shutdown=True)": 1,
+        "route_server: process exit -2 (shutdown=True)": 1,
+        "smoother_server: process exit -2 (shutdown=True)": 1,
+        "async_slam_toolbox_node: process exit -2 (shutdown=True)": 1,
+        "wheel_odometry: process exit -2 (shutdown=True)": 1,
+        "target_mapper: process exit -2 (shutdown=True)": 1,
+        "robot_state_publisher: process exit -2 (shutdown=True)": 1,
+        "gz: process exit -11 (shutdown=True)": 1
+      },
+      "filter_counts": {
+        "planner_server:filter_before_cache": 4
+      },
+      "coverage": {
+        "reference_resolution_m": 0.05,
+        "reference_interior_area_m2": 20.542500000000004,
+        "interior_known_fraction": 0.9959839357429718,
+        "interior_unknown_area_m2": 0.08250000000000002,
+        "unknown_within_0_10m_of_true_wall_m2": 0.08250000000000002,
+        "unknown_within_0_23m_of_true_wall_m2": 0.08250000000000002,
+        "unknown_at_online_free_unknown_edge_m2": 0.012500000000000002,
+        "reachable_center_area_m2": 13.867500000000003,
+        "reachable_center_known_fraction": 1.0,
+        "reachable_center_free_fraction": 1.0,
+        "largest_unknown_patches": [
+          {
+            "area_m2": 0.030000000000000006,
+            "world_x": -1.8336288813749932,
+            "world_y": 1.8918978753288453
+          },
+          {
+            "area_m2": 0.025000000000000005,
+            "world_x": -0.13362888137499906,
+            "world_y": 1.8918978753288456
+          },
+          {
+            "area_m2": 0.015000000000000003,
+            "world_x": 2.091371118624993,
+            "world_y": 1.9668978753288455
+          },
+          {
+            "area_m2": 0.0025000000000000005,
+            "world_x": 2.091371118624993,
+            "world_y": 1.1918978753288485
+          },
+          {
+            "area_m2": 0.0025000000000000005,
+            "world_x": 2.091371118624993,
+            "world_y": 1.3918978753288478
+          },
+          {
+            "area_m2": 0.0025000000000000005,
+            "world_x": 2.091371118624993,
+            "world_y": 1.4918978753288474
+          },
+          {
+            "area_m2": 0.0025000000000000005,
+            "world_x": 2.091371118624993,
+            "world_y": 1.591897875328847
+          },
+          {
+            "area_m2": 0.0025000000000000005,
+            "world_x": 2.091371118624993,
+            "world_y": 1.6918978753288467
+          }
+        ],
+        "definition": "Scene wall boxes rasterized at 0.05m; flood-filled enclosed free component containing spawn. Reachable centers have >=0.23m wall clearance. Fixed map/world spawn alignment, not fitted. Known includes occupied and free; this is cell coverage, not proof every physical point is observed."
+      },
+      "interior_known_pct": 99.59839357429718,
+      "reachable_known_pct": 100.0,
+      "recorder": {
+        "file_exists": true,
+        "all": {
+          "rows": 3225,
+          "map_valid": 3155,
+          "map_invalid": 70,
+          "map_valid_pct": 97.82945736434108,
+          "invalid_reasons": {
+            "tf_unavailable_at_sample_stamp": 70
+          }
+        },
+        "mission_window": {
+          "rows": 3067,
+          "map_valid": 3056,
+          "map_invalid": 11,
+          "map_valid_pct": 99.64134333224649,
+          "invalid_reasons": {
+            "tf_unavailable_at_sample_stamp": 11
+          }
+        },
+        "malformed_rows": [],
+        "before_mission": {
+          "rows": 142,
+          "map_valid": 83,
+          "map_invalid": 59,
+          "map_valid_pct": 58.45070422535211,
+          "invalid_reasons": {
+            "tf_unavailable_at_sample_stamp": 59
+          }
+        },
+        "after_mission": {
+          "rows": 16,
+          "map_valid": 16,
+          "map_invalid": 0,
+          "map_valid_pct": 100.0,
+          "invalid_reasons": {}
+        },
+        "status": "closed",
+        "metadata": {
+          "run_id": "tf_restamp_03",
+          "status": "closed",
+          "context": {
+            "scenario": "branch",
+            "spawn_world_xyz_yaw": [
+              -2.0,
+              0.0,
+              0.01,
+              0.0
+            ],
+            "world_file": "config/underground_branch_signs.sdf.xacro",
+            "world_sha256": "78cfc80a8fc7bcd3285fa42cfed9314455da576628d0d018bbb6a3815ffdb005",
+            "robot_sha256": "cbb0bf29ccbb7e2fdfa18ecc82e74705521a8861d161aeb3c20cd7874d5a73e7",
+            "navigation_params_sha256": "a3d7dc912d342f84c634e5c5d80e4c1260d3fbb235494d9c68ee2c914121658f",
+            "slam_params_sha256": "53a662cf41d05df9b22d42d92d7c8ea1f54333f0fd77a31f79101f1dee70ab5c",
+            "localization_params_sha256": "69fc3a7326a7f98d68f0af70e4a597e1de31a029b88397ba3a788d9f6b0a9d60",
+            "scenarios_sha256": "d3a9a76d59322d8e6318f095c612c4a92cdbdc1f10c320737986a2e15495f831",
+            "required_ids": [
+              "sign_electric",
+              "sign_valve",
+              "sign_exit"
+            ],
+            "required_classes": [
+              "ELECTRIC",
+              "VALVE",
+              "EXIT"
+            ],
+            "clock": "ROS simulation time",
+            "navigation": true,
+            "pose_tf_wait": 0.4,
+            "pose_queue_size": 500
+          },
+          "note": "B telemetry; not mission success or truth coverage",
+          "stop_reason": "recorder_shutdown",
+          "start_sim_stamp": 1.296,
+          "end_sim_stamp": 116.196,
+          "counts": {
+            "maps": 106,
+            "pose_map_invalid": 70,
+            "pose_map_valid": 3155
+          }
+        },
+        "tf_log_events": [],
+        "note": "trace_recorder catches TransformException silently; inspect map_valid and invalid_reason, not logs alone."
+      },
+      "poses_rows": 3225,
+      "poses_invalid": 70,
+      "mission_pose_invalid_pct": 0.35865666775350746,
+      "slam_hash_matches_b": true,
+      "health_faults": [],
+      "recovery_entries": []
+    },
+    {
+      "run_id": "tf_default_diag_01",
+      "condition": "default",
+      "diagnostic": true,
+      "valid_parameters": true,
+      "needs_review": false,
+      "actual_parameters": {
+        "use_sim_time": true,
+        "mode": "mapping",
+        "base_frame": "base_footprint",
+        "resolution": 0.05,
+        "transform_timeout": 0.2,
+        "restamp_tf": false,
+        "map_update_interval": 1.0,
+        "transform_publish_period": 0.02,
+        "tf_buffer_duration": 30.0
+      },
+      "summary": {
+        "run_id": "tf_default_diag_01",
+        "strategy": "baseline",
+        "scene": "branch",
+        "association_mode": "trust_id",
+        "b_evaluator_compatible": true,
+        "b_evaluator_matching": "id",
+        "b_evaluator_min_revision": null,
+        "spawn_pose": [
+          -2.0,
+          0.0,
+          0.01,
+          0.0
+        ],
+        "seed": null,
+        "requested_seed_metadata": 0,
+        "seed_controlled": false,
+        "start_sim_time": 2.802,
+        "end_sim_time": 124.002,
+        "termination_reason": "exploration_exhausted_incomplete",
+        "core_termination_reason": "exploration_exhausted_incomplete",
+        "core_completed": false,
+        "completed": false,
+        "registered_ids": [],
+        "missing_ids": [
+          "sign_electric",
+          "sign_exit",
+          "sign_valve"
+        ],
+        "required_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "registered_class_counts": {},
+        "missing_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "recoveries": 2,
+        "confirmation_attempts": 0,
+        "goal_switches": 0,
+        "navigation_goals": 7,
+        "distance_m": 15.30180163779153,
+        "known_area_m2": 21.990000655353075,
+        "verified_stop": true,
+        "all_actions_terminal": true,
+        "final_frontier_diagnostics": {
+          "raw_frontier_cells": 4,
+          "clusters": 0,
+          "reachable_candidates": 0,
+          "robot_in_safe_free_space": true,
+          "safe_frontier_cells": 0,
+          "cooldown_filtered": 0,
+          "low_gain_filtered": 0,
+          "history_filtered": 0,
+          "eligible_candidates": 0,
+          "cleanup_attempts": 2,
+          "cleanup_opportunistic_attempts": 1,
+          "cleanup_wall_travel_m": 3.665760566687559,
+          "cleanup_unknown_edge_cells": 8,
+          "cleanup_viewpoints": 0,
+          "cleanup_cost_filtered": 0,
+          "cleanup_open_unknown_candidates": 0
+        },
+        "elapsed_sim_s": 121.19999999999999,
+        "identity_rule_open": "Group decision pending; B's offline class/position matching exists on an unmerged branch",
+        "output_errors": []
+      },
+      "termination_reason": "exploration_exhausted_incomplete",
+      "verified_stop": true,
+      "elapsed_sim_s": 121.19999999999999,
+      "distance_m": 15.30180163779153,
+      "recoveries": 2,
+      "goals_sent": 7,
+      "goals_succeeded": 5,
+      "goals_aborted": 2,
+      "aborted_by_error": {
+        "102": 2
+      },
+      "goals_tf102": 2,
+      "goals_cancelled": 0,
+      "cancel_requests": 0,
+      "other_nav_results": [],
+      "unfinished_nav": 0,
+      "spin_results": {
+        "status=4,error=0,cancel_requested=False": 5
+      },
+      "tf_events": [
+        {
+          "line": 240,
+          "node": "controller_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID \"odom\" passed to canTransform argument target_frame - frame does not exist",
+          "during_shutdown": false,
+          "type": "frame_missing"
+        },
+        {
+          "line": 244,
+          "node": "controller_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID \"odom\" passed to canTransform argument target_frame - frame does not exist",
+          "during_shutdown": false,
+          "type": "frame_missing"
+        },
+        {
+          "line": 363,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 48.060000 but the latest data is at time 48.002000, when looking up transform from frame [map] to frame [odom]",
+          "during_shutdown": false,
+          "type": "future",
+          "requested_sim_s": 48.06,
+          "available_sim_s": 48.002,
+          "lag_ms": 58.0,
+          "signed_request_minus_available_ms": 58.0,
+          "lookup_frames": [
+            "map",
+            "odom"
+          ]
+        },
+        {
+          "line": 364,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Unable to transform goal pose into costmap frame",
+          "during_shutdown": false,
+          "type": "goal_transform_failed"
+        },
+        {
+          "line": 406,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 80.424000 but the latest data is at time 80.402000, when looking up transform from frame [map] to frame [odom]",
+          "during_shutdown": false,
+          "type": "future",
+          "requested_sim_s": 80.424,
+          "available_sim_s": 80.402,
+          "lag_ms": 22.0,
+          "signed_request_minus_available_ms": 22.0,
+          "lookup_frames": [
+            "map",
+            "odom"
+          ]
+        },
+        {
+          "line": 407,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Unable to transform goal pose into costmap frame",
+          "during_shutdown": false,
+          "type": "goal_transform_failed"
+        }
+      ],
+      "other_error_events": [
+        {
+          "line": 366,
+          "node": "controller_server",
+          "severity": "WARN",
+          "message": "[follow_path] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[follow_path] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 367,
+          "node": "bt_navigator",
+          "severity": "WARN",
+          "message": "[navigate_to_pose] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[navigate_to_pose] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 368,
+          "node": "bt_navigator",
+          "severity": "ERROR",
+          "message": "Goal failed",
+          "during_shutdown": false,
+          "normalized": "Goal failed"
+        },
+        {
+          "line": 409,
+          "node": "controller_server",
+          "severity": "WARN",
+          "message": "[follow_path] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[follow_path] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 410,
+          "node": "bt_navigator",
+          "severity": "WARN",
+          "message": "[navigate_to_pose] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[navigate_to_pose] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 411,
+          "node": "bt_navigator",
+          "severity": "ERROR",
+          "message": "Goal failed",
+          "during_shutdown": false,
+          "normalized": "Goal failed"
+        },
+        {
+          "line": 558,
+          "node": "gz",
+          "severity": "ERROR",
+          "message": "[ERROR] [gz-1]: process has died [pid 566, exit code -11, cmd 'gz sim -r -s /tmp/g13_b_hb4p_1b5/world.sdf'].",
+          "during_shutdown": true,
+          "normalized": "process exit -11 (shutdown=True)"
+        }
+      ],
+      "tf_filter_events": [
+        {
+          "line": 369,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Message Filter dropping message: frame 'base_scan' at time 48.000 for reason 'the timestamp on the message is earlier than all the data in the transform cache'",
+          "during_shutdown": false,
+          "type": "filter_before_cache"
+        },
+        {
+          "line": 412,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Message Filter dropping message: frame 'base_scan' at time 80.400 for reason 'the timestamp on the message is earlier than all the data in the transform cache'",
+          "during_shutdown": false,
+          "type": "filter_before_cache"
+        },
+        {
+          "line": 445,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Message Filter dropping message: frame 'base_scan' at time 116.802 for reason 'the timestamp on the message is earlier than all the data in the transform cache'",
+          "during_shutdown": false,
+          "type": "filter_before_cache"
+        },
+        {
+          "line": 446,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Message Filter dropping message: frame 'base_scan' at time 119.400 for reason 'the timestamp on the message is earlier than all the data in the transform cache'",
+          "during_shutdown": false,
+          "type": "filter_before_cache"
+        }
+      ],
+      "tf_counts_by_node_type": {
+        "controller_server:frame_missing": 2,
+        "controller_server:future": 2,
+        "controller_server:goal_transform_failed": 2
+      },
+      "tf_future": 2,
+      "tf_past": 0,
+      "tf_data_too_old": 0,
+      "other_errors_grouped": {
+        "controller_server: [follow_path] [ActionServer] Aborting handle.": 2,
+        "bt_navigator: [navigate_to_pose] [ActionServer] Aborting handle.": 2,
+        "bt_navigator: Goal failed": 2,
+        "gz: process exit -11 (shutdown=True)": 1
+      },
+      "filter_counts": {
+        "planner_server:filter_before_cache": 4
+      },
+      "coverage": {
+        "reference_resolution_m": 0.05,
+        "reference_interior_area_m2": 20.542500000000004,
+        "interior_known_fraction": 0.998661311914324,
+        "interior_unknown_area_m2": 0.027500000000000004,
+        "unknown_within_0_10m_of_true_wall_m2": 0.027500000000000004,
+        "unknown_within_0_23m_of_true_wall_m2": 0.027500000000000004,
+        "unknown_at_online_free_unknown_edge_m2": 0.0,
+        "reachable_center_area_m2": 13.867500000000003,
+        "reachable_center_known_fraction": 1.0,
+        "reachable_center_free_fraction": 1.0,
+        "largest_unknown_patches": [
+          {
+            "area_m2": 0.020000000000000004,
+            "world_x": 2.091371118624993,
+            "world_y": 1.916897875328846
+          },
+          {
+            "area_m2": 0.0025000000000000005,
+            "world_x": 2.091371118624993,
+            "world_y": 1.3918978753288478
+          },
+          {
+            "area_m2": 0.0025000000000000005,
+            "world_x": 2.091371118624993,
+            "world_y": 1.4918978753288474
+          },
+          {
+            "area_m2": 0.0025000000000000005,
+            "world_x": 2.091371118624993,
+            "world_y": 1.591897875328847
+          }
+        ],
+        "definition": "Scene wall boxes rasterized at 0.05m; flood-filled enclosed free component containing spawn. Reachable centers have >=0.23m wall clearance. Fixed map/world spawn alignment, not fitted. Known includes occupied and free; this is cell coverage, not proof every physical point is observed."
+      },
+      "interior_known_pct": 99.8661311914324,
+      "reachable_known_pct": 100.0,
+      "recorder": {
+        "file_exists": true,
+        "all": {
+          "rows": 3454,
+          "map_valid": 3287,
+          "map_invalid": 167,
+          "map_valid_pct": 95.1650260567458,
+          "invalid_reasons": {
+            "tf_unavailable_at_sample_stamp": 166,
+            "recorder_stopped_before_tf": 1
+          }
+        },
+        "mission_window": {
+          "rows": 3367,
+          "map_valid": 3210,
+          "map_invalid": 157,
+          "map_valid_pct": 95.33709533709533,
+          "invalid_reasons": {
+            "tf_unavailable_at_sample_stamp": 157
+          }
+        },
+        "malformed_rows": [],
+        "before_mission": {
+          "rows": 75,
+          "map_valid": 66,
+          "map_invalid": 9,
+          "map_valid_pct": 88.0,
+          "invalid_reasons": {
+            "tf_unavailable_at_sample_stamp": 9
+          }
+        },
+        "after_mission": {
+          "rows": 12,
+          "map_valid": 11,
+          "map_invalid": 1,
+          "map_valid_pct": 91.66666666666667,
+          "invalid_reasons": {
+            "recorder_stopped_before_tf": 1
+          }
+        },
+        "status": "closed",
+        "metadata": {
+          "run_id": "tf_default_diag_01",
+          "status": "closed",
+          "context": {
+            "scenario": "branch",
+            "spawn_world_xyz_yaw": [
+              -2.0,
+              0.0,
+              0.01,
+              0.0
+            ],
+            "world_file": "config/underground_branch_signs.sdf.xacro",
+            "world_sha256": "78cfc80a8fc7bcd3285fa42cfed9314455da576628d0d018bbb6a3815ffdb005",
+            "robot_sha256": "92ec4ca81181448dce61920c4f3713277be2b219d6c41ac777a67d9407865cb8",
+            "navigation_params_sha256": "a3d7dc912d342f84c634e5c5d80e4c1260d3fbb235494d9c68ee2c914121658f",
+            "slam_params_sha256": "82a98a92d71f0b91265bfcef85ce75e9384e2bda36c9005257d8f49fc3908027",
+            "localization_params_sha256": "69fc3a7326a7f98d68f0af70e4a597e1de31a029b88397ba3a788d9f6b0a9d60",
+            "scenarios_sha256": "d3a9a76d59322d8e6318f095c612c4a92cdbdc1f10c320737986a2e15495f831",
+            "required_ids": [
+              "sign_electric",
+              "sign_valve",
+              "sign_exit"
+            ],
+            "required_classes": [
+              "ELECTRIC",
+              "VALVE",
+              "EXIT"
+            ],
+            "clock": "ROS simulation time",
+            "navigation": true,
+            "pose_tf_wait": 0.4,
+            "pose_queue_size": 500
+          },
+          "note": "B telemetry; not mission success or truth coverage",
+          "stop_reason": "recorder_shutdown",
+          "start_sim_stamp": 0.021,
+          "end_sim_stamp": 124.437,
+          "counts": {
+            "pose_map_invalid": 167,
+            "maps": 120,
+            "pose_map_valid": 3287
+          }
+        },
+        "tf_log_events": [],
+        "note": "trace_recorder catches TransformException silently; inspect map_valid and invalid_reason, not logs alone."
+      },
+      "poses_rows": 3454,
+      "poses_invalid": 167,
+      "mission_pose_invalid_pct": 4.6629046629046655,
+      "slam_hash_matches_b": true,
+      "health_faults": [
+        {
+          "kind": "SENSOR_STALE",
+          "at": 50.202,
+          "token": null,
+          "data": {
+            "reasons": [
+              "tf:stale_or_future"
+            ],
+            "received_sim_s": 50.202
+          }
+        },
+        {
+          "kind": "SENSOR_STALE",
+          "at": 119.001,
+          "token": null,
+          "data": {
+            "reasons": [
+              "tf:stale_or_future"
+            ],
+            "received_sim_s": 119.001
+          }
+        }
+      ],
+      "recovery_entries": [
+        {
+          "at": 50.202,
+          "old_state": "EXPLORE",
+          "old_phase": "SELECTING",
+          "event": "SENSOR_STALE",
+          "new_state": "HALT_RECOVER",
+          "new_phase": null,
+          "actions": [
+            {
+              "kind": "STOP",
+              "token": null,
+              "data": {}
+            },
+            {
+              "kind": "CANCEL_NAV",
+              "token": 10,
+              "data": {
+                "nav_token": null
+              }
+            }
+          ],
+          "reason": "sensor_or_tf_stale"
+        },
+        {
+          "at": 119.001,
+          "old_state": "EXPLORE",
+          "old_phase": "SELECTING",
+          "event": "SENSOR_STALE",
+          "new_state": "HALT_RECOVER",
+          "new_phase": null,
+          "actions": [
+            {
+              "kind": "STOP",
+              "token": null,
+              "data": {}
+            },
+            {
+              "kind": "CANCEL_NAV",
+              "token": 24,
+              "data": {
+                "nav_token": null
+              }
+            }
+          ],
+          "reason": "sensor_or_tf_stale"
+        }
+      ],
+      "tf_receipt_diagnostic": {
+        "map->odom": {
+          "mission_window_ms": {
+            "n": 5711,
+            "mean": -83.69129749606023,
+            "median": -83.0,
+            "min": -197.0,
+            "max": 31.0,
+            "p95": 10.0,
+            "positive_age_count": 473,
+            "future_dated_count": 5238,
+            "over_20ms_count": 54
+          },
+          "whole_launch_ms": {
+            "n": 5863,
+            "mean": -83.69384274262329,
+            "median": -82.99999999999841,
+            "min": -197.00000000000273,
+            "max": 31.00000000000591,
+            "p95": 9.999999999990905
+          },
+          "sim_receipt_gap_ms": {
+            "n": 5710,
+            "mean": 21.22171628721541,
+            "median": 21.000000000000796,
+            "min": 0.0,
+            "max": 3440.999999999988,
+            "p95": 21.000000000000796
+          },
+          "wall_receipt_gap_ms": {
+            "n": 5710,
+            "mean": 21.2223303168126,
+            "median": 20.000712500063855,
+            "min": 0.15919900010885613,
+            "max": 3442.1024600001147,
+            "p95": 20.326195000052394
+          },
+          "largest_receipt_gaps": [
+            {
+              "previous_receive_sim_s": 116.751,
+              "next_receive_sim_s": 120.192,
+              "previous_stamp_sim_s": 116.801,
+              "next_stamp_sim_s": 120.2,
+              "sim_gap_ms": 3440.999999999988,
+              "wall_gap_ms": 3442.1024600001147,
+              "next_receive_minus_previous_stamp_ms": 3390.999999999991
+            },
+            {
+              "previous_receive_sim_s": 48.0,
+              "next_receive_sim_s": 50.403,
+              "previous_stamp_sim_s": 48.002,
+              "next_stamp_sim_s": 50.6,
+              "sim_gap_ms": 2402.9999999999986,
+              "wall_gap_ms": 2402.360890999944,
+              "next_receive_minus_previous_stamp_ms": 2400.9999999999964
+            },
+            {
+              "previous_receive_sim_s": 80.241,
+              "next_receive_sim_s": 81.453,
+              "previous_stamp_sim_s": 80.402,
+              "next_stamp_sim_s": 81.602,
+              "sim_gap_ms": 1212.0000000000032,
+              "wall_gap_ms": 1212.0849429998088,
+              "next_receive_minus_previous_stamp_ms": 1051.0000000000018
+            },
+            {
+              "previous_receive_sim_s": 82.8,
+              "next_receive_sim_s": 82.83,
+              "previous_stamp_sim_s": 82.802,
+              "next_stamp_sim_s": 83.0,
+              "sim_gap_ms": 30.000000000001137,
+              "wall_gap_ms": 19.90946000000804,
+              "next_receive_minus_previous_stamp_ms": 27.999999999991587
+            },
+            {
+              "previous_receive_sim_s": 4.137,
+              "next_receive_sim_s": 4.158,
+              "previous_stamp_sim_s": 4.202,
+              "next_stamp_sim_s": 4.202,
+              "sim_gap_ms": 21.000000000000796,
+              "wall_gap_ms": 19.98875999993288,
+              "next_receive_minus_previous_stamp_ms": -43.999999999999595
+            }
+          ]
+        },
+        "odom->base_footprint": {
+          "mission_window_ms": {
+            "n": 3367,
+            "mean": 0.002673002673002673,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 9.0,
+            "p95": 0.0,
+            "positive_age_count": 1,
+            "future_dated_count": 0,
+            "over_20ms_count": 0
+          },
+          "whole_launch_ms": {
+            "n": 3454,
+            "mean": 0.0026056745801986436,
+            "median": 0.0,
+            "min": -3.552713678800501e-12,
+            "max": 9.000000000000341,
+            "p95": 0.0
+          },
+          "sim_receipt_gap_ms": {
+            "n": 3366,
+            "mean": 36.0,
+            "median": 36.000000000001364,
+            "min": 27.000000000001023,
+            "max": 45.000000000001705,
+            "p95": 36.000000000001364
+          },
+          "wall_receipt_gap_ms": {
+            "n": 3366,
+            "mean": 36.000954295900215,
+            "median": 35.99987899997359,
+            "min": 25.932426000053965,
+            "max": 45.93377400010468,
+            "p95": 36.45554400009132
+          },
+          "largest_receipt_gaps": [
+            {
+              "previous_receive_sim_s": 81.612,
+              "next_receive_sim_s": 81.657,
+              "previous_stamp_sim_s": 81.612,
+              "next_stamp_sim_s": 81.648,
+              "sim_gap_ms": 45.000000000001705,
+              "wall_gap_ms": 45.93377400010468,
+              "next_receive_minus_previous_stamp_ms": 45.000000000001705
+            },
+            {
+              "previous_receive_sim_s": 8.136,
+              "next_receive_sim_s": 8.172,
+              "previous_stamp_sim_s": 8.136,
+              "next_stamp_sim_s": 8.172,
+              "sim_gap_ms": 36.000000000001364,
+              "wall_gap_ms": 36.19451800000206,
+              "next_receive_minus_previous_stamp_ms": 36.000000000001364
+            },
+            {
+              "previous_receive_sim_s": 8.28,
+              "next_receive_sim_s": 8.316,
+              "previous_stamp_sim_s": 8.28,
+              "next_stamp_sim_s": 8.316,
+              "sim_gap_ms": 36.000000000001364,
+              "wall_gap_ms": 36.54816499988556,
+              "next_receive_minus_previous_stamp_ms": 36.000000000001364
+            },
+            {
+              "previous_receive_sim_s": 8.424,
+              "next_receive_sim_s": 8.46,
+              "previous_stamp_sim_s": 8.424,
+              "next_stamp_sim_s": 8.46,
+              "sim_gap_ms": 36.000000000001364,
+              "wall_gap_ms": 35.43641199985359,
+              "next_receive_minus_previous_stamp_ms": 36.000000000001364
+            },
+            {
+              "previous_receive_sim_s": 8.604,
+              "next_receive_sim_s": 8.64,
+              "previous_stamp_sim_s": 8.604,
+              "next_stamp_sim_s": 8.64,
+              "sim_gap_ms": 36.000000000001364,
+              "wall_gap_ms": 36.109305999843855,
+              "next_receive_minus_previous_stamp_ms": 36.000000000001364
+            }
+          ]
+        }
+      }
+    },
+    {
+      "run_id": "tf_restamp_diag_01",
+      "condition": "restamp",
+      "diagnostic": true,
+      "valid_parameters": true,
+      "needs_review": false,
+      "actual_parameters": {
+        "use_sim_time": true,
+        "mode": "mapping",
+        "base_frame": "base_footprint",
+        "resolution": 0.05,
+        "transform_timeout": 2.0,
+        "restamp_tf": true,
+        "map_update_interval": 1.0,
+        "transform_publish_period": 0.02,
+        "tf_buffer_duration": 30.0
+      },
+      "summary": {
+        "run_id": "tf_restamp_diag_01",
+        "strategy": "baseline",
+        "scene": "branch",
+        "association_mode": "trust_id",
+        "b_evaluator_compatible": true,
+        "b_evaluator_matching": "id",
+        "b_evaluator_min_revision": null,
+        "spawn_pose": [
+          -2.0,
+          0.0,
+          0.01,
+          0.0
+        ],
+        "seed": null,
+        "requested_seed_metadata": 0,
+        "seed_controlled": false,
+        "start_sim_time": 5.202,
+        "end_sim_time": 205.602,
+        "termination_reason": "exploration_exhausted_incomplete",
+        "core_termination_reason": "exploration_exhausted_incomplete",
+        "core_completed": false,
+        "completed": false,
+        "registered_ids": [],
+        "missing_ids": [
+          "sign_electric",
+          "sign_exit",
+          "sign_valve"
+        ],
+        "required_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "registered_class_counts": {},
+        "missing_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "recoveries": 0,
+        "confirmation_attempts": 0,
+        "goal_switches": 0,
+        "navigation_goals": 7,
+        "distance_m": 19.898454541258314,
+        "known_area_m2": 22.042500656917696,
+        "verified_stop": true,
+        "all_actions_terminal": true,
+        "final_frontier_diagnostics": {
+          "raw_frontier_cells": 5,
+          "clusters": 0,
+          "reachable_candidates": 0,
+          "robot_in_safe_free_space": true,
+          "safe_frontier_cells": 0,
+          "cooldown_filtered": 0,
+          "low_gain_filtered": 0,
+          "history_filtered": 0,
+          "eligible_candidates": 0,
+          "cleanup_attempts": 2,
+          "cleanup_opportunistic_attempts": 2,
+          "cleanup_wall_travel_m": 4.883619874155434,
+          "cleanup_unknown_edge_cells": 10,
+          "cleanup_viewpoints": 0,
+          "cleanup_cost_filtered": 0,
+          "cleanup_open_unknown_candidates": 0
+        },
+        "elapsed_sim_s": 200.4,
+        "identity_rule_open": "Group decision pending; B's offline class/position matching exists on an unmerged branch",
+        "output_errors": []
+      },
+      "termination_reason": "exploration_exhausted_incomplete",
+      "verified_stop": true,
+      "elapsed_sim_s": 200.4,
+      "distance_m": 19.898454541258314,
+      "recoveries": 0,
+      "goals_sent": 7,
+      "goals_succeeded": 7,
+      "goals_aborted": 0,
+      "aborted_by_error": {},
+      "goals_tf102": 0,
+      "goals_cancelled": 0,
+      "cancel_requests": 0,
+      "other_nav_results": [],
+      "unfinished_nav": 0,
+      "spin_results": {
+        "status=4,error=0,cancel_requested=False": 7
+      },
+      "tf_events": [
+        {
+          "line": 240,
+          "node": "controller_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID \"odom\" passed to canTransform argument target_frame - frame does not exist",
+          "during_shutdown": false,
+          "type": "frame_missing"
+        },
+        {
+          "line": 241,
+          "node": "controller_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID \"odom\" passed to canTransform argument target_frame - frame does not exist",
+          "during_shutdown": false,
+          "type": "frame_missing"
+        },
+        {
+          "line": 245,
+          "node": "controller_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID \"odom\" passed to canTransform argument target_frame - frame does not exist",
+          "during_shutdown": false,
+          "type": "frame_missing"
+        },
+        {
+          "line": 262,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.008000 but the earliest data is at time 2.225000, when looking up transform from frame [base_link] to frame [map]",
+          "during_shutdown": false,
+          "type": "past",
+          "requested_sim_s": 1.008,
+          "available_sim_s": 2.225,
+          "lag_ms": 1217.0,
+          "signed_request_minus_available_ms": -1217.0,
+          "lookup_frames": [
+            "base_link",
+            "map"
+          ]
+        },
+        {
+          "line": 263,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.512000 but the earliest data is at time 2.225000, when looking up transform from frame [base_link] to frame [map]",
+          "during_shutdown": false,
+          "type": "past",
+          "requested_sim_s": 1.512,
+          "available_sim_s": 2.225,
+          "lag_ms": 713.0,
+          "signed_request_minus_available_ms": -713.0,
+          "lookup_frames": [
+            "base_link",
+            "map"
+          ]
+        },
+        {
+          "line": 264,
+          "node": "planner_server",
+          "severity": "INFO",
+          "message": "Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 2.016000 but the earliest data is at time 2.225000, when looking up transform from frame [base_link] to frame [map]",
+          "during_shutdown": false,
+          "type": "past",
+          "requested_sim_s": 2.016,
+          "available_sim_s": 2.225,
+          "lag_ms": 209.0,
+          "signed_request_minus_available_ms": -209.0,
+          "lookup_frames": [
+            "base_link",
+            "map"
+          ]
+        }
+      ],
+      "other_error_events": [
+        {
+          "line": 377,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Failed to make progress",
+          "during_shutdown": false,
+          "normalized": "Failed to make progress"
+        },
+        {
+          "line": 379,
+          "node": "controller_server",
+          "severity": "WARN",
+          "message": "[follow_path] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[follow_path] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 406,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Failed to make progress",
+          "during_shutdown": false,
+          "normalized": "Failed to make progress"
+        },
+        {
+          "line": 408,
+          "node": "controller_server",
+          "severity": "WARN",
+          "message": "[follow_path] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[follow_path] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 433,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Failed to make progress",
+          "during_shutdown": false,
+          "normalized": "Failed to make progress"
+        },
+        {
+          "line": 435,
+          "node": "controller_server",
+          "severity": "WARN",
+          "message": "[follow_path] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[follow_path] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 449,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Failed to make progress",
+          "during_shutdown": false,
+          "normalized": "Failed to make progress"
+        },
+        {
+          "line": 451,
+          "node": "controller_server",
+          "severity": "WARN",
+          "message": "[follow_path] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[follow_path] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 465,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Failed to make progress",
+          "during_shutdown": false,
+          "normalized": "Failed to make progress"
+        },
+        {
+          "line": 467,
+          "node": "controller_server",
+          "severity": "WARN",
+          "message": "[follow_path] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[follow_path] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 499,
+          "node": "controller_server",
+          "severity": "ERROR",
+          "message": "Failed to make progress",
+          "during_shutdown": false,
+          "normalized": "Failed to make progress"
+        },
+        {
+          "line": 501,
+          "node": "controller_server",
+          "severity": "WARN",
+          "message": "[follow_path] [ActionServer] Aborting handle.",
+          "during_shutdown": false,
+          "normalized": "[follow_path] [ActionServer] Aborting handle."
+        },
+        {
+          "line": 662,
+          "node": "gz",
+          "severity": "ERROR",
+          "message": "[ERROR] [gz-1]: process has died [pid 1258, exit code -11, cmd 'gz sim -r -s /tmp/g13_b_3cpemrtk/world.sdf'].",
+          "during_shutdown": true,
+          "normalized": "process exit -11 (shutdown=True)"
+        }
+      ],
+      "tf_filter_events": [],
+      "tf_counts_by_node_type": {
+        "controller_server:frame_missing": 3,
+        "planner_server:past": 3
+      },
+      "tf_future": 0,
+      "tf_past": 3,
+      "tf_data_too_old": 0,
+      "other_errors_grouped": {
+        "controller_server: Failed to make progress": 6,
+        "controller_server: [follow_path] [ActionServer] Aborting handle.": 6,
+        "gz: process exit -11 (shutdown=True)": 1
+      },
+      "filter_counts": {},
+      "coverage": {
+        "reference_resolution_m": 0.05,
+        "reference_interior_area_m2": 20.542500000000004,
+        "interior_known_fraction": 0.9976877205792869,
+        "interior_unknown_area_m2": 0.04750000000000001,
+        "unknown_within_0_10m_of_true_wall_m2": 0.04750000000000001,
+        "unknown_within_0_23m_of_true_wall_m2": 0.04750000000000001,
+        "unknown_at_online_free_unknown_edge_m2": 0.0,
+        "reachable_center_area_m2": 13.867500000000003,
+        "reachable_center_known_fraction": 1.0,
+        "reachable_center_free_fraction": 1.0,
+        "largest_unknown_patches": [
+          {
+            "area_m2": 0.022500000000000006,
+            "world_x": 2.091371118624993,
+            "world_y": 1.8918978753288458
+          },
+          {
+            "area_m2": 0.005000000000000001,
+            "world_x": 2.091371118624993,
+            "world_y": 1.4168978753288477
+          },
+          {
+            "area_m2": 0.005000000000000001,
+            "world_x": 2.091371118624993,
+            "world_y": 1.5668978753288472
+          },
+          {
+            "area_m2": 0.005000000000000001,
+            "world_x": -2.108628881374992,
+            "world_y": 2.9668978753288426
+          },
+          {
+            "area_m2": 0.005000000000000001,
+            "world_x": -2.108628881374992,
+            "world_y": 3.166897875328842
+          },
+          {
+            "area_m2": 0.005000000000000001,
+            "world_x": -2.108628881374992,
+            "world_y": 3.3168978753288414
+          }
+        ],
+        "definition": "Scene wall boxes rasterized at 0.05m; flood-filled enclosed free component containing spawn. Reachable centers have >=0.23m wall clearance. Fixed map/world spawn alignment, not fitted. Known includes occupied and free; this is cell coverage, not proof every physical point is observed."
+      },
+      "interior_known_pct": 99.76877205792869,
+      "reachable_known_pct": 100.0,
+      "recorder": {
+        "file_exists": true,
+        "all": {
+          "rows": 5730,
+          "map_valid": 5671,
+          "map_invalid": 59,
+          "map_valid_pct": 98.97033158813264,
+          "invalid_reasons": {
+            "tf_unavailable_at_sample_stamp": 58,
+            "recorder_stopped_before_tf": 1
+          }
+        },
+        "mission_window": {
+          "rows": 5567,
+          "map_valid": 5567,
+          "map_invalid": 0,
+          "map_valid_pct": 100.0,
+          "invalid_reasons": {}
+        },
+        "malformed_rows": [],
+        "before_mission": {
+          "rows": 141,
+          "map_valid": 83,
+          "map_invalid": 58,
+          "map_valid_pct": 58.86524822695036,
+          "invalid_reasons": {
+            "tf_unavailable_at_sample_stamp": 58
+          }
+        },
+        "after_mission": {
+          "rows": 22,
+          "map_valid": 21,
+          "map_invalid": 1,
+          "map_valid_pct": 95.45454545454545,
+          "invalid_reasons": {
+            "recorder_stopped_before_tf": 1
+          }
+        },
+        "status": "closed",
+        "metadata": {
+          "run_id": "tf_restamp_diag_01",
+          "status": "closed",
+          "context": {
+            "scenario": "branch",
+            "spawn_world_xyz_yaw": [
+              -2.0,
+              0.0,
+              0.01,
+              0.0
+            ],
+            "world_file": "config/underground_branch_signs.sdf.xacro",
+            "world_sha256": "78cfc80a8fc7bcd3285fa42cfed9314455da576628d0d018bbb6a3815ffdb005",
+            "robot_sha256": "f3279ec33fb062f2c5d48e4c7de712296554fa3e10cb2de58bc15ca271aefc51",
+            "navigation_params_sha256": "a3d7dc912d342f84c634e5c5d80e4c1260d3fbb235494d9c68ee2c914121658f",
+            "slam_params_sha256": "53a662cf41d05df9b22d42d92d7c8ea1f54333f0fd77a31f79101f1dee70ab5c",
+            "localization_params_sha256": "69fc3a7326a7f98d68f0af70e4a597e1de31a029b88397ba3a788d9f6b0a9d60",
+            "scenarios_sha256": "d3a9a76d59322d8e6318f095c612c4a92cdbdc1f10c320737986a2e15495f831",
+            "required_ids": [
+              "sign_electric",
+              "sign_valve",
+              "sign_exit"
+            ],
+            "required_classes": [
+              "ELECTRIC",
+              "VALVE",
+              "EXIT"
+            ],
+            "clock": "ROS simulation time",
+            "navigation": true,
+            "pose_tf_wait": 0.4,
+            "pose_queue_size": 500
+          },
+          "note": "B telemetry; not mission success or truth coverage",
+          "stop_reason": "recorder_shutdown",
+          "start_sim_stamp": 0.024,
+          "end_sim_stamp": 206.388,
+          "counts": {
+            "pose_map_invalid": 59,
+            "maps": 206,
+            "pose_map_valid": 5671
+          }
+        },
+        "tf_log_events": [],
+        "note": "trace_recorder catches TransformException silently; inspect map_valid and invalid_reason, not logs alone."
+      },
+      "poses_rows": 5730,
+      "poses_invalid": 59,
+      "mission_pose_invalid_pct": 0.0,
+      "slam_hash_matches_b": true,
+      "health_faults": [],
+      "recovery_entries": [],
+      "tf_receipt_diagnostic": {
+        "map->odom": {
+          "mission_window_ms": {
+            "n": 10020,
+            "mean": -1999.7122754491018,
+            "median": -2000.0,
+            "min": -2000.0,
+            "max": -1997.0,
+            "p95": -1997.0,
+            "positive_age_count": 0,
+            "future_dated_count": 10020,
+            "over_20ms_count": 0
+          },
+          "whole_launch_ms": {
+            "n": 10309,
+            "mean": -1999.7156853235037,
+            "median": -2000.0,
+            "min": -2000.000000000014,
+            "max": -1993.9999999999998,
+            "p95": -1997.0
+          },
+          "sim_receipt_gap_ms": {
+            "n": 10019,
+            "mean": 19.99930132747779,
+            "median": 20.999999999997243,
+            "min": 12.000000000000455,
+            "max": 21.000000000015007,
+            "p95": 21.000000000015007
+          },
+          "wall_receipt_gap_ms": {
+            "n": 10019,
+            "mean": 20.000001404231963,
+            "median": 19.998441000097955,
+            "min": 16.059628999983033,
+            "max": 24.06365999991067,
+            "p95": 20.18276700005117
+          },
+          "largest_receipt_gaps": [
+            {
+              "previous_receive_sim_s": 128.01,
+              "next_receive_sim_s": 128.031,
+              "previous_stamp_sim_s": 130.01,
+              "next_stamp_sim_s": 130.031,
+              "sim_gap_ms": 21.000000000015007,
+              "wall_gap_ms": 19.90709799997603,
+              "next_receive_minus_previous_stamp_ms": -1978.999999999985
+            },
+            {
+              "previous_receive_sim_s": 128.07,
+              "next_receive_sim_s": 128.091,
+              "previous_stamp_sim_s": 130.07,
+              "next_stamp_sim_s": 130.091,
+              "sim_gap_ms": 21.000000000015007,
+              "wall_gap_ms": 20.03060199990614,
+              "next_receive_minus_previous_stamp_ms": -1978.999999999985
+            },
+            {
+              "previous_receive_sim_s": 128.13,
+              "next_receive_sim_s": 128.151,
+              "previous_stamp_sim_s": 130.13,
+              "next_stamp_sim_s": 130.151,
+              "sim_gap_ms": 21.000000000015007,
+              "wall_gap_ms": 19.788336999909006,
+              "next_receive_minus_previous_stamp_ms": -1978.999999999985
+            },
+            {
+              "previous_receive_sim_s": 128.19,
+              "next_receive_sim_s": 128.211,
+              "previous_stamp_sim_s": 130.19,
+              "next_stamp_sim_s": 130.211,
+              "sim_gap_ms": 21.000000000015007,
+              "wall_gap_ms": 19.973079999999754,
+              "next_receive_minus_previous_stamp_ms": -1978.999999999985
+            },
+            {
+              "previous_receive_sim_s": 128.271,
+              "next_receive_sim_s": 128.292,
+              "previous_stamp_sim_s": 130.271,
+              "next_stamp_sim_s": 130.292,
+              "sim_gap_ms": 21.000000000015007,
+              "wall_gap_ms": 19.96022000002995,
+              "next_receive_minus_previous_stamp_ms": -1978.999999999985
+            }
+          ]
+        },
+        "odom->base_footprint": {
+          "mission_window_ms": {
+            "n": 5567,
+            "mean": 0.0005388898868331237,
+            "median": 0.0,
+            "min": 0.0,
+            "max": 3.0,
+            "p95": 0.0,
+            "positive_age_count": 1,
+            "future_dated_count": 0,
+            "over_20ms_count": 0
+          },
+          "whole_launch_ms": {
+            "n": 5693,
+            "mean": 0.00210785174775881,
+            "median": 0.0,
+            "min": -3.552713678800501e-12,
+            "max": 3.0000000000001137,
+            "p95": 0.0
+          },
+          "sim_receipt_gap_ms": {
+            "n": 5566,
+            "mean": 36.0,
+            "median": 36.000000000001364,
+            "min": 33.00000000001546,
+            "max": 38.99999999998727,
+            "p95": 36.000000000001364
+          },
+          "wall_receipt_gap_ms": {
+            "n": 5566,
+            "mean": 36.00098055174272,
+            "median": 35.997543999997106,
+            "min": 32.54656000012801,
+            "max": 41.72528899994177,
+            "p95": 36.455640999975
+          },
+          "largest_receipt_gaps": [
+            {
+              "previous_receive_sim_s": 190.476,
+              "next_receive_sim_s": 190.515,
+              "previous_stamp_sim_s": 190.476,
+              "next_stamp_sim_s": 190.512,
+              "sim_gap_ms": 38.99999999998727,
+              "wall_gap_ms": 39.766587000030995,
+              "next_receive_minus_previous_stamp_ms": 38.99999999998727
+            },
+            {
+              "previous_receive_sim_s": 8.136,
+              "next_receive_sim_s": 8.172,
+              "previous_stamp_sim_s": 8.136,
+              "next_stamp_sim_s": 8.172,
+              "sim_gap_ms": 36.000000000001364,
+              "wall_gap_ms": 35.89569699988715,
+              "next_receive_minus_previous_stamp_ms": 36.000000000001364
+            },
+            {
+              "previous_receive_sim_s": 8.28,
+              "next_receive_sim_s": 8.316,
+              "previous_stamp_sim_s": 8.28,
+              "next_stamp_sim_s": 8.316,
+              "sim_gap_ms": 36.000000000001364,
+              "wall_gap_ms": 36.1346180000055,
+              "next_receive_minus_previous_stamp_ms": 36.000000000001364
+            },
+            {
+              "previous_receive_sim_s": 8.424,
+              "next_receive_sim_s": 8.46,
+              "previous_stamp_sim_s": 8.424,
+              "next_stamp_sim_s": 8.46,
+              "sim_gap_ms": 36.000000000001364,
+              "wall_gap_ms": 35.90589999998883,
+              "next_receive_minus_previous_stamp_ms": 36.000000000001364
+            },
+            {
+              "previous_receive_sim_s": 8.604,
+              "next_receive_sim_s": 8.64,
+              "previous_stamp_sim_s": 8.604,
+              "next_stamp_sim_s": 8.64,
+              "sim_gap_ms": 36.000000000001364,
+              "wall_gap_ms": 35.858593000057226,
+              "next_receive_minus_previous_stamp_ms": 36.000000000001364
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "formal_summary": {
+    "default": {
+      "n": 3,
+      "metrics": {
+        "elapsed_sim_s": {
+          "n": 3,
+          "mean": 119.8,
+          "median": 121.80000000000001,
+          "min": 112.2,
+          "max": 125.39999999999999,
+          "p95": 125.39999999999999
+        },
+        "distance_m": {
+          "n": 3,
+          "mean": 15.54095058430551,
+          "median": 15.357729756864119,
+          "min": 14.024160219584843,
+          "max": 17.240961776467568,
+          "p95": 17.240961776467568
+        },
+        "goals_sent": {
+          "n": 3,
+          "mean": 6.666666666666667,
+          "median": 6,
+          "min": 6,
+          "max": 8,
+          "p95": 8
+        },
+        "goals_succeeded": {
+          "n": 3,
+          "mean": 4.333333333333333,
+          "median": 4,
+          "min": 4,
+          "max": 5,
+          "p95": 5
+        },
+        "goals_aborted": {
+          "n": 3,
+          "mean": 2,
+          "median": 2,
+          "min": 0,
+          "max": 4,
+          "p95": 4
+        },
+        "goals_tf102": {
+          "n": 3,
+          "mean": 2,
+          "median": 2,
+          "min": 0,
+          "max": 4,
+          "p95": 4
+        },
+        "goals_cancelled": {
+          "n": 3,
+          "mean": 0.3333333333333333,
+          "median": 0,
+          "min": 0,
+          "max": 1,
+          "p95": 1
+        },
+        "tf_future": {
+          "n": 3,
+          "mean": 2,
+          "median": 2,
+          "min": 0,
+          "max": 4,
+          "p95": 4
+        },
+        "tf_past": {
+          "n": 3,
+          "mean": 0,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "p95": 0
+        },
+        "interior_known_pct": {
+          "n": 3,
+          "mean": 99.46858139629224,
+          "median": 99.44018498235366,
+          "min": 99.05074844833881,
+          "max": 99.91481075818425,
+          "p95": 99.91481075818425
+        },
+        "reachable_known_pct": {
+          "n": 3,
+          "mean": 100.0,
+          "median": 100.0,
+          "min": 100.0,
+          "max": 100.0,
+          "p95": 100.0
+        },
+        "poses_rows": {
+          "n": 3,
+          "mean": 3420,
+          "median": 3470,
+          "min": 3206,
+          "max": 3584,
+          "p95": 3584
+        },
+        "poses_invalid": {
+          "n": 3,
+          "mean": 187.33333333333334,
+          "median": 172,
+          "min": 160,
+          "max": 230,
+          "p95": 230
+        },
+        "mission_pose_invalid_pct": {
+          "n": 3,
+          "mean": 5.464587535314081,
+          "median": 4.847768253029855,
+          "min": 4.421475739305194,
+          "max": 7.124518613607194,
+          "p95": 7.124518613607194
+        },
+        "recoveries": {
+          "n": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 2,
+          "max": 4,
+          "p95": 4
+        },
+        "tf_data_too_old": {
+          "n": 3,
+          "mean": 0.3333333333333333,
+          "median": 0,
+          "min": 0,
+          "max": 1,
+          "p95": 1
+        }
+      },
+      "pooled": {
+        "goals_sent": 20,
+        "goals_succeeded": 13,
+        "goals_aborted": 6,
+        "goals_tf102": 6,
+        "goals_cancelled": 1,
+        "tf_future": 6,
+        "tf_past": 0
+      }
+    },
+    "restamp": {
+      "n": 3,
+      "metrics": {
+        "elapsed_sim_s": {
+          "n": 3,
+          "mean": 114.666,
+          "median": 112.8,
+          "min": 110.4,
+          "max": 120.798,
+          "p95": 120.798
+        },
+        "distance_m": {
+          "n": 3,
+          "mean": 12.207139636484776,
+          "median": 14.364816484987744,
+          "min": 6.653091733135732,
+          "max": 15.60351069133085,
+          "p95": 15.60351069133085
+        },
+        "goals_sent": {
+          "n": 3,
+          "mean": 5.666666666666667,
+          "median": 6,
+          "min": 4,
+          "max": 7,
+          "p95": 7
+        },
+        "goals_succeeded": {
+          "n": 3,
+          "mean": 3.6666666666666665,
+          "median": 4,
+          "min": 3,
+          "max": 4,
+          "p95": 4
+        },
+        "goals_aborted": {
+          "n": 3,
+          "mean": 2,
+          "median": 2,
+          "min": 1,
+          "max": 3,
+          "p95": 3
+        },
+        "goals_tf102": {
+          "n": 3,
+          "mean": 2,
+          "median": 2,
+          "min": 1,
+          "max": 3,
+          "p95": 3
+        },
+        "goals_cancelled": {
+          "n": 3,
+          "mean": 0,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "p95": 0
+        },
+        "tf_future": {
+          "n": 3,
+          "mean": 2,
+          "median": 2,
+          "min": 1,
+          "max": 3,
+          "p95": 3
+        },
+        "tf_past": {
+          "n": 3,
+          "mean": 4,
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "p95": 4
+        },
+        "interior_known_pct": {
+          "n": 3,
+          "mean": 97.84592917123037,
+          "median": 99.59839357429718,
+          "min": 94.28015090665693,
+          "max": 99.65924303273701,
+          "p95": 99.65924303273701
+        },
+        "reachable_known_pct": {
+          "n": 3,
+          "mean": 99.38104681209062,
+          "median": 100.0,
+          "min": 98.14314043627186,
+          "max": 100.0,
+          "p95": 100.0
+        },
+        "poses_rows": {
+          "n": 3,
+          "mean": 3344,
+          "median": 3291,
+          "min": 3225,
+          "max": 3516,
+          "p95": 3516
+        },
+        "poses_invalid": {
+          "n": 3,
+          "mean": 68.33333333333333,
+          "median": 70,
+          "min": 65,
+          "max": 70,
+          "p95": 70
+        },
+        "mission_pose_invalid_pct": {
+          "n": 3,
+          "mean": 0.2926458529899871,
+          "median": 0.3277711561382546,
+          "min": 0.19150973507819913,
+          "max": 0.35865666775350746,
+          "p95": 0.35865666775350746
+        },
+        "recoveries": {
+          "n": 3,
+          "mean": 1.3333333333333333,
+          "median": 0,
+          "min": 0,
+          "max": 4,
+          "p95": 4
+        },
+        "tf_data_too_old": {
+          "n": 3,
+          "mean": 0,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "p95": 0
+        }
+      },
+      "pooled": {
+        "goals_sent": 17,
+        "goals_succeeded": 11,
+        "goals_aborted": 6,
+        "goals_tf102": 6,
+        "goals_cancelled": 0,
+        "tf_future": 6,
+        "tf_past": 12
+      }
+    }
+  },
+  "localization_error": "未测量：没有独立真值轨迹，不能以轮式里程计自比代替定位误差。"
+}
