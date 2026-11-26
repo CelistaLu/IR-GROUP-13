@@ -1,1 +1,1 @@
-"""Deterministic mission control; no ROS or filesystem side effects."""
+"""Reusable pure-Python mission logic (installed as g13_mission_logic)."""

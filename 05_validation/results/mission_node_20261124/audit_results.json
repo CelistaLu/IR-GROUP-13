@@ -1,0 +1,895 @@
+{
+  "scope": "offline audit, not another live run",
+  "original_c_files": {
+    "checked": 26,
+    "changed": [
+      "C_Exploration_Mission\\03_src\\frontiers\\frontier_cleanup.py",
+      "C_Exploration_Mission\\03_src\\frontiers\\frontier_selector.py",
+      "C_Exploration_Mission\\03_src\\mission_control\\__init__.py",
+      "C_Exploration_Mission\\03_src\\target_register\\target_register.py"
+    ]
+  },
+  "teammate_sources": {
+    "checked": 107,
+    "changed": []
+  },
+  "runs": {
+    "c_branch_b_default_01": {
+      "harness_status": "failed",
+      "summary_missing": true
+    },
+    "c_branch_b_default_02": {
+      "harness_status": "failed",
+      "summary_missing": true
+    },
+    "c_branch_b_default_03": {
+      "harness_status": "failed",
+      "summary": {
+        "run_id": "c_branch_b_default_03",
+        "strategy": "baseline",
+        "scene": "branch",
+        "association_mode": "trust_id",
+        "b_evaluator_compatible": true,
+        "spawn_pose": [
+          -2.0,
+          0.0,
+          0.01,
+          0.0
+        ],
+        "seed": 0,
+        "start_sim_time": 2.001,
+        "end_sim_time": 36.402,
+        "termination_reason": "unrecoverable_fault",
+        "core_termination_reason": "unrecoverable_fault",
+        "core_completed": false,
+        "completed": false,
+        "registered_ids": [],
+        "missing_ids": [
+          "sign_electric",
+          "sign_exit",
+          "sign_valve"
+        ],
+        "required_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "registered_class_counts": {},
+        "missing_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "recoveries": 0,
+        "confirmation_attempts": 0,
+        "goal_switches": 0,
+        "navigation_goals": 4,
+        "distance_m": 3.6001844473557556,
+        "known_area_m2": 15.817500471398239,
+        "verified_stop": true,
+        "all_actions_terminal": true,
+        "final_frontier_diagnostics": {
+          "raw_frontier_cells": 116,
+          "clusters": 4,
+          "reachable_candidates": 8,
+          "robot_in_safe_free_space": true,
+          "safe_frontier_cells": 54,
+          "cooldown_filtered": 2,
+          "low_gain_filtered": 0,
+          "history_filtered": 0,
+          "eligible_candidates": 6
+        },
+        "elapsed_sim_s": 34.401,
+        "identity_rule_open": "Group decision: one sign per class, visual IDs, or offline matching; none implemented",
+        "output_errors": []
+      },
+      "action_results": {
+        "nav:status=6:error=goal_rejected": 1,
+        "nav:status=4:error=0": 2,
+        "spin:status=4:error=0": 2,
+        "nav:status=6:error=102": 1
+      },
+      "overlap_violations": [],
+      "unfinished_sent_tokens": [],
+      "stop_checks_against_b_odometry": [],
+      "csv_rows": [],
+      "b_recording_status": "closed",
+      "b_metadata": {
+        "run_id": "c_branch_b_default_03",
+        "status": "closed",
+        "context": {
+          "scenario": "branch",
+          "spawn_world_xyz_yaw": [
+            -2.0,
+            0.0,
+            0.01,
+            0.0
+          ],
+          "world_file": "config/underground_branch_signs.sdf.xacro",
+          "world_sha256": "78cfc80a8fc7bcd3285fa42cfed9314455da576628d0d018bbb6a3815ffdb005",
+          "robot_sha256": "c76c252925958bf5e30b945443c6090bbe648a6a3c0b84f855030edf99de1477",
+          "navigation_params_sha256": "a3d7dc912d342f84c634e5c5d80e4c1260d3fbb235494d9c68ee2c914121658f",
+          "slam_params_sha256": "82a98a92d71f0b91265bfcef85ce75e9384e2bda36c9005257d8f49fc3908027",
+          "localization_params_sha256": "69fc3a7326a7f98d68f0af70e4a597e1de31a029b88397ba3a788d9f6b0a9d60",
+          "scenarios_sha256": "d3a9a76d59322d8e6318f095c612c4a92cdbdc1f10c320737986a2e15495f831",
+          "required_ids": [
+            "sign_electric",
+            "sign_valve",
+            "sign_exit"
+          ],
+          "required_classes": [
+            "ELECTRIC",
+            "VALVE",
+            "EXIT"
+          ],
+          "clock": "ROS simulation time",
+          "navigation": true,
+          "pose_tf_wait": 0.4,
+          "pose_queue_size": 500
+        },
+        "note": "B telemetry; not mission success or truth coverage",
+        "stop_reason": "recorder_shutdown",
+        "start_sim_stamp": 0.861,
+        "end_sim_stamp": 36.876,
+        "counts": {
+          "pose_map_valid": 956,
+          "pose_map_invalid": 44,
+          "maps": 34
+        }
+      },
+      "slam_hash_matches_b": true
+    },
+    "c_branch_b_default_04": {
+      "harness_status": "passed",
+      "summary": {
+        "run_id": "c_branch_b_default_04",
+        "strategy": "baseline",
+        "scene": "branch",
+        "association_mode": "trust_id",
+        "b_evaluator_compatible": true,
+        "spawn_pose": [
+          -2.0,
+          0.0,
+          0.01,
+          0.0
+        ],
+        "seed": 0,
+        "start_sim_time": 1.8,
+        "end_sim_time": 14.202,
+        "termination_reason": "exploration_exhausted_incomplete",
+        "core_termination_reason": "exploration_exhausted_incomplete",
+        "core_completed": false,
+        "completed": false,
+        "registered_ids": [],
+        "missing_ids": [
+          "sign_electric",
+          "sign_exit",
+          "sign_valve"
+        ],
+        "required_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "registered_class_counts": {},
+        "missing_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "recoveries": 0,
+        "confirmation_attempts": 0,
+        "goal_switches": 0,
+        "navigation_goals": 3,
+        "distance_m": 1.0868190807760532e-18,
+        "known_area_m2": 2.9275000872462993,
+        "verified_stop": true,
+        "all_actions_terminal": true,
+        "final_frontier_diagnostics": {
+          "raw_frontier_cells": 386,
+          "clusters": 5,
+          "reachable_candidates": 7,
+          "robot_in_safe_free_space": true,
+          "safe_frontier_cells": 241,
+          "cooldown_filtered": 7,
+          "low_gain_filtered": 0,
+          "history_filtered": 0,
+          "eligible_candidates": 0
+        },
+        "elapsed_sim_s": 12.402,
+        "identity_rule_open": "Group decision: one sign per class, visual IDs, or offline matching; none implemented",
+        "output_errors": []
+      },
+      "action_results": {
+        "nav:status=6:error=goal_rejected": 2,
+        "nav:status=6:error=102": 1
+      },
+      "overlap_violations": [],
+      "unfinished_sent_tokens": [],
+      "stop_checks_against_b_odometry": [],
+      "csv_rows": [],
+      "b_recording_status": "closed",
+      "b_metadata": {
+        "run_id": "c_branch_b_default_04",
+        "status": "closed",
+        "context": {
+          "scenario": "branch",
+          "spawn_world_xyz_yaw": [
+            -2.0,
+            0.0,
+            0.01,
+            0.0
+          ],
+          "world_file": "config/underground_branch_signs.sdf.xacro",
+          "world_sha256": "78cfc80a8fc7bcd3285fa42cfed9314455da576628d0d018bbb6a3815ffdb005",
+          "robot_sha256": "b4f3c240c963438f1ed54890b923139c661be5c40bbf9c95c259b6176987b036",
+          "navigation_params_sha256": "a3d7dc912d342f84c634e5c5d80e4c1260d3fbb235494d9c68ee2c914121658f",
+          "slam_params_sha256": "82a98a92d71f0b91265bfcef85ce75e9384e2bda36c9005257d8f49fc3908027",
+          "localization_params_sha256": "69fc3a7326a7f98d68f0af70e4a597e1de31a029b88397ba3a788d9f6b0a9d60",
+          "scenarios_sha256": "d3a9a76d59322d8e6318f095c612c4a92cdbdc1f10c320737986a2e15495f831",
+          "required_ids": [
+            "sign_electric",
+            "sign_valve",
+            "sign_exit"
+          ],
+          "required_classes": [
+            "ELECTRIC",
+            "VALVE",
+            "EXIT"
+          ],
+          "clock": "ROS simulation time",
+          "navigation": true,
+          "pose_tf_wait": 0.4,
+          "pose_queue_size": 500
+        },
+        "note": "B telemetry; not mission success or truth coverage",
+        "stop_reason": "recorder_shutdown",
+        "start_sim_stamp": 1.32,
+        "end_sim_stamp": 16.308,
+        "counts": {
+          "pose_map_valid": 344,
+          "maps": 15,
+          "pose_map_invalid": 72
+        }
+      },
+      "slam_hash_matches_b": true
+    },
+    "c_branch_b_default_05": {
+      "harness_status": "passed",
+      "summary": {
+        "run_id": "c_branch_b_default_05",
+        "strategy": "baseline",
+        "scene": "branch",
+        "association_mode": "trust_id",
+        "b_evaluator_compatible": true,
+        "spawn_pose": [
+          -2.0,
+          0.0,
+          0.01,
+          0.0
+        ],
+        "seed": 0,
+        "start_sim_time": 2.802,
+        "end_sim_time": 110.202,
+        "termination_reason": "exploration_exhausted_incomplete",
+        "core_termination_reason": "exploration_exhausted_incomplete",
+        "core_completed": false,
+        "completed": false,
+        "registered_ids": [],
+        "missing_ids": [
+          "sign_electric",
+          "sign_exit",
+          "sign_valve"
+        ],
+        "required_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "registered_class_counts": {},
+        "missing_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "recoveries": 0,
+        "confirmation_attempts": 0,
+        "goal_switches": 0,
+        "navigation_goals": 6,
+        "distance_m": 13.67443287365298,
+        "known_area_m2": 21.742500647977,
+        "verified_stop": true,
+        "all_actions_terminal": true,
+        "final_frontier_diagnostics": {
+          "raw_frontier_cells": 6,
+          "clusters": 0,
+          "reachable_candidates": 0,
+          "robot_in_safe_free_space": true,
+          "safe_frontier_cells": 0,
+          "cooldown_filtered": 0,
+          "low_gain_filtered": 0,
+          "history_filtered": 0,
+          "eligible_candidates": 0,
+          "cleanup_attempts": 1,
+          "cleanup_opportunistic_attempts": 0,
+          "cleanup_wall_travel_m": 1.1682514868115188,
+          "cleanup_unknown_edge_cells": 6,
+          "cleanup_viewpoints": 1,
+          "cleanup_cost_filtered": 1,
+          "cleanup_open_unknown_candidates": 0,
+          "cleanup_stop_reason": "cleanup_cost_limit"
+        },
+        "elapsed_sim_s": 107.39999999999999,
+        "identity_rule_open": "Group decision: one sign per class, visual IDs, or offline matching; none implemented",
+        "output_errors": []
+      },
+      "action_results": {
+        "nav:status=4:error=0": 5,
+        "spin:status=4:error=0": 5,
+        "nav:status=6:error=102": 1
+      },
+      "overlap_violations": [],
+      "unfinished_sent_tokens": [],
+      "stop_checks_against_b_odometry": [],
+      "csv_rows": [],
+      "coverage": {
+        "reference_resolution_m": 0.05,
+        "reference_interior_area_m2": 20.542500000000004,
+        "interior_known_fraction": 0.9973226238286479,
+        "interior_unknown_area_m2": 0.05500000000000001,
+        "unknown_within_0_10m_of_true_wall_m2": 0.05500000000000001,
+        "unknown_within_0_23m_of_true_wall_m2": 0.05500000000000001,
+        "unknown_at_online_free_unknown_edge_m2": 0.0,
+        "reachable_center_area_m2": 13.867500000000003,
+        "reachable_center_known_fraction": 1.0,
+        "reachable_center_free_fraction": 1.0,
+        "largest_unknown_patches": [
+          {
+            "area_m2": 0.027500000000000004,
+            "world_x": -1.8586288813749932,
+            "world_y": 1.8918978753288456
+          },
+          {
+            "area_m2": 0.027500000000000004,
+            "world_x": -0.15862888137499898,
+            "world_y": 1.8918978753288456
+          }
+        ],
+        "definition": "Scene wall boxes rasterized at 0.05m; flood-filled enclosed free component containing spawn. Reachable centers have >=0.23m wall clearance. Fixed map/world spawn alignment, not fitted. Known includes occupied and free; this is cell coverage, not proof every physical point is observed."
+      },
+      "b_recording_status": "closed",
+      "b_metadata": {
+        "run_id": "c_branch_b_default_05",
+        "status": "closed",
+        "context": {
+          "scenario": "branch",
+          "spawn_world_xyz_yaw": [
+            -2.0,
+            0.0,
+            0.01,
+            0.0
+          ],
+          "world_file": "config/underground_branch_signs.sdf.xacro",
+          "world_sha256": "78cfc80a8fc7bcd3285fa42cfed9314455da576628d0d018bbb6a3815ffdb005",
+          "robot_sha256": "5bc9eebfbe3954e9f3b65ff94c300e9f74bc2fc0544c091567f38a6077d79c52",
+          "navigation_params_sha256": "a3d7dc912d342f84c634e5c5d80e4c1260d3fbb235494d9c68ee2c914121658f",
+          "slam_params_sha256": "82a98a92d71f0b91265bfcef85ce75e9384e2bda36c9005257d8f49fc3908027",
+          "localization_params_sha256": "69fc3a7326a7f98d68f0af70e4a597e1de31a029b88397ba3a788d9f6b0a9d60",
+          "scenarios_sha256": "d3a9a76d59322d8e6318f095c612c4a92cdbdc1f10c320737986a2e15495f831",
+          "required_ids": [
+            "sign_electric",
+            "sign_valve",
+            "sign_exit"
+          ],
+          "required_classes": [
+            "ELECTRIC",
+            "VALVE",
+            "EXIT"
+          ],
+          "clock": "ROS simulation time",
+          "navigation": true,
+          "pose_tf_wait": 0.4,
+          "pose_queue_size": 500
+        },
+        "note": "B telemetry; not mission success or truth coverage",
+        "stop_reason": "recorder_shutdown",
+        "start_sim_stamp": 0.021,
+        "end_sim_stamp": 110.808,
+        "counts": {
+          "pose_map_valid": 2982,
+          "pose_map_invalid": 90,
+          "maps": 105
+        }
+      },
+      "slam_hash_matches_b": true
+    },
+    "c_branch_b_default_06": {
+      "harness_status": "passed",
+      "summary": {
+        "run_id": "c_branch_b_default_06",
+        "strategy": "baseline",
+        "scene": "branch",
+        "association_mode": "trust_id",
+        "b_evaluator_compatible": true,
+        "spawn_pose": [
+          -2.0,
+          0.0,
+          0.01,
+          0.0
+        ],
+        "seed": null,
+        "requested_seed_metadata": 0,
+        "seed_controlled": false,
+        "start_sim_time": 2.802,
+        "end_sim_time": 124.002,
+        "termination_reason": "exploration_exhausted_incomplete",
+        "core_termination_reason": "exploration_exhausted_incomplete",
+        "core_completed": false,
+        "completed": false,
+        "registered_ids": [],
+        "missing_ids": [
+          "sign_electric",
+          "sign_exit",
+          "sign_valve"
+        ],
+        "required_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "registered_class_counts": {},
+        "missing_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "recoveries": 0,
+        "confirmation_attempts": 0,
+        "goal_switches": 0,
+        "navigation_goals": 6,
+        "distance_m": 16.65223579568409,
+        "known_area_m2": 21.94500065401197,
+        "verified_stop": true,
+        "all_actions_terminal": true,
+        "final_frontier_diagnostics": {
+          "raw_frontier_cells": 7,
+          "clusters": 0,
+          "reachable_candidates": 0,
+          "robot_in_safe_free_space": true,
+          "safe_frontier_cells": 0,
+          "cooldown_filtered": 0,
+          "low_gain_filtered": 0,
+          "history_filtered": 0,
+          "eligible_candidates": 0,
+          "cleanup_attempts": 4,
+          "cleanup_opportunistic_attempts": 2,
+          "cleanup_wall_travel_m": 0.20506082119187785,
+          "cleanup_unknown_edge_cells": 10,
+          "cleanup_viewpoints": 1,
+          "cleanup_cost_filtered": 0,
+          "cleanup_open_unknown_candidates": 0
+        },
+        "elapsed_sim_s": 121.19999999999999,
+        "identity_rule_open": "Group decision: one sign per class, visual IDs, or offline matching; none implemented",
+        "output_errors": []
+      },
+      "action_results": {
+        "nav:status=4:error=0": 3,
+        "spin:status=4:error=0": 3,
+        "nav:status=6:error=102": 3
+      },
+      "overlap_violations": [],
+      "unfinished_sent_tokens": [],
+      "stop_checks_against_b_odometry": [
+        {
+          "event": "final_stop_check",
+          "at": 124.002,
+          "start": 122.832,
+          "end": 123.984,
+          "samples": 33,
+          "duration_s": 1.152000000000001,
+          "max_linear_m_s": 0.0,
+          "max_angular_rad_s": 0.0,
+          "max_sample_gap_s": 0.036000000000001364,
+          "passed": true
+        }
+      ],
+      "csv_rows": [],
+      "coverage": {
+        "reference_resolution_m": 0.05,
+        "reference_interior_area_m2": 20.542500000000004,
+        "interior_known_fraction": 0.9978094194961665,
+        "interior_unknown_area_m2": 0.04500000000000001,
+        "unknown_within_0_10m_of_true_wall_m2": 0.04500000000000001,
+        "unknown_within_0_23m_of_true_wall_m2": 0.04500000000000001,
+        "unknown_at_online_free_unknown_edge_m2": 0.0,
+        "reachable_center_area_m2": 13.867500000000003,
+        "reachable_center_known_fraction": 1.0,
+        "reachable_center_free_fraction": 1.0,
+        "largest_unknown_patches": [
+          {
+            "area_m2": 0.03250000000000001,
+            "world_x": 2.091371118624992,
+            "world_y": 1.7918978753288466
+          },
+          {
+            "area_m2": 0.0075000000000000015,
+            "world_x": 0.041371118625000314,
+            "world_y": 1.891897875328846
+          },
+          {
+            "area_m2": 0.0025000000000000005,
+            "world_x": 2.091371118624993,
+            "world_y": 1.341897875328848
+          },
+          {
+            "area_m2": 0.0025000000000000005,
+            "world_x": -2.108628881374992,
+            "world_y": 1.891897875328846
+          }
+        ],
+        "definition": "Scene wall boxes rasterized at 0.05m; flood-filled enclosed free component containing spawn. Reachable centers have >=0.23m wall clearance. Fixed map/world spawn alignment, not fitted. Known includes occupied and free; this is cell coverage, not proof every physical point is observed."
+      },
+      "b_recording_status": "closed",
+      "b_metadata": {
+        "run_id": "c_branch_b_default_06",
+        "status": "closed",
+        "context": {
+          "scenario": "branch",
+          "spawn_world_xyz_yaw": [
+            -2.0,
+            0.0,
+            0.01,
+            0.0
+          ],
+          "world_file": "config/underground_branch_signs.sdf.xacro",
+          "world_sha256": "78cfc80a8fc7bcd3285fa42cfed9314455da576628d0d018bbb6a3815ffdb005",
+          "robot_sha256": "e8130c22f0eac597d410008242e2da5dbfcc1a11b8e9d26c2d46ad3a60a4bf3d",
+          "navigation_params_sha256": "a3d7dc912d342f84c634e5c5d80e4c1260d3fbb235494d9c68ee2c914121658f",
+          "slam_params_sha256": "82a98a92d71f0b91265bfcef85ce75e9384e2bda36c9005257d8f49fc3908027",
+          "localization_params_sha256": "69fc3a7326a7f98d68f0af70e4a597e1de31a029b88397ba3a788d9f6b0a9d60",
+          "scenarios_sha256": "d3a9a76d59322d8e6318f095c612c4a92cdbdc1f10c320737986a2e15495f831",
+          "required_ids": [
+            "sign_electric",
+            "sign_valve",
+            "sign_exit"
+          ],
+          "required_classes": [
+            "ELECTRIC",
+            "VALVE",
+            "EXIT"
+          ],
+          "clock": "ROS simulation time",
+          "navigation": true,
+          "pose_tf_wait": 0.4,
+          "pose_queue_size": 500
+        },
+        "note": "B telemetry; not mission success or truth coverage",
+        "stop_reason": "recorder_shutdown",
+        "start_sim_stamp": 1.071,
+        "end_sim_stamp": 124.59,
+        "counts": {
+          "pose_map_valid": 3264,
+          "maps": 119,
+          "pose_map_invalid": 191
+        }
+      },
+      "slam_hash_matches_b": true
+    },
+    "c_camera_dropout_01": {
+      "harness_status": "passed",
+      "summary": {
+        "run_id": "c_camera_dropout_01",
+        "strategy": "baseline",
+        "scene": "branch",
+        "association_mode": "trust_id",
+        "b_evaluator_compatible": true,
+        "spawn_pose": [
+          -2.0,
+          0.0,
+          0.01,
+          0.0
+        ],
+        "seed": null,
+        "requested_seed_metadata": 0,
+        "seed_controlled": false,
+        "start_sim_time": 2.802,
+        "end_sim_time": 22.2,
+        "termination_reason": "unrecoverable_fault",
+        "core_termination_reason": "unrecoverable_fault",
+        "core_completed": false,
+        "completed": false,
+        "registered_ids": [],
+        "missing_ids": [
+          "sign_electric",
+          "sign_exit",
+          "sign_valve"
+        ],
+        "required_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "registered_class_counts": {},
+        "missing_class_counts": {
+          "ELECTRIC": 1,
+          "VALVE": 1,
+          "EXIT": 1
+        },
+        "recoveries": 1,
+        "confirmation_attempts": 0,
+        "goal_switches": 0,
+        "navigation_goals": 3,
+        "distance_m": 1.3496580654679633,
+        "known_area_m2": 14.635000436156991,
+        "verified_stop": true,
+        "all_actions_terminal": true,
+        "final_frontier_diagnostics": {
+          "raw_frontier_cells": 107,
+          "clusters": 4,
+          "reachable_candidates": 9,
+          "robot_in_safe_free_space": true,
+          "safe_frontier_cells": 60,
+          "cooldown_filtered": 0,
+          "low_gain_filtered": 0,
+          "history_filtered": 0,
+          "eligible_candidates": 9
+        },
+        "elapsed_sim_s": 19.398,
+        "identity_rule_open": "Group decision: one sign per class, visual IDs, or offline matching; none implemented",
+        "output_errors": []
+      },
+      "action_results": {
+        "nav:status=5:error=0": 2,
+        "nav:status=6:error=102": 1
+      },
+      "overlap_violations": [],
+      "unfinished_sent_tokens": [],
+      "stop_checks_against_b_odometry": [
+        {
+          "event": "verified_stop",
+          "at": 9.6,
+          "start": 8.424,
+          "end": 9.576,
+          "samples": 33,
+          "duration_s": 1.152000000000001,
+          "max_linear_m_s": 0.016803953178953196,
+          "max_angular_rad_s": 1.4297470170245761e-12,
+          "max_sample_gap_s": 0.036000000000001364,
+          "passed": true
+        },
+        {
+          "event": "verified_stop",
+          "at": 22.2,
+          "start": 21.168,
+          "end": 22.176,
+          "samples": 29,
+          "duration_s": 1.0079999999999991,
+          "max_linear_m_s": 7.815968286357956e-14,
+          "max_angular_rad_s": 0.02577395215868661,
+          "max_sample_gap_s": 0.036000000000001364,
+          "passed": true
+        },
+        {
+          "event": "final_stop_check",
+          "at": 22.2,
+          "start": 21.168,
+          "end": 22.176,
+          "samples": 29,
+          "duration_s": 1.0079999999999991,
+          "max_linear_m_s": 7.815968286357956e-14,
+          "max_angular_rad_s": 0.02577395215868661,
+          "max_sample_gap_s": 0.036000000000001364,
+          "passed": true
+        }
+      ],
+      "csv_rows": [],
+      "b_recording_status": "closed",
+      "b_metadata": {
+        "run_id": "c_camera_dropout_01",
+        "status": "closed",
+        "context": {
+          "scenario": "branch",
+          "spawn_world_xyz_yaw": [
+            -2.0,
+            0.0,
+            0.01,
+            0.0
+          ],
+          "world_file": "config/underground_branch_signs.sdf.xacro",
+          "world_sha256": "78cfc80a8fc7bcd3285fa42cfed9314455da576628d0d018bbb6a3815ffdb005",
+          "robot_sha256": "71544d2643ec4bd01827ce35a688b6340408045a9a57c0f4cb26969f84058e8c",
+          "navigation_params_sha256": "a3d7dc912d342f84c634e5c5d80e4c1260d3fbb235494d9c68ee2c914121658f",
+          "slam_params_sha256": "82a98a92d71f0b91265bfcef85ce75e9384e2bda36c9005257d8f49fc3908027",
+          "localization_params_sha256": "69fc3a7326a7f98d68f0af70e4a597e1de31a029b88397ba3a788d9f6b0a9d60",
+          "scenarios_sha256": "d3a9a76d59322d8e6318f095c612c4a92cdbdc1f10c320737986a2e15495f831",
+          "required_ids": [
+            "sign_electric",
+            "sign_valve",
+            "sign_exit"
+          ],
+          "required_classes": [
+            "ELECTRIC",
+            "VALVE",
+            "EXIT"
+          ],
+          "clock": "ROS simulation time",
+          "navigation": true,
+          "pose_tf_wait": 0.4,
+          "pose_queue_size": 500
+        },
+        "note": "B telemetry; not mission success or truth coverage",
+        "stop_reason": "recorder_shutdown",
+        "start_sim_stamp": 1.266,
+        "end_sim_stamp": 22.953,
+        "counts": {
+          "pose_map_invalid": 74,
+          "maps": 21,
+          "pose_map_valid": 561
+        }
+      },
+      "slam_hash_matches_b": true
+    },
+    "c_single_exit_mvp_01": {
+      "harness_status": "passed",
+      "summary": {
+        "run_id": "c_single_exit_mvp_01",
+        "strategy": "baseline",
+        "scene": "branch",
+        "association_mode": "trust_id",
+        "b_evaluator_compatible": true,
+        "spawn_pose": [
+          -2.0,
+          0.0,
+          0.01,
+          0.0
+        ],
+        "seed": null,
+        "requested_seed_metadata": 0,
+        "seed_controlled": false,
+        "start_sim_time": 4.002,
+        "end_sim_time": 11.202,
+        "termination_reason": "all_required_ids_registered",
+        "core_termination_reason": "all_required_ids_registered",
+        "core_completed": true,
+        "completed": true,
+        "registered_ids": [
+          "sign_exit"
+        ],
+        "missing_ids": [],
+        "required_class_counts": {
+          "EXIT": 1
+        },
+        "registered_class_counts": {
+          "EXIT": 1
+        },
+        "missing_class_counts": {
+          "EXIT": 0
+        },
+        "recoveries": 0,
+        "confirmation_attempts": 1,
+        "goal_switches": 0,
+        "navigation_goals": 1,
+        "distance_m": 0.06796448231526812,
+        "known_area_m2": 6.062500180676581,
+        "verified_stop": true,
+        "all_actions_terminal": true,
+        "final_frontier_diagnostics": {
+          "raw_frontier_cells": 348,
+          "clusters": 5,
+          "reachable_candidates": 8,
+          "robot_in_safe_free_space": true,
+          "safe_frontier_cells": 210,
+          "cooldown_filtered": 0,
+          "low_gain_filtered": 0,
+          "history_filtered": 0,
+          "eligible_candidates": 8
+        },
+        "elapsed_sim_s": 7.2,
+        "identity_rule_open": "Group decision: one sign per class, visual IDs, or offline matching; none implemented",
+        "output_errors": []
+      },
+      "action_results": {
+        "nav:status=5:error=0": 1
+      },
+      "overlap_violations": [],
+      "unfinished_sent_tokens": [],
+      "stop_checks_against_b_odometry": [
+        {
+          "event": "verified_stop",
+          "at": 6.6,
+          "start": 5.58,
+          "end": 6.588,
+          "samples": 29,
+          "duration_s": 1.008,
+          "max_linear_m_s": 0.0,
+          "max_angular_rad_s": 0.0,
+          "max_sample_gap_s": 0.036000000000000476,
+          "passed": true
+        },
+        {
+          "event": "final_stop_check",
+          "at": 11.202,
+          "start": 10.008,
+          "end": 11.196,
+          "samples": 34,
+          "duration_s": 1.1880000000000006,
+          "max_linear_m_s": 0.0,
+          "max_angular_rad_s": 0.0,
+          "max_sample_gap_s": 0.036000000000001364,
+          "passed": true
+        }
+      ],
+      "evidence": {
+        "count": 3,
+        "distinct_image_stamps": 3,
+        "maximum_spread_m": 0.0,
+        "all_images_exist": true,
+        "frames": [
+          "map"
+        ]
+      },
+      "csv_rows": [
+        {
+          "target_id": "sign_exit",
+          "class_label": "EXIT",
+          "stamp": "9.861",
+          "x": "1.1983644223236853",
+          "y": "0.11915137980240831",
+          "z": "0.3260295952602201",
+          "frame_id": "map",
+          "image_ref": "9_801000000.png"
+        }
+      ],
+      "b_recording_status": "closed",
+      "b_metadata": {
+        "run_id": "c_single_exit_mvp_01",
+        "status": "closed",
+        "context": {
+          "scenario": "branch",
+          "spawn_world_xyz_yaw": [
+            -2.0,
+            0.0,
+            0.01,
+            0.0
+          ],
+          "world_file": "config/underground_branch_signs.sdf.xacro",
+          "world_sha256": "2a1e707e32de432372effd563306645fad99ecb780a2f549fc03b7638295ef89",
+          "robot_sha256": "552651446730f26599d76bfb104cb303fde798e775668f49d87713f2452da1d9",
+          "navigation_params_sha256": "a3d7dc912d342f84c634e5c5d80e4c1260d3fbb235494d9c68ee2c914121658f",
+          "slam_params_sha256": "82a98a92d71f0b91265bfcef85ce75e9384e2bda36c9005257d8f49fc3908027",
+          "localization_params_sha256": "69fc3a7326a7f98d68f0af70e4a597e1de31a029b88397ba3a788d9f6b0a9d60",
+          "scenarios_sha256": "d3a9a76d59322d8e6318f095c612c4a92cdbdc1f10c320737986a2e15495f831",
+          "required_ids": [
+            "sign_electric",
+            "sign_valve",
+            "sign_exit"
+          ],
+          "required_classes": [
+            "ELECTRIC",
+            "VALVE",
+            "EXIT"
+          ],
+          "clock": "ROS simulation time",
+          "navigation": true,
+          "pose_tf_wait": 0.4,
+          "pose_queue_size": 500
+        },
+        "note": "B telemetry; not mission success or truth coverage",
+        "stop_reason": "recorder_shutdown",
+        "start_sim_stamp": 0.021,
+        "end_sim_stamp": 12.099,
+        "counts": {
+          "observations_invalid": 2,
+          "pose_map_invalid": 13,
+          "pose_map_valid": 291,
+          "maps": 11,
+          "observations_valid": 8
+        }
+      },
+      "slam_hash_matches_b": true
+    }
+  },
+  "final_runtime_sources_match": true,
+  "final_audit_passed": true
+}

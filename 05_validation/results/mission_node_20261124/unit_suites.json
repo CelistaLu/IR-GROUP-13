@@ -1,0 +1,22 @@
+[
+  {
+    "suite": "mission_control",
+    "exit_code": 0,
+    "log": "unit_mission_control.txt"
+  },
+  {
+    "suite": "frontiers",
+    "exit_code": 0,
+    "log": "unit_frontiers.txt"
+  },
+  {
+    "suite": "target_register",
+    "exit_code": 0,
+    "log": "unit_target_register.txt"
+  },
+  {
+    "suite": "mission_adapter",
+    "exit_code": 0,
+    "log": "unit_mission_adapter.txt"
+  }
+]

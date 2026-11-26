@@ -1,0 +1,39 @@
+{"kind": "SYSTEM_READY", "at": 4.002, "token": null, "data": {"received_sim_s": 4.002}}
+{"kind": "TICK", "at": 4.002, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 4.002}}
+{"kind": "TICK", "at": 4.2, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 4.2}}
+{"kind": "GOAL_SELECTED", "at": 4.401, "token": 1, "data": {"goal": {"goal_id": "frontier_1_1", "data": {"x": 1.2877513205427737, "y": 0.0182370515957484, "yaw": 0.0, "frontier_cells": 91, "travel_distance": 1.3000000193715096, "score": 1.7181818593016343, "expected_gain_m2": 2.8350000844895846, "kind": "frontier", "opportunistic": false, "protects_open_unknown": false}}, "received_sim_s": 4.401}}
+{"kind": "TICK", "at": 4.401, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 4.401}}
+{"kind": "TICK", "at": 4.602, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 4.602}}
+{"kind": "TICK", "at": 4.8, "token": null, "data": {"current_gain_m2": 2.8350000844895846, "received_sim_s": 4.8}}
+{"kind": "CANDIDATE", "at": 5.001, "token": null, "data": {"target_id": "sign_exit", "received_sim_s": 4.842}}
+{"kind": "TICK", "at": 5.001, "token": null, "data": {"current_gain_m2": 2.8350000844895846, "received_sim_s": 5.001}}
+{"kind": "TICK", "at": 5.202, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 5.202}}
+{"kind": "TICK", "at": 5.4, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 5.4}}
+{"kind": "TICK", "at": 5.601, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 5.601}}
+{"kind": "TICK", "at": 5.802, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 5.802}}
+{"kind": "TICK", "at": 6.0, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 6.0}}
+{"kind": "CANDIDATE", "at": 6.201, "token": null, "data": {"target_id": "sign_exit", "received_sim_s": 6.021}}
+{"kind": "TICK", "at": 6.201, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 6.201}}
+{"kind": "TICK", "at": 6.402, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 6.402}}
+{"kind": "CANCEL_ACK", "at": 6.6, "token": 3, "data": {"received_sim_s": 6.6}}
+{"kind": "TICK", "at": 6.6, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 6.6}}
+{"kind": "TICK", "at": 6.801, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 6.801}}
+{"kind": "TICK", "at": 7.002, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 7.002}}
+{"kind": "TICK", "at": 7.2, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 7.2}}
+{"kind": "TICK", "at": 7.401, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 7.401}}
+{"kind": "TICK", "at": 7.602, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 7.602}}
+{"kind": "TICK", "at": 7.8, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 7.8}}
+{"kind": "TICK", "at": 8.001, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 8.001}}
+{"kind": "TICK", "at": 8.202, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 8.202}}
+{"kind": "TICK", "at": 8.4, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 8.4}}
+{"kind": "TICK", "at": 8.601, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 8.601}}
+{"kind": "TICK", "at": 8.802, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 8.802}}
+{"kind": "TICK", "at": 9.0, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 9.0}}
+{"kind": "TICK", "at": 9.201, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 9.201}}
+{"kind": "TICK", "at": 9.402, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 9.402}}
+{"kind": "TICK", "at": 9.6, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 9.6}}
+{"kind": "TICK", "at": 9.801, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 9.801}}
+{"kind": "CONFIRM_SUCCEEDED", "at": 10.002, "token": 4, "data": {"evidence": {"target_id": "sign_exit", "class_label": "EXIT", "position": [1.1983644223236853, 0.11915137980240831, 0.3260295952602201], "count": 3, "spread_m": 0.0, "image_refs": ["7_200000000.png", "8_601000000.png", "9_801000000.png"], "image_stamps_ns": [7200000000, 8601000000, 9801000000], "transform_valid": true, "confirmed_at": 9.861}, "received_sim_s": 9.861}}
+{"kind": "TICK", "at": 10.002, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 10.002}}
+{"kind": "REGISTRATION_RESULT", "at": 10.2, "token": 5, "data": {"accepted": true, "reason": "registered", "received_sim_s": 10.002}}
+{"kind": "TICK", "at": 10.2, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 10.2}}

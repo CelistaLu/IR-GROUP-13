@@ -5,7 +5,10 @@ Unknown wall-adjacent cells are observation targets, never navigation goals.
 import math
 import numpy as np
 from scipy import ndimage
-from frontier_core import Candidate, grid_to_world, reachable_geometry
+try:
+    from .frontier_core import Candidate, grid_to_world, reachable_geometry, world_to_grid
+except ImportError:
+    from frontier_core import Candidate, grid_to_world, reachable_geometry, world_to_grid
 
 
 def clear_view(data, start, end):
@@ -80,7 +83,6 @@ def local_first(candidates, local_distance=3.0):
 def on_route_cleanup(candidates, destination, data, resolution, origin, *,
                      clearance=.23,local_distance=3.,max_detour=1.):
     """Bound additional distance using known-safe grid routes, not straight lines."""
-    from frontier_core import world_to_grid
     _,_,remaining=reachable_geometry(data,resolution,origin,
                                      (destination.x,destination.y),clearance)
     result=[]

@@ -6,8 +6,12 @@ Baseline and future Proposed must use this same API and parameter set.
 from dataclasses import dataclass, replace
 import math
 import numpy as np
-from frontier_core import find_frontiers, world_to_grid
-from frontier_cleanup import find_cleanup_viewpoints, local_first, on_route_cleanup
+try:
+    from .frontier_core import find_frontiers, world_to_grid
+    from .frontier_cleanup import find_cleanup_viewpoints, local_first, on_route_cleanup
+except ImportError:  # Existing standalone harness/tests.
+    from frontier_core import find_frontiers, world_to_grid
+    from frontier_cleanup import find_cleanup_viewpoints, local_first, on_route_cleanup
 
 
 @dataclass(frozen=True)

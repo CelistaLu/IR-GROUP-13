@@ -1,0 +1,57 @@
+{
+  "run_id": "c_single_exit_mvp_01",
+  "strategy": "baseline",
+  "scene": "branch",
+  "association_mode": "trust_id",
+  "b_evaluator_compatible": true,
+  "spawn_pose": [
+    -2.0,
+    0.0,
+    0.01,
+    0.0
+  ],
+  "seed": null,
+  "requested_seed_metadata": 0,
+  "seed_controlled": false,
+  "start_sim_time": 4.002,
+  "end_sim_time": 11.202,
+  "termination_reason": "all_required_ids_registered",
+  "core_termination_reason": "all_required_ids_registered",
+  "core_completed": true,
+  "completed": true,
+  "registered_ids": [
+    "sign_exit"
+  ],
+  "missing_ids": [],
+  "required_class_counts": {
+    "EXIT": 1
+  },
+  "registered_class_counts": {
+    "EXIT": 1
+  },
+  "missing_class_counts": {
+    "EXIT": 0
+  },
+  "recoveries": 0,
+  "confirmation_attempts": 1,
+  "goal_switches": 0,
+  "navigation_goals": 1,
+  "distance_m": 0.06796448231526812,
+  "known_area_m2": 6.062500180676581,
+  "verified_stop": true,
+  "all_actions_terminal": true,
+  "final_frontier_diagnostics": {
+    "raw_frontier_cells": 348,
+    "clusters": 5,
+    "reachable_candidates": 8,
+    "robot_in_safe_free_space": true,
+    "safe_frontier_cells": 210,
+    "cooldown_filtered": 0,
+    "low_gain_filtered": 0,
+    "history_filtered": 0,
+    "eligible_candidates": 8
+  },
+  "elapsed_sim_s": 7.2,
+  "identity_rule_open": "Group decision: one sign per class, visual IDs, or offline matching; none implemented",
+  "output_errors": []
+}

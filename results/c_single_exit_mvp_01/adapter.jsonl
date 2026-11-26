@@ -1,0 +1,1 @@
+{"at": 4.2, "event": "frontier_selection", "token": 1, "info": {"raw_frontier_cells": 348, "clusters": 5, "reachable_candidates": 8, "robot_in_safe_free_space": true, "safe_frontier_cells": 210, "cooldown_filtered": 0, "low_gain_filtered": 0, "history_filtered": 0, "eligible_candidates": 8}}

@@ -1,0 +1,8 @@
+{"at": 3.201, "event": "scheduled_drop", "start": 6.2010000000000005, "end": 12.201}
+{"at": 3.201, "event": "observed_mission_state", "state": "EXPLORE", "phase": "NAVIGATING"}
+{"at": 8.202, "event": "observed_mission_state", "state": "HALT_RECOVER", "phase": null}
+{"at": 12.6, "event": "observed_mission_state", "state": "EXPLORE", "phase": "SELECTING"}
+{"at": 13.002, "event": "observed_mission_state", "state": "EXPLORE", "phase": "NAVIGATING"}
+{"at": 15.201, "event": "observed_mission_state", "state": "EXPLORE", "phase": "SELECTING"}
+{"at": 18.201, "event": "observed_mission_state", "state": "EXPLORE", "phase": "NAVIGATING"}
+{"at": 20.802, "event": "observed_mission_state", "state": "TERMINATED", "phase": null}

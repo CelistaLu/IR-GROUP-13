@@ -1,0 +1,101 @@
+{"at": 2.802, "old_state": "INIT", "old_phase": null, "event": "SYSTEM_READY", "new_state": "EXPLORE", "new_phase": "SELECTING", "actions": [{"kind": "SELECT_GOAL", "token": 1, "data": {}}], "reason": "system_ready"}
+{"at": 2.802, "old_state": "EXPLORE", "old_phase": "SELECTING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "SELECTING", "actions": [], "reason": "suppressed_by_higher_priority"}
+{"at": 3.0, "old_state": "EXPLORE", "old_phase": "SELECTING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "SELECTING", "actions": [], "reason": "tick_no_change"}
+{"at": 3.201, "old_state": "EXPLORE", "old_phase": "SELECTING", "event": "GOAL_SELECTED", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [{"kind": "SEND_NAV", "token": 2, "data": {"goal": {"goal_id": "frontier_1_1", "data": {"x": 0.9867025722531109, "y": 0.42063349837134867, "yaw": 0.4636476090008061, "frontier_cells": 3, "travel_distance": 1.4000000208616257, "score": 1.435294151615519, "expected_gain_m2": 2.440000072717667, "kind": "frontier", "opportunistic": false, "protects_open_unknown": false}}}}], "reason": "goal_selected"}
+{"at": 3.201, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "suppressed_by_higher_priority"}
+{"at": 3.402, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 3.6, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 3.801, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 4.002, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 4.2, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 4.401, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 4.602, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 4.8, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 5.001, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 5.202, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 5.4, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 5.601, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 5.802, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 6.0, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 6.201, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 6.402, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 6.6, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 6.801, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 7.002, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 7.2, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 7.401, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 7.602, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 7.8, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 8.001, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 8.202, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "SENSOR_STALE", "new_state": "HALT_RECOVER", "new_phase": null, "actions": [{"kind": "STOP", "token": null, "data": {}}, {"kind": "CANCEL_NAV", "token": 3, "data": {"nav_token": 2}}], "reason": "sensor_or_tf_stale"}
+{"at": 8.202, "old_state": "HALT_RECOVER", "old_phase": null, "event": "TICK", "new_state": "HALT_RECOVER", "new_phase": null, "actions": [], "reason": "suppressed_by_higher_priority"}
+{"at": 8.4, "old_state": "HALT_RECOVER", "old_phase": null, "event": "TICK", "new_state": "HALT_RECOVER", "new_phase": null, "actions": [], "reason": "recovery_waiting"}
+{"at": 8.601, "old_state": "HALT_RECOVER", "old_phase": null, "event": "TICK", "new_state": "HALT_RECOVER", "new_phase": null, "actions": [], "reason": "recovery_waiting"}
+{"at": 8.802, "old_state": "HALT_RECOVER", "old_phase": null, "event": "TICK", "new_state": "HALT_RECOVER", "new_phase": null, "actions": [], "reason": "recovery_waiting"}
+{"at": 9.0, "old_state": "HALT_RECOVER", "old_phase": null, "event": "TICK", "new_state": "HALT_RECOVER", "new_phase": null, "actions": [], "reason": "recovery_waiting"}
+{"at": 9.201, "old_state": "HALT_RECOVER", "old_phase": null, "event": "TICK", "new_state": "HALT_RECOVER", "new_phase": null, "actions": [], "reason": "recovery_waiting"}
+{"at": 9.402, "old_state": "HALT_RECOVER", "old_phase": null, "event": "TICK", "new_state": "HALT_RECOVER", "new_phase": null, "actions": [], "reason": "recovery_waiting"}
+{"at": 9.6, "old_state": "HALT_RECOVER", "old_phase": null, "event": "CANCEL_ACK", "new_state": "HALT_RECOVER", "new_phase": null, "actions": [], "reason": "recovery_waiting_for_health_and_cancel"}
+{"at": 9.6, "old_state": "HALT_RECOVER", "old_phase": null, "event": "TICK", "new_state": "HALT_RECOVER", "new_phase": null, "actions": [], "reason": "recovery_waiting"}
+{"at": 9.801, "old_state": "HALT_RECOVER", "old_phase": null, "event": "TICK", "new_state": "HALT_RECOVER", "new_phase": null, "actions": [], "reason": "recovery_waiting"}
+{"at": 10.002, "old_state": "HALT_RECOVER", "old_phase": null, "event": "TICK", "new_state": "HALT_RECOVER", "new_phase": null, "actions": [], "reason": "recovery_waiting"}
+{"at": 10.2, "old_state": "HALT_RECOVER", "old_phase": null, "event": "TICK", "new_state": "HALT_RECOVER", "new_phase": null, "actions": [], "reason": "recovery_waiting"}
+{"at": 10.401, "old_state": "HALT_RECOVER", "old_phase": null, "event": "TICK", "new_state": "HALT_RECOVER", "new_phase": null, "actions": [], "reason": "recovery_waiting"}
+{"at": 10.602, "old_state": "HALT_RECOVER", "old_phase": null, "event": "TICK", "new_state": "HALT_RECOVER", "new_phase": null, "actions": [], "reason": "recovery_waiting"}
+{"at": 10.8, "old_state": "HALT_RECOVER", "old_phase": null, "event": "TICK", "new_state": "HALT_RECOVER", "new_phase": null, "actions": [], "reason": "recovery_waiting"}
+{"at": 11.001, "old_state": "HALT_RECOVER", "old_phase": null, "event": "TICK", "new_state": "HALT_RECOVER", "new_phase": null, "actions": [], "reason": "recovery_waiting"}
+{"at": 11.202, "old_state": "HALT_RECOVER", "old_phase": null, "event": "TICK", "new_state": "HALT_RECOVER", "new_phase": null, "actions": [], "reason": "recovery_waiting"}
+{"at": 11.4, "old_state": "HALT_RECOVER", "old_phase": null, "event": "TICK", "new_state": "HALT_RECOVER", "new_phase": null, "actions": [], "reason": "recovery_waiting"}
+{"at": 11.601, "old_state": "HALT_RECOVER", "old_phase": null, "event": "TICK", "new_state": "HALT_RECOVER", "new_phase": null, "actions": [], "reason": "recovery_waiting"}
+{"at": 11.802, "old_state": "HALT_RECOVER", "old_phase": null, "event": "TICK", "new_state": "HALT_RECOVER", "new_phase": null, "actions": [], "reason": "recovery_waiting"}
+{"at": 12.0, "old_state": "HALT_RECOVER", "old_phase": null, "event": "TICK", "new_state": "HALT_RECOVER", "new_phase": null, "actions": [], "reason": "recovery_waiting"}
+{"at": 12.201, "old_state": "HALT_RECOVER", "old_phase": null, "event": "TICK", "new_state": "HALT_RECOVER", "new_phase": null, "actions": [], "reason": "recovery_waiting"}
+{"at": 12.402, "old_state": "HALT_RECOVER", "old_phase": null, "event": "SENSOR_RECOVERED", "new_state": "HALT_RECOVER", "new_phase": null, "actions": [{"kind": "VALIDATE_GOAL", "token": 4, "data": {"goal": {"goal_id": "frontier_1_1", "data": {"x": 0.9867025722531109, "y": 0.42063349837134867, "yaw": 0.4636476090008061, "frontier_cells": 3, "travel_distance": 1.4000000208616257, "score": 1.435294151615519, "expected_gain_m2": 2.440000072717667, "kind": "frontier", "opportunistic": false, "protects_open_unknown": false}}}}], "reason": "recovery_waiting_for_goal_validity"}
+{"at": 12.402, "old_state": "HALT_RECOVER", "old_phase": null, "event": "TICK", "new_state": "HALT_RECOVER", "new_phase": null, "actions": [], "reason": "suppressed_by_higher_priority"}
+{"at": 12.6, "old_state": "HALT_RECOVER", "old_phase": null, "event": "GOAL_VALIDATED", "new_state": "EXPLORE", "new_phase": "SELECTING", "actions": [{"kind": "SELECT_GOAL", "token": 5, "data": {}}], "reason": "saved_goal_invalid"}
+{"at": 12.6, "old_state": "EXPLORE", "old_phase": "SELECTING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "SELECTING", "actions": [], "reason": "suppressed_by_higher_priority"}
+{"at": 12.801, "old_state": "EXPLORE", "old_phase": "SELECTING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "SELECTING", "actions": [], "reason": "tick_no_change"}
+{"at": 13.002, "old_state": "EXPLORE", "old_phase": "SELECTING", "event": "GOAL_SELECTED", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [{"kind": "SEND_NAV", "token": 6, "data": {"goal": {"goal_id": "frontier_5_1", "data": {"x": 3.7568463569728996, "y": 0.1635256057520833, "yaw": -1.5679310051235236, "frontier_cells": 21, "travel_distance": 2.8000000417232513, "score": 0.013815789733732176, "expected_gain_m2": 0.05250000156462194, "kind": "cleanup", "opportunistic": true, "protects_open_unknown": false}}}}], "reason": "goal_selected"}
+{"at": 13.002, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "suppressed_by_higher_priority"}
+{"at": 13.2, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 13.401, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 13.602, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 13.8, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 14.001, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 14.202, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 14.4, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 14.601, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 14.802, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 15.0, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 15.201, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "NAV_FAILED", "new_state": "EXPLORE", "new_phase": "SELECTING", "actions": [{"kind": "SELECT_GOAL", "token": 7, "data": {"failed_goal": {"goal_id": "frontier_5_1", "data": {"x": 3.7568463569728996, "y": 0.1635256057520833, "yaw": -1.5679310051235236, "frontier_cells": 21, "travel_distance": 2.8000000417232513, "score": 0.013815789733732176, "expected_gain_m2": 0.05250000156462194, "kind": "cleanup", "opportunistic": true, "protects_open_unknown": false}}}}], "reason": "nav_failed"}
+{"at": 15.201, "old_state": "EXPLORE", "old_phase": "SELECTING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "SELECTING", "actions": [], "reason": "suppressed_by_higher_priority"}
+{"at": 15.402, "old_state": "EXPLORE", "old_phase": "SELECTING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "SELECTING", "actions": [], "reason": "tick_no_change"}
+{"at": 15.6, "old_state": "EXPLORE", "old_phase": "SELECTING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "SELECTING", "actions": [], "reason": "tick_no_change"}
+{"at": 15.801, "old_state": "EXPLORE", "old_phase": "SELECTING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "SELECTING", "actions": [], "reason": "tick_no_change"}
+{"at": 16.002, "old_state": "EXPLORE", "old_phase": "SELECTING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "SELECTING", "actions": [], "reason": "tick_no_change"}
+{"at": 16.2, "old_state": "EXPLORE", "old_phase": "SELECTING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "SELECTING", "actions": [], "reason": "tick_no_change"}
+{"at": 16.401, "old_state": "EXPLORE", "old_phase": "SELECTING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "SELECTING", "actions": [], "reason": "tick_no_change"}
+{"at": 16.602, "old_state": "EXPLORE", "old_phase": "SELECTING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "SELECTING", "actions": [], "reason": "tick_no_change"}
+{"at": 16.8, "old_state": "EXPLORE", "old_phase": "SELECTING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "SELECTING", "actions": [], "reason": "tick_no_change"}
+{"at": 17.001, "old_state": "EXPLORE", "old_phase": "SELECTING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "SELECTING", "actions": [], "reason": "tick_no_change"}
+{"at": 17.202, "old_state": "EXPLORE", "old_phase": "SELECTING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "SELECTING", "actions": [], "reason": "tick_no_change"}
+{"at": 17.4, "old_state": "EXPLORE", "old_phase": "SELECTING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "SELECTING", "actions": [], "reason": "tick_no_change"}
+{"at": 17.601, "old_state": "EXPLORE", "old_phase": "SELECTING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "SELECTING", "actions": [], "reason": "tick_no_change"}
+{"at": 17.802, "old_state": "EXPLORE", "old_phase": "SELECTING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "SELECTING", "actions": [], "reason": "tick_no_change"}
+{"at": 18.0, "old_state": "EXPLORE", "old_phase": "SELECTING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "SELECTING", "actions": [], "reason": "tick_no_change"}
+{"at": 18.201, "old_state": "EXPLORE", "old_phase": "SELECTING", "event": "GOAL_SELECTED", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [{"kind": "SEND_NAV", "token": 8, "data": {"goal": {"goal_id": "frontier_7_1", "data": {"x": 0.15684630332871952, "y": 3.1772948185353482, "yaw": 0.0, "frontier_cells": 29, "travel_distance": 4.050000060349703, "score": 0.6330578637914118, "expected_gain_m2": 1.9150000570714478, "kind": "frontier", "opportunistic": false, "protects_open_unknown": false}}}}], "reason": "goal_selected"}
+{"at": 18.201, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "suppressed_by_higher_priority"}
+{"at": 18.402, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 18.6, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 18.801, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 19.002, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 19.2, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 19.401, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 19.602, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 19.8, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 20.001, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 20.202, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 20.4, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 20.601, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "TICK", "new_state": "EXPLORE", "new_phase": "NAVIGATING", "actions": [], "reason": "tick_no_change"}
+{"at": 20.802, "old_state": "EXPLORE", "old_phase": "NAVIGATING", "event": "FATAL", "new_state": "TERMINATED", "new_phase": null, "actions": [{"kind": "CANCEL_NAV", "token": 9, "data": {"nav_token": 8}}, {"kind": "STOP", "token": null, "data": {}}, {"kind": "SAVE_RESULT", "token": null, "data": {"completed": false, "reason": "unrecoverable_fault", "registered_ids": [], "missing_ids": ["sign_electric", "sign_valve", "sign_exit"]}}], "reason": "unrecoverable_fault"}
+{"at": 20.802, "old_state": "TERMINATED", "old_phase": null, "event": "TICK", "new_state": "TERMINATED", "new_phase": null, "actions": [], "reason": "terminal_ignored"}

@@ -130,3 +130,7 @@ python3 C_Exploration_Mission/03_src/frontiers/evaluate_layout.py \
 ```
 
 本评估器纳入所有静态碰撞物，排除中心封闭岛；水平管道采用地面投影。默认固定对齐 `world_x=map_x-4.5, world_y=map_y`，不能套用第一张地图的 `-2` 平移。旧 `evaluate_coverage.py` / `evaluate_run.py` / `evaluate_clearance.py` 的命令行仍为第一张分支地图专用，不用于环形地图。本轮只验证现有共享算法，未按新地图调整探索阈值。结果与限制见 [两张布局验证报告](../../05_validation/results/two_layouts_validation.md)。
+## 新堵塞布局的纯后台测试
+
+2026-11-18 从 A 分支下载 underground_blocked 场景，用现有算法和参数完成两次独立后台测试。首轮安全检查提前退出，复测可达覆盖 100%；失败、导航恢复和覆盖差异均保留，详见 [后台测试报告](../../05_validation/results/blocked_headless_validation.md)。
+测试运行器位于 ../../06_experiments/run_blocked_headless.py，禁用 Gazebo GUI 和 RViz，真值仅用于离线评估，结束后自动停止本轮进程。原算法代码与参数未修改。

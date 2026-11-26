@@ -1,0 +1,14 @@
+[WARN] [1795483828.965836649] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1795483828.966165519] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [1795483829.335291563] [sign_detection]: Waiting for synchronized Image and CameraInfo
+[INFO] [1795483834.071263111] [sign_detection]: Received synchronized camera input
+[INFO] [1795483834.096045785] [sign_detection]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/mission_node_20261124/c_single_exit_mvp_01/images/0_006000000.png
+[INFO] [1795483835.284975712] [sign_detection]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/mission_node_20261124/c_single_exit_mvp_01/images/1_200000000.png
+[INFO] [1795483836.491152296] [sign_detection]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/mission_node_20261124/c_single_exit_mvp_01/images/2_400000000.png
+[INFO] [1795483837.701434071] [sign_detection]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/mission_node_20261124/c_single_exit_mvp_01/images/3_600000000.png
+[INFO] [1795483838.896183738] [sign_detection]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/mission_node_20261124/c_single_exit_mvp_01/images/4_800000000.png
+[INFO] [1795483840.096684195] [sign_detection]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/mission_node_20261124/c_single_exit_mvp_01/images/6_000000000.png
+[INFO] [1795483841.621759239] [sign_detection]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/mission_node_20261124/c_single_exit_mvp_01/images/7_200000000.png
+[INFO] [1795483842.696202674] [sign_detection]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/mission_node_20261124/c_single_exit_mvp_01/images/8_601000000.png
+[INFO] [1795483843.896313788] [sign_detection]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/mission_node_20261124/c_single_exit_mvp_01/images/9_801000000.png
+[INFO] [1795483845.093820591] [sign_detection]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/mission_node_20261124/c_single_exit_mvp_01/images/11_001000000.png

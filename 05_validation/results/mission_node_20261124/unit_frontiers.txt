@@ -1,0 +1,46 @@
+test_actual_distance_budget_includes_early_cleanup (test_cleanup_efficiency.CleanupEfficiencyTests.test_actual_distance_budget_includes_early_cleanup) ... ok
+test_disconnected_observation_is_not_a_shortcut (test_cleanup_efficiency.CleanupEfficiencyTests.test_disconnected_observation_is_not_a_shortcut) ... ok
+test_last_obstacle_map_now_selects_nearby_before_cross_map_trip (test_cleanup_efficiency.CleanupEfficiencyTests.test_last_obstacle_map_now_selects_nearby_before_cross_map_trip) ... ok
+test_local_small_gain_precedes_remote_but_remote_is_preserved (test_cleanup_efficiency.CleanupEfficiencyTests.test_local_small_gain_precedes_remote_but_remote_is_preserved) ... ok
+test_nav2_longer_path_is_checked_again (test_cleanup_efficiency.CleanupEfficiencyTests.test_nav2_longer_path_is_checked_again) ... ok
+test_observed_open_unknown_is_protected (test_cleanup_efficiency.CleanupEfficiencyTests.test_observed_open_unknown_is_protected) ... ok
+test_opportunistic_edges_require_observed_wall_proximity (test_cleanup_efficiency.CleanupEfficiencyTests.test_opportunistic_edges_require_observed_wall_proximity) ... ok
+test_opportunistic_limit_keeps_regular_exploration_available (test_cleanup_efficiency.CleanupEfficiencyTests.test_opportunistic_limit_keeps_regular_exploration_available) ... ok
+test_replayed_long_low_gain_trip_is_filtered (test_cleanup_efficiency.CleanupEfficiencyTests.test_replayed_long_low_gain_trip_is_filtered) ... ok
+test_route_detour_accepts_onward_point_rejects_side_trip (test_cleanup_efficiency.CleanupEfficiencyTests.test_route_detour_accepts_onward_point_rejects_side_trip) ... ok
+test_wall_gain_cost_gate_preserves_open_unknown_and_regular_goals (test_cleanup_efficiency.CleanupEfficiencyTests.test_wall_gain_cost_gate_preserves_open_unknown_and_regular_goals) ... ok
+test_rectangle_inside_edge_and_outside (test_clearance.ClearanceTests.test_rectangle_inside_edge_and_outside) ... ok
+test_rotated_rectangle (test_clearance.ClearanceTests.test_rotated_rectangle) ... ok
+test_excludes_outside_and_walls (test_coverage.CoverageTests.test_excludes_outside_and_walls) ... ok
+test_open_environment_not_claimed_complete (test_coverage.CoverageTests.test_open_environment_not_claimed_complete) ... ok
+test_cleanup_attempts_bounded (test_frontier_cleanup.CleanupTests.test_cleanup_attempts_bounded) ... ok
+test_fully_known_room_does_not_chase_outside_map (test_frontier_cleanup.CleanupTests.test_fully_known_room_does_not_chase_outside_map) ... ok
+test_live_residual_map_has_safe_observation_points (test_frontier_cleanup.CleanupTests.test_live_residual_map_has_safe_observation_points) ... ok
+test_no_progress_stops_cleanup (test_frontier_cleanup.CleanupTests.test_no_progress_stops_cleanup) ... ok
+test_no_sight_through_diagonal_wall_corner (test_frontier_cleanup.CleanupTests.test_no_sight_through_diagonal_wall_corner) ... ok
+test_observe_wall_sliver_from_safe_standoff (test_frontier_cleanup.CleanupTests.test_observe_wall_sliver_from_safe_standoff) ... ok
+test_wall_blocks_isolated_unknown_target (test_frontier_cleanup.CleanupTests.test_wall_blocks_isolated_unknown_target) ... ok
+test_approach_point_in_known_clear_space (test_frontier_core.FrontierTests.test_approach_point_in_known_clear_space) ... ok
+test_baseline_rank_is_deterministic (test_frontier_core.FrontierTests.test_baseline_rank_is_deterministic) ... ok
+test_blocked_robot_has_no_candidates (test_frontier_core.FrontierTests.test_blocked_robot_has_no_candidates) ... ok
+test_disconnected_frontier_not_selected (test_frontier_core.FrontierTests.test_disconnected_frontier_not_selected) ... ok
+test_known_room_has_no_frontiers (test_frontier_core.FrontierTests.test_known_room_has_no_frontiers) ... ok
+test_rotated_origin_round_trip (test_frontier_core.FrontierTests.test_rotated_origin_round_trip) ... ok
+test_unknown_map_is_not_completed_map (test_frontier_core.FrontierTests.test_unknown_map_is_not_completed_map) ... ok
+test_wall_sliver_not_a_navigable_frontier (test_frontier_core.FrontierTests.test_wall_sliver_not_a_navigable_frontier) ... ok
+test_evidence_invariant_to_resizing_and_origin_shift (test_frontier_selector.SharedSelectorTests.test_evidence_invariant_to_resizing_and_origin_shift) ... ok
+test_history_survives_cooldown_but_releases_on_new_evidence (test_frontier_selector.SharedSelectorTests.test_history_survives_cooldown_but_releases_on_new_evidence) ... ok
+test_known_walls_block_information_rays (test_frontier_selector.SharedSelectorTests.test_known_walls_block_information_rays) ... ok
+test_missing_map_update_is_not_zero_information (test_frontier_selector.SharedSelectorTests.test_missing_map_update_is_not_zero_information) ... ok
+test_near_point_does_not_hide_far_part_of_cluster (test_frontier_selector.SharedSelectorTests.test_near_point_does_not_hide_far_part_of_cluster) ... ok
+test_replay_observed_start_stall_has_distant_candidate (test_frontier_selector.SharedSelectorTests.test_replay_observed_start_stall_has_distant_candidate) ... ok
+test_temporary_planner_failure_can_retry (test_frontier_selector.SharedSelectorTests.test_temporary_planner_failure_can_retry) ... ok
+test_actual_loop_excludes_centre_and_equipment (test_layout_evaluation.LayoutEvaluationTests.test_actual_loop_excludes_centre_and_equipment) ... ok
+test_enclosed_island_is_not_explorable_floor (test_layout_evaluation.LayoutEvaluationTests.test_enclosed_island_is_not_explorable_floor) ... ok
+test_horizontal_pipe_projection_has_correct_size (test_layout_evaluation.LayoutEvaluationTests.test_horizontal_pipe_projection_has_correct_size) ... ok
+test_supplied_scenes_include_equipment_and_added_obstacles (test_layout_evaluation.LayoutEvaluationTests.test_supplied_scenes_include_equipment_and_added_obstacles) ... ok
+
+----------------------------------------------------------------------
+Ran 41 tests in 0.495s
+
+OK

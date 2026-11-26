@@ -1,0 +1,14 @@
+test_completion_requires_every_required_id (test_target_register.TargetRegisterTests.test_completion_requires_every_required_id) ... ok
+test_duplicate_preserves_first_position_and_time (test_target_register.TargetRegisterTests.test_duplicate_preserves_first_position_and_time) ... ok
+test_failed_confirmation_can_later_succeed (test_target_register.TargetRegisterTests.test_failed_confirmation_can_later_succeed) ... ok
+test_initial_state (test_target_register.TargetRegisterTests.test_initial_state) ... ok
+test_invalid_configuration (test_target_register.TargetRegisterTests.test_invalid_configuration) ... ok
+test_invalid_evidence_never_changes_progress (test_target_register.TargetRegisterTests.test_invalid_evidence_never_changes_progress) ... ok
+test_json_snapshot (test_target_register.TargetRegisterTests.test_json_snapshot) ... ok
+test_repeated_insufficient_summaries_do_not_accumulate (test_target_register.TargetRegisterTests.test_repeated_insufficient_summaries_do_not_accumulate) ... ok
+test_valid_record (test_target_register.TargetRegisterTests.test_valid_record) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.007s
+
+OK

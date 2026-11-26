@@ -1,0 +1,49 @@
+test_cancel_response_does_not_prove_terminal (test_action_adapter.ActionAdapterTests.test_cancel_response_does_not_prove_terminal) ... ok
+test_deadline_is_exclusive_even_if_now_stopped (test_action_adapter.ActionAdapterTests.test_deadline_is_exclusive_even_if_now_stopped) ... ok
+test_existing_lifecycle_service_must_be_active (test_action_adapter.ActionAdapterTests.test_existing_lifecycle_service_must_be_active) ... ok
+test_installed_cleanup_import_path (test_action_adapter.ActionAdapterTests.test_installed_cleanup_import_path) ... ok
+test_late_acceptance_is_cancelled_once (test_action_adapter.ActionAdapterTests.test_late_acceptance_is_cancelled_once) ... ok
+test_missing_odometry_cannot_ack (test_action_adapter.ActionAdapterTests.test_missing_odometry_cannot_ack) ... ok
+test_standalone_stop_without_odom_fails_at_deadline (test_action_adapter.ActionAdapterTests.test_standalone_stop_without_odom_fails_at_deadline) ... ok
+test_terminal_and_measured_dwell_required (test_action_adapter.ActionAdapterTests.test_terminal_and_measured_dwell_required) ... ok
+test_unsent_goal_is_safely_cancelled (test_action_adapter.ActionAdapterTests.test_unsent_goal_is_safely_cancelled) ... ok
+test_class_counts_complete_with_only_generated_csv_ids (test_identity_workflow.IdentityWorkflowTests.test_class_counts_complete_with_only_generated_csv_ids) ... ERROR
+test_ambiguous_cluster_is_not_arbitrarily_matched (test_support.AssociationTests.test_ambiguous_cluster_is_not_arbitrarily_matched) ... ok
+test_duplicate_and_old_images_rejected (test_support.AssociationTests.test_duplicate_and_old_images_rejected) ... ok
+test_invalid_raises_trusted_candidate_but_no_position_used (test_support.AssociationTests.test_invalid_raises_trusted_candidate_but_no_position_used) ... ok
+test_position_does_not_use_inventory_identity (test_support.AssociationTests.test_position_does_not_use_inventory_identity) ... ok
+test_position_invalid_cannot_create_cluster (test_support.AssociationTests.test_position_invalid_cannot_create_cluster) ... ok
+test_quota_prevents_extra_instances (test_support.AssociationTests.test_quota_prevents_extra_instances) ... ok
+test_same_position_different_classes_are_distinct (test_support.AssociationTests.test_same_position_different_classes_are_distinct) ... ok
+test_trust_inventory_id (test_support.AssociationTests.test_trust_inventory_id) ... ok
+test_wrong_id_class_pair_rejected (test_support.AssociationTests.test_wrong_id_class_pair_rejected) ... ok
+test_deadline_and_pre_confirmation_images_rejected (test_support.EvidenceTests.test_deadline_and_pre_confirmation_images_rejected) ... ok
+test_duplicate_does_not_accumulate (test_support.EvidenceTests.test_duplicate_does_not_accumulate) ... ok
+test_invalid_pose_does_not_count (test_support.EvidenceTests.test_invalid_pose_does_not_count) ... ok
+test_large_spread_fails_without_cherry_picking (test_support.EvidenceTests.test_large_spread_fails_without_cherry_picking) ... ok
+test_new_attempt_does_not_inherit_old_evidence (test_support.EvidenceTests.test_new_attempt_does_not_inherit_old_evidence) ... ok
+test_three_distinct_frames_mean_and_references (test_support.EvidenceTests.test_three_distinct_frames_mean_and_references) ... ok
+test_future_stamp_and_wheel_error (test_support.HealthTests.test_future_stamp_and_wheel_error) ... ok
+test_missing_and_stale (test_support.HealthTests.test_missing_and_stale) ... ok
+test_paused_sim_clock_does_not_age (test_support.HealthTests.test_paused_sim_clock_does_not_age) ... ok
+test_repeated_old_stamp_does_not_refresh (test_support.HealthTests.test_repeated_old_stamp_does_not_refresh) ... ok
+test_dwell_and_freshness (test_support.StopTests.test_dwell_and_freshness) ... ok
+test_gap_does_not_prove_continuous_stop (test_support.StopTests.test_gap_does_not_prove_continuous_stop) ... ok
+test_missing_odometry_never_stopped (test_support.StopTests.test_missing_odometry_never_stopped) ... ok
+test_moving_sample_resets_dwell (test_support.StopTests.test_moving_sample_resets_dwell) ... ok
+test_old_zeros_and_duplicate_stamps_do_not_count (test_support.StopTests.test_old_zeros_and_duplicate_stamps_do_not_count) ... ok
+test_threshold_boundary_and_nan_rejected (test_support.StopTests.test_threshold_boundary_and_nan_rejected) ... ok
+
+======================================================================
+ERROR: test_class_counts_complete_with_only_generated_csv_ids (test_identity_workflow.IdentityWorkflowTests.test_class_counts_complete_with_only_generated_csv_ids)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/IR_project/C_Exploration_Mission/03_src/ros/g13_mission/tests/test_identity_workflow.py", line 20, in test_class_counts_complete_with_only_generated_csv_ids
+    register = TargetRegister(association.required, required_classes=association.required)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: TargetRegister.__init__() missing 1 required keyword-only argument: 'min_valid_detections'
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.010s
+
+FAILED (errors=1)

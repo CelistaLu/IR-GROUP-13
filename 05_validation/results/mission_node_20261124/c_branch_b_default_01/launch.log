@@ -1,0 +1,5 @@
+scripts/start_with_a.sh: line 2: set: -: invalid option
+set: usage: set [-abefhkmnptuvxBCEHPT] [-o option-name] [--] [-] [arg ...]
+scripts/start_with_a.sh: line 4: cd: $'scripts/..\r': No such file or directory
+scripts/start_with_a.sh: line 5: /opt/ros/jazzy/setup.bash: No such file or directory
+scripts/start_with_a.sh: line 18: syntax error: unexpected end of file

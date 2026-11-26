@@ -1,0 +1,16 @@
+[WARN] [1795482866.329643356] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1795482866.330071995] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+Traceback (most recent call last):
+  File "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/g13_mission/mission_node", line 33, in <module>
+    sys.exit(load_entry_point('g13-mission==0.1.0', 'console_scripts', 'mission_node')())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_mission/node.py", line 699, in main
+    node = MissionNode()
+           ^^^^^^^^^^^^^
+  File "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_mission/lib/python3.12/site-packages/g13_mission/node.py", line 72, in __init__
+    subset = self.get_parameter("required_target_ids").value or []
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 686, in get_parameter
+    raise ParameterUninitializedException(name)
+rclpy.exceptions.ParameterUninitializedException: The parameter 'required_target_ids' is not initialized: required_target_ids
+[ros2run]: Process exited with failure 1

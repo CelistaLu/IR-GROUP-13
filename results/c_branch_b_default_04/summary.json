@@ -1,0 +1,59 @@
+{
+  "run_id": "c_branch_b_default_04",
+  "strategy": "baseline",
+  "scene": "branch",
+  "association_mode": "trust_id",
+  "b_evaluator_compatible": true,
+  "spawn_pose": [
+    -2.0,
+    0.0,
+    0.01,
+    0.0
+  ],
+  "seed": 0,
+  "start_sim_time": 1.8,
+  "end_sim_time": 14.202,
+  "termination_reason": "exploration_exhausted_incomplete",
+  "core_termination_reason": "exploration_exhausted_incomplete",
+  "core_completed": false,
+  "completed": false,
+  "registered_ids": [],
+  "missing_ids": [
+    "sign_electric",
+    "sign_exit",
+    "sign_valve"
+  ],
+  "required_class_counts": {
+    "ELECTRIC": 1,
+    "VALVE": 1,
+    "EXIT": 1
+  },
+  "registered_class_counts": {},
+  "missing_class_counts": {
+    "ELECTRIC": 1,
+    "VALVE": 1,
+    "EXIT": 1
+  },
+  "recoveries": 0,
+  "confirmation_attempts": 0,
+  "goal_switches": 0,
+  "navigation_goals": 3,
+  "distance_m": 1.0868190807760532e-18,
+  "known_area_m2": 2.9275000872462993,
+  "verified_stop": true,
+  "all_actions_terminal": true,
+  "final_frontier_diagnostics": {
+    "raw_frontier_cells": 386,
+    "clusters": 5,
+    "reachable_candidates": 7,
+    "robot_in_safe_free_space": true,
+    "safe_frontier_cells": 241,
+    "cooldown_filtered": 7,
+    "low_gain_filtered": 0,
+    "history_filtered": 0,
+    "eligible_candidates": 0
+  },
+  "elapsed_sim_s": 12.402,
+  "identity_rule_open": "Group decision: one sign per class, visual IDs, or offline matching; none implemented",
+  "output_errors": []
+}

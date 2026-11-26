@@ -1,0 +1,117 @@
+test_cleanup_efficiency (unittest.loader._FailedTest.test_cleanup_efficiency) ... ERROR
+test_clearance (unittest.loader._FailedTest.test_clearance) ... ERROR
+test_coverage (unittest.loader._FailedTest.test_coverage) ... ERROR
+test_frontier_cleanup (unittest.loader._FailedTest.test_frontier_cleanup) ... ERROR
+test_frontier_core (unittest.loader._FailedTest.test_frontier_core) ... ERROR
+test_frontier_selector (unittest.loader._FailedTest.test_frontier_selector) ... ERROR
+test_layout_evaluation (unittest.loader._FailedTest.test_layout_evaluation) ... ERROR
+
+======================================================================
+ERROR: test_cleanup_efficiency (unittest.loader._FailedTest.test_cleanup_efficiency)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_cleanup_efficiency
+Traceback (most recent call last):
+  File "D:\python\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "D:\python\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\workspace\IR_project\C_Exploration_Mission\03_src\frontiers\test_cleanup_efficiency.py", line 4, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+======================================================================
+ERROR: test_clearance (unittest.loader._FailedTest.test_clearance)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_clearance
+Traceback (most recent call last):
+  File "D:\python\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "D:\python\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\workspace\IR_project\C_Exploration_Mission\03_src\frontiers\test_clearance.py", line 3, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+======================================================================
+ERROR: test_coverage (unittest.loader._FailedTest.test_coverage)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_coverage
+Traceback (most recent call last):
+  File "D:\python\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "D:\python\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\workspace\IR_project\C_Exploration_Mission\03_src\frontiers\test_coverage.py", line 2, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+======================================================================
+ERROR: test_frontier_cleanup (unittest.loader._FailedTest.test_frontier_cleanup)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_frontier_cleanup
+Traceback (most recent call last):
+  File "D:\python\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "D:\python\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\workspace\IR_project\C_Exploration_Mission\03_src\frontiers\test_frontier_cleanup.py", line 4, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+======================================================================
+ERROR: test_frontier_core (unittest.loader._FailedTest.test_frontier_core)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_frontier_core
+Traceback (most recent call last):
+  File "D:\python\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "D:\python\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\workspace\IR_project\C_Exploration_Mission\03_src\frontiers\test_frontier_core.py", line 3, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+======================================================================
+ERROR: test_frontier_selector (unittest.loader._FailedTest.test_frontier_selector)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_frontier_selector
+Traceback (most recent call last):
+  File "D:\python\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "D:\python\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\workspace\IR_project\C_Exploration_Mission\03_src\frontiers\test_frontier_selector.py", line 4, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+======================================================================
+ERROR: test_layout_evaluation (unittest.loader._FailedTest.test_layout_evaluation)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_layout_evaluation
+Traceback (most recent call last):
+  File "D:\python\Lib\unittest\loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "D:\python\Lib\unittest\loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "C:\workspace\IR_project\C_Exploration_Mission\03_src\frontiers\test_layout_evaluation.py", line 4, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+FAILED (errors=7)

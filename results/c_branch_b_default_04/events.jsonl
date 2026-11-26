@@ -1,0 +1,68 @@
+{"kind": "SYSTEM_READY", "at": 1.8, "token": null, "data": {"received_sim_s": 1.8}}
+{"kind": "TICK", "at": 1.8, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 1.8}}
+{"kind": "TICK", "at": 2.001, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 2.001}}
+{"kind": "GOAL_SELECTED", "at": 2.202, "token": 1, "data": {"goal": {"goal_id": "frontier_1_1", "data": {"x": 1.3267182101211787, "y": 0.01881248783238365, "yaw": 0.0, "frontier_cells": 111, "travel_distance": 1.3500000201165676, "score": 1.608955262169511, "expected_gain_m2": 2.6950000803172593, "kind": "frontier", "opportunistic": false, "protects_open_unknown": false}}, "received_sim_s": 2.202}}
+{"kind": "TICK", "at": 2.202, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 2.202}}
+{"kind": "TICK", "at": 2.4, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 2.4}}
+{"kind": "NAV_FAILED", "at": 2.601, "token": 2, "data": {"received_sim_s": 2.4}}
+{"kind": "TICK", "at": 2.601, "token": null, "data": {"current_gain_m2": 2.6950000803172593, "received_sim_s": 2.601}}
+{"kind": "TICK", "at": 2.802, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 2.802}}
+{"kind": "TICK", "at": 3.0, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 3.0}}
+{"kind": "GOAL_SELECTED", "at": 3.201, "token": 3, "data": {"goal": {"goal_id": "frontier_3_1", "data": {"x": 0.676718200435424, "y": -0.03118751291267441, "yaw": -0.7853981633974483, "frontier_cells": 111, "travel_distance": 0.7500000111758709, "score": 1.1818182122362548, "expected_gain_m2": 1.6250000484287743, "kind": "frontier", "opportunistic": false, "protects_open_unknown": false}}, "received_sim_s": 3.201}}
+{"kind": "TICK", "at": 3.201, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 3.201}}
+{"kind": "TICK", "at": 3.402, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 3.402}}
+{"kind": "NAV_FAILED", "at": 3.6, "token": 4, "data": {"received_sim_s": 3.402}}
+{"kind": "TICK", "at": 3.6, "token": null, "data": {"current_gain_m2": 1.6250000484287743, "received_sim_s": 3.6}}
+{"kind": "TICK", "at": 3.801, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 3.801}}
+{"kind": "TICK", "at": 4.002, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 4.002}}
+{"kind": "GOAL_SELECTED", "at": 4.2, "token": 5, "data": {"goal": {"goal_id": "frontier_5_1", "data": {"x": -0.8232818219163178, "y": -0.08118751365773247, "yaw": -0.7853981633974483, "frontier_cells": 4, "travel_distance": 0.9000000134110451, "score": 0.5844827733366937, "expected_gain_m2": 0.8475000252574684, "kind": "frontier", "opportunistic": false, "protects_open_unknown": false}}, "received_sim_s": 4.2}}
+{"kind": "TICK", "at": 4.2, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 4.2}}
+{"kind": "TICK", "at": 4.401, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 4.401}}
+{"kind": "NAV_FAILED", "at": 4.602, "token": 6, "data": {"received_sim_s": 4.452}}
+{"kind": "TICK", "at": 4.602, "token": null, "data": {"current_gain_m2": 0.8475000252574684, "received_sim_s": 4.602}}
+{"kind": "TICK", "at": 4.8, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 4.8}}
+{"kind": "TICK", "at": 5.001, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 5.001}}
+{"kind": "TICK", "at": 5.202, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 5.202}}
+{"kind": "TICK", "at": 5.4, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 5.4}}
+{"kind": "TICK", "at": 5.601, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 5.601}}
+{"kind": "TICK", "at": 5.802, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 5.802}}
+{"kind": "NO_GOAL", "at": 6.0, "token": 7, "data": {"received_sim_s": 6.0}}
+{"kind": "TICK", "at": 6.0, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 6.0}}
+{"kind": "TICK", "at": 6.201, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 6.201}}
+{"kind": "TICK", "at": 6.402, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 6.402}}
+{"kind": "TICK", "at": 6.6, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 6.6}}
+{"kind": "TICK", "at": 6.801, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 6.801}}
+{"kind": "TICK", "at": 7.002, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 7.002}}
+{"kind": "TICK", "at": 7.2, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 7.2}}
+{"kind": "TICK", "at": 7.401, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 7.401}}
+{"kind": "TICK", "at": 7.602, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 7.602}}
+{"kind": "TICK", "at": 7.8, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 7.8}}
+{"kind": "TICK", "at": 8.001, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 8.001}}
+{"kind": "NO_GOAL", "at": 8.202, "token": 8, "data": {"received_sim_s": 8.202}}
+{"kind": "TICK", "at": 8.202, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 8.202}}
+{"kind": "TICK", "at": 8.4, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 8.4}}
+{"kind": "TICK", "at": 8.601, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 8.601}}
+{"kind": "TICK", "at": 8.802, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 8.802}}
+{"kind": "TICK", "at": 9.0, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 9.0}}
+{"kind": "TICK", "at": 9.201, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 9.201}}
+{"kind": "TICK", "at": 9.402, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 9.402}}
+{"kind": "TICK", "at": 9.6, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 9.6}}
+{"kind": "TICK", "at": 9.801, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 9.801}}
+{"kind": "TICK", "at": 10.002, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 10.002}}
+{"kind": "TICK", "at": 10.2, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 10.2}}
+{"kind": "TICK", "at": 10.401, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 10.401}}
+{"kind": "NO_GOAL", "at": 10.602, "token": 9, "data": {"received_sim_s": 10.602}}
+{"kind": "TICK", "at": 10.602, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 10.602}}
+{"kind": "TICK", "at": 10.8, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 10.8}}
+{"kind": "TICK", "at": 11.001, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 11.001}}
+{"kind": "TICK", "at": 11.202, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 11.202}}
+{"kind": "TICK", "at": 11.4, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 11.4}}
+{"kind": "TICK", "at": 11.601, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 11.601}}
+{"kind": "TICK", "at": 11.802, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 11.802}}
+{"kind": "TICK", "at": 12.0, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 12.0}}
+{"kind": "TICK", "at": 12.201, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 12.201}}
+{"kind": "TICK", "at": 12.402, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 12.402}}
+{"kind": "TICK", "at": 12.6, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 12.6}}
+{"kind": "TICK", "at": 12.801, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 12.801}}
+{"kind": "NO_GOAL", "at": 13.002, "token": 10, "data": {"received_sim_s": 13.002}}
+{"kind": "TICK", "at": 13.002, "token": null, "data": {"current_gain_m2": null, "received_sim_s": 13.002}}

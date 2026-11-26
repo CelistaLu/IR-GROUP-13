@@ -1,0 +1,12 @@
+[WARN] [1795483864.232015506] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1795483864.232381146] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [1795483864.719040012] [g13_mission]: Waiting for healthy inputs and Nav2; no mission budget consumed yet
+[INFO] [1795483871.704693046] [g13_mission]: Ready at simulation time 2.802
+[INFO] [1795483871.721373192] [g13_mission]: {"at": 2.802, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795483872.114341754] [g13_mission]: {"at": 3.201, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795483877.111650692] [g13_mission]: {"at": 8.202, "state": "HALT_RECOVER", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795483881.508303288] [g13_mission]: {"at": 12.6, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795483881.909265263] [g13_mission]: {"at": 13.002, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795483882.276000029] [g13_mission]: {"at": 15.201, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795483885.277137116] [g13_mission]: {"at": 18.201, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795483887.879763601] [g13_mission]: {"at": 20.802, "state": "TERMINATED", "phase": null, "registered_ids": [], "association_mode": "trust_id"}

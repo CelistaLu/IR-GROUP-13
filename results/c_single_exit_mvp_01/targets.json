@@ -1,0 +1,27 @@
+{
+  "schema_version": 2,
+  "required_ids": [
+    "sign_exit"
+  ],
+  "min_valid_detections": 3,
+  "runtime_complete": true,
+  "missing_ids": [],
+  "records": [
+    {
+      "target_id": "sign_exit",
+      "x": 1.1983644223236853,
+      "y": 0.11915137980240831,
+      "frame_id": "map",
+      "first_confirmed_at": 9.861,
+      "valid_detection_count": 3,
+      "class_label": "EXIT",
+      "z": 0.3260295952602201,
+      "image_ref": "9_801000000.png",
+      "image_refs": [
+        "7_200000000.png",
+        "8_601000000.png",
+        "9_801000000.png"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+[WARN] [1795482961.544997631] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1795482961.545370264] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [1795482962.125823524] [g13_mission]: Waiting for healthy inputs and Nav2; no mission budget consumed yet
+[INFO] [1795482968.615077224] [g13_mission]: Ready at simulation time 2.001
+[INFO] [1795482968.635103753] [g13_mission]: {"at": 2.001, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795482969.013850256] [g13_mission]: {"at": 2.4, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795482969.418769015] [g13_mission]: {"at": 2.802, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795482970.016093845] [g13_mission]: {"at": 3.402, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795482974.414733005] [g13_mission]: {"at": 7.8, "state": "VIEWPOINT_SWEEP", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795482981.213990323] [g13_mission]: {"at": 14.601, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795482981.613558368] [g13_mission]: {"at": 15.0, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795482983.451326161] [g13_mission]: {"at": 18.6, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795482986.055081270] [g13_mission]: {"at": 21.201, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795482993.053268440] [g13_mission]: {"at": 28.2, "state": "VIEWPOINT_SWEEP", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795482999.857609526] [g13_mission]: {"at": 35.001, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": [], "association_mode": "trust_id"}
+[INFO] [1795483000.056343647] [g13_mission]: {"at": 35.202, "state": "TERMINATED", "phase": null, "registered_ids": [], "association_mode": "trust_id"}
