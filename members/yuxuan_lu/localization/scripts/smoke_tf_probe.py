@@ -68,7 +68,8 @@ def main():
         rows = [json.loads(line) for line in (path/'events.jsonl').read_text().splitlines()]
         kinds = {r['kind'] for r in rows}
         assert {'tf', 'scan', 'clock', 'publishers', 'image_tf', 'stop'} <= kinds, kinds
-        assert any(r['kind'] == 'tf' and len(r['publisher_gid']) > 0 for r in rows)
+        assert {'map->odom', 'odom->base_footprint'} <= {r['edge'] for r in rows if r['kind'] == 'tf'}
+        assert any(r['kind'] == 'tf_metadata_capability' for r in rows)
         print('Synthetic ROS API smoke passed; not simulation or vision validation', flush=True)
 
 

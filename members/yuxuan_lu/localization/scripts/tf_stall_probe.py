@@ -17,8 +17,8 @@ def proc_stat(text):
 
 def publisher_gid(info):
     # Jazzy rclpy exposes MessageInfo as a TypedDict; other bindings use objects.
-    value = info.get('publisher_gid', ()) if isinstance(info, dict) else getattr(info, 'publisher_gid', ())
-    return list(value)
+    value = info.get('publisher_gid') if isinstance(info, dict) else getattr(info, 'publisher_gid', None)
+    return [int(x) for x in value] if value is not None else None
 
 
 def main():
@@ -49,6 +49,7 @@ def main():
     pending_image = None
     last_endpoints = -1.
     slam_pid = None
+    metadata_logged = False
 
     def write(kind, **fields):
         stream.write(json.dumps(dict(kind=kind, monotonic_s=time.monotonic(),
@@ -58,6 +59,11 @@ def main():
         return header.stamp.sec + header.stamp.nanosec / 1e9
 
     def receive_tf(msg, info):
+        nonlocal metadata_logged
+        if not metadata_logged:
+            write('tf_metadata_capability', keys=sorted(info) if isinstance(info, dict) else [],
+                  publisher_gid_available=publisher_gid(info) is not None)
+            metadata_logged = True
         for tf in msg.transforms:
             parent, child = tf.header.frame_id.lstrip('/'), tf.child_frame_id.lstrip('/')
             if (parent, child) not in [('map', 'odom'), ('odom', 'base_footprint')]:

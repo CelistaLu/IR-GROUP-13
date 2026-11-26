@@ -75,9 +75,19 @@ declare NTP/WSL the root cause from log ordering alone. The new recorder capture
 wall time and monotonic time in each event to test this directly. A system-clock
 jump could affect a SYSTEM-clock sleep independently of advancing ROS /clock.
 
+The same periodic failures in the formal logs also have different elapsed times
+in the two clocks. For example, default_02 has simulation intervals 32.184,
+32.436 and 32.148 s, but corresponding controller log timestamp intervals
+29.679252, 29.959078 and 29.677242 s. These comparisons motivate direct clock
+measurement; without a synchronized monotonic trace for those runs they do not
+separate system-clock corrections, real-time factor and logging effects.
+
 ## What the new recorder measures
 
-- Every map→odom and odom→base_footprint receipt, stamp, transform and publisher GID.
+- Every map→odom and odom→base_footprint receipt, stamp and transform. Per-message
+  publisher GID is recorded only if the ROS binding exposes it; it is explicitly
+  null on the tested Jazzy binding. Topic-level publisher endpoint GIDs are
+  captured separately and cannot identify the source of each received TF edge.
 - `/scan` and SLAM `/pose` receipts and original stamps; `/clock` receipts.
 - Wall and monotonic time on the same observations; independent wall-driven heartbeat.
 - SLAM process and per-thread CPU ticks, state and wait channel every ~0.2 s.

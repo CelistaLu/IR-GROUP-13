@@ -53,7 +53,9 @@ def analyze(path):
     for edge, items in tf.items():
         ages = sorted(r['sim_s']-r['stamp_s'] for r in items)
         result['edges'][edge] = dict(count=len(items), max_receipt_gap_wall_s=max_gap(items),
-            publisher_gids=[list(gid) for gid in sorted(set(tuple(r['publisher_gid']) for r in items))],
+            publisher_gids=[list(gid) for gid in sorted(set(tuple(r['publisher_gid']) for r in items
+                                                          if r['publisher_gid'] is not None))],
+            per_message_publisher_gid_available=bool(items) and all(r['publisher_gid'] is not None for r in items),
             gaps=receipt_gaps(items), unchanged_stamp_over_half_second=stamp_plateaus(items),
             signed_age_s=dict(min=ages[0], median=ages[len(ages)//2], max=ages[-1]) if ages else None)
     result['input_max_gaps_wall_s'] = {kind: max_gap(others[kind]) for kind in ('scan', 'slam_pose', 'clock', 'heartbeat')}
