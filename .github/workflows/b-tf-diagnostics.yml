@@ -1,0 +1,61 @@
+name: B TF stall diagnostics
+on:
+  pull_request:
+    branches: [feature/b-live-handoff-check]
+    paths:
+      - '.github/workflows/b-tf-diagnostics.yml'
+      - 'members/yuxuan_lu/localization/scripts/*tf*'
+permissions:
+  contents: read
+jobs:
+  tf-diagnostics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 9a4cea561d5b24878c4c3e68c6824eab79157db4
+          path: _c
+          sparse-checkout: 03_src
+          persist-credentials: false
+      - uses: ros-tooling/setup-ros@v0.7
+        with:
+          required-ros-distributions: jazzy
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri python3-numpy python3-yaml python3-opencv ros-jazzy-cv-bridge ros-jazzy-message-filters
+          rosdep update --rosdistro jazzy
+          rosdep install --from-paths members/yuxuan_lu/localization/src _c/03_src/ros/g13_mission --ignore-src --rosdistro jazzy -r -y
+      - name: Materialize unchanged runtime and build
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          INTEGRATION="$GITHUB_WORKSPACE/_c/06_experiments/mission_integration_20261124"
+          mkdir -p "$INTEGRATION/members/yuxuan_lu" "$INTEGRATION/members/sheng_lin"
+          cp -a members/yuxuan_lu/localization "$INTEGRATION/members/yuxuan_lu/"
+          cp -a members/sheng_lin/simulation "$INTEGRATION/members/sheng_lin/"
+          cd "$INTEGRATION/members/yuxuan_lu/localization"
+          colcon build --base-paths src "$GITHUB_WORKSPACE/_c/03_src/ros/g13_mission" --executor sequential
+          source install/setup.bash
+          python3 -c 'import g13_mission.node; print("B+C imports OK")'
+      - name: Record scan TF image-time transforms and SLAM threads
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          source _c/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/setup.bash
+          xvfb-run -a -s '-screen 0 1280x720x24' python3 members/yuxuan_lu/localization/scripts/run_tf_diagnostics.py --c-root "$GITHUB_WORKSPACE/_c" --output "$GITHUB_WORKSPACE/tf_diagnostic_results"
+      - name: Preserve every diagnostic attempt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: b-tf-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            tf_diagnostic_results/
+            _c/results/
+            _c/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/log/
+          if-no-files-found: warn
+          retention-days: 30
