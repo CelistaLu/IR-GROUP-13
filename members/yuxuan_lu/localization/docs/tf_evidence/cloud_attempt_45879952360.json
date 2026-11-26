@@ -1,0 +1,423 @@
+[
+  {
+    "run_id": "b_tf_restamp_01",
+    "summary": {
+      "run_id": "b_tf_restamp_01",
+      "strategy": "baseline",
+      "scene": "branch",
+      "association_mode": "trust_id",
+      "b_evaluator_compatible": true,
+      "b_evaluator_matching": "id",
+      "b_evaluator_min_revision": null,
+      "spawn_pose": [
+        -2.0,
+        0.0,
+        0.01,
+        0.0
+      ],
+      "seed": null,
+      "requested_seed_metadata": 0,
+      "seed_controlled": false,
+      "start_sim_time": 4.002,
+      "end_sim_time": 119.802,
+      "termination_reason": "exploration_exhausted_incomplete",
+      "core_termination_reason": "exploration_exhausted_incomplete",
+      "core_completed": false,
+      "completed": false,
+      "registered_ids": [],
+      "missing_ids": [
+        "sign_electric",
+        "sign_exit",
+        "sign_valve"
+      ],
+      "required_class_counts": {
+        "ELECTRIC": 1,
+        "VALVE": 1,
+        "EXIT": 1
+      },
+      "registered_class_counts": {},
+      "missing_class_counts": {
+        "ELECTRIC": 1,
+        "VALVE": 1,
+        "EXIT": 1
+      },
+      "recoveries": 0,
+      "confirmation_attempts": 0,
+      "goal_switches": 0,
+      "navigation_goals": 5,
+      "sweeps_failed": 0,
+      "distance_m": 14.685751018750029,
+      "known_area_m2": 21.97500065490604,
+      "verified_stop": true,
+      "all_actions_terminal": true,
+      "final_frontier_diagnostics": {
+        "raw_frontier_cells": 6,
+        "clusters": 0,
+        "reachable_candidates": 0,
+        "robot_in_safe_free_space": true,
+        "safe_frontier_cells": 0,
+        "cooldown_filtered": 0,
+        "low_gain_filtered": 0,
+        "history_filtered": 0,
+        "eligible_candidates": 0,
+        "cleanup_attempts": 0,
+        "cleanup_opportunistic_attempts": 0,
+        "cleanup_wall_travel_m": 0.0,
+        "cleanup_unknown_edge_cells": 7,
+        "cleanup_viewpoints": 3,
+        "cleanup_cost_filtered": 3,
+        "cleanup_open_unknown_candidates": 0,
+        "cleanup_stop_reason": "cleanup_cost_limit"
+      },
+      "elapsed_sim_s": 115.80000000000001,
+      "identity_rule_open": "Group decision pending; B's offline class/position matching exists on an unmerged branch",
+      "output_errors": []
+    },
+    "nav_finished": [
+      {
+        "at": 13.29,
+        "event": "finished",
+        "kind": "nav",
+        "token": 2,
+        "goal": {
+          "goal_id": "frontier_1_1",
+          "data": {
+            "x": 0.986781179804848,
+            "y": 0.6189992664734394,
+            "yaw": 0.0,
+            "frontier_cells": 97,
+            "travel_distance": 1.600000023841858,
+            "score": 1.4458333668471488,
+            "expected_gain_m2": 2.6025000775605447,
+            "kind": "frontier",
+            "opportunistic": false,
+            "protects_open_unknown": false
+          }
+        },
+        "status": 4,
+        "error": 0,
+        "cancel_requested": false
+      },
+      {
+        "at": 29.607,
+        "event": "finished",
+        "kind": "nav",
+        "token": 5,
+        "goal": {
+          "goal_id": "frontier_4_1",
+          "data": {
+            "x": 0.7755835248838601,
+            "y": 2.1335825490672073,
+            "yaw": 3.141592653589793,
+            "frontier_cells": 27,
+            "travel_distance": 2.0500000305473804,
+            "score": 0.5358024810626365,
+            "expected_gain_m2": 1.08500003233552,
+            "kind": "frontier",
+            "opportunistic": false,
+            "protects_open_unknown": false
+          }
+        },
+        "status": 4,
+        "error": 0,
+        "cancel_requested": false
+      },
+      {
+        "at": 58.809,
+        "event": "finished",
+        "kind": "nav",
+        "token": 8,
+        "goal": {
+          "goal_id": "frontier_7_1",
+          "data": {
+            "x": 3.8742905155695437,
+            "y": -0.8326820580554222,
+            "yaw": -2.1112158270654806,
+            "frontier_cells": 17,
+            "travel_distance": 6.050000090152025,
+            "score": 0.2664596322862244,
+            "expected_gain_m2": 1.072500031962991,
+            "kind": "frontier",
+            "opportunistic": false,
+            "protects_open_unknown": false
+          }
+        },
+        "status": 4,
+        "error": 0,
+        "cancel_requested": false
+      },
+      {
+        "at": 71.649,
+        "event": "finished",
+        "kind": "nav",
+        "token": 11,
+        "goal": {
+          "goal_id": "frontier_10_1",
+          "data": {
+            "x": 3.3608838906916776,
+            "y": -2.080011085234582,
+            "yaw": 3.141592653589793,
+            "frontier_cells": 9,
+            "travel_distance": 1.650000024586916,
+            "score": 0.5520548072543439,
+            "expected_gain_m2": 1.00750003002584,
+            "kind": "frontier",
+            "opportunistic": false,
+            "protects_open_unknown": false
+          }
+        },
+        "status": 4,
+        "error": 0,
+        "cancel_requested": false
+      },
+      {
+        "at": 104.505,
+        "event": "finished",
+        "kind": "nav",
+        "token": 14,
+        "goal": {
+          "goal_id": "frontier_13_1",
+          "data": {
+            "x": 4.660883910063188,
+            "y": 1.4199889669194823,
+            "yaw": 3.141592653589793,
+            "frontier_cells": 18,
+            "travel_distance": 4.850000072270632,
+            "score": 0.3021897868396147,
+            "expected_gain_m2": 1.035000030845404,
+            "kind": "frontier",
+            "opportunistic": false,
+            "protects_open_unknown": false
+          }
+        },
+        "status": 4,
+        "error": 0,
+        "cancel_requested": false
+      }
+    ],
+    "diagnostic_valid": false,
+    "diagnostic_failure": "Jazzy MessageInfo TypedDict accessed as object; probe exited at first TF receipt"
+  },
+  {
+    "run_id": "b_tf_default_01",
+    "summary": {
+      "run_id": "b_tf_default_01",
+      "strategy": "baseline",
+      "scene": "branch",
+      "association_mode": "trust_id",
+      "b_evaluator_compatible": true,
+      "b_evaluator_matching": "id",
+      "b_evaluator_min_revision": null,
+      "spawn_pose": [
+        -2.0,
+        0.0,
+        0.01,
+        0.0
+      ],
+      "seed": null,
+      "requested_seed_metadata": 0,
+      "seed_controlled": false,
+      "start_sim_time": 2.802,
+      "end_sim_time": 144.804,
+      "termination_reason": "exploration_exhausted_incomplete",
+      "core_termination_reason": "exploration_exhausted_incomplete",
+      "core_completed": false,
+      "completed": false,
+      "registered_ids": [],
+      "missing_ids": [
+        "sign_electric",
+        "sign_exit",
+        "sign_valve"
+      ],
+      "required_class_counts": {
+        "ELECTRIC": 1,
+        "VALVE": 1,
+        "EXIT": 1
+      },
+      "registered_class_counts": {},
+      "missing_class_counts": {
+        "ELECTRIC": 1,
+        "VALVE": 1,
+        "EXIT": 1
+      },
+      "recoveries": 0,
+      "confirmation_attempts": 0,
+      "goal_switches": 0,
+      "navigation_goals": 6,
+      "sweeps_failed": 0,
+      "distance_m": 17.973488646557815,
+      "known_area_m2": 22.03500065669418,
+      "verified_stop": true,
+      "all_actions_terminal": true,
+      "final_frontier_diagnostics": {
+        "raw_frontier_cells": 18,
+        "clusters": 0,
+        "reachable_candidates": 0,
+        "robot_in_safe_free_space": true,
+        "safe_frontier_cells": 0,
+        "cooldown_filtered": 0,
+        "low_gain_filtered": 0,
+        "history_filtered": 0,
+        "eligible_candidates": 0,
+        "cleanup_attempts": 2,
+        "cleanup_opportunistic_attempts": 1,
+        "cleanup_wall_travel_m": 3.4764383129690892,
+        "cleanup_unknown_edge_cells": 22,
+        "cleanup_viewpoints": 0,
+        "cleanup_cost_filtered": 0,
+        "cleanup_open_unknown_candidates": 0
+      },
+      "elapsed_sim_s": 142.002,
+      "identity_rule_open": "Group decision pending; B's offline class/position matching exists on an unmerged branch",
+      "output_errors": []
+    },
+    "nav_finished": [
+      {
+        "at": 9.102,
+        "event": "finished",
+        "kind": "nav",
+        "token": 2,
+        "goal": {
+          "goal_id": "frontier_1_1",
+          "data": {
+            "x": 1.1376971962721916,
+            "y": 0.46988430251599245,
+            "yaw": 0.0,
+            "frontier_cells": 113,
+            "travel_distance": 1.600000023841858,
+            "score": 1.484722256637466,
+            "expected_gain_m2": 2.6725000796467073,
+            "kind": "frontier",
+            "opportunistic": false,
+            "protects_open_unknown": false
+          }
+        },
+        "status": 4,
+        "error": 0,
+        "cancel_requested": false
+      },
+      {
+        "at": 28.137,
+        "event": "finished",
+        "kind": "nav",
+        "token": 5,
+        "goal": {
+          "goal_id": "frontier_4_1",
+          "data": {
+            "x": 3.7738224639873947,
+            "y": 0.23521747738920218,
+            "yaw": -1.5658702582664734,
+            "frontier_cells": 13,
+            "travel_distance": 2.600000038743019,
+            "score": 0.00902777794967003,
+            "expected_gain_m2": 0.032500000968575485,
+            "kind": "cleanup",
+            "opportunistic": true,
+            "protects_open_unknown": false
+          }
+        },
+        "status": 4,
+        "error": 0,
+        "cancel_requested": false
+      },
+      {
+        "at": 49.38,
+        "event": "finished",
+        "kind": "nav",
+        "token": 8,
+        "goal": {
+          "goal_id": "frontier_7_1",
+          "data": {
+            "x": 4.839022248987072,
+            "y": 1.0988785342726506,
+            "yaw": 2.356194490192345,
+            "frontier_cells": 17,
+            "travel_distance": 2.3000000342726707,
+            "score": 0.5360465233308389,
+            "expected_gain_m2": 1.1525000343471767,
+            "kind": "frontier",
+            "opportunistic": false,
+            "protects_open_unknown": false
+          }
+        },
+        "status": 4,
+        "error": 0,
+        "cancel_requested": false
+      },
+      {
+        "at": 77.718,
+        "event": "finished",
+        "kind": "nav",
+        "token": 11,
+        "goal": {
+          "goal_id": "frontier_10_1",
+          "data": {
+            "x": 3.9390222355760267,
+            "y": -2.1011215134110652,
+            "yaw": 0.0,
+            "frontier_cells": 21,
+            "travel_distance": 3.8500000573694706,
+            "score": 0.32136752779344985,
+            "expected_gain_m2": 0.9400000280141833,
+            "kind": "frontier",
+            "opportunistic": false,
+            "protects_open_unknown": false
+          }
+        },
+        "status": 4,
+        "error": 0,
+        "cancel_requested": false
+      },
+      {
+        "at": 113.232,
+        "event": "finished",
+        "kind": "nav",
+        "token": 14,
+        "goal": {
+          "goal_id": "frontier_13_1",
+          "data": {
+            "x": 1.3390221968330076,
+            "y": 2.14887854991887,
+            "yaw": 0.0,
+            "frontier_cells": 10,
+            "travel_distance": 6.95000010356307,
+            "score": 0.20670391438295024,
+            "expected_gain_m2": 0.9250000275671484,
+            "kind": "frontier",
+            "opportunistic": false,
+            "protects_open_unknown": false
+          }
+        },
+        "status": 4,
+        "error": 0,
+        "cancel_requested": false
+      },
+      {
+        "at": 129.045,
+        "event": "finished",
+        "kind": "nav",
+        "token": 17,
+        "goal": {
+          "goal_id": "frontier_16_1",
+          "data": {
+            "x": 1.2390221953428915,
+            "y": 2.8488785603496827,
+            "yaw": -0.8408966686431651,
+            "frontier_cells": 1,
+            "travel_distance": 0.7000000104308128,
+            "score": 0.001470588270097868,
+            "expected_gain_m2": 0.0025000000745058065,
+            "kind": "cleanup",
+            "opportunistic": false,
+            "protects_open_unknown": false
+          }
+        },
+        "status": 4,
+        "error": 0,
+        "cancel_requested": false
+      }
+    ],
+    "diagnostic_valid": false,
+    "diagnostic_failure": "Jazzy MessageInfo TypedDict accessed as object; probe exited at first TF receipt"
+  }
+]

@@ -1,0 +1,705 @@
+{
+  "workflow_run": 45882339418,
+  "workflow_url": "https://github.com/CelistaLu/IR-GROUP-13/actions/runs/45882339418",
+  "diagnostic_code_commit": "4db81750e2ae452c5d3e5b14f78ab19ed992bdc8",
+  "artifact_id": 15148398140,
+  "artifact_sha256": "bea654c105d88b831ae60bf3ddb72ecde3488315fb5878d88b84faab3b9968d1",
+  "scope": "Branch map, unchanged B runtime and pinned C baseline. No A detector, independent geometric truth, loop/blocked maps or formal strategy comparison in this run.",
+  "manifest": {
+    "b_runtime_commit": "f688e69248e4e1028f13c06395b59ae8b329467d",
+    "c_commit": "9a4cea561d5b24878c4c3e68c6824eab79157db4",
+    "scope": "cloud diagnostic reproduction; not original WSL host or formal strategy comparison",
+    "runs": [
+      {
+        "run_id": "b_tf_default_01",
+        "condition": "default",
+        "domain": 191,
+        "command": [
+          "/usr/bin/python3",
+          "/home/runner/work/IR-GROUP-13/IR-GROUP-13/_c/03_src/ros/g13_mission/scripts/run_live_test.py",
+          "--test",
+          "exploration",
+          "--run-id",
+          "b_tf_default_01",
+          "--domain",
+          "191",
+          "--slam-params-file",
+          "/home/runner/work/IR-GROUP-13/IR-GROUP-13/_c/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/src/g13_localization/config/slam.yaml",
+          "--log-root",
+          "/home/runner/work/IR-GROUP-13/IR-GROUP-13/tf_diagnostic_results",
+          "--wall-limit",
+          "650"
+        ],
+        "slam_sha256": "ad3801b9a84e59914513c6c12968a1a477cdf262e2443cd21a85f1964e98dd43",
+        "harness_exit": 0,
+        "probe_exit": 0
+      },
+      {
+        "run_id": "b_tf_restamp_01",
+        "condition": "restamp",
+        "domain": 192,
+        "command": [
+          "/usr/bin/python3",
+          "/home/runner/work/IR-GROUP-13/IR-GROUP-13/_c/03_src/ros/g13_mission/scripts/run_live_test.py",
+          "--test",
+          "exploration",
+          "--run-id",
+          "b_tf_restamp_01",
+          "--domain",
+          "192",
+          "--slam-params-file",
+          "/home/runner/work/IR-GROUP-13/IR-GROUP-13/tf_diagnostic_results/slam_restamp.yaml",
+          "--log-root",
+          "/home/runner/work/IR-GROUP-13/IR-GROUP-13/tf_diagnostic_results",
+          "--wall-limit",
+          "650"
+        ],
+        "slam_sha256": "efdec4fc119ec03e5afa4d6bf0b49d496262717c74ff5b866f361e50ae103a45",
+        "harness_exit": 0,
+        "probe_exit": 0
+      }
+    ]
+  },
+  "metrics": [
+    {
+      "run_id": "b_tf_default_01",
+      "condition": "default",
+      "navigation_goals": 6,
+      "nav_succeeded": 6,
+      "nav_results": [
+        {
+          "at": 8.037,
+          "event": "finished",
+          "kind": "nav",
+          "token": 2,
+          "goal": {
+            "goal_id": "frontier_1_1",
+            "data": {
+              "x": 1.2854795626396398,
+              "y": 0.018792217470735673,
+              "yaw": 0.982793723247329,
+              "frontier_cells": 3,
+              "travel_distance": 1.3000000193715096,
+              "score": 1.6863636767219743,
+              "expected_gain_m2": 2.7825000829249626,
+              "kind": "frontier",
+              "opportunistic": false,
+              "protects_open_unknown": false
+            }
+          },
+          "status": 4,
+          "error": 0,
+          "cancel_requested": false
+        },
+        {
+          "at": 27.681,
+          "event": "finished",
+          "kind": "nav",
+          "token": 5,
+          "goal": {
+            "goal_id": "frontier_4_1",
+            "data": {
+              "x": 3.876327997685446,
+              "y": -0.7995143394105155,
+              "yaw": -2.158798930342464,
+              "frontier_cells": 10,
+              "travel_distance": 3.500000052154064,
+              "score": 0.5045454647976998,
+              "expected_gain_m2": 1.3875000413507226,
+              "kind": "frontier",
+              "opportunistic": false,
+              "protects_open_unknown": false
+            }
+          },
+          "status": 4,
+          "error": 0,
+          "cancel_requested": false
+        },
+        {
+          "at": 40.53,
+          "event": "finished",
+          "kind": "nav",
+          "token": 8,
+          "goal": {
+            "goal_id": "frontier_7_1",
+            "data": {
+              "x": 3.3447948951064213,
+              "y": -2.06680165434611,
+              "yaw": 3.141592653589793,
+              "frontier_cells": 10,
+              "travel_distance": 1.600000023841858,
+              "score": 0.5625000130385162,
+              "expected_gain_m2": 1.0125000301748517,
+              "kind": "frontier",
+              "opportunistic": false,
+              "protects_open_unknown": false
+            }
+          },
+          "status": 4,
+          "error": 0,
+          "cancel_requested": false
+        },
+        {
+          "at": 72.024,
+          "event": "finished",
+          "kind": "nav",
+          "token": 11,
+          "goal": {
+            "goal_id": "frontier_10_1",
+            "data": {
+              "x": 4.694794915222989,
+              "y": 1.4831983985530122,
+              "yaw": 3.141592653589793,
+              "frontier_cells": 18,
+              "travel_distance": 4.90000007301569,
+              "score": 0.2898550780348807,
+              "expected_gain_m2": 1.0000000298023226,
+              "kind": "frontier",
+              "opportunistic": false,
+              "protects_open_unknown": false
+            }
+          },
+          "status": 4,
+          "error": 0,
+          "cancel_requested": false
+        },
+        {
+          "at": 106.947,
+          "event": "finished",
+          "kind": "nav",
+          "token": 14,
+          "goal": {
+            "goal_id": "frontier_13_1",
+            "data": {
+              "x": 1.3382253109913518,
+              "y": 2.133198408238767,
+              "yaw": 0.0,
+              "frontier_cells": 9,
+              "travel_distance": 5.950000088661909,
+              "score": 0.22704402939157675,
+              "expected_gain_m2": 0.9025000268965961,
+              "kind": "frontier",
+              "opportunistic": false,
+              "protects_open_unknown": false
+            }
+          },
+          "status": 4,
+          "error": 0,
+          "cancel_requested": false
+        },
+        {
+          "at": 124.641,
+          "event": "finished",
+          "kind": "nav",
+          "token": 17,
+          "goal": {
+            "goal_id": "frontier_16_1",
+            "data": {
+              "x": 0.42329841694719317,
+              "y": 3.08319842239487,
+              "yaw": -1.828803568658852,
+              "frontier_cells": 3,
+              "travel_distance": 1.750000026077032,
+              "score": 0.002727272782690269,
+              "expected_gain_m2": 0.00750000022351742,
+              "kind": "cleanup",
+              "opportunistic": false,
+              "protects_open_unknown": false
+            }
+          },
+          "status": 4,
+          "error": 0,
+          "cancel_requested": false
+        }
+      ],
+      "tf_future_errors": 1,
+      "start_sim_s": 2.805,
+      "end_sim_s": 140.4,
+      "termination_reason": "exploration_exhausted_incomplete",
+      "verified_stop": true,
+      "all_actions_terminal": true,
+      "actual_params": {
+        "slam_toolbox": {
+          "use_sim_time": true,
+          "mode": "mapping",
+          "base_frame": "base_footprint",
+          "resolution": 0.05,
+          "transform_timeout": 0.2,
+          "restamp_tf": false,
+          "map_update_interval": 1.0,
+          "transform_publish_period": 0.02,
+          "tf_buffer_duration": 30.0
+        },
+        "behavior_server": {
+          "use_sim_time": true,
+          "behavior_plugins": [
+            "spin",
+            "backup",
+            "drive_on_heading",
+            "assisted_teleop",
+            "wait"
+          ],
+          "spin.plugin": "nav2_behaviors::Spin",
+          "max_rotational_vel": 1.0,
+          "min_rotational_vel": 0.4,
+          "rotational_acc_lim": 3.2
+        }
+      },
+      "recorder_status": "closed",
+      "slam_pid_recorded": [
+        25087
+      ],
+      "slam_pid_launch": 25087,
+      "cpu_samples": 826,
+      "cpu_percent_one_core_median": 5.183446446068391,
+      "cpu_percent_one_core_max": 39.17799569830516,
+      "tf_metadata_capability": {
+        "kind": "tf_metadata_capability",
+        "monotonic_s": 382.45782238,
+        "wall_ns": 1795720920659625891,
+        "sim_s": 0.072,
+        "keys": [
+          "publication_sequence_number",
+          "received_timestamp",
+          "reception_sequence_number",
+          "source_timestamp"
+        ],
+        "publisher_gid_available": false
+      },
+      "shutdown_errors": [
+        "[ERROR] [trace_recorder-20]: process has died [pid 25100, exit code -2, cmd '/home/runner/work/IR-GROUP-13/IR-GROUP-13/_c/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_localization/lib/g13_localization/trace_recorder --ros-args -r __node:=trace_recorder --params-file /tmp/launch_params_bdj4346o'].",
+        "[ERROR] [observation_markers-19]: process has died [pid 25099, exit code -2, cmd '/home/runner/work/IR-GROUP-13/IR-GROUP-13/_c/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_localization/lib/g13_localization/observation_markers --ros-args -r __node:=observation_markers --params-file /tmp/launch_params_kymi6gb7'].",
+        "[ERROR] [bt_navigator-13]: process has died [pid 25093, exit code -2, cmd '/opt/ros/jazzy/lib/nav2_bt_navigator/bt_navigator --ros-args --log-level info --ros-args -r __node:=bt_navigator -p use_sim_time:=True --params-file /tmp/launch_params_r1mfmihj -r /tf:=tf -r /tf_static:=tf_static']."
+      ],
+      "mission_window_tf": {
+        "map->odom": {
+          "count": 7646,
+          "max_receipt_gap_wall_s": 0.06485936899997569
+        },
+        "odom->base_footprint": {
+          "count": 3822,
+          "max_receipt_gap_wall_s": 0.09832105300000649
+        }
+      },
+      "mission_image_time_tf_after_stamp_5s": {
+        "map": {
+          "total": 228,
+          "unavailable": 0
+        },
+        "odom": {
+          "total": 228,
+          "unavailable": 0
+        }
+      },
+      "mission_pose_rows": 3823,
+      "mission_pose_invalid": 0,
+      "tf_error_detail": "One controller map/odom future extrapolation at sim 91.620 s, latest TF 91.601 s (19 ms). FollowPath aborted and retried; the NavigateToPose goal eventually succeeded. No multi-second TF receipt gap at this event."
+    },
+    {
+      "run_id": "b_tf_restamp_01",
+      "condition": "restamp",
+      "navigation_goals": 6,
+      "nav_succeeded": 5,
+      "nav_results": [
+        {
+          "at": 9.039,
+          "event": "finished",
+          "kind": "nav",
+          "token": 2,
+          "goal": {
+            "goal_id": "frontier_1_1",
+            "data": {
+              "x": 1.3276509471171833,
+              "y": 0.020941682585990606,
+              "yaw": 0.0,
+              "frontier_cells": 130,
+              "travel_distance": 1.3500000201165676,
+              "score": 1.6164179489142676,
+              "expected_gain_m2": 2.7075000806897886,
+              "kind": "frontier",
+              "opportunistic": false,
+              "protects_open_unknown": false
+            }
+          },
+          "status": 6,
+          "error": 0,
+          "cancel_requested": false
+        },
+        {
+          "at": 22.803,
+          "event": "finished",
+          "kind": "nav",
+          "token": 4,
+          "goal": {
+            "goal_id": "frontier_3_1",
+            "data": {
+              "x": 1.3608283260257694,
+              "y": 2.1266484785230197,
+              "yaw": 0.0,
+              "frontier_cells": 9,
+              "travel_distance": 2.3000000342726707,
+              "score": 0.49883722019290655,
+              "expected_gain_m2": 1.072500031962991,
+              "kind": "frontier",
+              "opportunistic": false,
+              "protects_open_unknown": false
+            }
+          },
+          "status": 4,
+          "error": 0,
+          "cancel_requested": false
+        },
+        {
+          "at": 53.367,
+          "event": "finished",
+          "kind": "nav",
+          "token": 7,
+          "goal": {
+            "goal_id": "frontier_6_1",
+            "data": {
+              "x": 3.8608283632786726,
+              "y": -0.9381725056615502,
+              "yaw": -2.356194490192345,
+              "frontier_cells": 11,
+              "travel_distance": 5.650000084191561,
+              "score": 0.33006536568132633,
+              "expected_gain_m2": 1.2625000376254323,
+              "kind": "frontier",
+              "opportunistic": false,
+              "protects_open_unknown": false
+            }
+          },
+          "status": 4,
+          "error": 0,
+          "cancel_requested": false
+        },
+        {
+          "at": 66.222,
+          "event": "finished",
+          "kind": "nav",
+          "token": 10,
+          "goal": {
+            "goal_id": "frontier_9_1",
+            "data": {
+              "x": 3.935183532766489,
+              "y": -2.0931504758865045,
+              "yaw": 0.0,
+              "frontier_cells": 15,
+              "travel_distance": 1.5000000223517418,
+              "score": 0.5357142982586306,
+              "expected_gain_m2": 0.9375000279396775,
+              "kind": "frontier",
+              "opportunistic": false,
+              "protects_open_unknown": false
+            }
+          },
+          "status": 4,
+          "error": 0,
+          "cancel_requested": false
+        },
+        {
+          "at": 130.716,
+          "event": "finished",
+          "kind": "nav",
+          "token": 13,
+          "goal": {
+            "goal_id": "frontier_12_1",
+            "data": {
+              "x": 4.035183534256605,
+              "y": -0.19315044757429822,
+              "yaw": 1.4840579881189115,
+              "frontier_cells": 1,
+              "travel_distance": 2.1500000320374966,
+              "score": 0.0007936508092314989,
+              "expected_gain_m2": 0.0025000000745058065,
+              "kind": "cleanup",
+              "opportunistic": true,
+              "protects_open_unknown": false
+            }
+          },
+          "status": 4,
+          "error": 0,
+          "cancel_requested": false
+        },
+        {
+          "at": 155.463,
+          "event": "finished",
+          "kind": "nav",
+          "token": 16,
+          "goal": {
+            "goal_id": "frontier_15_1",
+            "data": {
+              "x": 4.535183541707186,
+              "y": 1.4068495762675597,
+              "yaw": 3.141592653589793,
+              "frontier_cells": 17,
+              "travel_distance": 2.1000000312924385,
+              "score": 0.4743902544196804,
+              "expected_gain_m2": 0.9725000289827588,
+              "kind": "frontier",
+              "opportunistic": false,
+              "protects_open_unknown": false
+            }
+          },
+          "status": 4,
+          "error": 0,
+          "cancel_requested": false
+        }
+      ],
+      "tf_future_errors": 0,
+      "start_sim_s": 5.4,
+      "end_sim_s": 171.201,
+      "termination_reason": "exploration_exhausted_incomplete",
+      "verified_stop": true,
+      "all_actions_terminal": true,
+      "actual_params": {
+        "slam_toolbox": {
+          "use_sim_time": true,
+          "mode": "mapping",
+          "base_frame": "base_footprint",
+          "resolution": 0.05,
+          "transform_timeout": 2.0,
+          "restamp_tf": true,
+          "map_update_interval": 1.0,
+          "transform_publish_period": 0.02,
+          "tf_buffer_duration": 30.0
+        },
+        "behavior_server": {
+          "use_sim_time": true,
+          "behavior_plugins": [
+            "spin",
+            "backup",
+            "drive_on_heading",
+            "assisted_teleop",
+            "wait"
+          ],
+          "spin.plugin": "nav2_behaviors::Spin",
+          "max_rotational_vel": 1.0,
+          "min_rotational_vel": 0.4,
+          "rotational_acc_lim": 3.2
+        }
+      },
+      "recorder_status": "closed",
+      "slam_pid_recorded": [
+        25712
+      ],
+      "slam_pid_launch": 25712,
+      "cpu_samples": 958,
+      "cpu_percent_one_core_median": 5.0455102501795785,
+      "cpu_percent_one_core_max": 31.106614385012822,
+      "tf_metadata_capability": {
+        "kind": "tf_metadata_capability",
+        "monotonic_s": 548.039744212,
+        "wall_ns": 1795721086241547542,
+        "sim_s": 0.072,
+        "keys": [
+          "publication_sequence_number",
+          "received_timestamp",
+          "reception_sequence_number",
+          "source_timestamp"
+        ],
+        "publisher_gid_available": false
+      },
+      "shutdown_errors": [
+        "[ERROR] [trace_recorder-20]: process has died [pid 25725, exit code -2, cmd '/home/runner/work/IR-GROUP-13/IR-GROUP-13/_c/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_localization/lib/g13_localization/trace_recorder --ros-args -r __node:=trace_recorder --params-file /tmp/launch_params_zqqd35ga'].",
+        "[ERROR] [observation_markers-19]: process has died [pid 25724, exit code -2, cmd '/home/runner/work/IR-GROUP-13/IR-GROUP-13/_c/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_localization/lib/g13_localization/observation_markers --ros-args -r __node:=observation_markers --params-file /tmp/launch_params_lbtsfcid'].",
+        "[ERROR] [bt_navigator-13]: process has died [pid 25718, exit code -2, cmd '/opt/ros/jazzy/lib/nav2_bt_navigator/bt_navigator --ros-args --log-level info --ros-args -r __node:=bt_navigator -p use_sim_time:=True --params-file /tmp/launch_params_adrmey7t -r /tf:=tf -r /tf_static:=tf_static'].",
+        "[ERROR] [target_mapper-6]: process has died [pid 25711, exit code -2, cmd '/home/runner/work/IR-GROUP-13/IR-GROUP-13/_c/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_localization/lib/g13_localization/target_mapper --ros-args -r __node:=target_mapper --params-file /home/runner/work/IR-GROUP-13/IR-GROUP-13/_c/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_localization/share/g13_localization/config/localization.yaml --params-file /tmp/launch_params_i7lqoq31'].",
+        "[ERROR] [wheel_odometry-5]: process has died [pid 25710, exit code -2, cmd '/home/runner/work/IR-GROUP-13/IR-GROUP-13/_c/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_localization/lib/g13_localization/wheel_odometry --ros-args -r __node:=wheel_odometry --params-file /home/runner/work/IR-GROUP-13/IR-GROUP-13/_c/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_localization/share/g13_localization/config/localization.yaml']."
+      ],
+      "mission_window_tf": {
+        "map->odom": {
+          "count": 9019,
+          "max_receipt_gap_wall_s": 0.1108841619999339
+        },
+        "odom->base_footprint": {
+          "count": 4606,
+          "max_receipt_gap_wall_s": 0.1973517769999944
+        }
+      },
+      "mission_image_time_tf_after_stamp_5s": {
+        "map": {
+          "total": 279,
+          "unavailable": 0
+        },
+        "odom": {
+          "total": 279,
+          "unavailable": 0
+        }
+      },
+      "mission_pose_rows": 4606,
+      "mission_pose_invalid": 0,
+      "non_tf_abort_detail": "First NavigateToPose aborted at sim 9.039 s with result error=0. Launch log shows ComputePathToPose goal acknowledgement timeout and FollowPath halt/cancel errors. Four later controller progress failures were recovered internally; they are not TF errors."
+    }
+  ],
+  "passive_analysis": [
+    {
+      "path": "b_tf_work/run3/tf_diagnostic_results/b_tf_default_01_diagnostic/events.jsonl",
+      "counts": {
+        "start": 1,
+        "heartbeat": 834,
+        "publishers": 51,
+        "slam_process": 1,
+        "cpu": 826,
+        "clock": 44022,
+        "image_tf": 240,
+        "scan": 707,
+        "tf_metadata_capability": 1,
+        "tf": 11796,
+        "slam_pose": 256,
+        "stop": 1
+      },
+      "receipt_gap_threshold_wall_s": 0.2,
+      "warning": "Receiver gaps cannot alone prove publisher stopped; no independent position truth.",
+      "edges": {
+        "map->odom": {
+          "count": 7871,
+          "max_receipt_gap_wall_s": 0.08668285900000683,
+          "publisher_gids": [],
+          "per_message_publisher_gid_available": false,
+          "gaps": [],
+          "unchanged_stamp_over_half_second": [],
+          "signed_age_s": {
+            "min": -0.1880000000000024,
+            "median": -0.06800000000000139,
+            "max": 0.15399999999999636
+          }
+        },
+        "odom->base_footprint": {
+          "count": 3925,
+          "max_receipt_gap_wall_s": 0.1462568790000205,
+          "publisher_gids": [],
+          "per_message_publisher_gid_available": false,
+          "gaps": [],
+          "unchanged_stamp_over_half_second": [],
+          "signed_age_s": {
+            "min": -3.552713678800501e-15,
+            "median": 0.006000000000000227,
+            "max": 0.06899999999999995
+          }
+        }
+      },
+      "clock_steps": [],
+      "map_gap_correlations": [],
+      "observed_duration": {
+        "wall_s": 168.99873399300003,
+        "sim_s": 141.396,
+        "average_sim_to_wall_ratio": 0.8366689895195111
+      },
+      "input_max_gaps_wall_s": {
+        "scan": 0.5131149150000169,
+        "slam_pose": 11.918559340999991,
+        "clock": 1.0576576670000009,
+        "heartbeat": 0.24191430100000844
+      },
+      "image_tf_after_sim_5s": {
+        "map": {
+          "total": 230,
+          "unavailable": 0
+        },
+        "odom": {
+          "total": 230,
+          "unavailable": 0
+        }
+      }
+    },
+    {
+      "path": "b_tf_work/run3/tf_diagnostic_results/b_tf_restamp_01_diagnostic/events.jsonl",
+      "counts": {
+        "start": 1,
+        "heartbeat": 967,
+        "publishers": 60,
+        "slam_process": 1,
+        "cpu": 958,
+        "clock": 54179,
+        "scan": 862,
+        "tf_metadata_capability": 1,
+        "image_tf": 292,
+        "tf": 14173,
+        "slam_pose": 218,
+        "stop": 1
+      },
+      "receipt_gap_threshold_wall_s": 0.2,
+      "warning": "Receiver gaps cannot alone prove publisher stopped; no independent position truth.",
+      "edges": {
+        "map->odom": {
+          "count": 9409,
+          "max_receipt_gap_wall_s": 0.19822769999996126,
+          "publisher_gids": [],
+          "per_message_publisher_gid_available": false,
+          "gaps": [],
+          "unchanged_stamp_over_half_second": [],
+          "signed_age_s": {
+            "min": -2.0030000000000143,
+            "median": -1.9969999999999999,
+            "max": -1.7960000000000003
+          }
+        },
+        "odom->base_footprint": {
+          "count": 4764,
+          "max_receipt_gap_wall_s": 0.35134534199994505,
+          "publisher_gids": [],
+          "per_message_publisher_gid_available": false,
+          "gaps": [
+            {
+              "start_sim_s": 1.875,
+              "end_sim_s": 2.196,
+              "start_monotonic_s": 549.909437181,
+              "end_monotonic_s": 550.260782523,
+              "gap_wall_s": 0.35134534199994505,
+              "gap_sim_s": 0.3210000000000002
+            },
+            {
+              "start_sim_s": 4.215,
+              "end_sim_s": 4.287,
+              "start_monotonic_s": 552.953838585,
+              "end_monotonic_s": 553.155890967,
+              "gap_wall_s": 0.2020523820000335,
+              "gap_sim_s": 0.07200000000000006
+            },
+            {
+              "start_sim_s": 4.539,
+              "end_sim_s": 4.614,
+              "start_monotonic_s": 553.534526463,
+              "end_monotonic_s": 553.750612714,
+              "gap_wall_s": 0.2160862509999788,
+              "gap_sim_s": 0.07500000000000018
+            }
+          ],
+          "unchanged_stamp_over_half_second": [],
+          "signed_age_s": {
+            "min": -1.7763568394002505e-15,
+            "median": 0.006000000000000227,
+            "max": 0.18000000000000016
+          }
+        }
+      },
+      "clock_steps": [],
+      "map_gap_correlations": [],
+      "observed_duration": {
+        "wall_s": 195.813727729,
+        "sim_s": 172.278,
+        "average_sim_to_wall_ratio": 0.8798055274164807
+      },
+      "input_max_gaps_wall_s": {
+        "scan": 0.5131958100000702,
+        "slam_pose": 47.015411588999996,
+        "clock": 0.20823336900002687,
+        "heartbeat": 0.23097186900008637
+      },
+      "image_tf_after_sim_5s": {
+        "map": {
+          "total": 281,
+          "unavailable": 0
+        },
+        "odom": {
+          "total": 281,
+          "unavailable": 0
+        }
+      }
+    }
+  ],
+  "production_slam_yaml_changed": false,
+  "root_cause_confirmed": false,
+  "next_evidence_needed": "A valid passive diagnostic on the original C host, especially simultaneous wall/monotonic clock, raw TF, scan and verified SLAM PID CPU."
+}
