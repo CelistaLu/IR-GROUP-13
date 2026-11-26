@@ -90,7 +90,7 @@ text = f'''# 半封闭堵塞场景 Frontier 与 SLAM 后台验证
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-python3 "/mnt/c/Users/1/Desktop/IR project/C_Exploration_Mission/06_experiments/run_blocked_headless.py" blocked_new_run
+python3 "/workspace/IR_project/C_Exploration_Mission/06_experiments/run_blocked_headless.py" blocked_new_run
 ```
 
 运行器自动启动后台场景、核验参数、记录真值、运行探索、测量停止速度、停止本轮进程并评估。输出目录已存在时拒绝覆盖。

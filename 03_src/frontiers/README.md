@@ -29,7 +29,7 @@
 
 终端一：
 ```bash
-cd "/mnt/c/Users/1/Desktop/IR project/C_Exploration_Mission"
+cd "/workspace/IR_project/C_Exploration_Mission"
 bash 03_src/frontiers/start_test_scene.sh
 ```
 默认 ROS_DOMAIN_ID=89、GZ_PARTITION=ir_frontier_test，与原场景域88隔离。可在启动前设置其他域和分区；下面所有 ROS 命令须使用同一域。等待 Navigation active 后再测试。
@@ -38,7 +38,7 @@ bash 03_src/frontiers/start_test_scene.sh
 ```bash
 source /opt/ros/jazzy/setup.bash
 export ROS_DOMAIN_ID=89
-cd "/mnt/c/Users/1/Desktop/IR project/C_Exploration_Mission"
+cd "/workspace/IR_project/C_Exploration_Mission"
 python3 03_src/frontiers/baseline_explorer.py --output 05_validation/results/my_frontier_test --budget 180
 ```
 每次使用不同的输出目录，程序拒绝覆盖已有结果。机器人运动期间不要同时在 RViz 发送手动目标。输出 topic /frontier_candidates 为 MarkerArray，可在 RViz 添加显示。

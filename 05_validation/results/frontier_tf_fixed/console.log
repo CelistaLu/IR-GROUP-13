@@ -34,7 +34,7 @@
 {"elapsed_wall_s": 189.819, "event": "goal_result", "status": 6, "error": 102}
 STOP: interrupted
 Traceback (most recent call last):
-  File "/mnt/c/Users/1/Desktop/IR project/C_Exploration_Mission/03_src/frontiers/baseline_explorer.py", line 238, in <module>
+  File "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/baseline_explorer.py", line 238, in <module>
     node.destroy_node(); rclpy.shutdown()
                          ^^^^^^^^^^^^^^^^
   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 134, in shutdown

@@ -1,18 +1,18 @@
 [
   {
-    "Path": "C:\\Users\\1\\Desktop\\IR project\\C_Exploration_Mission\\03_src\\frontiers\\frontier_core.py",
+    "Path": "C:\\workspace\\IR_project\\C_Exploration_Mission\\03_src\\frontiers\\frontier_core.py",
     "Hash": "A533F2FCA753AC25E28238AC3C338D46BC7A4F4E5A1AC7AD4CA36258DE4D4722"
   },
   {
-    "Path": "C:\\Users\\1\\Desktop\\IR project\\C_Exploration_Mission\\03_src\\frontiers\\frontier_cleanup.py",
+    "Path": "C:\\workspace\\IR_project\\C_Exploration_Mission\\03_src\\frontiers\\frontier_cleanup.py",
     "Hash": "DD15DB0F75CFEF822F73B241CD7F9C56E47BB90D0012D3FB7587908931F9D86C"
   },
   {
-    "Path": "C:\\Users\\1\\Desktop\\IR project\\C_Exploration_Mission\\03_src\\frontiers\\frontier_selector.py",
+    "Path": "C:\\workspace\\IR_project\\C_Exploration_Mission\\03_src\\frontiers\\frontier_selector.py",
     "Hash": "C5E5D570562B6808700F94FA5206398E9286647DC6886B6E78B81EAE9297BC62"
   },
   {
-    "Path": "C:\\Users\\1\\Desktop\\IR project\\C_Exploration_Mission\\03_src\\frontiers\\baseline_explorer.py",
+    "Path": "C:\\workspace\\IR_project\\C_Exploration_Mission\\03_src\\frontiers\\baseline_explorer.py",
     "Hash": "9562D1A0EAB24F6EEC75E855DEF4690F762C7C971CD2982D512BD66E0F531314"
   }
 ]

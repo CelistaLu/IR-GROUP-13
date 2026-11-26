@@ -3,7 +3,7 @@
 这是纯 Python 模块，无第三方依赖，不需要 ROS。核心文件 target_register.py，模拟演示 demo.py，自动测试 test_target_register.py。
 
 ## 运行
-在 C:\Users\1\Desktop\IR project 打开 PowerShell：
+在 C:\workspace\IR_project 打开 PowerShell：
 
 ```powershell
 python C_Exploration_Mission/03_src/target_register/demo.py

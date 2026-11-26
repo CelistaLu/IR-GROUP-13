@@ -2,9 +2,9 @@
 {"elapsed_wall_s": 5.428, "event": "cancel", "acknowledged": true}
 STOP: exception: Explorer.event() got multiple values for argument 'kind'
 Traceback (most recent call last):
-  File "/mnt/c/Users/1/Desktop/IR project/C_Exploration_Mission/03_src/frontiers/baseline_explorer.py", line 263, in <module>
+  File "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/baseline_explorer.py", line 263, in <module>
     try: reason=node.run()
                 ^^^^^^^^^^
-  File "/mnt/c/Users/1/Desktop/IR project/C_Exploration_Mission/03_src/frontiers/baseline_explorer.py", line 198, in run
+  File "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/baseline_explorer.py", line 198, in run
     self.event('goal_sent',**asdict(c))
 TypeError: Explorer.event() got multiple values for argument 'kind'
