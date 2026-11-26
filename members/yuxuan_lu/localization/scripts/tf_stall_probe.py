@@ -15,6 +15,12 @@ def proc_stat(text):
                 threads=int(fields[17]), start_ticks=int(fields[19]), rss_pages=int(fields[21]))
 
 
+def publisher_gid(info):
+    # Jazzy rclpy exposes MessageInfo as a TypedDict; other bindings use objects.
+    value = info.get('publisher_gid', ()) if isinstance(info, dict) else getattr(info, 'publisher_gid', ())
+    return list(value)
+
+
 def main():
     import rclpy
     from rclpy.node import Node
@@ -58,7 +64,7 @@ def main():
                 continue
             t, q = tf.transform.translation, tf.transform.rotation
             write('tf', edge=parent + '->' + child, stamp_s=stamp(tf.header),
-                  publisher_gid=list(info.publisher_gid), xyz=[t.x, t.y, t.z], quat=[q.x, q.y, q.z, q.w])
+                  publisher_gid=publisher_gid(info), xyz=[t.x, t.y, t.z], quat=[q.x, q.y, q.z, q.w])
 
     def receive_scan(msg):
         write('scan', stamp_s=stamp(msg.header), frame=msg.header.frame_id, beams=len(msg.ranges))

@@ -42,6 +42,10 @@ jobs:
           colcon build --base-paths src "$GITHUB_WORKSPACE/_c/03_src/ros/g13_mission" --executor sequential
           source install/setup.bash
           python3 -c 'import g13_mission.node; print("B+C imports OK")'
+      - name: Check actual ROS probe API before long runs
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          python3 members/yuxuan_lu/localization/scripts/smoke_tf_probe.py
       - name: Record scan TF image-time transforms and SLAM threads
         run: |
           set -eo pipefail
