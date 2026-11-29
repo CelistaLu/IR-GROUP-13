@@ -81,12 +81,12 @@ class SignDetector:
                 foreground[:, :4] = False
                 foreground[:, -4:] = False
                 text_mask = foreground[102:125, 8:184].astype(np.uint8)
-                height, width = text_mask.shape
+                text_height, text_width = text_mask.shape
                 shifted_masks = []
                 for dx in range(-8, 9):
                     transform = np.float32([[1, 0, dx], [0, 1, 0]])
                     shifted = cv2.warpAffine(
-                        text_mask, transform, (width, height),
+                        text_mask, transform, (text_width, text_height),
                         flags=cv2.INTER_NEAREST,
                     )
                     shifted_masks.append(shifted > 0)

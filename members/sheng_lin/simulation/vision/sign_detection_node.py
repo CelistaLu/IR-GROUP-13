@@ -49,8 +49,11 @@ class SignDetectionNode(Node):
         self.expected_class = self.declare_parameter("expected_class", "").value
         evidence_dir = self.declare_parameter("evidence_dir", "").value
         slop = self.declare_parameter("sync_slop_sec", 0.02).value
-        if not self.target_id or not self.expected_class or not evidence_dir:
-            raise ValueError("Set target_id, expected_class and evidence_dir")
+        if not evidence_dir:
+            raise ValueError("Set evidence_dir")
+
+        if bool(self.target_id) != bool(self.expected_class):
+            raise ValueError("Set both target_id and expected_class, or omit both")
         if not math.isfinite(slop) or slop <= 0:
             raise ValueError("sync_slop_sec must be positive and finite")
 
@@ -88,55 +91,77 @@ class SignDetectionNode(Node):
                 "Image and CameraInfo sizes differ", throttle_duration_sec=5.0
             )
             return
-        if time.monotonic() - self.last_publish < 1.0:
+        if self.expected_class and time.monotonic() - self.last_publish < 1.0:
             return
 
         self.get_logger().info("Received synchronized camera input", once=True)
         try:
             image = self.bridge.imgmsg_to_cv2(image_msg, desired_encoding="bgr8")
             accepted = [d for d in self.detector.detect(image) if d["valid"]]
-            if len(accepted) != 1 or accepted[0]["class_label"] != self.expected_class:
+
+            if self.expected_class and (
+                len(accepted) != 1
+                or accepted[0]["class_label"] != self.expected_class
+            ):
                 self.get_logger().debug(
                     "Expected exactly one accepted detection of the configured class"
                 )
                 return
-            pose = unique_pose(accepted[0], info)
-            if pose is None:
-                self.get_logger().debug(
-                    "PnP did not produce exactly one qualifying candidate"
+
+            detections = []
+            for candidate in accepted:
+                try:
+                    pose = unique_pose(candidate, info)
+                except (cv2.error, ValueError) as error:
+                    self.get_logger().warning(
+                        f"PnP failed: {error}", throttle_duration_sec=5.0
+                    )
+                    continue
+
+                if pose is None:
+                    self.get_logger().debug(
+                        "PnP did not produce exactly one qualifying candidate"
+                    )
+                    continue
+
+                rvec, tvec, rms = pose
+                detection = SignDetection()
+                detection.header = image_msg.header
+                detection.target_id = self.target_id
+                detection.class_label = candidate["class_label"]
+                detection.reprojection_error_px = rms
+                detection.valid = True
+
+                position = detection.camera_pose.position
+                position.x, position.y, position.z = map(float, tvec.ravel())
+
+                angle = float(np.linalg.norm(rvec))
+                scale = math.sin(angle / 2) / angle if angle else 0.5
+                orientation = detection.camera_pose.orientation
+                orientation.x, orientation.y, orientation.z = map(
+                    float, rvec.ravel() * scale
                 )
+                orientation.w = math.cos(angle / 2)
+                detections.append(detection)
+
+            if not detections:
                 return
-
-            rvec, tvec, rms = pose
-            detection = SignDetection()
-            detection.header = image_msg.header
-            detection.target_id = self.target_id
-            detection.class_label = accepted[0]["class_label"]
-            detection.reprojection_error_px = rms
-            detection.valid = True
-
-            position = detection.camera_pose.position
-            position.x, position.y, position.z = map(float, tvec.ravel())
-            angle = float(np.linalg.norm(rvec))
-            scale = math.sin(angle / 2) / angle if angle else 0.5
-            orientation = detection.camera_pose.orientation
-            orientation.x, orientation.y, orientation.z = map(
-                float, rvec.ravel() * scale
-            )
-            orientation.w = math.cos(angle / 2)
 
             stamp = image_msg.header.stamp
             path = self.evidence_dir / f"{stamp.sec}_{stamp.nanosec:09d}.png"
             if not cv2.imwrite(str(path), image):
                 raise OSError(f"Could not save {path}")
-            detection.image_ref = path.name
+
         except (CvBridgeError, cv2.error, OSError, ValueError) as error:
             self.get_logger().warning(str(error), throttle_duration_sec=5.0)
             return
 
-        self.publisher.publish(detection)
+        for detection in detections:
+            detection.image_ref = path.name
+            self.publisher.publish(detection)
+            self.get_logger().info(f"Published {detection.class_label}: {path}")
+
         self.last_publish = time.monotonic()
-        self.get_logger().info(f"Published {detection.class_label}: {path}")
 
 
 def main():
