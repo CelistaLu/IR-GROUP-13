@@ -1,0 +1,233 @@
+[
+  {
+    "path": "/workspace/IR_project/C_Exploration_Mission/05_validation/results/b_tf_probe_20261129/tf_default_bprobe_01_diagnostic/events.jsonl",
+    "counts": {
+      "start": 1,
+      "heartbeat": 666,
+      "publishers": 42,
+      "slam_process": 1,
+      "cpu": 615,
+      "clock": 40100,
+      "scan": 602,
+      "tf_metadata_capability": 1,
+      "image_tf": 201,
+      "tf": 8979,
+      "slam_pose": 203,
+      "stop": 1
+    },
+    "receipt_gap_threshold_wall_s": 0.2,
+    "warning": "Receiver gaps cannot alone prove publisher stopped; no independent position truth.",
+    "edges": {
+      "map->odom": {
+        "count": 5673,
+        "max_receipt_gap_wall_s": 1.5625820079999926,
+        "publisher_gids": [],
+        "per_message_publisher_gid_available": false,
+        "gaps": [
+          {
+            "start_sim_s": 14.82,
+            "end_sim_s": 16.05,
+            "start_monotonic_s": 141.329343452,
+            "end_monotonic_s": 142.557649991,
+            "gap_wall_s": 1.228306539000016,
+            "gap_sim_s": 1.2300000000000004
+          },
+          {
+            "start_sim_s": 47.01,
+            "end_sim_s": 48.57,
+            "start_monotonic_s": 173.51738911,
+            "end_monotonic_s": 175.079971118,
+            "gap_wall_s": 1.5625820079999926,
+            "gap_sim_s": 1.5600000000000023
+          },
+          {
+            "start_sim_s": 79.23,
+            "end_sim_s": 80.715,
+            "start_monotonic_s": 205.739773365,
+            "end_monotonic_s": 207.222086617,
+            "gap_wall_s": 1.4823132520000115,
+            "gap_sim_s": 1.4849999999999994
+          },
+          {
+            "start_sim_s": 111.495,
+            "end_sim_s": 112.911,
+            "start_monotonic_s": 238.00195472,
+            "end_monotonic_s": 239.42075993,
+            "gap_wall_s": 1.4188052100000164,
+            "gap_sim_s": 1.4159999999999968
+          }
+        ],
+        "unchanged_stamp_over_half_second": [],
+        "signed_age_s": {
+          "min": -0.19400000000000261,
+          "median": -0.08899999999999864,
+          "max": 0.18100000000000005
+        }
+      },
+      "odom->base_footprint": {
+        "count": 3306,
+        "max_receipt_gap_wall_s": 0.3608416710000171,
+        "publisher_gids": [],
+        "per_message_publisher_gid_available": false,
+        "gaps": [
+          {
+            "start_sim_s": 1.224,
+            "end_sim_s": 1.584,
+            "start_monotonic_s": 127.732057762,
+            "end_monotonic_s": 128.092899433,
+            "gap_wall_s": 0.3608416710000171,
+            "gap_sim_s": 0.3600000000000001
+          }
+        ],
+        "unchanged_stamp_over_half_second": [],
+        "signed_age_s": {
+          "min": -3.552713678800501e-15,
+          "median": 0.0,
+          "max": 0.32400000000000007
+        }
+      }
+    },
+    "clock_steps": [
+      {
+        "sim_s": 15.03,
+        "wall_delta_s": -1.007113543,
+        "monotonic_delta_s": 0.2009998989999815,
+        "discrepancy_s": -1.2081134419999815
+      },
+      {
+        "sim_s": 47.181,
+        "wall_delta_s": -1.340631531,
+        "monotonic_delta_s": 0.20165159900000162,
+        "discrepancy_s": -1.5422831300000017
+      },
+      {
+        "sim_s": 79.332,
+        "wall_delta_s": -1.261008422,
+        "monotonic_delta_s": 0.20130689799998436,
+        "discrepancy_s": -1.4623153199999843
+      },
+      {
+        "sim_s": 111.675,
+        "wall_delta_s": -1.197888006,
+        "monotonic_delta_s": 0.20087944399998037,
+        "discrepancy_s": -1.3987674499999803
+      }
+    ],
+    "map_gap_correlations": [
+      {
+        "start_sim_s": 14.82,
+        "end_sim_s": 16.05,
+        "start_monotonic_s": 141.329343452,
+        "end_monotonic_s": 142.557649991,
+        "gap_wall_s": 1.228306539000016,
+        "gap_sim_s": 1.2300000000000004,
+        "received_during_gap": {
+          "scan": 6,
+          "slam_pose": 0,
+          "clock": 410,
+          "heartbeat": 7,
+          "cpu": 7,
+          "image_tf": 2,
+          "odom_tf": 34
+        },
+        "thread_wait_states": {
+          "futex_wait_queue": 261,
+          "unix_stream_read_generic": 9,
+          "__skb_wait_for_more_packets": 27
+        },
+        "slam_cpu_percent_one_core": 3.730871043011353
+      },
+      {
+        "start_sim_s": 47.01,
+        "end_sim_s": 48.57,
+        "start_monotonic_s": 173.51738911,
+        "end_monotonic_s": 175.079971118,
+        "gap_wall_s": 1.5625820079999926,
+        "gap_sim_s": 1.5600000000000023,
+        "received_during_gap": {
+          "scan": 7,
+          "slam_pose": 2,
+          "clock": 520,
+          "heartbeat": 7,
+          "cpu": 7,
+          "image_tf": 3,
+          "odom_tf": 44
+        },
+        "thread_wait_states": {
+          "futex_wait_queue": 319,
+          "unix_stream_read_generic": 11,
+          "__skb_wait_for_more_packets": 33
+        },
+        "slam_cpu_percent_one_core": 6.465709674490945
+      },
+      {
+        "start_sim_s": 79.23,
+        "end_sim_s": 80.715,
+        "start_monotonic_s": 205.739773365,
+        "end_monotonic_s": 207.222086617,
+        "gap_wall_s": 1.4823132520000115,
+        "gap_sim_s": 1.4849999999999994,
+        "received_during_gap": {
+          "scan": 7,
+          "slam_pose": 1,
+          "clock": 495,
+          "heartbeat": 7,
+          "cpu": 7,
+          "image_tf": 2,
+          "odom_tf": 42
+        },
+        "thread_wait_states": {
+          "futex_wait_queue": 290,
+          "unix_stream_read_generic": 10,
+          "__skb_wait_for_more_packets": 30
+        },
+        "slam_cpu_percent_one_core": 3.3164499260974245
+      },
+      {
+        "start_sim_s": 111.495,
+        "end_sim_s": 112.911,
+        "start_monotonic_s": 238.00195472,
+        "end_monotonic_s": 239.42075993,
+        "gap_wall_s": 1.4188052100000164,
+        "gap_sim_s": 1.4159999999999968,
+        "received_during_gap": {
+          "scan": 7,
+          "slam_pose": 0,
+          "clock": 473,
+          "heartbeat": 7,
+          "cpu": 7,
+          "image_tf": 2,
+          "odom_tf": 39
+        },
+        "thread_wait_states": {
+          "futex_wait_queue": 289,
+          "unix_stream_read_generic": 10,
+          "__skb_wait_for_more_packets": 30,
+          "0": 1
+        },
+        "slam_cpu_percent_one_core": 2.76278501531185
+      }
+    ],
+    "observed_duration": {
+      "wall_s": 133.922702308,
+      "sim_s": 120.303,
+      "average_sim_to_wall_ratio": 0.8983017660689302
+    },
+    "input_max_gaps_wall_s": {
+      "scan": 0.20259708599999726,
+      "slam_pose": 9.575799531000001,
+      "clock": 0.19664572799999291,
+      "heartbeat": 0.21933948100000578
+    },
+    "image_tf_after_sim_5s": {
+      "map": {
+        "total": 193,
+        "unavailable": 6
+      },
+      "odom": {
+        "total": 193,
+        "unavailable": 0
+      }
+    }
+  }
+]

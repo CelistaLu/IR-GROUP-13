@@ -1,0 +1,25 @@
+               Local time: Sun 2026-11-29 00:19:20 GMT
+           Universal time: Sun 2026-11-29 00:19:20 UTC
+                 RTC time: Sun 2026-11-29 00:19:20
+                Time zone: Europe/London (GMT, +0000)
+System clock synchronized: no
+              NTP service: active
+          RTC in local TZ: no
+
+active
+inactive
+inactive
+inactive
+
+duration_s 150.0 steps(>50ms) 8
+  at 7.51 s: system clock stepped -1.285 s
+  at 28.19 s: system clock stepped +1.699 s
+  at 28.27 s: system clock stepped -1.702 s
+  at 37.91 s: system clock stepped +1.268 s
+  at 53.18 s: system clock stepped -1.710 s
+  at 85.38 s: system clock stepped -1.953 s
+  at 117.65 s: system clock stepped -1.877 s
+  at 149.92 s: system clock stepped -2.170 s
+net drift vs monotonic -7.729 s
+
+[exited with code 0]

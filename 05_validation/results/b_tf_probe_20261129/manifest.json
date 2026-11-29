@@ -1,0 +1,60 @@
+{
+  "run_id": "tf_default_bprobe_01",
+  "condition": "default",
+  "domain": 207,
+  "command": [
+    "bash",
+    "/workspace/IR_project/C_Exploration_Mission/03_src/ros/g13_mission/scripts/live.sh",
+    "--test",
+    "exploration",
+    "--run-id",
+    "tf_default_bprobe_01",
+    "--slam-params-file",
+    "/workspace/IR_project/C_Exploration_Mission/05_validation/results/tf_comparison_20261126/inputs/slam_b_default.yaml",
+    "--log-root",
+    "/workspace/IR_project/C_Exploration_Mission/05_validation/results/b_tf_probe_20261129",
+    "--domain",
+    "207",
+    "--wall-limit",
+    "650"
+  ],
+  "host": "original WSL host",
+  "c_commit": "9a4cea561d5b24878c4c3e68c6824eab79157db4",
+  "b_runtime": "workspace copy used by C since 2026-11-24 (B f688e69 sources)",
+  "b_probe_commit": "73403e6",
+  "b_scripts_sha256": {
+    "analyze_tf_stalls.py": "c15e0e04154286d5b6f1924e9ae52ea8910a8e1918cc163b98d716c0422d78a2",
+    "smoke_tf_probe.py": "6de9f054410b1f15f6a2db112f38c644ae6bfcaf1c01f4a1e99cf442dac50937",
+    "tf_stall_probe.py": "03dcb3a03045582cd225f660e419c15dd075b6d241fbc6ded47f2e008f205bf7"
+  },
+  "slam_sha256": "82a98a92d71f0b91265bfcef85ce75e9384e2bda36c9005257d8f49fc3908027",
+  "slam_identical_to_b_workspace_default": true,
+  "install_check": [],
+  "started_wall": "2026-11-29 00:30:44 GMT",
+  "status": "finished",
+  "harness_exit": 0,
+  "probe_exit": 0,
+  "actual_slam_parameters": {
+    "use_sim_time": true,
+    "mode": "mapping",
+    "base_frame": "base_footprint",
+    "resolution": 0.05,
+    "transform_timeout": 0.2,
+    "restamp_tf": false,
+    "map_update_interval": 1.0,
+    "transform_publish_period": 0.02,
+    "tf_buffer_duration": 30.0
+  },
+  "parameter_valid": true,
+  "summary": {
+    "termination_reason": "exploration_exhausted_incomplete",
+    "completed": false,
+    "navigation_goals": 8,
+    "sweeps_failed": 0,
+    "distance_m": 14.847796910518552,
+    "start_sim_time": 4.002,
+    "end_sim_time": 119.802
+  },
+  "analysis_exit": 0,
+  "finished_wall": "2026-11-29 00:32:55 GMT"
+}

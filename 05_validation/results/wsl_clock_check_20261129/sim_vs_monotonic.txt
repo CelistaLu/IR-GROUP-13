@@ -1,0 +1,11 @@
+tf_default_diag_01_tf_receipts.jsonl sim 124.33 s, monotonic 124.33 s, sim/monotonic 0.9999
+   sim   0- 32: ratio 0.9998
+   sim  32- 64: ratio 1.0000
+   sim  64- 96: ratio 0.9999
+tf_restamp_diag_01_tf_receipts.jsonl sim 206.16 s, monotonic 206.18 s, sim/monotonic 0.9999
+   sim   0- 32: ratio 0.9997
+   sim  32- 64: ratio 1.0000
+   sim  64- 96: ratio 0.9998
+   sim  96-128: ratio 1.0000
+   sim 128-160: ratio 1.0000
+   sim 160-192: ratio 1.0000

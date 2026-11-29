@@ -1,0 +1,23 @@
+tf_default_01: backward>0.3s 0, forward>600s 0
+tf_default_02: backward>0.3s 5, forward>600s 0
+   back  line 322 controller_server -1.378
+   back  line 326 bt_navigator -1.29
+   back  line 360 controller_server -1.628
+   back  line 403 controller_server -1.678
+   back  line 440 controller_server -2.229
+tf_default_03: backward>0.3s 2, forward>600s 0
+   back  line 339 controller_server -2.173
+   back  line 381 controller_server -1.381
+tf_default_diag_01: backward>0.3s 3, forward>600s 15
+   back  line 363 controller_server -1.971
+   back  line 369 global_costmap.global_costmap -1.716
+   back  line 406 controller_server -1.019
+   fwd   line 413 bt_navigator 27235.2
+   fwd   line 414 controller_server 27235.3
+   fwd   line 426 behavior_server 27255.4
+tf_restamp_01: backward>0.3s 0, forward>600s 0
+tf_restamp_02: backward>0.3s 1, forward>600s 0
+   back  line 313 controller_server -1.432
+tf_restamp_03: backward>0.3s 1, forward>600s 0
+   back  line 311 controller_server -0.531
+tf_restamp_diag_01: backward>0.3s 0, forward>600s 0

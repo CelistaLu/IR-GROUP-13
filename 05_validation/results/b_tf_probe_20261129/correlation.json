@@ -1,0 +1,204 @@
+{
+  "run_id": "tf_default_bprobe_01",
+  "heartbeats": 666,
+  "duration_monotonic_s": 133.92,
+  "clock_steps": [
+    {
+      "monotonic_s": 141.53700123,
+      "sim_s": 15.03,
+      "step_s": -1.208
+    },
+    {
+      "monotonic_s": 173.688482811,
+      "sim_s": 47.181,
+      "step_s": -1.542
+    },
+    {
+      "monotonic_s": 205.839201934,
+      "sim_s": 79.332,
+      "step_s": -1.462
+    },
+    {
+      "monotonic_s": 238.181964726,
+      "sim_s": 111.675,
+      "step_s": -1.399
+    }
+  ],
+  "clock_step_intervals_s": [
+    32.15,
+    32.15,
+    32.34
+  ],
+  "map_odom_gaps_over_0_2s": [
+    {
+      "start_sim_s": 14.82,
+      "gap_s": 1.228,
+      "clock_steps_in_window": [
+        {
+          "monotonic_s": 141.53700123,
+          "sim_s": 15.03,
+          "step_s": -1.208
+        }
+      ],
+      "odom_tf_during": 34,
+      "scans_during": 6
+    },
+    {
+      "start_sim_s": 47.01,
+      "gap_s": 1.563,
+      "clock_steps_in_window": [
+        {
+          "monotonic_s": 173.688482811,
+          "sim_s": 47.181,
+          "step_s": -1.542
+        }
+      ],
+      "odom_tf_during": 44,
+      "scans_during": 7
+    },
+    {
+      "start_sim_s": 79.23,
+      "gap_s": 1.482,
+      "clock_steps_in_window": [
+        {
+          "monotonic_s": 205.839201934,
+          "sim_s": 79.332,
+          "step_s": -1.462
+        }
+      ],
+      "odom_tf_during": 42,
+      "scans_during": 7
+    },
+    {
+      "start_sim_s": 111.495,
+      "gap_s": 1.419,
+      "clock_steps_in_window": [
+        {
+          "monotonic_s": 238.181964726,
+          "sim_s": 111.675,
+          "step_s": -1.399
+        }
+      ],
+      "odom_tf_during": 39,
+      "scans_during": 7
+    }
+  ],
+  "clock_steps_matched_to_a_gap": 4,
+  "gaps_with_a_clock_step": 4,
+  "max_odom_tf_gap_s": 0.361,
+  "motion_results": [
+    {
+      "at": 6.843,
+      "kind": "nav",
+      "status": 4,
+      "error": 0,
+      "cancel_requested": false
+    },
+    {
+      "at": 13.626,
+      "kind": "spin",
+      "status": 4,
+      "error": 0,
+      "cancel_requested": false
+    },
+    {
+      "at": 15.0,
+      "kind": "nav",
+      "status": 6,
+      "error": 102,
+      "cancel_requested": false
+    },
+    {
+      "at": 28.941,
+      "kind": "nav",
+      "status": 4,
+      "error": 0,
+      "cancel_requested": false
+    },
+    {
+      "at": 35.622,
+      "kind": "spin",
+      "status": 4,
+      "error": 0,
+      "cancel_requested": false
+    },
+    {
+      "at": 47.151,
+      "kind": "nav",
+      "status": 6,
+      "error": 102,
+      "cancel_requested": false
+    },
+    {
+      "at": 56.091,
+      "kind": "nav",
+      "status": 4,
+      "error": 0,
+      "cancel_requested": false
+    },
+    {
+      "at": 62.922,
+      "kind": "spin",
+      "status": 4,
+      "error": 0,
+      "cancel_requested": false
+    },
+    {
+      "at": 70.29,
+      "kind": "nav",
+      "status": 4,
+      "error": 0,
+      "cancel_requested": false
+    },
+    {
+      "at": 77.121,
+      "kind": "spin",
+      "status": 4,
+      "error": 0,
+      "cancel_requested": false
+    },
+    {
+      "at": 79.593,
+      "kind": "nav",
+      "status": 6,
+      "error": 102,
+      "cancel_requested": false
+    },
+    {
+      "at": 104.652,
+      "kind": "nav",
+      "status": 4,
+      "error": 0,
+      "cancel_requested": false
+    },
+    {
+      "at": 111.423,
+      "kind": "spin",
+      "status": 4,
+      "error": 0,
+      "cancel_requested": false
+    }
+  ],
+  "nav_tf_error_102": 3,
+  "spin_failures": 0,
+  "future_extrapolation_log_lines": [
+    {
+      "requested": 14.868,
+      "latest": 14.801,
+      "short_ms": 67.0,
+      "node": "controller_server-8"
+    },
+    {
+      "requested": 47.016,
+      "latest": 47.0,
+      "short_ms": 16.0,
+      "node": "controller_server-8"
+    },
+    {
+      "requested": 79.452,
+      "latest": 79.4,
+      "short_ms": 52.0,
+      "node": "controller_server-8"
+    }
+  ]
+}
