@@ -1,0 +1,3 @@
+cache only (spacing 0, overlap 1)     1268 candidates  first 3.51s  repeat 0.22s  best gain 1.65
+cache + seeds (overlap 1)              314 candidates  first 1.46s  repeat 0.03s  best gain 1.60
+defaults                                63 candidates  first 1.49s  repeat 0.02s  best gain 1.60

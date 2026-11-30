@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/pathlib.py", line 555, in drive
+    return self._drv
+           ^^^^^^^^^
+AttributeError: 'PosixPath' object has no attribute '_drv'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/_local_setup_util_sh.py", line 402, in <module>
+    rc = main()
+         ^^^^^^
+  File "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/_local_setup_util_sh.py", line 41, in main
+    packages = get_packages(Path(__file__).parent, args.merged_install)
+                            ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 734, in parent
+    drv = self.drive
+          ^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 557, in drive
+    self._load_parts()
+  File "/usr/lib/python3.12/pathlib.py", line 415, in _load_parts
+    drv, root, tail = self._parse_path(path)
+                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 395, in _parse_path
+    drv, root, rel = cls._flavour.splitroot(path)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen posixpath>", line 138, in splitroot
+KeyboardInterrupt

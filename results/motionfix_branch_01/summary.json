@@ -1,0 +1,89 @@
+{
+  "run_id": "motionfix_branch_01",
+  "strategy": "baseline",
+  "scene": "branch",
+  "association_mode": "class_position",
+  "b_evaluator_compatible": true,
+  "b_evaluator_matching": "class_position",
+  "b_evaluator_min_revision": "7ca8486 (feature/b-runtime-id-evaluation)",
+  "spawn_pose": [
+    -2.0,
+    0.0,
+    0.01,
+    0.0
+  ],
+  "seed": null,
+  "requested_seed_metadata": 0,
+  "seed_controlled": false,
+  "start_sim_time": 3.402,
+  "end_sim_time": 312.201,
+  "termination_reason": "all_required_ids_registered",
+  "core_termination_reason": "all_required_ids_registered",
+  "core_completed": true,
+  "completed": true,
+  "registered_ids": [
+    "C_ELECTRIC_1",
+    "C_EXIT_1",
+    "C_VALVE_1"
+  ],
+  "missing_ids": [],
+  "required_class_counts": {
+    "ELECTRIC": 1,
+    "VALVE": 1,
+    "EXIT": 1
+  },
+  "registered_class_counts": {
+    "ELECTRIC": 1,
+    "EXIT": 1,
+    "VALVE": 1
+  },
+  "missing_class_counts": {
+    "ELECTRIC": 0,
+    "VALVE": 0,
+    "EXIT": 0
+  },
+  "recoveries": 0,
+  "confirmation_attempts": 5,
+  "goal_switches": 0,
+  "navigation_goals": 7,
+  "sweeps_failed": 0,
+  "distance_m": 21.8560481924383,
+  "known_area_m2": 21.98500065520406,
+  "verified_stop": true,
+  "all_actions_terminal": true,
+  "final_frontier_diagnostics": {
+    "raw_frontier_cells": 8,
+    "clusters": 0,
+    "reachable_candidates": 0,
+    "robot_in_safe_free_space": true,
+    "safe_frontier_cells": 0,
+    "cooldown_filtered": 0,
+    "low_gain_filtered": 0,
+    "history_filtered": 0,
+    "eligible_candidates": 0,
+    "cleanup_attempts": 1,
+    "cleanup_opportunistic_attempts": 1,
+    "cleanup_wall_travel_m": 2.541375619272598,
+    "cleanup_unknown_edge_cells": 12,
+    "cleanup_viewpoints": 1,
+    "cleanup_cost_filtered": 1,
+    "cleanup_open_unknown_candidates": 0,
+    "cleanup_stop_reason": "cleanup_cost_limit"
+  },
+  "wall_view_enabled": true,
+  "wall_view_counts": {
+    "issued": 0,
+    "arrived": 0,
+    "rejected": 0
+  },
+  "wall_view_rejection_reasons": {},
+  "wall_total_m": 31.490857176931332,
+  "wall_seen_m": 10.959528310548727,
+  "wall_abandoned_m": 0.0,
+  "wall_unseen_m": 20.531328866382605,
+  "wall_remaining_m": 20.531328866382605,
+  "wall_viewpoint_attempts": 0,
+  "elapsed_sim_s": 308.79900000000004,
+  "identity_rule_open": "Group decision pending; B's offline class/position matching exists on an unmerged branch",
+  "output_errors": []
+}

@@ -1,12 +1,14 @@
 """Deterministic event -> state/actions core. See README for adapter contracts."""
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from enum import Enum
 import math
 from typing import Any, Hashable, Mapping
 
 try:
+    from .sign_motion import SignAttempts
     from .strategies import BaselineStrategy, Decision, Goal, ReassessmentContext
 except ImportError:  # unittest discovery with this directory as the start path
+    from sign_motion import SignAttempts
     from strategies import BaselineStrategy, Decision, Goal, ReassessmentContext
 
 
@@ -14,6 +16,7 @@ class State(str, Enum):
     INIT = "INIT"
     EXPLORE = "EXPLORE"
     VIEWPOINT_SWEEP = "VIEWPOINT_SWEEP"
+    TURNING = "TURNING"
     CONFIRM = "CONFIRM"
     RESUME = "RESUME"
     HALT_RECOVER = "HALT_RECOVER"
@@ -31,6 +34,7 @@ class EventKind(str, Enum):
     SYSTEM_READY = "SYSTEM_READY"
     GOAL_SELECTED = "GOAL_SELECTED"
     NO_GOAL = "NO_GOAL"
+    SELECT_MORE = "SELECT_MORE"
     NAV_ARRIVED = "NAV_ARRIVED"
     NAV_FAILED = "NAV_FAILED"
     NAV_TIMEOUT = "NAV_TIMEOUT"
@@ -40,6 +44,9 @@ class EventKind(str, Enum):
     # The rotation action ended without completing (refused, aborted, e.g.
     # "collision ahead"). Ordinary exploration outcome, not a sensor fault.
     SWEEP_FAILED = "SWEEP_FAILED"
+    TURN_DONE = "TURN_DONE"
+    TURN_FAILED = "TURN_FAILED"
+    TURN_SKIPPED = "TURN_SKIPPED"
     CANDIDATE = "CANDIDATE"
     CONFIRM_SUCCEEDED = "CONFIRM_SUCCEEDED"
     CONFIRM_FAILED = "CONFIRM_FAILED"
@@ -60,6 +67,8 @@ class ActionKind(str, Enum):
     SEND_NAV = "SEND_NAV"
     CANCEL_NAV = "CANCEL_NAV"
     START_SWEEP = "START_SWEEP"
+    START_TURN = "START_TURN"
+    FINISH_WALL_VIEW = "FINISH_WALL_VIEW"
     START_CONFIRM = "START_CONFIRM"
     SUBMIT_REGISTRATION = "SUBMIT_REGISTRATION"
     STOP = "STOP"
@@ -72,13 +81,10 @@ class Config:
     mission_budget_s: float = 600.
     navigation_timeout_s: float = 60.
     cancel_timeout_s: float = 5.
-    sweep_timeout_s: float = 15.
+    sweep_timeout_s: float = 20.
+    turn_timeout_s: float = 12.
     confirmation_timeout_s: float = 10.
-    # Failures (initial + retries) that use the short cooldown. Later failures
-    # use the long cooldown; a required ID is never abandoned for the whole run.
-    confirmation_retries: int = 2
-    confirmation_cooldown_s: float = 10.
-    confirmation_long_cooldown_s: float = 60.
+    confirmation_retries: int = 1  # Extra confirmation windows at one stop.
     # Total recovery episodes for one run. Ordinary navigation failures and
     # navigation timeouts do not enter recovery and do not consume this.
     recovery_limit: int = 3
@@ -149,7 +155,7 @@ TERMINAL = {State.COMPLETED, State.TERMINATED}
 
 
 class MissionMachine:
-    def __init__(self, required_ids, config=None, strategy=None, *, start_time=0.):
+    def __init__(self, required_ids, config=None, strategy=None, *, start_time=0., attempts=None):
         ids = tuple(required_ids)
         if not ids or len(frozenset(ids)) != len(ids):
             raise ValueError("required_ids must be nonempty, hashable and unique")
@@ -157,6 +163,7 @@ class MissionMachine:
         self.required_ids = ids  # Preserve input order; never sort heterogeneous IDs.
         self.registered_ids = set()
         self.config = config or Config()
+        self.attempts = attempts if attempts is not None else SignAttempts()
         self.strategy = strategy or BaselineStrategy()
         self.state = State.INIT
         self.phase = None
@@ -170,12 +177,17 @@ class MissionMachine:
         self.replacement = self.candidate = None
         self.failed_goal = None
         self.sweep_interrupted = False
+        self.wall_failure = None
         self.selection_token = self.validation_token = None
         self.selection_deadline = self.validation_deadline = None
         self.recheck_at = None
         self.no_goal_count = 0
-        self.failures = {}
-        self.cooldown_until = {}
+        self.sign_record = None
+        self.sign_position = None
+        self.robot_pose = None
+        self.stop_retries = 0
+        self.turn_mode = None
+        self.registration_records = {}
         self.pending_registrations = {}
         self.recovery_count = 0
         self.recovery_source = None
@@ -227,6 +239,9 @@ class MissionMachine:
             if e.at != events[0].at or e.at < self.now:
                 raise ValueError("a batch needs one timestamp, >= previous time")
         self.now = float(events[0].at)
+        for event in events:
+            if "robot_pose" in event.data:
+                self.robot_pose = event.data["robot_pose"]
         records, actions = [], []
         barrier = None
         for e in sorted(events, key=lambda x: PRIORITY.get(x.kind, 4)):
@@ -285,13 +300,13 @@ class MissionMachine:
             if type(e.data.get("accepted")) is not bool:
                 raise ValueError("registration accepted must be bool")
             candidate, deadline = self.pending_registrations.pop(e.token)
+            entry = self.registration_records.pop(e.token)
             if e.data["accepted"]:
                 self.registered_ids.add(candidate)
-                self.failures.pop(candidate, None)
-                self.cooldown_until.pop(candidate, None)
+                self.attempts.registered(entry)
                 self.last_progress = self.now
             else:
-                self._failed_confirmation(candidate)
+                self.attempts.fail(entry, self.robot_pose, self.now)
             return True
         return False
 
@@ -325,6 +340,27 @@ class MissionMachine:
         self._emit(ActionKind.START_SWEEP, self.operation_token, goal=self.goal,
                    deadline=self.operation_deadline)
 
+    def _wall_goal(self):
+        return self.goal is not None and getattr(self.goal.data, "kind", None) == "wall_view"
+
+    def _restart_sweep(self):
+        if self._wall_goal():
+            self.sweep_interrupted = True
+            self._turn("wall_start")
+        else:
+            self._sweep()
+
+    def _finish_sweep(self, swept, reason):
+        if self._wall_goal():
+            self._emit(ActionKind.FINISH_WALL_VIEW, goal=self.goal, swept=swept, reason=reason)
+        self.wall_failure = None
+        self._select()
+
+    def _stop_failed_wall(self, reason):
+        # Preserve the outcome if the cancel barrier itself needs recovery.
+        self.wall_failure = reason
+        self._cancel("skip_wall")
+
     def _cancel(self, purpose):
         self.cancel_purpose = purpose
         self.cancel_token = self._token()
@@ -339,27 +375,68 @@ class MissionMachine:
         self.cancel_token = self.cancel_deadline = self.cancel_purpose = None
         self.nav_token = None
 
+    def _candidate(self, data, revisit=False):
+        candidate = data["target_id"]
+        if candidate not in self.required_ids:
+            return "not_required"
+        if candidate in self.registered_ids:
+            return "already_registered"
+        label = data.get("class_label", candidate)
+        position = data.get("position")
+        # Legacy ID-only callers may use any hashable ID, including None.
+        fallback = data.get("fallback_id", candidate if candidate is not None else (None,))
+        entry = self.attempts.match(label, position, fallback_id=fallback)
+        if any(candidate == item[0] for item in self.pending_registrations.values()) or (
+                entry is not None and any(record is entry for record in self.registration_records.values())):
+            return "registration_pending"
+        if revisit:
+            if entry is None or not self.attempts.can_attempt(entry):
+                return "revisit_entry_unavailable"
+        else:
+            reason = self.attempts.trigger_reason(entry, self.robot_pose, self.now)
+            if reason:
+                return reason
+        self.saved_goal = None if revisit else self.goal
+        self.sweep_interrupted = self.state == State.VIEWPOINT_SWEEP
+        self.sign_label, self.sign_position, self.sign_record = label, position, entry
+        self.sign_fallback = fallback
+        self.candidate = candidate
+        self.stop_retries = 0
+        self.turn_mode = "align"
+        self.selection_token = None
+        self._cancel("align")
+        return "revisit_waiting_for_stop" if revisit else "candidate_waiting_for_cancel"
+
+    def _turn(self, mode):
+        self._state(State.TURNING)
+        self.turn_mode = mode
+        self.operation_token = self._token()
+        self.operation_deadline = self.now + self.config.turn_timeout_s
+        if mode == "wall_start":
+            self._emit(ActionKind.START_TURN, self.operation_token, mode=mode,
+                       goal=self.goal, deadline=self.operation_deadline)
+        else:
+            self._emit(ActionKind.START_TURN, self.operation_token, mode=mode,
+                       target_id=self.candidate, position=self.sign_position,
+                       class_label=self.sign_label, deadline=self.operation_deadline)
+
     def _confirm(self):
         self._state(State.CONFIRM)
         self.operation_token = self._token()
         self.operation_deadline = self.now + self.config.confirmation_timeout_s
+        self.sign_record = self.attempts.start(self.sign_label, self.sign_position,
+                                               self.robot_pose, self.now, fallback_id=self.sign_fallback)
         self._emit(ActionKind.START_CONFIRM, self.operation_token,
-                   target_id=self.candidate, deadline=self.operation_deadline)
-
-    def _failed_confirmation(self, target_id):
-        count = self.failures[target_id] = self.failures.get(target_id, 0) + 1
-        c = self.config
-        self.cooldown_until[target_id] = self.now + (
-            c.confirmation_long_cooldown_s if count >= 1 + c.confirmation_retries
-            else c.confirmation_cooldown_s)
+                   target_id=self.candidate, position=self.sign_position, class_label=self.sign_label,
+                   mode=self.turn_mode, attempt=self.sign_record.attempts, deadline=self.operation_deadline)
 
     def _resume(self):
-        if self.sweep_interrupted and self.goal is not None:
+        if self.sweep_interrupted:
             # The robot still stands on the viewpoint: finish the camera sweep
             # instead of asking whether the (map-based) goal is still worthwhile.
             self.saved_goal = self.validation_token = self.selection_token = None
             self._emit(ActionKind.STOP)
-            self._sweep()
+            self._restart_sweep()
             return
         self._state(State.RESUME)
         self.operation_token = self.selection_token = None
@@ -378,11 +455,17 @@ class MissionMachine:
             token = self._token()
             self.pending_registrations[token] = (
                 self.candidate, self.now + self.config.registration_timeout_s)
+            self.registration_records[token] = self.sign_record
             self._emit(ActionKind.SUBMIT_REGISTRATION, token,
                        target_id=self.candidate, evidence=evidence)
         else:
-            self._failed_confirmation(self.candidate)
-        self.candidate = None
+            self.attempts.fail(self.sign_record, self.robot_pose, self.now)
+            if (self.sign_position is not None and self.stop_retries < self.config.confirmation_retries
+                    and self.attempts.can_attempt(self.sign_record)):
+                self.stop_retries += 1
+                self._turn("retry")
+                return "confirmation_failed_try_offset"
+        self.candidate = self.sign_record = None
         self._resume()
         return "confirmation_succeeded" if success else "confirmation_failed"
 
@@ -396,7 +479,7 @@ class MissionMachine:
             return self._end(False, "recovery_limit")
         self.recovery_source = (self.state, self.phase, self.goal)
         self.recovery_failed_candidate = (
-            (self.candidate,) if self.state == State.CONFIRM else None)
+            (self.candidate, self.robot_pose, self.now) if self.state == State.CONFIRM else None)
         self.candidate = self.replacement = None
         self.selection_token = self.validation_token = None
         self._state(State.HALT_RECOVER)
@@ -409,13 +492,17 @@ class MissionMachine:
         if not (self.recovery_healthy and self.recovery_cancelled):
             return "recovery_waiting_for_health_and_cancel"
         source, phase, goal = self.recovery_source
-        if source == State.CONFIRM:
+        if self.wall_failure is not None:
+            self._finish_sweep(False, self.wall_failure)
+        elif source in (State.CONFIRM, State.TURNING):
             if self.recovery_failed_candidate is not None:
-                self._failed_confirmation(self.recovery_failed_candidate[0])
+                _, pose, failed_at = self.recovery_failed_candidate
+                self.attempts.fail(self.sign_record, pose, failed_at)
                 self.recovery_failed_candidate = None
+            self.sign_record = None
             self._resume()
         elif source == State.VIEWPOINT_SWEEP:
-            self._sweep()
+            self._restart_sweep()
         elif source == State.INIT:
             self._state(State.INIT)
         elif source == State.RESUME or phase == Phase.WAIT_CANCEL:
@@ -434,26 +521,12 @@ class MissionMachine:
             return self._tick(e)
         if k == EventKind.SYSTEM_READY and self.state == State.INIT:
             self.last_progress = self.now
-            self._select()
-            return "system_ready"
+            self._sweep()
+            return "startup_sweep"
         if k == EventKind.CANDIDATE and self.state in (State.EXPLORE, State.VIEWPOINT_SWEEP):
             if self.cancel_token is not None:
                 return "cancellation_in_progress"
-            candidate = e.data["target_id"]
-            hash(candidate)
-            if candidate not in self.required_ids:
-                return "not_required"
-            if candidate in self.registered_ids:
-                return "already_registered"
-            if any(candidate == item[0] for item in self.pending_registrations.values()):
-                return "registration_pending"
-            if self.now < self.cooldown_until.get(candidate, -1.):
-                return "candidate_cooling_down"
-            self.saved_goal, self.candidate = self.goal, candidate
-            self.sweep_interrupted = self.state == State.VIEWPOINT_SWEEP
-            self.selection_token = None
-            self._cancel("confirm")
-            return "candidate_waiting_for_cancel"
+            return self._candidate(e.data)
         if k in (EventKind.CANCEL_ACK, EventKind.CANCEL_FAILED):
             if e.token is None or e.token != self.cancel_token:
                 return "stale_cancel_result"
@@ -463,8 +536,14 @@ class MissionMachine:
                 return self._halt("cancel_not_acknowledged")
             purpose = self.cancel_purpose
             self._clear_cancel()
-            if purpose == "confirm":
+            if purpose == "align" and self.sign_position is not None:
+                self._turn("align")
+            elif purpose in ("align", "confirm"):
                 self._confirm()
+            elif purpose == "wall_sweep":
+                self._sweep()
+            elif purpose == "skip_wall":
+                self._finish_sweep(False, self.wall_failure)
             elif purpose == "switch":
                 goal, self.replacement = self.replacement, None
                 self._navigate(goal)
@@ -488,6 +567,12 @@ class MissionMachine:
             return "waiting_for_cancel"
         if self.state == State.EXPLORE:
             if self.phase == Phase.SELECTING and e.token is not None and e.token == self.selection_token:
+                if k == EventKind.SELECT_MORE:
+                    # A planner receipt can suppress TICK in this same batch.
+                    if self.now - self.last_progress >= self.config.stagnation_timeout_s:
+                        return self._end(False, "persistent_stagnation")
+                    self._select()
+                    return "remaining_candidates"
                 if k == EventKind.GOAL_SELECTED:
                     if self.now >= self.selection_deadline:
                         return self._halt("selection_timeout")
@@ -509,7 +594,17 @@ class MissionMachine:
                     if self.now - self.goal_started_at >= self.config.navigation_timeout_s:
                         return self._navigation_failed("navigation_timeout", active=False)
                     self.last_progress = self.now
-                    self._sweep()
+                    if getattr(self.goal.data, "kind", None) == "revisit":
+                        reason = "revisit_slot_unavailable"
+                        if "target_id" in e.data:
+                            reason = self._candidate(e.data, revisit=True)
+                        if self.cancel_token is None:
+                            self._select()
+                        return reason
+                    # A wall arc must start at its planned heading: Nav2 only
+                    # guarantees the arrival heading to about 14 deg, and any
+                    # missed target wall is abandoned after the arc.
+                    self._restart_sweep()
                     return "navigation_arrived"
                 if k in (EventKind.NAV_FAILED, EventKind.NAV_TIMEOUT):
                     return self._navigation_failed(k.value.lower(),
@@ -521,12 +616,33 @@ class MissionMachine:
             # is never repeated at the same viewpoint: it would fail again.
             if k == EventKind.SWEEP_DONE:
                 self.last_progress = self.now
-                self._select()
+                self._finish_sweep(True, "sweep_done")
                 return ("sweep_done" if self.now < self.operation_deadline
                         else "sweep_done_after_deadline")
             if k == EventKind.SWEEP_FAILED:
-                self._select()
+                self._finish_sweep(False, "sweep_failed")
                 return "sweep_failed_skipped"
+        if self.state == State.TURNING and e.token is not None and e.token == self.operation_token:
+            if self.turn_mode == "wall_start" and k in (
+                    EventKind.TURN_SKIPPED, EventKind.TURN_DONE, EventKind.TURN_FAILED):
+                if k == EventKind.TURN_FAILED or self.now >= self.operation_deadline:
+                    self._stop_failed_wall("wall_start_failed" if k == EventKind.TURN_FAILED else "wall_start_timeout")
+                    return "wall_start_failed_waiting_for_stop"
+                if k == EventKind.TURN_SKIPPED:
+                    self._sweep()  # No motion was issued at the verified stop.
+                else:
+                    self._cancel("wall_sweep")
+                return "wall_start_aligned"
+            if k == EventKind.TURN_SKIPPED and self.now < self.operation_deadline:
+                if self.turn_mode == "retry":
+                    self.candidate = self.sign_record = None
+                    self._resume()
+                    return "retry_view_unavailable"
+                self._confirm()  # No motion was sent after the verified stop.
+                return "already_aligned_or_no_position"
+            if k in (EventKind.TURN_DONE, EventKind.TURN_FAILED, EventKind.TURN_SKIPPED):
+                self._cancel("confirm")
+                return "turn_finished_waiting_for_stop" if k == EventKind.TURN_DONE else "turn_failed_waiting_for_stop"
         if self.state == State.CONFIRM and e.token == self.operation_token:
             if k in (EventKind.CONFIRM_SUCCEEDED, EventKind.CONFIRM_FAILED, EventKind.CONFIRM_TIMEOUT):
                 success = k == EventKind.CONFIRM_SUCCEEDED and self.now < self.operation_deadline
@@ -603,13 +719,24 @@ class MissionMachine:
             if self.now >= self.operation_deadline:
                 return self._confirmation_done(False)
             return "confirming"
+        if self.state == State.TURNING:
+            if self.now >= self.operation_deadline:
+                if self.turn_mode == "wall_start":
+                    self._stop_failed_wall("wall_start_timeout")
+                    return "wall_start_timeout_waiting_for_stop"
+                self._cancel("confirm")
+                return "turn_timeout_waiting_for_stop"
+            return "turning"
         if self.state == State.VIEWPOINT_SWEEP:
             if self.now >= self.operation_deadline:
                 # The rotation may still be running: stop it behind the cancel
                 # barrier, then select another goal. Only an unacknowledged
                 # cancel enters recovery (as for a navigation timeout).
                 self.failed_goal = None
-                self._cancel("reselect")
+                if self._wall_goal():
+                    self._stop_failed_wall("sweep_timeout")
+                else:
+                    self._cancel("reselect")
                 return "sweep_timeout_reselect"
             return "sweeping"
         if self.state == State.EXPLORE and self.phase == Phase.SELECTING:
@@ -619,6 +746,13 @@ class MissionMachine:
             if self.selection_token is not None and self.now >= self.selection_deadline:
                 return self._halt("selection_timeout")
         if self.state == State.EXPLORE and self.phase == Phase.NAVIGATING:
+            wall_length = e.data.get("current_wall_length_m")
+            if (self._wall_goal() and e.data.get("wall_gain_goal_id") == self.goal.goal_id
+                    and e.data.get("wall_gain_nav_token", self.nav_token) == self.nav_token
+                    and type(wall_length) in (int, float) and math.isfinite(wall_length)
+                    and wall_length >= 0. and self.goal.data.expected_wall_length_m != wall_length):
+                candidate = replace(self.goal.data, expected_wall_length_m=wall_length)
+                self.goal = replace(self.goal, data=candidate)
             if self.now - self.goal_started_at >= c.navigation_timeout_s:
                 return self._navigation_failed("navigation_timeout", active=True)
             if (self.now - self.goal_started_at >= c.minimum_hold_s

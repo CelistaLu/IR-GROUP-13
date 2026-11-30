@@ -1,0 +1,5 @@
+cp_branch_01 {'wall_total_m': 31.27474525953111, 'wall_seen_m': 10.636204775331873, 'wall_abandoned_m': 0.0, 'wall_remaining_m': 20.638540484199236, 'wall_viewpoint_attempts': 0} 40 581.81759560216 2
+cp_loop_01 {'wall_total_m': 61.88537747166143, 'wall_seen_m': 8.494015794983437, 'wall_abandoned_m': 0.0, 'wall_remaining_m': 53.39136167667799, 'wall_viewpoint_attempts': 0} 40 711.5727235710232 0
+cp_loop_02 {'wall_total_m': 61.194498886835916, 'wall_seen_m': 7.239618149692524, 'wall_abandoned_m': 0.0, 'wall_remaining_m': 53.95488073714339, 'wall_viewpoint_attempts': 0} 40 823.1194038740749 0
+tf_clockfix_01 {'wall_total_m': 31.910392956209403, 'wall_seen_m': 11.908868002904837, 'wall_abandoned_m': 0.0, 'wall_remaining_m': 20.001524953304568, 'wall_viewpoint_attempts': 0} 38 758.8965703838718 1
+tf_clockfix_02 {'wall_total_m': 30.804395414515014, 'wall_seen_m': 8.376776820120336, 'wall_abandoned_m': 0.0, 'wall_remaining_m': 22.42761859439468, 'wall_viewpoint_attempts': 0} 35 698.1764092989059 1

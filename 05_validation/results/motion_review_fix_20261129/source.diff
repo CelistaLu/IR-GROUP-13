@@ -1,0 +1,286 @@
+--- 05_validation/results/motion_review_fix_20261129/before/03_src/frontiers/test_wall_view.py	2026-11-29 03:57:46.303257800 +0000
++++ 03_src/frontiers/test_wall_view.py	2026-11-29 03:59:26.586981700 +0000
+@@ -114,6 +114,24 @@
+         self.assertAlmostEqual(before["wall_seen_m"], after["wall_seen_m"])
+         self.assertEqual(view.remaining_gain(c), 0.)
+ 
++    def test_viewpoints_below_the_minimum_new_wall_are_not_offered(self):
++        self.assertEqual(WallSettings().min_gain_m, .4)
++        default = self.views()
++        self.assertTrue(default.candidates(self.pose[:2]))
++        self.assertTrue(all(c.expected_wall_length_m >= .4 - 1.e-9 for c in default.candidates(self.pose[:2])))
++        # Leave only one 5 cm fragment unseen on each side of the wall.
++        for threshold, offered in ((.4, False), (0., True)):
++            with self.subTest(min_gain_m=threshold):
++                view = self.views(min_gain_m=threshold)
++                keep = {int(view.ids[i]) for i in np.flatnonzero(
++                    (view.normals[:, 0] < -.9) & (np.abs(view.xy[:, 1] - 1.4) < .03))[:1]}
++                self.assertEqual(len(keep), 1)
++                view.seen.update(int(k) for k in view.ids if int(k) not in keep)
++                self.assertEqual(bool(view.candidates(self.pose[:2])), offered)
++                self.assertGreater(view.summary()["wall_remaining_m"], 0.)  # Reported, not hidden.
++        with self.assertRaises(ValueError):
++            WallSettings(min_gain_m=-.1)
++
+     def test_disabled_has_no_marks_goals_or_cost(self):
+         view = self.views(enabled=False)
+         self.assertEqual(view.observe(self.pose, True), 0.)
+--- 05_validation/results/motion_review_fix_20261129/before/03_src/frontiers/wall_view.py	2026-11-29 03:57:46.315258000 +0000
++++ 03_src/frontiers/wall_view.py	2026-11-29 03:58:44.678851600 +0000
+@@ -30,6 +30,9 @@
+     path_cost: float = .5
+     max_viewpoints: int = 40
+     max_attempts: int = 2
++    # A viewpoint must promise at least this much new wall (about one board
++    # width). Without it the greedy order spends most trips on single cells.
++    min_gain_m: float = .4
+     cam_x: float = .064
+     cam_y: float = -.047
+ 
+@@ -40,6 +43,7 @@
+                 or not 0 <= self.alternate_angle_rad <= math.pi / 2
+                 or not 0 < self.arc_rad <= math.pi
+                 or min(self.min_face_m, self.drift_m) <= 0 or self.path_cost < 0
++                or not 0 <= self.min_gain_m < math.inf
+                 or self.max_viewpoints < 1 or self.max_attempts < 1):
+             raise ValueError("invalid camera wall-view parameters")
+ 
+@@ -306,6 +310,8 @@
+                 targets = hits[eligible[hits] & (self.sides[hits] == self.sides[i])]
+                 ids = tuple(int(k) for k in self.ids[targets])
+                 gain = float(self.lengths[hits[unseen[hits]]].sum())
++                if gain + 1.e-9 < s.min_gain_m:
++                    break  # Leftover fragments stay unseen; not worth a trip.
+                 travel = float(distances[row, col]*self.res)
+                 score = gain/(1.+s.path_cost*travel)
+                 candidate = WallCandidate(float(x), float(y), yaw, travel, score, gain, s.arc_rad, ids)
+--- 05_validation/results/motion_review_fix_20261129/before/03_src/mission_control/sign_motion.py	2026-11-29 03:57:46.352257900 +0000
++++ 03_src/mission_control/sign_motion.py	2026-11-29 03:58:44.814888900 +0000
+@@ -26,25 +26,41 @@
+ def retry_yaw(pose, target, offset_rad=math.radians(8.), *, cam_x=.064, cam_y=-.047,
+               hfov_rad=math.radians(60.), vfov_rad=math.radians(47.),
+               sign_width=.48, sign_height=.32, center_above_camera=.22):
+-    """Return a retry heading only if the full upright sign fits for any sign yaw."""
++    """Return a retry heading only if the full upright sign fits for any sign yaw.
++
++    The heading lies |offset_rad| from the aimed heading, on the side opposite
++    the CURRENT heading error, so the robot always turns by about that much or
++    more. (Alignment is skipped within 8 deg; a fixed side could then leave the
++    view practically unchanged.) When already aimed, either side may be used.
++    """
+     aligned = aim_yaw(pose, target, cam_x, cam_y)
+     if aligned is None:
+         return None
+-    yaw = relative_yaw(aligned + offset_rad, 0.)
++    error, step = relative_yaw(pose[2], aligned), abs(offset_rad)
++    first = math.copysign(1., offset_rad)
++    sides = (first, -first) if abs(error) <= math.radians(.5) else (-math.copysign(1., error),)
++    for side in sides:
++        yaw = relative_yaw(aligned + side * step, 0.)
++        if _sign_fits(yaw, pose, target, cam_x, cam_y, hfov_rad, vfov_rad,
++                      sign_width, sign_height, center_above_camera):
++            return yaw
++    return None
++
++
++def _sign_fits(yaw, pose, target, cam_x, cam_y, hfov_rad, vfov_rad,
++               sign_width, sign_height, center_above_camera):
+     co, si = math.cos(yaw), math.sin(yaw)
+     dx, dy = target[0] - pose[0], target[1] - pose[1]
+     depth, lateral = co * dx + si * dy - cam_x, -si * dx + co * dy - cam_y
+     radius = sign_width / 2.
+     if depth <= radius:
+-        return None
++        return False
+     # Unknown sign yaw: contain the whole horizontal disk swept by its two
+     # endpoints, including the nearest possible edge for the vertical check.
+     half_angle = math.asin(radius / math.hypot(depth, lateral))
+     side = abs(math.atan2(lateral, depth)) + half_angle
+     vertical = math.atan2(abs(center_above_camera) + sign_height / 2., depth - radius)
+-    if side > hfov_rad / 2. or vertical > vfov_rad / 2.:
+-        return None
+-    return yaw
++    return side <= hfov_rad / 2. and vertical <= vfov_rad / 2.
+ 
+ 
+ @dataclass(eq=False)
+--- 05_validation/results/motion_review_fix_20261129/before/03_src/mission_control/state_machine.py	2026-11-29 03:57:46.364257600 +0000
++++ 03_src/mission_control/state_machine.py	2026-11-29 03:58:44.861636300 +0000
+@@ -601,7 +601,10 @@
+                         if self.cancel_token is None:
+                             self._select()
+                         return reason
+-                    self._sweep()
++                    # A wall arc must start at its planned heading: Nav2 only
++                    # guarantees the arrival heading to about 14 deg, and any
++                    # missed target wall is abandoned after the arc.
++                    self._restart_sweep()
+                     return "navigation_arrived"
+                 if k in (EventKind.NAV_FAILED, EventKind.NAV_TIMEOUT):
+                     return self._navigation_failed(k.value.lower(),
+--- 05_validation/results/motion_review_fix_20261129/before/03_src/mission_control/test_sign_motion.py	2026-11-29 03:57:46.389659700 +0000
++++ 03_src/mission_control/test_sign_motion.py	2026-11-29 03:59:26.539934700 +0000
+@@ -28,6 +28,19 @@
+         self.assertIsNone(retry_yaw(pose, (.85, 0., .4)))
+         self.assertIsNone(retry_yaw(pose, target, cam_x=1.3))
+ 
++    def test_retry_always_turns_about_the_offset_from_the_current_heading(self):
++        target = (1.5, 0., .4)
++        aimed = aim_yaw((0., 0., 0.), target)
++        for off in (-7.9, -4., -1., 0., 1., 4., 7., 7.9):
++            with self.subTest(heading_error_deg=off):
++                pose = (0., 0., aimed + math.radians(off))
++                yaw = retry_yaw(pose, target)
++                # 8 deg from the aimed heading, never nearly the current view.
++                self.assertAlmostEqual(abs(math.degrees(relative_yaw(yaw, aimed))), 8.)
++                self.assertGreaterEqual(abs(math.degrees(relative_yaw(yaw, pose[2]))), 7.5)
++                if abs(off) > .5:
++                    self.assertLess(relative_yaw(yaw, aimed) * relative_yaw(pose[2], aimed), 0.)
++
+ 
+ class PhysicalSignTests(unittest.TestCase):
+     def setUp(self):
+--- 05_validation/results/motion_review_fix_20261129/before/03_src/mission_control/test_state_machine.py	2026-11-29 03:57:46.401659000 +0000
++++ 03_src/mission_control/test_state_machine.py	2026-11-29 03:59:26.494919500 +0000
+@@ -227,10 +227,36 @@
+         batch = [Event(E.SELECT_MORE, h.at+5., h.m.selection_token), Event(E.TICK, h.at+5.)]
+         self.assertTerminal(h.m.dispatch_many(batch), "persistent_stagnation")
+ 
+-    def interrupt_wall(self, h, outcome):
+-        wall = Goal("wall", SimpleNamespace(kind="wall_view", yaw=.24))
++    def arrive_wall(self, h, wall):
++        """Arrive, accept the planned start heading as already correct, and start the arc."""
+         h.send(E.NAV_ARRIVED, h.navigate(wall))
++        h.send(E.TURN_SKIPPED, h.m.operation_token)
++        self.assertEqual(h.action(A.START_SWEEP).data["goal"], wall)
++
++    def test_first_wall_arrival_restores_start_heading_before_the_arc(self):
++        h = Harness()
++        wall = Goal("wall", SimpleNamespace(kind="wall_view", yaw=.24))
++        result = h.send(E.NAV_ARRIVED, h.navigate(wall))
++        self.assertEqual(h.m.state, State.TURNING)
++        self.assertEqual(h.action(A.START_TURN).data["mode"], "wall_start")
++        self.assertNotIn(A.START_SWEEP, [a.kind for a in result.actions])
++        result = h.send(E.TURN_DONE, h.m.operation_token)
++        self.assertAction(result, A.CANCEL_NAV)  # Verified stop before the arc.
++        self.assertNotIn(A.START_SWEEP, [a.kind for a in result.actions])
++        h.send(E.CANCEL_ACK, h.m.cancel_token)
+         self.assertEqual(h.action(A.START_SWEEP).data["goal"], wall)
++        self.assertFalse(h.m.sweep_interrupted)
++        self.assertEqual(h.m.recovery_count, 0)
++
++    def test_first_ordinary_arrival_still_sweeps_without_a_turn(self):
++        h = Harness()
++        result = h.send(E.NAV_ARRIVED, h.navigate())
++        self.assertAction(result, A.START_SWEEP)
++        self.assertNotIn(A.START_TURN, [a.kind for a in result.actions])
++
++    def interrupt_wall(self, h, outcome):
++        wall = Goal("wall", SimpleNamespace(kind="wall_view", yaw=.24))
++        self.arrive_wall(h, wall)
+         interrupted = h.m.operation_token
+         h.confirm()
+         result = h.send(outcome, h.m.operation_token)
+@@ -263,7 +289,7 @@
+     def test_wall_arc_sensor_interruption_realigns_even_without_a_candidate(self):
+         h = Harness()
+         wall = Goal("wall", SimpleNamespace(kind="wall_view", yaw=.24))
+-        h.send(E.NAV_ARRIVED, h.navigate(wall))
++        self.arrive_wall(h, wall)
+         h.send(E.SENSOR_STALE)
+         h.recovered()
+         self.assertEqual(h.action(A.START_TURN).data["mode"], "wall_start")
+@@ -291,7 +317,7 @@
+     def test_wall_sweep_timeout_finishes_after_cancel_recovery(self):
+         h = Harness()
+         wall = Goal("wall", SimpleNamespace(kind="wall_view", yaw=.24))
+-        h.send(E.NAV_ARRIVED, h.navigate(wall))
++        self.arrive_wall(h, wall)
+         h.send(E.TICK, at=h.m.operation_deadline)
+         h.send(E.CANCEL_FAILED, h.m.cancel_token)
+         self.assertEqual(h.m.state, State.HALT_RECOVER)
+--- 05_validation/results/motion_review_fix_20261129/before/03_src/ros/g13_mission/g13_mission/node.py	2026-11-29 03:57:46.452666300 +0000
++++ 03_src/ros/g13_mission/g13_mission/node.py	2026-11-29 03:59:00.594902600 +0000
+@@ -620,8 +620,21 @@
+             self.selection_done(request)
+             return
+         request["wall_search"] = True
+-        def ranked(candidates):
+-            if not self.selection_alive(request):
++        asked_wall, asked_sim = time.monotonic(), self.now()
++        def search(robot_xy, clearance):
++            started = time.perf_counter()
++            found = self.walls.candidates(robot_xy, clearance)
++            return found, time.perf_counter() - started
++        def ranked(result):
++            candidates, compute_s = result
++            wanted = self.selection_alive(request)
++            # Latency includes queueing behind camera-coverage updates on the
++            # single compute worker; it must fit the selection deadline.
++            self.output.log("adapter", {"at": self.now(), "event": "wall_selection",
++                "token": request.get("token"), "compute_wall_s": compute_s,
++                "latency_wall_s": time.monotonic()-asked_wall, "latency_sim_s": self.now()-asked_sim,
++                "candidates": len(candidates), "still_wanted": wanted})
++            if not wanted:
+                 return
+             if self.revisit_work or self.attempts.pending_revisit():
+                 self.selection_done(request, more=True)
+@@ -630,7 +643,7 @@
+                 self.next_candidate(request)
+             else:
+                 self.selection_done(request)
+-        self.submit(self.walls.candidates, (self.robot_xy, self.selector.settings.clearance), ranked)
++        self.submit(search, (self.robot_xy, self.selector.settings.clearance), ranked)
+ 
+     def supplement(self, request):
+         """Ordinary frontiers and laser cleanup have first claim on selection."""
+@@ -818,7 +831,8 @@
+             def remaining(length):
+                 if self.machine.validation_token != token:
+                     return
+-                if length <= 0.:
++                # Same threshold as when the viewpoint was first chosen.
++                if length <= 0. or length + 1.e-9 < self.wall_settings.min_gain_m:
+                     self.enqueue(E.GOAL_VALIDATED, token, valid=False)
+                     return
+                 self.plan(goal.data, self.machine.validation_deadline-1/self.tick_hz,
+--- 05_validation/results/motion_review_fix_20261129/before/03_src/ros/g13_mission/scripts/run_live_test.py	2026-11-29 03:57:46.633913900 +0000
++++ 03_src/ros/g13_mission/scripts/run_live_test.py	2026-11-29 03:59:00.763913700 +0000
+@@ -101,6 +101,8 @@
+     parser.add_argument('--log-root', type=Path, help='Parent directory for per-run test logs')
+     parser.add_argument('--motion-validation', action='store_true',
+                         help='Search motion/coverage trial; record commands and score motion separately from IDs')
++    parser.add_argument('--no-wall-view', action='store_true',
++                        help='Disable the camera wall-view phase (wall.enabled:=false); other motion changes stay on')
+     parser.add_argument('--wall-limit', type=float, default=1200.)
+     args = parser.parse_args()
+     if args.test == 'search' and args.association_mode == 'trust_id':
+@@ -127,6 +129,7 @@
+     sim = simulation_copy(sim, logs / ('single_exit_fixture' if args.test == 'mvp' else 'simulation'))
+     report['simulation_dir'] = str(sim)
+     report['test_spin_max_rad_s'] = .5
++    report['wall_view_requested'] = not args.no_wall_view
+     if args.test == 'search':
+         import yaml
+         from ament_index_python.packages import get_package_share_directory
+@@ -178,6 +181,8 @@
+     if args.slam_params_file:
+         launch_cmd.append('slam_params_file:='+str(args.slam_params_file.resolve()))
+         mission_cmd += ['-p', 'slam_params_file:='+str(args.slam_params_file.resolve())]
++    if args.no_wall_view:
++        mission_cmd += ['-p', 'wall.enabled:=false']
+     if args.test == 'mvp':
+         mission_cmd += ['-p', 'required_target_ids:=[sign_exit]']
+     if args.test == 'fault':
+--- 05_validation/results/motion_review_fix_20261129/before/03_src/ros/g13_mission/tests/test_action_adapter.py	2026-11-29 03:57:46.693667400 +0000
++++ 03_src/ros/g13_mission/tests/test_action_adapter.py	2026-11-29 03:59:26.650420800 +0000
+@@ -219,7 +219,8 @@
+         goal = SimpleNamespace(data=SimpleNamespace(kind="wall_view"))
+         h.submit = lambda f, args, cb: cb(f(*args))
+         h.plan = lambda candidate, deadline, cb: cb(True, 1., None)
+-        for length, valid in ((.05, True), (0., False)):
++        h.wall_settings = SimpleNamespace(min_gain_m=.4)
++        for length, valid in ((.65, True), (.4, True), (.05, False), (0., False)):
+             h.walls = SimpleNamespace(remaining_gain=lambda candidate: length)
+             MissionNode.start_validation(h, 5, goal)
+             self.assertEqual(h.events[-1], ((EventKind.GOAL_VALIDATED, 5), {"valid": valid}))

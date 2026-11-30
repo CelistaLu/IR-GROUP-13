@@ -1,0 +1,5 @@
+cp_branch_01    viewpoints 19 | model 383 s | + heading restore 34 s = 417 s | with 60 s reserve 477 s | planned wall seen 87%
+cp_loop_01      viewpoints 40 | model 683 s | + heading restore 75 s = 758 s | with 60 s reserve 818 s | planned wall seen 87%
+cp_loop_02      viewpoints 40 | model 786 s | + heading restore 73 s = 860 s | with 60 s reserve 920 s | planned wall seen 84%
+tf_clockfix_01  viewpoints 20 | model 475 s | + heading restore 37 s = 511 s | with 60 s reserve 571 s | planned wall seen 90%
+tf_clockfix_02  viewpoints 21 | model 490 s | + heading restore 39 s = 529 s | with 60 s reserve 589 s | planned wall seen 92%

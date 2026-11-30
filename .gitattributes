@@ -6,3 +6,7 @@ results/** -text -whitespace
 05_validation/results/tf_comparison_20261126/** -text -whitespace
 05_validation/results/b_tf_probe_20261129/** -text -whitespace
 05_validation/results/wsl_clock_check_20261129/** -text -whitespace
+05_validation/results/motion_update_20261129/** -text
+05_validation/results/motion_review_fix_20261129/** -text
+05_validation/results/motion_review_fix2_20261129/** -text
+results/motionfix*/** -text

@@ -30,7 +30,7 @@ class Association:
     class_position creates a permanent instance ONLY from an accepted
     registration (the confirmed mean position). An unconfirmed sighting merely
     holds a slot while the core still refers to it (waiting for cancel,
-    confirming, cooling down, registration pending) or for `hold_s` after its
+    turning, confirming, registration pending) or for `hold_s` after its
     latest sighting. A noisy or spurious sighting therefore never consumes a
     class quota permanently.
     """
@@ -80,7 +80,7 @@ class Association:
             if not obs.usable():
                 self.last_reason = "position_required"
                 return None
-            key = self._slot(obs, busy)
+            key = self._slot(obs.class_label, obs.position, obs.received_at, busy)
             if key is None:
                 return None
         if obs.stamp_ns <= self.last_stamps.get(key, -1):
@@ -89,8 +89,19 @@ class Association:
         self.last_stamps[key] = obs.stamp_ns
         return key
 
-    def _slot(self, obs, busy):
-        label, position, now = obs.class_label, obs.position, obs.received_at
+    def claim_revisit(self, label, position, original_id, now, busy):
+        """Claim a live quota at arrival without fabricating a detection or image stamp."""
+        self.last_reason = ""
+        if self.mode == "trust_id":
+            key = original_id if self.inventory.get(original_id) == label else None
+        else:
+            key = self._slot(label, position, now, busy)
+        if key in self.registered:
+            self.last_reason = "already_registered"
+            return None
+        return key
+
+    def _slot(self, label, position, now, busy):
         confirmed = [k for k, (c, p) in self.instances.items()
                      if c == label and math.dist(p, position) <= self.radius]
         if len(confirmed) > 1:
@@ -130,20 +141,13 @@ class Association:
 
 
 def core_slot_busy(machine, slot, now):
-    """True while the unchanged mission core still refers to a candidate slot.
-
-    Read-only use of core attributes: the candidate being cancelled for or
-    confirmed, a confirmation interrupted by recovery, an active cooldown, or a
-    registration waiting for its receipt.
-    """
+    """Hold a slot throughout braking, turning, confirmation and registration."""
     if machine is None:
         return False
     if machine.candidate == slot:
         return True
     failed = machine.recovery_failed_candidate
     if failed is not None and failed[0] == slot:
-        return True
-    if machine.cooldown_until.get(slot, -1.) > now:
         return True
     return any(candidate == slot for candidate, _ in machine.pending_registrations.values())
 

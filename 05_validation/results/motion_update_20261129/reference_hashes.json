@@ -1,0 +1,366 @@
+[
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\.gitignore",
+    "sha256": "F8272E5AECCBD81F7A89704E62E6084D819AAD14EB0E8E37AF7548205E08DCFA"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\BLOCKED_SCENARIO.md",
+    "sha256": "1897056B0404ABB83ADB8DD7DB170A555B997F6A9A531F8FBF4C50BD5A4D757D"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\README.md",
+    "sha256": "4D7F594A74C71F66CFD2A275BD6ECB6478A48C59BA5B6DF4F82A9F46C6E93045"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\config\\tb3_demo.yaml",
+    "sha256": "5A14513761EA1C1878EE0F84E8C422AF6AD1EB7BBC5A343F2F72A1EC6DD0E525"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\config\\tb3_rgb.sdf.xacro",
+    "sha256": "0F6065B561B1C48E4C569784C6A25C129111A7EDC0181E66363C1790168FD39E"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\config\\tb3_software.sdf.xacro",
+    "sha256": "7CA4463CF2A497DA4078F01EF07998D13D62E7AC1D4A2D05355C8A372EF930EC"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\config\\underground_blocked.json",
+    "sha256": "0ABB1769C6E0780C01D5973AF91396E6C291137ECE340662C7C3F318A2C90383"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\config\\underground_blocked.sdf.xacro",
+    "sha256": "EE5D6D1D52EB988B10DBFE58D7C62A10A8D9002CE3BF3820A345022E695ED189"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\config\\underground_branch_signs.json",
+    "sha256": "6CEEB9B95803837EAFD7DAE86816F7B8BA40F228099F3C259D8ED1041DF4C95B"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\config\\underground_branch_signs.sdf.xacro",
+    "sha256": "89BB3C9504AD6B3FBCBA1CE90811C55454012C6FA2E605B5ECD65C297ACE37CF"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\config\\underground_branch.sdf.xacro",
+    "sha256": "0845F0437552A8B17288EBED65A8424D89E5ABED012527A72E4CA0E783CFC48F"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\config\\underground_loop_obstacles_signs.sdf.xacro",
+    "sha256": "E382824B1D472CC57359457BB1304057D7D8F29DA00DC230B47EB0D09254EB26"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\config\\underground_loop_obstacles.json",
+    "sha256": "E5B57611387D4BF94C245FFD1E41476C95192C59EAB0B8A18A6DCD86208E2E03"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\config\\underground_loop_obstacles.sdf.xacro",
+    "sha256": "37873F38CCA0EA1BB23A3F1192383A13822F14F9C9CB268D58C94E20B0370B86"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\config\\underground_loop_signs.json",
+    "sha256": "792171ED46B6E7CDC2CE3EB634312241A41327925BF5CD7FF3CB4A0953D32CD7"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\config\\underground_loop.sdf.xacro",
+    "sha256": "1F68DC3CC702E80E5C5BEB06FA9C9A14095A3EF3D149C668176F20536639352E"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\config\\utm_nav.rviz",
+    "sha256": "195EC97FB7CB49A53A680CC84C34DB8050C70C2EBFC7DDC82DC138323EEF2BF7"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\docs\\environment.md",
+    "sha256": "90F0428723F28BAACCF7E1EF0D683AEEDC2276D982C28B0AE013AF0A266F0BA7"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\docs\\navigation_return.txt",
+    "sha256": "09177BE0ADEE8F901F6847CD523F9DAB9F9E3BBBCBD2220BD6DF61393BF17FF4"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\docs\\navigation_ui.txt",
+    "sha256": "CC0E86C766CBC93CA887978A03F41889BEC37347E74E8AD6479E9822AE52449A"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\docs\\navigation_validation.txt",
+    "sha256": "879D8DD1DC947F4EC5951A54F80D648F5985BC8AD2E465C9EB56A0A040AD1F2F"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\docs\\utm_simulation.md",
+    "sha256": "E094D59913F64BE78358DCC8D5C404C303B3742D277E5F522127A40EF13F02F3"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\maps\\underground_blocked_v1.pgm",
+    "sha256": "D8D386066133FD8BF3B1A7D3F0A56A8F6F4F868CA53EDAEDDED2BC5F41514BF6"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\maps\\underground_blocked_v1.yaml",
+    "sha256": "F5880D99B051429166E46AA70D0A7A06808B10805D5E6B1F9C3F265A53C05229"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\maps\\underground_branch_v1.pgm",
+    "sha256": "458B3DDE2557C8EB67577B08C756C5597EC5D195399A2754E8DDFE8ED7280F86"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\maps\\underground_branch_v1.yaml",
+    "sha256": "6E436FCEB037D9570CE47A80EA3E61A9723798EAB962E100AA1A144C727BD6C9"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\maps\\underground_loop_clean_v1.pgm",
+    "sha256": "48DBA39377C667DE8C4AB937700E719830326FA8D2BE5E617C16AAB1A37B78BD"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\maps\\underground_loop_clean_v1.yaml",
+    "sha256": "BADD4A0153C3065CCE6E2802B23A81950E7135868AFABD929112198EF36D17E1"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\maps\\underground_loop_obstacles_v1.pgm",
+    "sha256": "C47616F9D9E497CE15B000B68D98FD615B272D20058DB6861C93EE60AA63C5E2"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\maps\\underground_loop_obstacles_v1.yaml",
+    "sha256": "9E6D8A92DDAE6955AAE3318AB36D0FB9532876D0178337FCAE7094B01027B779"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\models\\inspection_signs\\meshes\\ELECTRIC.dae",
+    "sha256": "DE283E48510E69A0A317439FF4F6E94E95FC702819D274B88C364FFE3F86E29D"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\models\\inspection_signs\\meshes\\EXIT.dae",
+    "sha256": "6FAA4323EEFBFE49CF8AACC43CB2D9AFA19FC2F9196EAFC3DCF139105B7C6991"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\models\\inspection_signs\\meshes\\VALVE.dae",
+    "sha256": "9E0FD37621EA304BB86F8297CDF85063DCD2283847742A95A181C3E977370722"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\scripts\\add_inspection_signs.py",
+    "sha256": "FF0C04A1B415164BAC2BD448D1C7D9EA744F3B37B7933A6602528CD2529D6CA3"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\scripts\\add_loop_obstacles.py",
+    "sha256": "EFDA716EB2ED24A88A0D501993CB9DE2E8116C7DF40670A3C1A5B23C3F2A29D1"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\scripts\\add_loop_signs.py",
+    "sha256": "99043D5CCC55BB73CB9D840B2F08B961ECF0F94556D7A7229854879D85A0CE6A"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\scripts\\create_blocked_world.py",
+    "sha256": "3368D068BC50E7B5F53746D008F17E7C2CE19D118485D90D1F2BCDA57F4E1498"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\scripts\\create_loop_world.py",
+    "sha256": "BBCC4770D692289268934B737E1F3E6DF859B38CC480FA91B68BADC29CEB6353"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\scripts\\start_blocked.sh",
+    "sha256": "231538D92456C7074F4444C6E366F8287EF8833F2544522D76CF66D7E9F5858E"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\scripts\\start_branch_rgb.sh",
+    "sha256": "E029A0F47F3B8E0BAEAED6EF7EC7AE871B000B1C71B63CDB6F285C6074753B5F"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\scripts\\start_branch_signs.sh",
+    "sha256": "BA18CE86A888C5DFBD8546AAEE0455F5C70BA3C47DD145994D5057EE4A1DAAD0"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\scripts\\start_branch.sh",
+    "sha256": "086111D1D29138BB2081AD8E0EDC41CDD9A5DBBB8C30984570A1018151EEB6F7"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\scripts\\start_loop_obstacles.sh",
+    "sha256": "44D015600EC7008BAE7D3B0DAAAEEAFD76CCD62C16AEA498AD062AC098CC8FD5"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\scripts\\start_loop_signs.sh",
+    "sha256": "465834E2AC92185929FC5CD962C03FFD4F68656C9286D3E3CCD31DFFF2B33BDD"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\scripts\\start_loop.sh",
+    "sha256": "F5B279A69610057180CA32413C3A3AEBB83927E91D95F6E409AAD4D078B43E9F"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\scripts\\start_sim.sh",
+    "sha256": "0C05F0324D31723F8632BF41B72186C62C4EB10A5306F73E59B894698D04B148"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\sheng_lin\\simulation\\src\\.gitkeep",
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\src\\g13_interfaces\\CMakeLists.txt",
+    "sha256": "92C32A6E8EBE85587FDD15CA3440A96ABFB111052F24ADF961FA07B76E5F2399"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\src\\g13_interfaces\\package.xml",
+    "sha256": "B2C9E68FBF88DB92439EF98F59EC99C67BD51528AA5E3F6B38519714B59920E9"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\src\\g13_interfaces\\msg\\MappedObservation.msg",
+    "sha256": "7186F926BD2CE7A66C5C58FE41D5BFDA0DE840A2303373EABB7F0266946D2CC5"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\src\\g13_interfaces\\msg\\SignDetection.msg",
+    "sha256": "62DE3EFC45B402BAE2830BED0307DEB1982EA74D92A06BEA954C64DB12A97062"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\src\\g13_localization\\package.xml",
+    "sha256": "312A34F205FF96312F6D40BFFEB7179E65A2B40D15127189608E5B99E65DB9FF"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\src\\g13_localization\\setup.cfg",
+    "sha256": "138CB78330D233CE6313EE643089A2875063CF8E15958A04FE62DF84364FEE5B"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\src\\g13_localization\\setup.py",
+    "sha256": "CC036325788E0DB9E35F22EFDD79794D2919E25C19D53D61C55B9191EFBD4B25"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\src\\g13_localization\\config\\bridge.yaml",
+    "sha256": "C0472A5DADD1523631E9159459FB2B4D3141CB9EAC71CDA2634C98413429CC14"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\src\\g13_localization\\config\\localization.yaml",
+    "sha256": "69FC3A7326A7F98D68F0AF70E4A597E1DE31A029B88397BA3A788D9F6B0A9D60"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\src\\g13_localization\\config\\scenarios.yaml",
+    "sha256": "D3A9A76D59322D8E6318F095C612C4A92CDBDC1F10C320737986A2E15495F831"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\src\\g13_localization\\config\\slam.yaml",
+    "sha256": "82A98A92D71F0B91265BFCEF85CE75E9384E2BDA36C9005257D8F49FC3908027"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\src\\g13_localization\\g13_localization\\__init__.py",
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\src\\g13_localization\\g13_localization\\core.py",
+    "sha256": "D3CC0CEB2AECF5A3B5E9DAA18B6BF828984F3A62A061CE4888B7549243F5266E"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\src\\g13_localization\\g13_localization\\evaluation.py",
+    "sha256": "CC792B44973CBF0B9AD0C3159BDD39CA8CC4BC6AF2FA55B0185D8BC2A0885DF5"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\src\\g13_localization\\g13_localization\\integration.py",
+    "sha256": "960A612A56BC2BAA7CA9D61493968A744C1C925E403E898B41F2F46C829A89FA"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\src\\g13_localization\\g13_localization\\observation_markers.py",
+    "sha256": "C39D8F001EDD952663320CF6D0E292DD8F56F9DF82AC2DB50EB6895659FCF947"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\src\\g13_localization\\g13_localization\\scenarios.py",
+    "sha256": "CEFF05C9785CBAE0CDCB5ABCFD32DC11D3708AFE2AB539B15112FB75C4858497"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\src\\g13_localization\\g13_localization\\target_mapper.py",
+    "sha256": "0EAF16FAAC678D9534F2DED023C5D8773F79F17235619395DC49F81D23B1319B"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\src\\g13_localization\\g13_localization\\telemetry.py",
+    "sha256": "CC3BA1F300F82C660E294A69F8ACE09A3CF148A1486A8ABDE3FAA01522ECFA15"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\src\\g13_localization\\g13_localization\\trace_recorder.py",
+    "sha256": "227967CD9BCC1AEAAAEC810CD418084A30D251541C716CFF27A59EEE68136586"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\src\\g13_localization\\g13_localization\\wheel_odometry.py",
+    "sha256": "929791E85B5F0C3E25AD31E17694F483A77556E8B276A4B1A525518C6613F767"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\src\\g13_localization\\launch\\with_a_simulation.launch.py",
+    "sha256": "776C7B93B055D15A1A7FD1649F29D880F38C86A2A8C6FBDDB74CEDE0A3526664"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\src\\g13_localization\\resource\\g13_localization",
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\scripts\\evaluate_targets.py",
+    "sha256": "4DDFA7F0FF78DEE062AA16FA61B26E630BE9C617B2DA2E32B1E22DB6C4BB7B0A"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\scripts\\map_runtime_probe.py",
+    "sha256": "CF457ADADBD8B2AE91F5DBDDDDC8E835446BAF996D2BBF854CB5507C5B891E1E"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\scripts\\review_map.py",
+    "sha256": "CF9F9C450D7A08AC5B5DC0F5B884338E75CA084DCEDEF3BB670F088F4B2D2EA3"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\scripts\\ros_smoke.py",
+    "sha256": "A3870894913B36DF860AD42C097DAF5F7128BE7B8D55CADD3ACDD5959E79F95D"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\scripts\\run_map_batch.py",
+    "sha256": "A2CF55F594C5BB4A9EA7B0DD70DAB7C34D5DB26AB692438015B23C962D71047E"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\scripts\\runtime_check.sh",
+    "sha256": "2BFD7F55DBD755D8BFD162B35DA97528FEE1A214BD8086CAEF2EEBECBB482149"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\scripts\\start_with_a.sh",
+    "sha256": "BC3BBA7235EDA46F74A0AB72EA9436FD50A1BBDF22CB90F9773185CCE9C799D3"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\members\\yuxuan_lu\\localization\\scripts\\test_offline.sh",
+    "sha256": "EFC29963200D14D80D31F6EFA6D6C52D31786951DA8D6D6DA2B20CBA546F0A77"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\a_live\\members\\sheng_lin\\simulation\\vision\\.gitignore",
+    "sha256": "CAC0352C070B86662C081841692DD52ECB3BE2803AD3C12866C77D6A6AE90C57"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\a_live\\members\\sheng_lin\\simulation\\vision\\bake_artwork.py",
+    "sha256": "9EA73990174D6450461A3BE31CE5C772EE8BF879E9AF1581A2ACA628EA5AB72A"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\a_live\\members\\sheng_lin\\simulation\\vision\\evaluate_development.py",
+    "sha256": "DB08B7D5AEA008B01DAF6018B5CF8512D62CA8CB93EA9B43558A50D38FCE07A2"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\a_live\\members\\sheng_lin\\simulation\\vision\\pnp_probe.py",
+    "sha256": "3DAD76E80DCB71FC953FE1D4728E2E5B4635B3F2DEB7DB738A2AF59C34E48B18"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\a_live\\members\\sheng_lin\\simulation\\vision\\sign_detection_node.py",
+    "sha256": "87E827296169968C3431E72C6B94BD20BCE3E3CF49DC732E62A53CF15B5938F3"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\a_live\\members\\sheng_lin\\simulation\\vision\\sign_detector.py",
+    "sha256": "6CEE4484FA617755C167B7F09D0D0E9DDDE354EE1F6CC753842BAED498DBF5E3"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\a_live\\members\\sheng_lin\\simulation\\vision\\test_sign_detector.py",
+    "sha256": "14C0DBF0050C91C1BE753D902EFE333CA711B55051F169FE958DD9A2562B4789"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\a_live\\members\\sheng_lin\\simulation\\vision\\assets\\ELECTRIC.png",
+    "sha256": "390C5AF8F24586FD4CDEA88C701FCD62280B55D7B264615B93ABE7E84E2581D9"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\a_live\\members\\sheng_lin\\simulation\\vision\\assets\\EXIT.png",
+    "sha256": "B2D0B794E43F1A13C3C20FEA9FDF24822A09E8ECBEA7880C07C9A1A683F9A0E7"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\a_live\\members\\sheng_lin\\simulation\\vision\\assets\\manifest.json",
+    "sha256": "CAEC0335EC137F629FDB99E7F4F89A7FDDA79DCC4D2AA004302B29307CF6DBC0"
+  },
+  {
+    "path": "06_experiments\\mission_integration_20261124\\a_live\\members\\sheng_lin\\simulation\\vision\\assets\\VALVE.png",
+    "sha256": "2D559E014DCB72147F841862465F29DA4475D522B1E44CEE520AAD57F3C7886E"
+  },
+  {
+    "path": "01_planning\\work_progress.md",
+    "sha256": "F18FF9BB8991AB35B95FB69D33F6EB8E703845D1627236906D39726FA5D8EA31"
+  },
+  {
+    "path": "03_src\\frontiers\\frontier_cleanup.py",
+    "sha256": "9455D6157D7F30DEDE6978E5E354D8434FB426ADB438E8A87E4EBA34D8F3923A"
+  }
+]

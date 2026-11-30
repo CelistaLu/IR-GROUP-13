@@ -1,0 +1,37 @@
+[WARN] [1795925276.857608981] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1795925276.858078799] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [1795925277.164718862] [sign_detector_exit]: Waiting for synchronized Image and CameraInfo
+[INFO] [1795925282.351101340] [sign_detector_exit]: Received synchronized camera input
+[INFO] [1795925291.365264116] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/9_000000000.png
+[INFO] [1795925292.564346545] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/10_200000000.png
+[INFO] [1795925293.764624808] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/11_400000000.png
+[INFO] [1795925294.963914620] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/12_600000000.png
+[INFO] [1795925296.164473507] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/13_800000000.png
+[INFO] [1795925297.366331220] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/15_000000000.png
+[INFO] [1795925309.767922369] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/27_402000000.png
+[INFO] [1795925310.968609172] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/28_602000000.png
+[INFO] [1795925312.166362816] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/29_802000000.png
+[INFO] [1795925313.365699276] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/31_002000000.png
+[INFO] [1795925327.766194579] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/45_402000000.png
+[INFO] [1795925328.966322079] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/46_602000000.png
+[INFO] [1795925358.966410747] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/76_602000000.png
+[INFO] [1795925360.164634795] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/77_802000000.png
+[INFO] [1795925361.365755913] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/79_002000000.png
+[INFO] [1795925362.567616451] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/80_202000000.png
+[INFO] [1795925676.568588927] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/394_200000000.png
+[INFO] [1795925677.767335584] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/395_400000000.png
+[INFO] [1795925678.966637928] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/396_600000000.png
+[INFO] [1795925680.167827785] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/397_800000000.png
+[INFO] [1795925681.368010675] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/399_000000000.png
+[INFO] [1795925682.570748205] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/400_200000000.png
+[INFO] [1795925687.172229038] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/404_802000000.png
+[INFO] [1795925688.371208377] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/406_002000000.png
+[INFO] [1795925689.568898204] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/407_202000000.png
+[INFO] [1795925690.769662762] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/408_402000000.png
+[INFO] [1795925691.971662569] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/409_602000000.png
+[INFO] [1795925693.168884257] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/410_802000000.png
+[INFO] [1795925694.372025224] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/412_002000000.png
+[INFO] [1795925695.570057611] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/413_202000000.png
+[INFO] [1795925696.769478354] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/414_402000000.png
+[INFO] [1795925697.969752535] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/415_602000000.png
+[INFO] [1795925705.969085048] [sign_detector_exit]: Published EXIT: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix_20261129/runs/motionfix_loop_01/images/exit/423_600000000.png

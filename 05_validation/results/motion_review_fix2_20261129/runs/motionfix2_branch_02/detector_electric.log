@@ -1,0 +1,11 @@
+[WARN] [1795927723.042456483] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1795927723.043160290] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [1795927723.349190058] [sign_detector_electric]: Waiting for synchronized Image and CameraInfo
+[INFO] [1795927728.429240754] [sign_detector_electric]: Received synchronized camera input
+[INFO] [1795927856.044291194] [sign_detector_electric]: Published ELECTRIC: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_branch_02/images/electric/127_602000000.png
+[INFO] [1795927857.244539925] [sign_detector_electric]: Published ELECTRIC: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_branch_02/images/electric/128_802000000.png
+[INFO] [1795927858.444525989] [sign_detector_electric]: Published ELECTRIC: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_branch_02/images/electric/130_002000000.png
+[INFO] [1795927859.645252782] [sign_detector_electric]: Published ELECTRIC: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_branch_02/images/electric/131_202000000.png
+[INFO] [1795927860.844360617] [sign_detector_electric]: Published ELECTRIC: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_branch_02/images/electric/132_402000000.png
+[INFO] [1795927862.044671808] [sign_detector_electric]: Published ELECTRIC: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_branch_02/images/electric/133_602000000.png
+[INFO] [1795927863.244364466] [sign_detector_electric]: Published ELECTRIC: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_branch_02/images/electric/134_802000000.png

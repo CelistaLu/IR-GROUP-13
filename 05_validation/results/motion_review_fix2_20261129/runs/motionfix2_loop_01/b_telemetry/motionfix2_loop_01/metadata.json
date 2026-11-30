@@ -1,0 +1,41 @@
+{
+  "run_id": "motionfix2_loop_01",
+  "status": "recording",
+  "context": {
+    "scenario": "loop",
+    "spawn_world_xyz_yaw": [
+      -4.5,
+      0.0,
+      0.01,
+      0.0
+    ],
+    "world_file": "config/underground_loop_obstacles_signs.sdf.xacro",
+    "world_sha256": "dbdec09aaeeb776cfbbf362d843f0b1fa2498aeb0bf5a2849edba976d00e2b5f",
+    "robot_sha256": "24e0e974d0769d2214e1d0449e9f59483fa3c7e2da622f9806fadc08d6733db0",
+    "navigation_params_sha256": "9b82784e6fe9dc6c3fbc500eba243e21296e203e12e55266c7c935bae5a1a79d",
+    "slam_params_sha256": "82a98a92d71f0b91265bfcef85ce75e9384e2bda36c9005257d8f49fc3908027",
+    "localization_params_sha256": "69fc3a7326a7f98d68f0af70e4a597e1de31a029b88397ba3a788d9f6b0a9d60",
+    "scenarios_sha256": "d3a9a76d59322d8e6318f095c612c4a92cdbdc1f10c320737986a2e15495f831",
+    "required_ids": [
+      "loop_sign_exit_00",
+      "loop_sign_exit_01",
+      "loop_sign_valve_02",
+      "loop_sign_valve_03",
+      "loop_sign_electric_04",
+      "loop_sign_electric_05"
+    ],
+    "required_classes": [
+      "EXIT",
+      "EXIT",
+      "VALVE",
+      "VALVE",
+      "ELECTRIC",
+      "ELECTRIC"
+    ],
+    "clock": "ROS simulation time",
+    "navigation": true,
+    "pose_tf_wait": 0.4,
+    "pose_queue_size": 500
+  },
+  "note": "B telemetry; not mission success or truth coverage"
+}

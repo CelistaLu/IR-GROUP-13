@@ -1,0 +1,86 @@
+{
+  "changes": [
+    {
+      "file": "03_src/frontiers/frontier_selector.py",
+      "before_sha256": "a69941cfa5eda68cf71f3e28b60b39e27331cc83bc9a9cb6c27a07711c05812d",
+      "after_sha256": "43305dc9bae83c4f21aac315c535fa393f16171e2ce9ac8c4777aef52a9bb00b"
+    },
+    {
+      "file": "03_src/frontiers/revisit.py",
+      "before_sha256": null,
+      "after_sha256": "8c3e75b2331cf28bbea56e355ee2d9e5ed7bd22f15e5384546d9d2c7668f6b5d"
+    },
+    {
+      "file": "03_src/frontiers/test_revisit.py",
+      "before_sha256": null,
+      "after_sha256": "c4cee10d9602736dedf03c4adcee2f1f612a459f17a6507481f18becd14c17fd"
+    },
+    {
+      "file": "03_src/frontiers/test_wall_view.py",
+      "before_sha256": null,
+      "after_sha256": "dd856ee7fdaaec3974ee4590378787924cf787b89bf74e7e35e378f28f3c58ee"
+    },
+    {
+      "file": "03_src/frontiers/wall_view.py",
+      "before_sha256": null,
+      "after_sha256": "9dccc231db6f47649922d029d0208c0fb88799b7ebd387fb94964abcbc20043b"
+    },
+    {
+      "file": "03_src/mission_control/sign_motion.py",
+      "before_sha256": null,
+      "after_sha256": "142db70cd5843fb35253f1a24704bf022a2557406b87ed4c44c76758c093bb4f"
+    },
+    {
+      "file": "03_src/mission_control/state_machine.py",
+      "before_sha256": "9237460efe1739abe7693b6fc94422e402f023e760171475f5a6eaafbc2e1763",
+      "after_sha256": "8c957496b1f49662ed50133c907a4435cda3ced3f432496fa86d42bf32e6250b"
+    },
+    {
+      "file": "03_src/mission_control/test_sign_motion.py",
+      "before_sha256": null,
+      "after_sha256": "84c705f00275148013272518b8c937c2717732132e408f30f1ee3d908f8ab727"
+    },
+    {
+      "file": "03_src/mission_control/test_state_machine.py",
+      "before_sha256": "adab0c3d23787caa37d54f5f41a131757c30548f34ea713512d8224d115531b1",
+      "after_sha256": "fb7055fe4c95b0b0b7ec47b55b9f0957efacdc5c40ab54fd72af3f0e4da64224"
+    },
+    {
+      "file": "03_src/ros/g13_mission/g13_mission/node.py",
+      "before_sha256": "cd87b3416923af1dc470d23aa548634e3b2ce3922e53317b2c57d686016d8df1",
+      "after_sha256": "fab44fcebf690b9b38cdfffe80e83f629e9da744de2513d68cf20d1213e1c6af"
+    },
+    {
+      "file": "03_src/ros/g13_mission/g13_mission/support.py",
+      "before_sha256": "7bddf9f4bcd35c06b5f95b758edde1e7aef63bb4239e8d5411bb047fefb64a99",
+      "after_sha256": "3a32ae6d36a6b4cce16f12b6b33a9dd0cac751956affb14311a80b2bcf8c2ca7"
+    },
+    {
+      "file": "03_src/ros/g13_mission/scripts/record_motion_samples.py",
+      "before_sha256": null,
+      "after_sha256": "2ec74fa2d65a9982d86a97be0fb387a8dcee43de54dc87465cfde305a6b49771"
+    },
+    {
+      "file": "03_src/ros/g13_mission/scripts/run_live_test.py",
+      "before_sha256": "6d5a8e2382ad7181c96837982cdbeea134c63d9d10c94088521c475f0aa9bc6e",
+      "after_sha256": "7c0950df0eb428865a698dbda05a77b3879052701ece531bfda040c307609834"
+    },
+    {
+      "file": "03_src/ros/g13_mission/tests/test_action_adapter.py",
+      "before_sha256": "e6bb8ae6691436a7a97d8fe8741cf11f90fa9a3c82401109129b0011321ddeba",
+      "after_sha256": "028c2f37240d1d8d807a3701b009fc6b6ddba934ad7fbb24c5e087221436826b"
+    },
+    {
+      "file": "03_src/ros/g13_mission/tests/test_identity_workflow.py",
+      "before_sha256": "a8c28eb03fa1a26b109d7fa742cb72915aaa7e985e6506582e0013f2d394e2d5",
+      "after_sha256": "3e3a4e8ac04a616292af616586a1194033146f063160f4262e8f9835562ff973"
+    },
+    {
+      "file": "03_src/ros/g13_mission/tests/test_simulation_copy.py",
+      "before_sha256": null,
+      "after_sha256": "327278dfe26350311769629baf56acd84a7283a88a01fbaa7f9e95ba537c7c76"
+    }
+  ],
+  "protected_checked": 91,
+  "protected_changes": []
+}

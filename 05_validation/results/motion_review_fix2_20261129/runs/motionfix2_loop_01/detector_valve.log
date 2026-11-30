@@ -1,0 +1,24 @@
+[WARN] [1795927901.689257020] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1795927901.689782914] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [1795927902.010491080] [sign_detector_valve]: Waiting for synchronized Image and CameraInfo
+[INFO] [1795927907.203087117] [sign_detector_valve]: Received synchronized camera input
+[INFO] [1795928129.222184162] [sign_detector_valve]: Published VALVE: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_01/images/valve/222_000000000.png
+[INFO] [1795928143.423352902] [sign_detector_valve]: Published VALVE: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_01/images/valve/236_202000000.png
+[INFO] [1795928166.022341704] [sign_detector_valve]: Published VALVE: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_01/images/valve/258_801000000.png
+[INFO] [1795928168.422338783] [sign_detector_valve]: Published VALVE: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_01/images/valve/261_201000000.png
+[INFO] [1795928169.621458543] [sign_detector_valve]: Published VALVE: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_01/images/valve/262_401000000.png
+[INFO] [1795928170.824350211] [sign_detector_valve]: Published VALVE: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_01/images/valve/263_601000000.png
+[INFO] [1795928172.022230286] [sign_detector_valve]: Published VALVE: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_01/images/valve/264_801000000.png
+[INFO] [1795928173.223342192] [sign_detector_valve]: Published VALVE: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_01/images/valve/266_001000000.png
+[INFO] [1795928174.421293731] [sign_detector_valve]: Published VALVE: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_01/images/valve/267_201000000.png
+[INFO] [1795928175.628655769] [sign_detector_valve]: Published VALVE: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_01/images/valve/268_401000000.png
+[INFO] [1795928176.822548646] [sign_detector_valve]: Published VALVE: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_01/images/valve/269_601000000.png
+[INFO] [1795928180.421217731] [sign_detector_valve]: Published VALVE: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_01/images/valve/273_201000000.png
+[INFO] [1795928181.623001074] [sign_detector_valve]: Published VALVE: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_01/images/valve/274_401000000.png
+[INFO] [1795928182.821451691] [sign_detector_valve]: Published VALVE: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_01/images/valve/275_601000000.png
+[INFO] [1795928184.021249614] [sign_detector_valve]: Published VALVE: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_01/images/valve/276_801000000.png
+[INFO] [1795928185.221642732] [sign_detector_valve]: Published VALVE: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_01/images/valve/278_001000000.png
+[INFO] [1795928186.421543061] [sign_detector_valve]: Published VALVE: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_01/images/valve/279_201000000.png
+[INFO] [1795928187.622247249] [sign_detector_valve]: Published VALVE: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_01/images/valve/280_401000000.png
+[INFO] [1795928188.823185978] [sign_detector_valve]: Published VALVE: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_01/images/valve/281_601000000.png
+[INFO] [1795928190.024807376] [sign_detector_valve]: Published VALVE: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_01/images/valve/282_801000000.png

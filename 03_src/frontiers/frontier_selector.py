@@ -94,17 +94,23 @@ class FrontierSelector:
         return None
 
     def defer(self, candidate, now):
+        if candidate.kind in ('wall_view', 'revisit'):
+            return
         self.cooldowns.append((candidate.x,candidate.y,now+self.settings.cooldown_s))
         if candidate.kind=='cleanup':
             self.cleanup_attempts.append((candidate.x,candidate.y))
             self.cleanup_opportunistic_attempts+=int(candidate.opportunistic)
 
     def begin(self, candidate, data, resolution, origin):
+        if candidate.kind in ('wall_view', 'revisit'):
+            return None
         return local_evidence(data,resolution,origin,(candidate.x,candidate.y),
                               step=.05 if candidate.kind=='cleanup' else .1)
 
     def finish(self, candidate, before, data, resolution, origin, now, succeeded,
                observation_valid=True,travel_m=None):
+        if candidate.kind in ('wall_view', 'revisit'):
+            return None
         evidence=self.begin(candidate,data,resolution,origin)
         step=.05 if candidate.kind=='cleanup' else .1
         gain=float(np.count_nonzero(evidence & ~before)*step**2) if observation_valid else None

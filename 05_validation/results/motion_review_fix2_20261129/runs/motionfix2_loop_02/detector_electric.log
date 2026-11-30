@@ -1,0 +1,15 @@
+[WARN] [1795997366.150062119] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1795997366.150535114] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [1795997366.481749299] [sign_detector_electric]: Waiting for synchronized Image and CameraInfo
+[INFO] [1795997371.555308206] [sign_detector_electric]: Received synchronized camera input
+[INFO] [1795997636.767766893] [sign_detector_electric]: Published ELECTRIC: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_02/images/electric/265_200000000.png
+[INFO] [1795997637.966219948] [sign_detector_electric]: Published ELECTRIC: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_02/images/electric/266_400000000.png
+[INFO] [1795997639.166947871] [sign_detector_electric]: Published ELECTRIC: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_02/images/electric/267_600000000.png
+[INFO] [1795997640.369759820] [sign_detector_electric]: Published ELECTRIC: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_02/images/electric/268_800000000.png
+[INFO] [1795997641.566525934] [sign_detector_electric]: Published ELECTRIC: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_02/images/electric/270_000000000.png
+[INFO] [1795997642.765629469] [sign_detector_electric]: Published ELECTRIC: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_02/images/electric/271_200000000.png
+[INFO] [1795997643.966607922] [sign_detector_electric]: Published ELECTRIC: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_02/images/electric/272_400000000.png
+[INFO] [1795997645.369597838] [sign_detector_electric]: Published ELECTRIC: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_02/images/electric/273_801000000.png
+[INFO] [1795997667.366299787] [sign_detector_electric]: Published ELECTRIC: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_02/images/electric/295_800000000.png
+[INFO] [1795997765.368509135] [sign_detector_electric]: Published ELECTRIC: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_02/images/electric/393_801000000.png
+[INFO] [1795997776.368582204] [sign_detector_electric]: Published ELECTRIC: /workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_loop_02/images/electric/404_802000000.png

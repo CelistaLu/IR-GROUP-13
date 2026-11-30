@@ -1,0 +1,17 @@
+===== motionfix_branch_01
+     7.8 s  EXIT     attempt 1 (align)  triggered during: start-up sweep
+    20.0 s  EXIT     attempt 2 (retry)  triggered during: start-up sweep
+    87.0 s  VALVE    attempt 1 (align)  triggered during: sweep at frontier
+   132.6 s  ELECTRIC attempt 1 (align)  triggered during: sweep at frontier
+   304.0 s  EXIT     attempt 3 (align)  triggered during: nav to revisit
+  planner/cost candidate rejections: none
+===== motionfix_loop_01
+     8.0 s  EXIT     attempt 1 (align)  triggered during: start-up sweep
+   137.4 s  ELECTRIC attempt 1 (align)  triggered during: sweep at frontier
+   258.8 s  VALVE    attempt 1 (align)  triggered during: nav to frontier
+   272.4 s  VALVE    attempt 1 (align)  triggered during: nav to frontier
+   393.2 s  EXIT     attempt 1 (align)  triggered during: sweep at wall_view
+   555.8 s  ELECTRIC attempt 1 (align)  triggered during: nav to wall_view
+  wall viewpoints sent 10, first at 342.0 s; promised new wall m: min 0.65 max 1.94
+  wall selection: 10 calls, 75.6 s of compute in total = 14% of the 560 s mission
+  planner/cost candidate rejections: none

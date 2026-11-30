@@ -1,0 +1,9 @@
+changed 03_src/frontiers/test_wall_view.py
+changed 03_src/frontiers/wall_view.py
+changed 03_src/mission_control/sign_motion.py
+changed 03_src/mission_control/state_machine.py
+changed 03_src/mission_control/test_sign_motion.py
+changed 03_src/mission_control/test_state_machine.py
+changed 03_src/ros/g13_mission/g13_mission/node.py
+changed 03_src/ros/g13_mission/scripts/run_live_test.py
+changed 03_src/ros/g13_mission/tests/test_action_adapter.py

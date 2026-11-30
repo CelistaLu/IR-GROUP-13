@@ -1,0 +1,97 @@
+{
+  "test": "search",
+  "run_id": "motionfix2_branch_01",
+  "status": "failed",
+  "domain": 241,
+  "partition": "c_mission_motionfix2_branch_01",
+  "runtime_truth": false,
+  "simulation_dir": "/workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_branch_01/simulation",
+  "test_spin_max_rad_s": 0.5,
+  "wall_view_requested": true,
+  "scene": "branch",
+  "association_mode": "class_position",
+  "inventory_path": "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_localization/share/g13_localization/config/scenarios.yaml",
+  "required_class_counts": {
+    "ELECTRIC": 1,
+    "VALVE": 1,
+    "EXIT": 1
+  },
+  "expected_registered_ids": [
+    "C_ELECTRIC_1",
+    "C_EXIT_1",
+    "C_VALVE_1"
+  ],
+  "detector_id_semantics": "Manual inventory placeholders, not visually recognized identities; C class_position ignores them.",
+  "detector_placeholder_ids": {
+    "EXIT": "sign_exit",
+    "VALVE": "sign_valve",
+    "ELECTRIC": "sign_electric"
+  },
+  "detector_commands": {
+    "detector_exit": [
+      "/usr/bin/python3",
+      "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/a_live/members/sheng_lin/simulation/vision/sign_detection_node.py",
+      "--ros-args",
+      "-r",
+      "__node:=sign_detector_exit",
+      "-p",
+      "use_sim_time:=true",
+      "-p",
+      "target_id:=sign_exit",
+      "-p",
+      "expected_class:=EXIT",
+      "-p",
+      "evidence_dir:=/workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_branch_01/images/exit"
+    ],
+    "detector_valve": [
+      "/usr/bin/python3",
+      "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/a_live/members/sheng_lin/simulation/vision/sign_detection_node.py",
+      "--ros-args",
+      "-r",
+      "__node:=sign_detector_valve",
+      "-p",
+      "use_sim_time:=true",
+      "-p",
+      "target_id:=sign_valve",
+      "-p",
+      "expected_class:=VALVE",
+      "-p",
+      "evidence_dir:=/workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_branch_01/images/valve"
+    ],
+    "detector_electric": [
+      "/usr/bin/python3",
+      "/workspace/IR_project/C_Exploration_Mission/06_experiments/mission_integration_20261124/a_live/members/sheng_lin/simulation/vision/sign_detection_node.py",
+      "--ros-args",
+      "-r",
+      "__node:=sign_detector_electric",
+      "-p",
+      "use_sim_time:=true",
+      "-p",
+      "target_id:=sign_electric",
+      "-p",
+      "expected_class:=ELECTRIC",
+      "-p",
+      "evidence_dir:=/workspace/IR_project/C_Exploration_Mission/05_validation/results/motion_review_fix2_20261129/runs/motionfix2_branch_01/images/electric"
+    ]
+  },
+  "mission_ros_command_without_trace": [
+    "ros2",
+    "run",
+    "g13_mission",
+    "mission_node",
+    "--ros-args",
+    "--params-file",
+    "/workspace/IR_project/C_Exploration_Mission/03_src/ros/g13_mission/config/mission.yaml",
+    "-p",
+    "run_id:=motionfix2_branch_01",
+    "-p",
+    "output_root:=/workspace/IR_project/C_Exploration_Mission/results",
+    "-p",
+    "scene:=branch",
+    "-p",
+    "association_mode:=class_position"
+  ],
+  "association_trace_method": "Read-only sys.setprofile on installed Association return events; no runtime logic changes.",
+  "elapsed_wall_s": 2.0018427229999958,
+  "mission_exit_before_cleanup": 1
+}

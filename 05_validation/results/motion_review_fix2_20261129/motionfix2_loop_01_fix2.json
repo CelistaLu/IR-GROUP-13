@@ -1,0 +1,584 @@
+{
+  "run": "motionfix2_loop_01",
+  "interrupted": {
+    "summary_saved": false,
+    "last_transition_mission_s": 583.8
+  },
+  "wall_counts_from_logs": {
+    "issued": 6,
+    "navigation_finished": 6,
+    "arcs_finished": 6,
+    "rejected": 0
+  },
+  "registrations": [
+    {
+      "at": 11.4,
+      "reason": "registration_updated"
+    },
+    {
+      "at": 75.4,
+      "reason": "registration_updated"
+    },
+    {
+      "at": 263.6,
+      "reason": "registration_updated"
+    },
+    {
+      "at": 278.0,
+      "reason": "registration_updated"
+    },
+    {
+      "at": 344.6,
+      "reason": "registration_updated"
+    }
+  ],
+  "confirmation_triggers": [
+    {
+      "at": 8.0,
+      "cls": "EXIT",
+      "attempt": 1,
+      "mode": "align",
+      "during": "sweep at start-up"
+    },
+    {
+      "at": 72.0,
+      "cls": "EXIT",
+      "attempt": 1,
+      "mode": "align",
+      "during": "sweep at cleanup"
+    },
+    {
+      "at": 151.0,
+      "cls": "ELECTRIC",
+      "attempt": 1,
+      "mode": "align",
+      "during": "nav to frontier"
+    },
+    {
+      "at": 163.0,
+      "cls": "ELECTRIC",
+      "attempt": 2,
+      "mode": "retry",
+      "during": "nav to frontier"
+    },
+    {
+      "at": 222.6,
+      "cls": "VALVE",
+      "attempt": 1,
+      "mode": "align",
+      "during": "nav to frontier"
+    },
+    {
+      "at": 234.6,
+      "cls": "VALVE",
+      "attempt": 2,
+      "mode": "retry",
+      "during": "nav to frontier"
+    },
+    {
+      "at": 260.2,
+      "cls": "VALVE",
+      "attempt": 1,
+      "mode": "align",
+      "during": "nav to frontier"
+    },
+    {
+      "at": 274.2,
+      "cls": "VALVE",
+      "attempt": 3,
+      "mode": "align",
+      "during": "nav to frontier"
+    },
+    {
+      "at": 341.4,
+      "cls": "ELECTRIC",
+      "attempt": 1,
+      "mode": "align",
+      "during": "nav to frontier"
+    },
+    {
+      "at": 440.4,
+      "cls": "ELECTRIC",
+      "attempt": 3,
+      "mode": "align",
+      "during": "nav to revisit"
+    },
+    {
+      "at": 452.4,
+      "cls": "ELECTRIC",
+      "attempt": 4,
+      "mode": "retry",
+      "during": "nav to revisit"
+    }
+  ],
+  "revisits": [
+    {
+      "at": 437.3,
+      "event": "revisit_arrival",
+      "target_id": "C_ELECTRIC_2",
+      "reason": null,
+      "planned_displacement_m": 0.45000000000000007,
+      "arrival_displacement_m": 0.42808715831398136,
+      "arrival_sign_range_m": 1.9100938757090167,
+      "original_pose_fallback": false,
+      "displacement_short": false
+    }
+  ],
+  "sign_turns": [
+    {
+      "at": 7.8,
+      "mode": "align",
+      "requested_deg": -1.5,
+      "commanded_deg": null,
+      "skipped": "within_alignment_tolerance",
+      "error_at_confirm_deg": -1.5
+    },
+    {
+      "at": 71.8,
+      "mode": "align",
+      "requested_deg": 3.7,
+      "commanded_deg": null,
+      "skipped": "within_alignment_tolerance",
+      "error_at_confirm_deg": 3.7
+    },
+    {
+      "at": 148.8,
+      "mode": "align",
+      "requested_deg": 18.0,
+      "commanded_deg": 13.0,
+      "skipped": null,
+      "error_at_confirm_deg": -0.8
+    },
+    {
+      "at": 161.2,
+      "mode": "retry",
+      "requested_deg": -8.8,
+      "commanded_deg": -4.4,
+      "skipped": null,
+      "error_at_confirm_deg": 9.9
+    },
+    {
+      "at": 220.6,
+      "mode": "align",
+      "requested_deg": -12.6,
+      "commanded_deg": -7.6,
+      "skipped": null,
+      "error_at_confirm_deg": 1.4
+    },
+    {
+      "at": 232.8,
+      "mode": "retry",
+      "requested_deg": 9.4,
+      "commanded_deg": 4.7,
+      "skipped": null,
+      "error_at_confirm_deg": -9.8
+    },
+    {
+      "at": 257.8,
+      "mode": "align",
+      "requested_deg": 27.6,
+      "commanded_deg": 22.6,
+      "skipped": null,
+      "error_at_confirm_deg": -1.3
+    },
+    {
+      "at": 272.2,
+      "mode": "align",
+      "requested_deg": 15.2,
+      "commanded_deg": 10.2,
+      "skipped": null,
+      "error_at_confirm_deg": -1.1
+    },
+    {
+      "at": 339.0,
+      "mode": "align",
+      "requested_deg": 23.8,
+      "commanded_deg": 18.8,
+      "skipped": null,
+      "error_at_confirm_deg": -1.0
+    },
+    {
+      "at": 438.6,
+      "mode": "align",
+      "requested_deg": 10.5,
+      "commanded_deg": 5.5,
+      "skipped": null,
+      "error_at_confirm_deg": -1.9
+    },
+    {
+      "at": 450.6,
+      "mode": "retry",
+      "requested_deg": -9.9,
+      "commanded_deg": -5.0,
+      "skipped": null,
+      "error_at_confirm_deg": 9.5
+    }
+  ],
+  "arc_resets": [
+    {
+      "at": 471.0,
+      "requested_deg": 9.8,
+      "commanded_deg": 4.9
+    },
+    {
+      "at": 486.0,
+      "requested_deg": 8.4,
+      "commanded_deg": 4.2
+    },
+    {
+      "at": 505.8,
+      "requested_deg": -11.0,
+      "commanded_deg": -6.0
+    },
+    {
+      "at": 519.4,
+      "requested_deg": 0.4,
+      "commanded_deg": null
+    },
+    {
+      "at": 531.2,
+      "requested_deg": -6.7,
+      "commanded_deg": -3.4
+    },
+    {
+      "at": 571.0,
+      "requested_deg": -9.7,
+      "commanded_deg": -4.9
+    }
+  ],
+  "spin_cmd_vel": [
+    {
+      "at": 0.0,
+      "kind": "spin",
+      "command_deg": 360.0,
+      "cmd_vel_deg": 183.3,
+      "excess_deg": -176.7,
+      "status": 5,
+      "cancelled": true
+    },
+    {
+      "at": 12.4,
+      "kind": "spin",
+      "command_deg": 360.0,
+      "cmd_vel_deg": 365.4,
+      "excess_deg": 5.4,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 42.0,
+      "kind": "spin",
+      "command_deg": 360.0,
+      "cmd_vel_deg": 365.5,
+      "excess_deg": 5.5,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 64.6,
+      "kind": "spin",
+      "command_deg": 360.0,
+      "cmd_vel_deg": 166.4,
+      "excess_deg": -193.6,
+      "status": 5,
+      "cancelled": true
+    },
+    {
+      "at": 76.4,
+      "kind": "spin",
+      "command_deg": 360.0,
+      "cmd_vel_deg": 365.8,
+      "excess_deg": 5.8,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 100.0,
+      "kind": "spin",
+      "command_deg": 360.0,
+      "cmd_vel_deg": 366.5,
+      "excess_deg": 6.5,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 122.6,
+      "kind": "spin",
+      "command_deg": 360.0,
+      "cmd_vel_deg": 371.2,
+      "excess_deg": 11.2,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 148.8,
+      "kind": "turn",
+      "command_deg": 13.0,
+      "cmd_vel_deg": 18.8,
+      "excess_deg": 5.8,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 161.2,
+      "kind": "turn",
+      "command_deg": -4.4,
+      "cmd_vel_deg": -10.5,
+      "excess_deg": 6.0,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 194.6,
+      "kind": "spin",
+      "command_deg": 360.0,
+      "cmd_vel_deg": 365.3,
+      "excess_deg": 5.3,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 220.6,
+      "kind": "turn",
+      "command_deg": -7.6,
+      "cmd_vel_deg": -13.7,
+      "excess_deg": 6.1,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 232.8,
+      "kind": "turn",
+      "command_deg": 4.7,
+      "cmd_vel_deg": 11.2,
+      "excess_deg": 6.5,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 257.8,
+      "kind": "turn",
+      "command_deg": 22.6,
+      "cmd_vel_deg": 28.5,
+      "excess_deg": 6.0,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 272.2,
+      "kind": "turn",
+      "command_deg": 10.2,
+      "cmd_vel_deg": 16.5,
+      "excess_deg": 6.3,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 298.8,
+      "kind": "spin",
+      "command_deg": 360.0,
+      "cmd_vel_deg": 370.1,
+      "excess_deg": 10.1,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 339.0,
+      "kind": "turn",
+      "command_deg": 18.8,
+      "cmd_vel_deg": 24.7,
+      "excess_deg": 6.0,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 355.0,
+      "kind": "spin",
+      "command_deg": 360.0,
+      "cmd_vel_deg": 368.9,
+      "excess_deg": 8.9,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 394.2,
+      "kind": "spin",
+      "command_deg": 360.0,
+      "cmd_vel_deg": 365.6,
+      "excess_deg": 5.6,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 438.6,
+      "kind": "turn",
+      "command_deg": 5.5,
+      "cmd_vel_deg": 12.9,
+      "excess_deg": 7.4,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 450.6,
+      "kind": "turn",
+      "command_deg": -5.0,
+      "cmd_vel_deg": -11.3,
+      "excess_deg": 6.3,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 471.0,
+      "kind": "arc_reset",
+      "command_deg": 4.9,
+      "cmd_vel_deg": 10.2,
+      "excess_deg": 5.3,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 472.8,
+      "kind": "spin",
+      "command_deg": 40.0,
+      "cmd_vel_deg": 45.8,
+      "excess_deg": 5.8,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 486.0,
+      "kind": "arc_reset",
+      "command_deg": 4.2,
+      "cmd_vel_deg": 10.3,
+      "excess_deg": 6.1,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 487.8,
+      "kind": "spin",
+      "command_deg": 40.0,
+      "cmd_vel_deg": 47.4,
+      "excess_deg": 7.4,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 505.8,
+      "kind": "arc_reset",
+      "command_deg": -6.0,
+      "cmd_vel_deg": -10.3,
+      "excess_deg": 4.2,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 507.6,
+      "kind": "spin",
+      "command_deg": 40.0,
+      "cmd_vel_deg": 47.4,
+      "excess_deg": 7.4,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 519.6,
+      "kind": "spin",
+      "command_deg": 40.0,
+      "cmd_vel_deg": 46.0,
+      "excess_deg": 6.0,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 531.2,
+      "kind": "arc_reset",
+      "command_deg": -3.4,
+      "cmd_vel_deg": -10.1,
+      "excess_deg": 6.8,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 533.0,
+      "kind": "spin",
+      "command_deg": 40.0,
+      "cmd_vel_deg": 47.2,
+      "excess_deg": 7.2,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 571.0,
+      "kind": "arc_reset",
+      "command_deg": -4.9,
+      "cmd_vel_deg": -11.7,
+      "excess_deg": 6.8,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 572.8,
+      "kind": "spin",
+      "command_deg": 40.0,
+      "cmd_vel_deg": 47.5,
+      "excess_deg": 7.5,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 582.0,
+      "kind": "spin",
+      "command_deg": 360.0,
+      "cmd_vel_deg": 52.2,
+      "excess_deg": -307.8,
+      "status": null,
+      "cancelled": null
+    }
+  ],
+  "wall_selection": [
+    {
+      "at": 466.4,
+      "compute_s": 2.85,
+      "latency_sim_s": 3.0,
+      "candidates": 53,
+      "still_wanted": true
+    },
+    {
+      "at": 478.2,
+      "compute_s": 2.82,
+      "latency_sim_s": 3.0,
+      "candidates": 51,
+      "still_wanted": true
+    },
+    {
+      "at": 493.2,
+      "compute_s": 2.92,
+      "latency_sim_s": 3.0,
+      "candidates": 52,
+      "still_wanted": true
+    },
+    {
+      "at": 512.8,
+      "compute_s": 2.73,
+      "latency_sim_s": 2.8,
+      "candidates": 49,
+      "still_wanted": true
+    },
+    {
+      "at": 524.8,
+      "compute_s": 2.76,
+      "latency_sim_s": 2.8,
+      "candidates": 49,
+      "still_wanted": true
+    },
+    {
+      "at": 538.2,
+      "compute_s": 2.72,
+      "latency_sim_s": 2.8,
+      "candidates": 49,
+      "still_wanted": true
+    }
+  ],
+  "wall_rejections": []
+}

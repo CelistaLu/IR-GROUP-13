@@ -1,0 +1,4 @@
+[WARN] [1795927661.038535106] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1795927661.038885742] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[37;1m2026-11-29 04:47:41.040 [31;1m[[37;1mRTPS[31;1m Error] [37mCalculated port number is too high. Probably the domainId is over 232 or portBase is too high.[34;1m -> Function [36mgetMulticastPort[m
+Calculated port number is too high. Probably the domainId is over 232 or portBase is too high.

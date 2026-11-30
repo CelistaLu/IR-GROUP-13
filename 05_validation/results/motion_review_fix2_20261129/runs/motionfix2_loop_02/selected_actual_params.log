@@ -1,0 +1,29 @@
+[WARN] [1795997373.476208243] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1795997373.476570790] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+{
+  "slam_toolbox": {
+    "use_sim_time": true,
+    "mode": "mapping",
+    "base_frame": "base_footprint",
+    "resolution": 0.05,
+    "transform_timeout": 0.2,
+    "restamp_tf": false,
+    "map_update_interval": 1.0,
+    "transform_publish_period": 0.02,
+    "tf_buffer_duration": 30.0
+  },
+  "behavior_server": {
+    "use_sim_time": true,
+    "behavior_plugins": [
+      "spin",
+      "backup",
+      "drive_on_heading",
+      "assisted_teleop",
+      "wait"
+    ],
+    "spin.plugin": "nav2_behaviors::Spin",
+    "max_rotational_vel": 0.5,
+    "min_rotational_vel": 0.4,
+    "rotational_acc_lim": 3.2
+  }
+}

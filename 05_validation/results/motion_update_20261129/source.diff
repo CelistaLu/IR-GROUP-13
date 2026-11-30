@@ -1,0 +1,2980 @@
+diff --git a/03_src/frontiers/frontier_selector.py b/03_src/frontiers/frontier_selector.py
+--- a/03_src/frontiers/frontier_selector.py
++++ b/03_src/frontiers/frontier_selector.py
+@@ -94,17 +94,23 @@
+         return None
+ 
+     def defer(self, candidate, now):
++        if candidate.kind in ('wall_view', 'revisit'):
++            return
+         self.cooldowns.append((candidate.x,candidate.y,now+self.settings.cooldown_s))
+         if candidate.kind=='cleanup':
+             self.cleanup_attempts.append((candidate.x,candidate.y))
+             self.cleanup_opportunistic_attempts+=int(candidate.opportunistic)
+ 
+     def begin(self, candidate, data, resolution, origin):
++        if candidate.kind in ('wall_view', 'revisit'):
++            return None
+         return local_evidence(data,resolution,origin,(candidate.x,candidate.y),
+                               step=.05 if candidate.kind=='cleanup' else .1)
+ 
+     def finish(self, candidate, before, data, resolution, origin, now, succeeded,
+                observation_valid=True,travel_m=None):
++        if candidate.kind in ('wall_view', 'revisit'):
++            return None
+         evidence=self.begin(candidate,data,resolution,origin)
+         step=.05 if candidate.kind=='cleanup' else .1
+         gain=float(np.count_nonzero(evidence & ~before)*step**2) if observation_valid else None
+diff --git a/03_src/frontiers/revisit.py b/03_src/frontiers/revisit.py
+new file mode 100644
+--- /dev/null
++++ b/03_src/frontiers/revisit.py
+@@ -0,0 +1,51 @@
++"""Replaceable observation-line viewpoint policy for a failed confirmation."""
++import math
++
++try:
++    from .frontier_core import Candidate, reachable_geometry, world_to_grid
++except ImportError:
++    from frontier_core import Candidate, reachable_geometry, world_to_grid
++
++try:
++    from g13_mission_logic.sign_motion import aim_yaw
++except ImportError:
++    from mission_control.sign_motion import aim_yaw
++
++
++def revisit_viewpoints(data, resolution, origin, robot_xy, entry, *, clearance=.23,
++                      shift_m=.2, min_range_m=1., cam_x=.064, cam_y=-.047):
++    """Grid-safe candidates in preference order; the node checks each with Nav2.
++
++    Move along the original sightline towards the sign if the resulting view
++    has sufficient range. Otherwise move back. The original pose is the final
++    fallback and obeys the same range, clearance and connectivity checks.
++    """
++    if entry.failed_pose is None or entry.position is None:
++        return []
++    x, y = entry.failed_pose[:2]
++    tx, ty = entry.position[:2]
++    dx, dy = x - tx, y - ty
++    distance = math.hypot(dx, dy)
++    if distance < 1.e-9:
++        return []
++    # Keep both the base and the offset, centered camera outside the minimum.
++    min_distance = max(min_range_m, math.hypot(min_range_m + cam_x, cam_y))
++    shifted = distance - shift_m
++    if shifted < min_distance:
++        shifted = max(distance + shift_m, min_distance)
++    choices = [(tx + dx / distance * shifted, ty + dy / distance * shifted)]
++    if distance + 1.e-9 >= min_distance:
++        choices.append((x, y))
++    _, _, distances = reachable_geometry(data, resolution, origin, robot_xy, clearance)
++    result = []
++    for vx, vy in choices:
++        c, r = world_to_grid(vx, vy, resolution, origin)
++        if not (0 <= r < distances.shape[0] and 0 <= c < distances.shape[1]):
++            continue
++        if distances[r, c] < 0:
++            continue
++        yaw = aim_yaw((vx, vy), entry.position, cam_x, cam_y)
++        if yaw is not None:
++            result.append(Candidate(vx, vy, yaw, 0, float(distances[r, c] * resolution),
++                                    0., kind="revisit"))
++    return result
+diff --git a/03_src/frontiers/test_revisit.py b/03_src/frontiers/test_revisit.py
+new file mode 100644
+--- /dev/null
++++ b/03_src/frontiers/test_revisit.py
+@@ -0,0 +1,48 @@
++from pathlib import Path
++import sys
++from types import SimpleNamespace
++import unittest
++
++import numpy as np
++
++# The standalone discovery command exposes frontiers directly. Resolve its
++# sibling module from source as well when no ROS installation is present.
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from revisit import revisit_viewpoints
++
++
++class RevisitViewpointTests(unittest.TestCase):
++    def setUp(self):
++        self.grid = np.zeros((50, 70), dtype=int)
++        self.entry = SimpleNamespace(failed_pose=(2.05, 2.05, 0.), position=(3.85, 2.05, .4))
++
++    def candidates(self):
++        return revisit_viewpoints(self.grid, .1, (0., 0., 0.), (1.05, 2.05), self.entry)
++
++    def test_preferred_changed_view_then_original_pose(self):
++        shifted, original = self.candidates()
++        self.assertAlmostEqual(shifted.x, 2.25)
++        self.assertAlmostEqual(shifted.y, 2.05)
++        self.assertAlmostEqual(original.x, 2.05)
++        self.assertEqual(shifted.kind, "revisit")
++        self.assertGreater(shifted.travel_distance, original.travel_distance)
++
++    def test_short_range_shift_is_backwards_with_camera_standoff(self):
++        self.entry.position = (2.85, 2.05, .4)
++        choices = self.candidates()
++        self.assertEqual(len(choices), 1)
++        self.assertLess(choices[0].x, self.entry.failed_pose[0] - .2)
++        self.assertGreaterEqual(self.entry.position[0] - choices[0].x, 1.064)
++
++    def test_inflation_rejects_shifted_pose_leaves_original(self):
++        self.grid[20, 24] = 100
++        choices = self.candidates()
++        self.assertEqual(len(choices), 1)
++        self.assertAlmostEqual(choices[0].x, self.entry.failed_pose[0])
++
++    def test_disconnected_and_unknown_positions_are_skipped(self):
++        self.grid[:, 16] = 100
++        self.assertEqual(self.candidates(), [])
++        self.grid[:, 16] = 0
++        self.grid[:, 20:24] = -1
++        self.assertEqual(self.candidates(), [])
+diff --git a/03_src/frontiers/test_wall_view.py b/03_src/frontiers/test_wall_view.py
+new file mode 100644
+--- /dev/null
++++ b/03_src/frontiers/test_wall_view.py
+@@ -0,0 +1,121 @@
++from dataclasses import replace
++import math
++import unittest
++
++import numpy as np
++
++from frontier_core import reachable_geometry, world_to_grid
++from wall_view import WallSettings, WallViews, point_visible
++
++
++class WallViewTests(unittest.TestCase):
++    def setUp(self):
++        self.settings = WallSettings(cam_x=0., cam_y=0.)
++        self.grid = np.zeros((56, 64), dtype=np.int8)
++        self.grid[12:44, 36] = 100
++        self.res, self.origin = .05, (0., 0., 0.)
++        self.pose = (.60, 1.40, 0.)
++        self.target, self.normal = (1.80, 1.40), (-1., 0.)
++
++    def views(self, grid=None, **params):
++        view = WallViews(replace(self.settings, **params))
++        view.update_map(self.grid if grid is None else grid, self.res, self.origin, self.pose[:2])
++        return view
++
++    def visible(self, pose=None, normal=None):
++        return point_visible(self.grid, self.res, self.origin, pose or self.pose, self.target,
++                             normal or self.normal, self.settings, (28, 36))
++
++    def test_depth_rejects_both_near_and_far_samples(self):
++        self.assertTrue(self.visible())
++        for x in (.39, .81):
++            self.assertFalse(self.visible((x, 1.4, 0.)))
++
++    def test_horizontal_bearing_and_oblique_incidence_are_independent(self):
++        self.assertFalse(self.visible((.60, 1.4, math.radians(19))))
++        self.assertFalse(self.visible(normal=(-.5, math.sqrt(.75))))
++        self.assertTrue(self.visible(normal=(-.7, math.sqrt(.51))))
++
++    def test_occlusion_and_unknown_space_block_visibility(self):
++        for value in (100, -1):
++            self.grid[27:30, 22] = value
++            self.assertFalse(self.visible())
++
++    def test_no_fresh_image_no_credit_and_opposite_sides_are_independent(self):
++        view = self.views()
++        self.assertEqual(view.observe(self.pose, False), 0.)
++        self.assertEqual(view.summary()["wall_seen_m"], 0.)
++        self.assertGreater(view.observe(self.pose, True), 0.)
++        self.assertEqual(view.observe(self.pose, True), 0.)
++        self.assertTrue(all(n[0] < 0 for i, n in zip(view.ids, view.normals) if i in view.seen))
++        self.assertGreater(view.observe((3.05, 1.4, math.pi), True), 0.)
++
++    def test_map_resize_and_small_wall_drift_preserve_seen_lengths(self):
++        view = self.views()
++        view.observe(self.pose, True)
++        old = view.summary()
++        bigger = np.pad(self.grid, ((2, 0), (5, 0)), constant_values=0)
++        # Original map+padding and a physical 5 cm shift of the entire wall.
++        view.update_map(bigger, .05, (-.20, -.10, 0.), self.pose[:2])
++        new = view.summary()
++        self.assertAlmostEqual(new["wall_total_m"], old["wall_total_m"])
++        self.assertAlmostEqual(new["wall_seen_m"], old["wall_seen_m"])
++
++    def test_no_short_face_or_unreachable_free_region(self):
++        self.grid[:] = 0
++        self.grid[10:15, 12:14] = 100
++        self.assertEqual(self.views().summary()["wall_total_m"], 0.)
++        self.grid[:, 25] = 100
++        self.grid[12:44, 36] = 100
++        view = self.views()
++        self.assertTrue(all(v[0] < 1.4 for v in view.xy))
++
++    def test_candidates_are_safe_and_ranked_by_new_length_and_grid_distance(self):
++        view = self.views()
++        choices = view.candidates(self.pose[:2])
++        _, _, distances = reachable_geometry(self.grid, .05, self.origin, self.pose[:2], .23)
++        self.assertTrue(choices)
++        self.assertEqual([c.score for c in choices], sorted((c.score for c in choices), reverse=True))
++        for c in choices:
++            col, row = world_to_grid(c.x, c.y, .05, self.origin)
++            self.assertGreaterEqual(distances[row, col], 0)
++            self.assertAlmostEqual(c.score, c.expected_wall_length_m/(1+.5*c.travel_distance))
++            self.assertEqual(c.kind, "wall_view")
++            self.assertAlmostEqual(c.arc_rad, math.radians(40.))
++
++    def test_rejected_pose_is_excluded_and_attempts_end(self):
++        view = self.views(max_viewpoints=9, max_attempts=2)
++        claimed = []
++        while len(claimed) < 10:
++            choices = view.candidates(self.pose[:2])
++            if not choices:
++                break
++            c = choices[0]
++            self.assertTrue(view.claim(c))
++            self.assertFalse(view.claim(c))
++            view.finish(c, swept=False)
++            claimed.append(c)
++        self.assertGreater(len(claimed), 1)
++        self.assertLessEqual(len(claimed), 9)
++        self.assertLessEqual(max(view.attempt_counts.values()), 2)
++        self.assertFalse(view.candidates(self.pose[:2]))
++        self.assertEqual(view.summary()["wall_abandoned_m"], 0.)
++
++    def test_completed_arc_closes_only_targeted_remaining_portion(self):
++        view = self.views()
++        c = view.candidates(self.pose[:2])[0]
++        self.assertAlmostEqual(view.remaining_gain(c), c.expected_wall_length_m)
++        self.assertTrue(view.claim(c))
++        view.observe((c.x, c.y, c.yaw), True)
++        before = view.summary()
++        view.finish(replace(c, expected_wall_length_m=0.))
++        after = view.summary()
++        self.assertGreater(after["wall_abandoned_m"], 0.)
++        self.assertAlmostEqual(before["wall_seen_m"], after["wall_seen_m"])
++        self.assertEqual(view.remaining_gain(c), 0.)
++
++    def test_disabled_has_no_marks_goals_or_cost(self):
++        view = self.views(enabled=False)
++        self.assertEqual(view.observe(self.pose, True), 0.)
++        self.assertEqual(view.candidates(self.pose[:2]), [])
++        self.assertEqual(view.summary()["wall_viewpoint_attempts"], 0)
+diff --git a/03_src/frontiers/wall_view.py b/03_src/frontiers/wall_view.py
+new file mode 100644
+--- /dev/null
++++ b/03_src/frontiers/wall_view.py
+@@ -0,0 +1,349 @@
++"""Camera coverage of oriented, reachable wall surfaces in the online occupancy map."""
++from collections import defaultdict
++from dataclasses import dataclass
++import math
++
++import numpy as np
++from scipy import ndimage
++from scipy.spatial import cKDTree
++
++try:
++    from .frontier_core import reachable_geometry, world_to_grid
++    from .frontier_cleanup import clear_view
++except ImportError:
++    from frontier_core import reachable_geometry, world_to_grid
++    from frontier_cleanup import clear_view
++
++
++@dataclass(frozen=True)
++class WallSettings:
++    enabled: bool = True
++    min_face_m: float = .4
++    min_depth_m: float = 1.
++    max_depth_m: float = 1.4
++    half_bearing_rad: float = math.radians(18.)
++    incidence_rad: float = math.radians(50.)
++    drift_m: float = .1
++    standoff_m: float = 1.2
++    alternate_angle_rad: float = math.radians(45.)
++    arc_rad: float = math.radians(40.)
++    path_cost: float = .5
++    max_viewpoints: int = 40
++    max_attempts: int = 2
++    cam_x: float = .064
++    cam_y: float = -.047
++
++    def __post_init__(self):
++        if (not 0 < self.min_depth_m <= self.standoff_m <= self.max_depth_m
++                or not 0 < self.half_bearing_rad < math.pi / 2
++                or not 0 < self.incidence_rad < math.pi / 2
++                or not 0 <= self.alternate_angle_rad <= math.pi / 2
++                or not 0 < self.arc_rad <= math.pi
++                or min(self.min_face_m, self.drift_m) <= 0 or self.path_cost < 0
++                or self.max_viewpoints < 1 or self.max_attempts < 1):
++            raise ValueError("invalid camera wall-view parameters")
++
++
++@dataclass(frozen=True)
++class WallCandidate:
++    x: float
++    y: float
++    yaw: float
++    travel_distance: float
++    score: float
++    expected_wall_length_m: float
++    arc_rad: float
++    target_ids: tuple
++    kind: str = "wall_view"
++
++
++def _camera(pose, settings):
++    x, y, yaw = pose
++    co, si = math.cos(yaw), math.sin(yaw)
++    return (x + co * settings.cam_x - si * settings.cam_y,
++            y + si * settings.cam_x + co * settings.cam_y, co, si)
++
++
++def _in_view(dx, dy, nx, ny, co, si, s):
++    depth = dx * co + dy * si
++    lateral = dy * co - dx * si
++    return ((depth >= s.min_depth_m - 1.e-9) & (depth <= s.max_depth_m + 1.e-9)
++            & (np.abs(lateral) <= depth * math.tan(s.half_bearing_rad) + 1.e-9)
++            & (-(dx * nx + dy * ny) >= np.hypot(dx, dy) * math.cos(s.incidence_rad) - 1.e-9))
++
++
++def point_visible(data, resolution, origin, pose, xy, normal, settings, target_cell=None):
++    """Use the same camera frustum, front-face and map LOS tests for one point.
++
++    The unit normal points from the sign/wall towards free space. target_cell
++    is optional (row, col) of its occupied surface cell.
++    """
++    cx, cy, co, si = _camera(pose, settings)
++    if not _in_view(xy[0]-cx, xy[1]-cy, *normal, co, si, settings):
++        return False
++    c, r = world_to_grid(cx, cy, resolution, origin)
++    if target_cell is None:
++        ec, er = world_to_grid(*xy, resolution, origin)
++        target_cell = er, ec
++    return (0 <= r < data.shape[0] and 0 <= c < data.shape[1] and 0 <= data[r, c] <= 20
++            and 0 <= target_cell[0] < data.shape[0] and 0 <= target_cell[1] < data.shape[1]
++            and clear_view(data, (r, c), target_cell))
++
++
++def _straight_runs(points, epsilon=.8):
++    """Split an oriented raster contour into straight sides, retaining stair steps."""
++    todo = [(0, len(points) - 1)]
++    while todo:
++        i, j = todo.pop()
++        if j <= i + 1:
++            yield i, j
++            continue
++        dx, dy = points[j] - points[i]
++        offsets = points[i+1:j] - points[i]
++        length = math.hypot(dx, dy)
++        distances = (np.abs(offsets[:, 0] * dy - offsets[:, 1] * dx) / length
++                     if length else np.hypot(offsets[:, 0], offsets[:, 1]))
++        k = int(np.argmax(distances))
++        if distances[k] <= epsilon:
++            yield i, j
++        else:
++            cut = i + 1 + k
++            todo.extend(((cut, j), (i, cut)))
++
++
++def _surfaces(data, res, origin, connected, minimum):
++    """Trace each exposed side on lattice vertices with occupied space on the left."""
++    r, c = np.nonzero(data >= 65)
++    rows, cols = data.shape
++    edges, incoming, outgoing = [], defaultdict(list), defaultdict(list)
++    for nx, ny in ((1, 0), (0, 1), (-1, 0), (0, -1)):
++        rr, cc = r + ny, c + nx
++        valid = (rr >= 0) & (cc >= 0) & (rr < rows) & (cc < cols)
++        ok = valid.copy()
++        ok[valid] = connected[rr[valid], cc[valid]]
++        for row, col in zip(r[ok], c[ok]):
++            mx, my = 2*int(col) + 1 + nx, 2*int(row) + 1 + ny
++            start = ((mx + ny)//2, (my - nx)//2)
++            end = ((mx - ny)//2, (my + nx)//2)
++            outgoing[start].append(len(edges))
++            incoming[end].append(len(edges))
++            edges.append((start, end, (int(row), int(col))))
++    used = set()
++    seeds = sorted(range(len(edges)), key=lambda k: bool(incoming[edges[k][0]]))
++    locations, normals, cells, lengths, sides = [], [], [], [], []
++    co, si = math.cos(origin[2]), math.sin(origin[2])
++    side = 0
++    for seed in seeds:
++        if seed in used:
++            continue
++        chain, k = [], seed
++        while k not in used:
++            used.add(k)
++            chain.append(k)
++            options = [n for n in outgoing[edges[k][1]] if n not in used]
++            if not options:
++                break
++            # At diagonally touching obstacles, follow the same occupied cell.
++            k = next((n for n in options if edges[n][2] == edges[k][2]), options[0])
++        points = np.array([edges[k][0] for k in chain] + [edges[chain[-1]][1]], dtype=float)
++        # Start a closed contour at a sharp corner so a long side is not split
++        # at an arbitrary first cell. The farthest point provides a stable cut.
++        if np.array_equal(points[0], points[-1]):
++            pivot = int(np.argmax(np.linalg.norm(points[:-1] - points.mean(axis=0), axis=1)))
++            chain = chain[pivot:] + chain[:pivot]
++            points = np.array([edges[k][0] for k in chain] + [edges[chain[-1]][1]], dtype=float)
++        for a, b in _straight_runs(points):
++            dx, dy = points[b] - points[a]
++            span = math.hypot(dx, dy)
++            if span * res + 1.e-9 < minimum:
++                continue
++            nx, ny = dy / span, -dx / span
++            normal = (co*nx - si*ny, si*nx + co*ny)
++            for index in range(a, b):
++                mx, my = (points[index] + points[index+1]) * (.5 * res)
++                locations.append((origin[0]+co*mx-si*my, origin[1]+si*mx+co*my))
++                normals.append(normal)
++                cells.append(edges[chain[index]][2])
++                lengths.append(span * res / (b-a))
++                sides.append(side)
++            side += 1
++    return (np.array(locations, dtype=float).reshape(-1, 2), np.array(normals, dtype=float).reshape(-1, 2),
++            np.array(cells, dtype=int).reshape(-1, 2), np.array(lengths), np.array(sides, dtype=int))
++
++
++class WallViews:
++    """Single-worker online coverage tracker. Persistent keys are map-frame anchors."""
++    def __init__(self, settings=None):
++        self.settings = settings or WallSettings()
++        self.data = None
++        self.anchor_xy, self.anchor_normals = [], []
++        self.seen, self.abandoned = set(), set()
++        self.attempt_counts = defaultdict(int)
++        self.tried = []
++        self.ids = np.array([], dtype=int)
++        self.lengths = np.array([])
++        self.tree = None
++        self._arcs = {}
++
++    def update_map(self, data, resolution, origin, robot_xy):
++        if not self.settings.enabled or robot_xy is None:
++            return
++        data = np.asarray(data)
++        col, row = world_to_grid(*robot_xy[:2], resolution, origin)
++        if not (0 <= row < data.shape[0] and 0 <= col < data.shape[1] and 0 <= data[row, col] <= 20):
++            return
++        if (self.data is not None and self.res == resolution and self.origin == tuple(origin)
++                and np.array_equal(data, self.data) and self.connected[row, col]):
++            return
++        labels, _ = ndimage.label((data >= 0) & (data <= 20))
++        self.connected = labels == labels[row, col]
++        self.data, self.res, self.origin = data.copy(), resolution, tuple(origin)
++        self.xy, self.normals, self.cells, self.lengths, self.sides = _surfaces(
++            data, resolution, origin, self.connected, self.settings.min_face_m)
++        self.tree = cKDTree(self.xy) if len(self.xy) else None
++        self.ids = np.full(len(self.xy), -1, dtype=int)
++        if self.anchor_xy and self.tree:
++            old_xy = np.asarray(self.anchor_xy)
++            old_normals = np.asarray(self.anchor_normals)
++            matches = cKDTree(old_xy).query_ball_point(self.xy, self.settings.drift_m + 1.e-9)
++            pairs = []
++            for i, choices in enumerate(matches):
++                for j in choices:
++                    if old_normals[j] @ self.normals[i] >= math.cos(math.radians(35.)):
++                        pairs.append((float(np.sum((old_xy[j] - self.xy[i])**2)), i, j))
++            used = set()
++            for _, i, j in sorted(pairs):
++                if self.ids[i] == -1 and j not in used:
++                    self.ids[i] = j
++                    used.add(j)
++        for i in np.flatnonzero(self.ids == -1):
++            self.ids[i] = len(self.anchor_xy)
++            self.anchor_xy.append(self.xy[i].copy())
++            self.anchor_normals.append(self.normals[i].copy())
++        self._arcs.clear()
++
++    def _visible(self, pose, nearby=None):
++        if self.tree is None:
++            return np.array([], dtype=int)
++        s = self.settings
++        cx, cy, co, si = _camera(pose, s)
++        c, r = world_to_grid(cx, cy, self.res, self.origin)
++        if not (0 <= r < self.data.shape[0] and 0 <= c < self.data.shape[1]
++                and 0 <= self.data[r, c] <= 20):
++            return np.array([], dtype=int)
++        if nearby is None:
++            nearby = np.array(self.tree.query_ball_point((cx, cy), s.max_depth_m/math.cos(s.half_bearing_rad)+1.e-9), dtype=int)
++        dx, dy = (self.xy[nearby] - [cx, cy]).T
++        nx, ny = self.normals[nearby].T
++        hits = nearby[_in_view(dx, dy, nx, ny, co, si, s)]
++        return np.array([i for i in hits if clear_view(self.data, (r, c), self.cells[i])], dtype=int)
++
++    def observe(self, pose, camera_fresh):
++        if not self.settings.enabled or not camera_fresh or pose is None:
++            return 0.
++        hits = self._visible(pose)
++        new = [i for i in hits if self.ids[i] not in self.seen]
++        keys = self.ids[new]
++        self.seen.update(keys)
++        self.abandoned.difference_update(keys)
++        return float(self.lengths[new].sum())
++
++    def _arc_hits(self, x, y, yaw):
++        key = (x, y, yaw)
++        if key not in self._arcs:
++            s = self.settings
++            reach = s.max_depth_m/math.cos(s.half_bearing_rad) + math.hypot(s.cam_x, s.cam_y)
++            local = np.array(self.tree.query_ball_point((x, y), reach+1.e-9), dtype=int)
++            # Include both endpoints and center. Add intermediate poses for
++            # narrow configured frusta. Real credit comes only from observe().
++            steps = max(2, 2*math.ceil(s.arc_rad/(2*s.half_bearing_rad)))
++            hits = [self._visible((x, y, yaw+step*s.arc_rad/steps), local)
++                    for step in range(steps+1)]
++            self._arcs[key] = np.unique(np.concatenate(hits))
++        return self._arcs[key]
++
++    def _unseen(self):
++        return np.array([k not in self.seen and k not in self.abandoned for k in self.ids], dtype=bool)
++
++    def _tried_pose(self, x, y, yaw):
++        for tx, ty, old_yaw in self.tried:
++            delta = math.atan2(math.sin(yaw-old_yaw), math.cos(yaw-old_yaw))
++            if math.hypot(x-tx, y-ty) <= self.settings.drift_m and abs(delta) < math.radians(8):
++                return True
++        return False
++
++    def candidates(self, robot_xy, clearance=.23):
++        s = self.settings
++        if not s.enabled or self.tree is None or len(self.tried) >= s.max_viewpoints or robot_xy is None:
++            return []
++        _, _, distances = reachable_geometry(self.data, self.res, self.origin, robot_xy[:2], clearance)
++        unseen = self._unseen()
++        eligible = unseen & np.array([self.attempt_counts.get(k, 0) < s.max_attempts for k in self.ids])
++        options = []
++        for angle in (0., s.alternate_angle_rad/2., -s.alternate_angle_rad/2.,
++                      s.alternate_angle_rad, -s.alternate_angle_rad):
++            for distance in dict.fromkeys((s.standoff_m, s.min_depth_m, s.max_depth_m)):
++                options.append((angle, distance))
++        candidates = {}
++        for i in np.flatnonzero(eligible):
++            nx, ny = self.normals[i]
++            for angle, distance in options:
++                co, si = math.cos(angle), math.sin(angle)
++                fx, fy = -(co*nx-si*ny), -(si*nx+co*ny)
++                yaw = math.atan2(fy, fx) - s.arc_rad / 2.
++                # Put the optical center at the prescribed range midway through the arc.
++                x = self.xy[i, 0] - fx*(distance+s.cam_x) + fy*s.cam_y
++                y = self.xy[i, 1] - fy*(distance+s.cam_x) - fx*s.cam_y
++                col, row = world_to_grid(x, y, self.res, self.origin)
++                if (not 0 <= row < distances.shape[0] or not 0 <= col < distances.shape[1]
++                        or distances[row, col] < 0 or self._tried_pose(x, y, yaw)):
++                    continue
++                hits = self._arc_hits(x, y, yaw)
++                if i not in hits:
++                    continue
++                # The target segment is the portion of this same oriented side
++                # observable by this arc. A long wall can have multiple segments.
++                targets = hits[eligible[hits] & (self.sides[hits] == self.sides[i])]
++                ids = tuple(int(k) for k in self.ids[targets])
++                gain = float(self.lengths[hits[unseen[hits]]].sum())
++                travel = float(distances[row, col]*self.res)
++                score = gain/(1.+s.path_cost*travel)
++                candidate = WallCandidate(float(x), float(y), yaw, travel, score, gain, s.arc_rad, ids)
++                key = (row, col, round(yaw, 3))
++                if key not in candidates or score > candidates[key].score:
++                    candidates[key] = candidate
++                break
++        return sorted(candidates.values(), key=lambda p: (-p.score, p.travel_distance, p.x, p.y, p.yaw))
++
++    def claim(self, candidate):
++        s = self.settings
++        if not s.enabled or len(self.tried) >= s.max_viewpoints or self._tried_pose(candidate.x, candidate.y, candidate.yaw):
++            return False
++        keys = [k for k in candidate.target_ids if k not in self.seen and k not in self.abandoned]
++        if not keys or any(self.attempt_counts.get(k, 0) >= s.max_attempts for k in keys):
++            return False
++        self.tried.append((candidate.x, candidate.y, candidate.yaw))
++        for k in keys:
++            self.attempt_counts[k] += 1
++        return True
++
++    def remaining_gain(self, candidate):
++        if self.tree is None or not self.settings.enabled:
++            return 0.
++        hits = self._arc_hits(candidate.x, candidate.y, candidate.yaw)
++        unseen = self._unseen()
++        if not any(self.ids[i] in candidate.target_ids for i in hits[unseen[hits]]):
++            return 0.
++        return float(self.lengths[hits[unseen[hits]]].sum())
++
++    def finish(self, candidate, swept=True):
++        if swept:
++            self.abandoned.update(k for k in candidate.target_ids if k not in self.seen)
++
++    def summary(self):
++        total = float(self.lengths.sum())
++        seen = float(sum(v for k, v in zip(self.ids, self.lengths) if k in self.seen))
++        abandoned = float(sum(v for k, v in zip(self.ids, self.lengths) if k in self.abandoned))
++        return dict(wall_total_m=total, wall_seen_m=seen, wall_abandoned_m=abandoned,
++                    wall_unseen_m=max(0., total-seen), wall_remaining_m=max(0., total-seen-abandoned),
++                    wall_viewpoint_attempts=len(self.tried))
+diff --git a/03_src/mission_control/sign_motion.py b/03_src/mission_control/sign_motion.py
+new file mode 100644
+--- /dev/null
++++ b/03_src/mission_control/sign_motion.py
+@@ -0,0 +1,142 @@
++"""Camera aiming and bounded confirmation history in map coordinates (ROS free)."""
++from dataclasses import dataclass
++import math
++
++
++def relative_yaw(target_yaw, current_yaw):
++    delta = target_yaw - current_yaw
++    return math.atan2(math.sin(delta), math.cos(delta))
++
++
++def aim_yaw(pose, target, cam_x=.064, cam_y=-.047):
++    """World yaw that centers the target for a camera fixed to the rotating base."""
++    if pose is None or target is None:
++        return None
++    dx, dy = target[0] - pose[0], target[1] - pose[1]
++    distance = math.hypot(dx, dy)
++    if not math.isfinite(distance) or distance <= abs(cam_y):
++        return None
++    # In the aimed base frame the target must have lateral coordinate cam_y
++    # and positive depth relative to cam_x. The camera rotates with the base.
++    if math.sqrt(distance**2 - cam_y**2) <= cam_x:
++        return None
++    return relative_yaw(math.atan2(dy, dx) - math.asin(cam_y / distance), 0.)
++
++
++def retry_yaw(pose, target, offset_rad=math.radians(8.), *, cam_x=.064, cam_y=-.047,
++              hfov_rad=math.radians(60.), vfov_rad=math.radians(47.),
++              sign_width=.48, sign_height=.32, center_above_camera=.22):
++    """Return a retry heading only if the full upright sign fits for any sign yaw."""
++    aligned = aim_yaw(pose, target, cam_x, cam_y)
++    if aligned is None:
++        return None
++    yaw = relative_yaw(aligned + offset_rad, 0.)
++    co, si = math.cos(yaw), math.sin(yaw)
++    dx, dy = target[0] - pose[0], target[1] - pose[1]
++    depth, lateral = co * dx + si * dy - cam_x, -si * dx + co * dy - cam_y
++    radius = sign_width / 2.
++    if depth <= radius:
++        return None
++    # Unknown sign yaw: contain the whole horizontal disk swept by its two
++    # endpoints, including the nearest possible edge for the vertical check.
++    half_angle = math.asin(radius / math.hypot(depth, lateral))
++    side = abs(math.atan2(lateral, depth)) + half_angle
++    vertical = math.atan2(abs(center_above_camera) + sign_height / 2., depth - radius)
++    if side > hfov_rad / 2. or vertical > vfov_rad / 2.:
++        return None
++    return yaw
++
++
++@dataclass(eq=False)
++class SignAttempt:
++    key: int
++    class_label: str
++    position: tuple | None
++    fallback_id: object
++    attempts: int = 0
++    start_pose: tuple | None = None
++    failed_pose: tuple | None = None
++    failed_at: float | None = None
++    revisited: bool = False
++
++
++class SignAttempts:
++    """One entry per spatially associated sign, independent of transient class slots."""
++    def __init__(self, radius=.5, cooldown_s=2., movement_m=.2, max_attempts=4):
++        if (not all(math.isfinite(n) for n in (radius, cooldown_s, movement_m))
++                or radius <= 0 or cooldown_s < 0 or movement_m <= 0
++                or type(max_attempts) is not int or max_attempts < 1):
++            raise ValueError("invalid sign retry limits")
++        self.radius, self.cooldown_s = radius, cooldown_s
++        self.movement_m, self.max_attempts = movement_m, max_attempts
++        self.entries = {}
++        self._next_key = 1
++
++    def match(self, label, position, fallback_id=None):
++        same_class = [entry for entry in self.entries.values() if entry.class_label == label]
++        if position is not None:
++            nearby = [(math.dist(position, entry.position), entry.key, entry)
++                      for entry in same_class if entry.position is not None]
++            if nearby:
++                distance, _, entry = min(nearby)
++                if distance <= self.radius:
++                    return entry
++        # Only a trusted source ID can link a sighting without a location.
++        # The adapter leaves fallback_id unset for temporary class-count slots.
++        if fallback_id is not None:
++            for entry in same_class:
++                if entry.fallback_id == fallback_id and (entry.position is None or position is None):
++                    return entry
++        return None
++
++    def can_attempt(self, entry):
++        return entry is None or (entry.key in self.entries and entry.attempts < self.max_attempts)
++
++    def trigger_reason(self, entry, robot_pose, now):
++        if not self.can_attempt(entry):
++            return "sign_attempt_limit"
++        if entry is None or entry.failed_at is None:
++            return None
++        if now < entry.failed_at + self.cooldown_s:
++            return "sign_cooldown"
++        if robot_pose is None or entry.failed_pose is None:
++            return "missing_robot_pose"
++        if math.dist(robot_pose[:2], entry.failed_pose[:2]) + 1.e-9 < self.movement_m:
++            return "insufficient_translation"
++        return None
++
++    def start(self, label, position, robot_pose, now, fallback_id=None):
++        entry = self.match(label, position, fallback_id)
++        if entry is None:
++            if position is None and fallback_id is None:
++                raise ValueError("position or trusted ID is required")
++            entry = SignAttempt(self._next_key, label, None, fallback_id)
++            self._next_key += 1
++            self.entries[entry.key] = entry
++        if not self.can_attempt(entry):
++            raise ValueError("sign attempt limit reached")
++        if position is not None:
++            entry.position = tuple(position)
++        entry.attempts += 1
++        entry.start_pose = tuple(robot_pose) if robot_pose is not None else None
++        return entry
++
++    def fail(self, entry, robot_pose, now):
++        entry.failed_at = now
++        entry.failed_pose = tuple(robot_pose) if robot_pose is not None else entry.start_pose
++
++    def registered(self, entry):
++        if entry is not None:
++            self.entries.pop(entry.key, None)
++
++    def pending_revisit(self):
++        return next((entry for entry in self.entries.values()
++                     if entry.failed_at is not None and entry.position is not None
++                     and entry.failed_pose is not None and not entry.revisited
++                     and self.can_attempt(entry)), None)
++
++    def next_revisit(self):
++        entry = self.pending_revisit()
++        if entry is not None:
++            entry.revisited = True
++        return entry
+diff --git a/03_src/mission_control/state_machine.py b/03_src/mission_control/state_machine.py
+--- a/03_src/mission_control/state_machine.py
++++ b/03_src/mission_control/state_machine.py
+@@ -1,12 +1,14 @@
+ """Deterministic event -> state/actions core. See README for adapter contracts."""
+-from dataclasses import dataclass, field
++from dataclasses import dataclass, field, replace
+ from enum import Enum
+ import math
+ from typing import Any, Hashable, Mapping
+ 
+ try:
++    from .sign_motion import SignAttempts
+     from .strategies import BaselineStrategy, Decision, Goal, ReassessmentContext
+ except ImportError:  # unittest discovery with this directory as the start path
++    from sign_motion import SignAttempts
+     from strategies import BaselineStrategy, Decision, Goal, ReassessmentContext
+ 
+ 
+@@ -14,6 +16,7 @@
+     INIT = "INIT"
+     EXPLORE = "EXPLORE"
+     VIEWPOINT_SWEEP = "VIEWPOINT_SWEEP"
++    TURNING = "TURNING"
+     CONFIRM = "CONFIRM"
+     RESUME = "RESUME"
+     HALT_RECOVER = "HALT_RECOVER"
+@@ -31,6 +34,7 @@
+     SYSTEM_READY = "SYSTEM_READY"
+     GOAL_SELECTED = "GOAL_SELECTED"
+     NO_GOAL = "NO_GOAL"
++    SELECT_MORE = "SELECT_MORE"
+     NAV_ARRIVED = "NAV_ARRIVED"
+     NAV_FAILED = "NAV_FAILED"
+     NAV_TIMEOUT = "NAV_TIMEOUT"
+@@ -40,6 +44,9 @@
+     # The rotation action ended without completing (refused, aborted, e.g.
+     # "collision ahead"). Ordinary exploration outcome, not a sensor fault.
+     SWEEP_FAILED = "SWEEP_FAILED"
++    TURN_DONE = "TURN_DONE"
++    TURN_FAILED = "TURN_FAILED"
++    TURN_SKIPPED = "TURN_SKIPPED"
+     CANDIDATE = "CANDIDATE"
+     CONFIRM_SUCCEEDED = "CONFIRM_SUCCEEDED"
+     CONFIRM_FAILED = "CONFIRM_FAILED"
+@@ -60,6 +67,8 @@
+     SEND_NAV = "SEND_NAV"
+     CANCEL_NAV = "CANCEL_NAV"
+     START_SWEEP = "START_SWEEP"
++    START_TURN = "START_TURN"
++    FINISH_WALL_VIEW = "FINISH_WALL_VIEW"
+     START_CONFIRM = "START_CONFIRM"
+     SUBMIT_REGISTRATION = "SUBMIT_REGISTRATION"
+     STOP = "STOP"
+@@ -72,13 +81,10 @@
+     mission_budget_s: float = 600.
+     navigation_timeout_s: float = 60.
+     cancel_timeout_s: float = 5.
+-    sweep_timeout_s: float = 15.
++    sweep_timeout_s: float = 20.
++    turn_timeout_s: float = 12.
+     confirmation_timeout_s: float = 10.
+-    # Failures (initial + retries) that use the short cooldown. Later failures
+-    # use the long cooldown; a required ID is never abandoned for the whole run.
+-    confirmation_retries: int = 2
+-    confirmation_cooldown_s: float = 10.
+-    confirmation_long_cooldown_s: float = 60.
++    confirmation_retries: int = 1  # Extra confirmation windows at one stop.
+     # Total recovery episodes for one run. Ordinary navigation failures and
+     # navigation timeouts do not enter recovery and do not consume this.
+     recovery_limit: int = 3
+@@ -149,7 +155,7 @@
+ 
+ 
+ class MissionMachine:
+-    def __init__(self, required_ids, config=None, strategy=None, *, start_time=0.):
++    def __init__(self, required_ids, config=None, strategy=None, *, start_time=0., attempts=None):
+         ids = tuple(required_ids)
+         if not ids or len(frozenset(ids)) != len(ids):
+             raise ValueError("required_ids must be nonempty, hashable and unique")
+@@ -157,6 +163,7 @@
+         self.required_ids = ids  # Preserve input order; never sort heterogeneous IDs.
+         self.registered_ids = set()
+         self.config = config or Config()
++        self.attempts = attempts if attempts is not None else SignAttempts()
+         self.strategy = strategy or BaselineStrategy()
+         self.state = State.INIT
+         self.phase = None
+@@ -170,12 +177,17 @@
+         self.replacement = self.candidate = None
+         self.failed_goal = None
+         self.sweep_interrupted = False
++        self.wall_failure = None
+         self.selection_token = self.validation_token = None
+         self.selection_deadline = self.validation_deadline = None
+         self.recheck_at = None
+         self.no_goal_count = 0
+-        self.failures = {}
+-        self.cooldown_until = {}
++        self.sign_record = None
++        self.sign_position = None
++        self.robot_pose = None
++        self.stop_retries = 0
++        self.turn_mode = None
++        self.registration_records = {}
+         self.pending_registrations = {}
+         self.recovery_count = 0
+         self.recovery_source = None
+@@ -227,6 +239,9 @@
+             if e.at != events[0].at or e.at < self.now:
+                 raise ValueError("a batch needs one timestamp, >= previous time")
+         self.now = float(events[0].at)
++        for event in events:
++            if "robot_pose" in event.data:
++                self.robot_pose = event.data["robot_pose"]
+         records, actions = [], []
+         barrier = None
+         for e in sorted(events, key=lambda x: PRIORITY.get(x.kind, 4)):
+@@ -285,13 +300,13 @@
+             if type(e.data.get("accepted")) is not bool:
+                 raise ValueError("registration accepted must be bool")
+             candidate, deadline = self.pending_registrations.pop(e.token)
++            entry = self.registration_records.pop(e.token)
+             if e.data["accepted"]:
+                 self.registered_ids.add(candidate)
+-                self.failures.pop(candidate, None)
+-                self.cooldown_until.pop(candidate, None)
++                self.attempts.registered(entry)
+                 self.last_progress = self.now
+             else:
+-                self._failed_confirmation(candidate)
++                self.attempts.fail(entry, self.robot_pose, self.now)
+             return True
+         return False
+ 
+@@ -325,6 +340,27 @@
+         self._emit(ActionKind.START_SWEEP, self.operation_token, goal=self.goal,
+                    deadline=self.operation_deadline)
+ 
++    def _wall_goal(self):
++        return self.goal is not None and getattr(self.goal.data, "kind", None) == "wall_view"
++
++    def _restart_sweep(self):
++        if self._wall_goal():
++            self.sweep_interrupted = True
++            self._turn("wall_start")
++        else:
++            self._sweep()
++
++    def _finish_sweep(self, swept, reason):
++        if self._wall_goal():
++            self._emit(ActionKind.FINISH_WALL_VIEW, goal=self.goal, swept=swept, reason=reason)
++        self.wall_failure = None
++        self._select()
++
++    def _stop_failed_wall(self, reason):
++        # Preserve the outcome if the cancel barrier itself needs recovery.
++        self.wall_failure = reason
++        self._cancel("skip_wall")
++
+     def _cancel(self, purpose):
+         self.cancel_purpose = purpose
+         self.cancel_token = self._token()
+@@ -339,27 +375,68 @@
+         self.cancel_token = self.cancel_deadline = self.cancel_purpose = None
+         self.nav_token = None
+ 
++    def _candidate(self, data, revisit=False):
++        candidate = data["target_id"]
++        if candidate not in self.required_ids:
++            return "not_required"
++        if candidate in self.registered_ids:
++            return "already_registered"
++        label = data.get("class_label", candidate)
++        position = data.get("position")
++        # Legacy ID-only callers may use any hashable ID, including None.
++        fallback = data.get("fallback_id", candidate if candidate is not None else (None,))
++        entry = self.attempts.match(label, position, fallback_id=fallback)
++        if any(candidate == item[0] for item in self.pending_registrations.values()) or (
++                entry is not None and any(record is entry for record in self.registration_records.values())):
++            return "registration_pending"
++        if revisit:
++            if entry is None or not self.attempts.can_attempt(entry):
++                return "revisit_entry_unavailable"
++        else:
++            reason = self.attempts.trigger_reason(entry, self.robot_pose, self.now)
++            if reason:
++                return reason
++        self.saved_goal = None if revisit else self.goal
++        self.sweep_interrupted = self.state == State.VIEWPOINT_SWEEP
++        self.sign_label, self.sign_position, self.sign_record = label, position, entry
++        self.sign_fallback = fallback
++        self.candidate = candidate
++        self.stop_retries = 0
++        self.turn_mode = "align"
++        self.selection_token = None
++        self._cancel("align")
++        return "revisit_waiting_for_stop" if revisit else "candidate_waiting_for_cancel"
++
++    def _turn(self, mode):
++        self._state(State.TURNING)
++        self.turn_mode = mode
++        self.operation_token = self._token()
++        self.operation_deadline = self.now + self.config.turn_timeout_s
++        if mode == "wall_start":
++            self._emit(ActionKind.START_TURN, self.operation_token, mode=mode,
++                       goal=self.goal, deadline=self.operation_deadline)
++        else:
++            self._emit(ActionKind.START_TURN, self.operation_token, mode=mode,
++                       target_id=self.candidate, position=self.sign_position,
++                       class_label=self.sign_label, deadline=self.operation_deadline)
++
+     def _confirm(self):
+         self._state(State.CONFIRM)
+         self.operation_token = self._token()
+         self.operation_deadline = self.now + self.config.confirmation_timeout_s
++        self.sign_record = self.attempts.start(self.sign_label, self.sign_position,
++                                               self.robot_pose, self.now, fallback_id=self.sign_fallback)
+         self._emit(ActionKind.START_CONFIRM, self.operation_token,
+-                   target_id=self.candidate, deadline=self.operation_deadline)
+-
+-    def _failed_confirmation(self, target_id):
+-        count = self.failures[target_id] = self.failures.get(target_id, 0) + 1
+-        c = self.config
+-        self.cooldown_until[target_id] = self.now + (
+-            c.confirmation_long_cooldown_s if count >= 1 + c.confirmation_retries
+-            else c.confirmation_cooldown_s)
++                   target_id=self.candidate, position=self.sign_position, class_label=self.sign_label,
++                   mode=self.turn_mode, attempt=self.sign_record.attempts, deadline=self.operation_deadline)
+ 
+     def _resume(self):
+-        if self.sweep_interrupted and self.goal is not None:
++        if self.sweep_interrupted:
+             # The robot still stands on the viewpoint: finish the camera sweep
+             # instead of asking whether the (map-based) goal is still worthwhile.
+             self.saved_goal = self.validation_token = self.selection_token = None
+             self._emit(ActionKind.STOP)
+-            self._sweep()
++            self._restart_sweep()
+             return
+         self._state(State.RESUME)
+         self.operation_token = self.selection_token = None
+@@ -378,11 +455,17 @@
+             token = self._token()
+             self.pending_registrations[token] = (
+                 self.candidate, self.now + self.config.registration_timeout_s)
++            self.registration_records[token] = self.sign_record
+             self._emit(ActionKind.SUBMIT_REGISTRATION, token,
+                        target_id=self.candidate, evidence=evidence)
+         else:
+-            self._failed_confirmation(self.candidate)
+-        self.candidate = None
++            self.attempts.fail(self.sign_record, self.robot_pose, self.now)
++            if (self.sign_position is not None and self.stop_retries < self.config.confirmation_retries
++                    and self.attempts.can_attempt(self.sign_record)):
++                self.stop_retries += 1
++                self._turn("retry")
++                return "confirmation_failed_try_offset"
++        self.candidate = self.sign_record = None
+         self._resume()
+         return "confirmation_succeeded" if success else "confirmation_failed"
+ 
+@@ -396,7 +479,7 @@
+             return self._end(False, "recovery_limit")
+         self.recovery_source = (self.state, self.phase, self.goal)
+         self.recovery_failed_candidate = (
+-            (self.candidate,) if self.state == State.CONFIRM else None)
++            (self.candidate, self.robot_pose, self.now) if self.state == State.CONFIRM else None)
+         self.candidate = self.replacement = None
+         self.selection_token = self.validation_token = None
+         self._state(State.HALT_RECOVER)
+@@ -409,13 +492,17 @@
+         if not (self.recovery_healthy and self.recovery_cancelled):
+             return "recovery_waiting_for_health_and_cancel"
+         source, phase, goal = self.recovery_source
+-        if source == State.CONFIRM:
++        if self.wall_failure is not None:
++            self._finish_sweep(False, self.wall_failure)
++        elif source in (State.CONFIRM, State.TURNING):
+             if self.recovery_failed_candidate is not None:
+-                self._failed_confirmation(self.recovery_failed_candidate[0])
++                _, pose, failed_at = self.recovery_failed_candidate
++                self.attempts.fail(self.sign_record, pose, failed_at)
+                 self.recovery_failed_candidate = None
++            self.sign_record = None
+             self._resume()
+         elif source == State.VIEWPOINT_SWEEP:
+-            self._sweep()
++            self._restart_sweep()
+         elif source == State.INIT:
+             self._state(State.INIT)
+         elif source == State.RESUME or phase == Phase.WAIT_CANCEL:
+@@ -434,26 +521,12 @@
+             return self._tick(e)
+         if k == EventKind.SYSTEM_READY and self.state == State.INIT:
+             self.last_progress = self.now
+-            self._select()
+-            return "system_ready"
++            self._sweep()
++            return "startup_sweep"
+         if k == EventKind.CANDIDATE and self.state in (State.EXPLORE, State.VIEWPOINT_SWEEP):
+             if self.cancel_token is not None:
+                 return "cancellation_in_progress"
+-            candidate = e.data["target_id"]
+-            hash(candidate)
+-            if candidate not in self.required_ids:
+-                return "not_required"
+-            if candidate in self.registered_ids:
+-                return "already_registered"
+-            if any(candidate == item[0] for item in self.pending_registrations.values()):
+-                return "registration_pending"
+-            if self.now < self.cooldown_until.get(candidate, -1.):
+-                return "candidate_cooling_down"
+-            self.saved_goal, self.candidate = self.goal, candidate
+-            self.sweep_interrupted = self.state == State.VIEWPOINT_SWEEP
+-            self.selection_token = None
+-            self._cancel("confirm")
+-            return "candidate_waiting_for_cancel"
++            return self._candidate(e.data)
+         if k in (EventKind.CANCEL_ACK, EventKind.CANCEL_FAILED):
+             if e.token is None or e.token != self.cancel_token:
+                 return "stale_cancel_result"
+@@ -463,8 +536,14 @@
+                 return self._halt("cancel_not_acknowledged")
+             purpose = self.cancel_purpose
+             self._clear_cancel()
+-            if purpose == "confirm":
++            if purpose == "align" and self.sign_position is not None:
++                self._turn("align")
++            elif purpose in ("align", "confirm"):
+                 self._confirm()
++            elif purpose == "wall_sweep":
++                self._sweep()
++            elif purpose == "skip_wall":
++                self._finish_sweep(False, self.wall_failure)
+             elif purpose == "switch":
+                 goal, self.replacement = self.replacement, None
+                 self._navigate(goal)
+@@ -488,6 +567,12 @@
+             return "waiting_for_cancel"
+         if self.state == State.EXPLORE:
+             if self.phase == Phase.SELECTING and e.token is not None and e.token == self.selection_token:
++                if k == EventKind.SELECT_MORE:
++                    # A planner receipt can suppress TICK in this same batch.
++                    if self.now - self.last_progress >= self.config.stagnation_timeout_s:
++                        return self._end(False, "persistent_stagnation")
++                    self._select()
++                    return "remaining_candidates"
+                 if k == EventKind.GOAL_SELECTED:
+                     if self.now >= self.selection_deadline:
+                         return self._halt("selection_timeout")
+@@ -509,6 +594,13 @@
+                     if self.now - self.goal_started_at >= self.config.navigation_timeout_s:
+                         return self._navigation_failed("navigation_timeout", active=False)
+                     self.last_progress = self.now
++                    if getattr(self.goal.data, "kind", None) == "revisit":
++                        reason = "revisit_slot_unavailable"
++                        if "target_id" in e.data:
++                            reason = self._candidate(e.data, revisit=True)
++                        if self.cancel_token is None:
++                            self._select()
++                        return reason
+                     self._sweep()
+                     return "navigation_arrived"
+                 if k in (EventKind.NAV_FAILED, EventKind.NAV_TIMEOUT):
+@@ -521,12 +613,33 @@
+             # is never repeated at the same viewpoint: it would fail again.
+             if k == EventKind.SWEEP_DONE:
+                 self.last_progress = self.now
+-                self._select()
++                self._finish_sweep(True, "sweep_done")
+                 return ("sweep_done" if self.now < self.operation_deadline
+                         else "sweep_done_after_deadline")
+             if k == EventKind.SWEEP_FAILED:
+-                self._select()
++                self._finish_sweep(False, "sweep_failed")
+                 return "sweep_failed_skipped"
++        if self.state == State.TURNING and e.token is not None and e.token == self.operation_token:
++            if self.turn_mode == "wall_start" and k in (
++                    EventKind.TURN_SKIPPED, EventKind.TURN_DONE, EventKind.TURN_FAILED):
++                if k == EventKind.TURN_FAILED or self.now >= self.operation_deadline:
++                    self._stop_failed_wall("wall_start_failed" if k == EventKind.TURN_FAILED else "wall_start_timeout")
++                    return "wall_start_failed_waiting_for_stop"
++                if k == EventKind.TURN_SKIPPED:
++                    self._sweep()  # No motion was issued at the verified stop.
++                else:
++                    self._cancel("wall_sweep")
++                return "wall_start_aligned"
++            if k == EventKind.TURN_SKIPPED and self.now < self.operation_deadline:
++                if self.turn_mode == "retry":
++                    self.candidate = self.sign_record = None
++                    self._resume()
++                    return "retry_view_unavailable"
++                self._confirm()  # No motion was sent after the verified stop.
++                return "already_aligned_or_no_position"
++            if k in (EventKind.TURN_DONE, EventKind.TURN_FAILED, EventKind.TURN_SKIPPED):
++                self._cancel("confirm")
++                return "turn_finished_waiting_for_stop" if k == EventKind.TURN_DONE else "turn_failed_waiting_for_stop"
+         if self.state == State.CONFIRM and e.token == self.operation_token:
+             if k in (EventKind.CONFIRM_SUCCEEDED, EventKind.CONFIRM_FAILED, EventKind.CONFIRM_TIMEOUT):
+                 success = k == EventKind.CONFIRM_SUCCEEDED and self.now < self.operation_deadline
+@@ -603,13 +716,24 @@
+             if self.now >= self.operation_deadline:
+                 return self._confirmation_done(False)
+             return "confirming"
++        if self.state == State.TURNING:
++            if self.now >= self.operation_deadline:
++                if self.turn_mode == "wall_start":
++                    self._stop_failed_wall("wall_start_timeout")
++                    return "wall_start_timeout_waiting_for_stop"
++                self._cancel("confirm")
++                return "turn_timeout_waiting_for_stop"
++            return "turning"
+         if self.state == State.VIEWPOINT_SWEEP:
+             if self.now >= self.operation_deadline:
+                 # The rotation may still be running: stop it behind the cancel
+                 # barrier, then select another goal. Only an unacknowledged
+                 # cancel enters recovery (as for a navigation timeout).
+                 self.failed_goal = None
+-                self._cancel("reselect")
++                if self._wall_goal():
++                    self._stop_failed_wall("sweep_timeout")
++                else:
++                    self._cancel("reselect")
+                 return "sweep_timeout_reselect"
+             return "sweeping"
+         if self.state == State.EXPLORE and self.phase == Phase.SELECTING:
+@@ -619,6 +743,13 @@
+             if self.selection_token is not None and self.now >= self.selection_deadline:
+                 return self._halt("selection_timeout")
+         if self.state == State.EXPLORE and self.phase == Phase.NAVIGATING:
++            wall_length = e.data.get("current_wall_length_m")
++            if (self._wall_goal() and e.data.get("wall_gain_goal_id") == self.goal.goal_id
++                    and e.data.get("wall_gain_nav_token", self.nav_token) == self.nav_token
++                    and type(wall_length) in (int, float) and math.isfinite(wall_length)
++                    and wall_length >= 0. and self.goal.data.expected_wall_length_m != wall_length):
++                candidate = replace(self.goal.data, expected_wall_length_m=wall_length)
++                self.goal = replace(self.goal, data=candidate)
+             if self.now - self.goal_started_at >= c.navigation_timeout_s:
+                 return self._navigation_failed("navigation_timeout", active=True)
+             if (self.now - self.goal_started_at >= c.minimum_hold_s
+diff --git a/03_src/mission_control/test_sign_motion.py b/03_src/mission_control/test_sign_motion.py
+new file mode 100644
+--- /dev/null
++++ b/03_src/mission_control/test_sign_motion.py
+@@ -0,0 +1,83 @@
++import math
++import unittest
++
++from sign_motion import SignAttempts, aim_yaw, relative_yaw, retry_yaw
++
++
++class CameraAimingTests(unittest.TestCase):
++    def test_spin_is_the_short_relative_angle_across_either_wrap(self):
++        for a, b, result in ((-179, 179, 2), (179, -179, -2)):
++            self.assertAlmostEqual(relative_yaw(math.radians(a), math.radians(b)),
++                                   math.radians(result))
++
++    def test_rotating_the_camera_offset_centers_the_target(self):
++        pose, target = (1., 2., math.pi), (.15, 1.75, .4)
++        yaw = aim_yaw(pose, target)
++        co, si = math.cos(yaw), math.sin(yaw)
++        cx, cy = pose[0] + .064 * co + .047 * si, pose[1] + .064 * si - .047 * co
++        self.assertAlmostEqual(relative_yaw(math.atan2(target[1]-cy, target[0]-cx), yaw), 0.)
++        self.assertIsNone(aim_yaw(pose, None))
++        self.assertIsNone(aim_yaw(pose, (1.01, 2.)))
++
++    def test_retry_checks_both_fields_and_camera_offset(self):
++        pose, target = (0., 0., -.8), (1.5, 0., .4)
++        yaw = retry_yaw(pose, target)
++        self.assertAlmostEqual(relative_yaw(yaw, aim_yaw(pose, target)), math.radians(8.))
++        self.assertIsNone(retry_yaw(pose, target, hfov_rad=math.radians(22.)))
++        self.assertIsNone(retry_yaw(pose, target, vfov_rad=math.radians(24.)))
++        self.assertIsNone(retry_yaw(pose, (.85, 0., .4)))
++        self.assertIsNone(retry_yaw(pose, target, cam_x=1.3))
++
++
++class PhysicalSignTests(unittest.TestCase):
++    def setUp(self):
++        self.ledger = SignAttempts()
++        self.pose = (0., 1., 0.)
++        self.sign = (1.5, 1., .4)
++
++    def test_moving_and_elapsed_cooldown_are_both_required(self):
++        entry = self.ledger.start("EXIT", self.sign, self.pose, 10.)
++        self.ledger.fail(entry, self.pose, 20.)
++        self.assertEqual(self.ledger.trigger_reason(entry, (.2, 1., 0.), 21.99), "sign_cooldown")
++        self.assertEqual(self.ledger.trigger_reason(entry, (0., 1., math.pi), 22.), "insufficient_translation")
++        self.assertEqual(self.ledger.trigger_reason(entry, (.199, 1., 0.), 22.), "insufficient_translation")
++        self.assertIsNone(self.ledger.trigger_reason(entry, (.2, 1., 0.), 22.))
++
++    def test_same_class_slots_do_not_share_attempt_caps(self):
++        for _ in range(4):
++            entry = self.ledger.start("EXIT", self.sign, self.pose, 1.)
++            self.ledger.fail(entry, self.pose, 2.)
++        nearby = self.ledger.match("EXIT", (1.7, 1., .4))
++        self.assertIs(nearby, entry)
++        self.assertEqual(self.ledger.trigger_reason(nearby, (2., 2., 0.), 30.), "sign_attempt_limit")
++        self.assertRaises(ValueError, self.ledger.start, "EXIT", self.sign, self.pose, 31.)
++        other = self.ledger.start("EXIT", (2.01, 1., .4), self.pose, 31.)
++        self.assertIsNot(other, entry)
++        self.assertIsNone(self.ledger.match("ELECTRIC", self.sign))
++        self.assertEqual(other.attempts, 1)
++
++    def test_revisit_is_once_across_ordinary_retriggers(self):
++        entry = self.ledger.start("EXIT", self.sign, self.pose, 1.)
++        self.ledger.fail(entry, (.1, 1., 0.), 2.)
++        self.assertIs(self.ledger.pending_revisit(), entry)
++        self.assertIs(self.ledger.next_revisit(), entry)
++        self.assertIsNone(self.ledger.next_revisit())
++        self.ledger.start("EXIT", self.sign, (2., 2., 1.), 40.)
++        self.ledger.fail(entry, (2., 2., 1.), 50.)
++        self.assertIsNone(self.ledger.next_revisit())
++        self.ledger.registered(entry)
++        self.assertIsNone(self.ledger.match("EXIT", self.sign))
++
++    def test_missing_map_position_only_uses_trusted_id(self):
++        entry = self.ledger.start("EXIT", None, self.pose, 1., "sign_exit")
++        self.ledger.fail(entry, self.pose, 2.)
++        self.assertIsNone(self.ledger.pending_revisit())
++        self.assertIs(self.ledger.match("EXIT", self.sign, "sign_exit"), entry)
++        self.assertIsNone(self.ledger.match("EXIT", None, "other"))
++        self.assertIsNone(self.ledger.match("EXIT", None))
++
++    def test_cap_prevents_active_revisit(self):
++        ledger = SignAttempts(max_attempts=1)
++        entry = ledger.start("A", self.sign, self.pose, 10.)
++        ledger.fail(entry, self.pose, 12.)
++        self.assertIsNone(ledger.next_revisit())
+diff --git a/03_src/mission_control/test_state_machine.py b/03_src/mission_control/test_state_machine.py
+--- a/03_src/mission_control/test_state_machine.py
++++ b/03_src/mission_control/test_state_machine.py
+@@ -1,5 +1,6 @@
+ """Synthetic-event tests only: no ROS, truth, real time, sleeps or robot I/O."""
+-from dataclasses import replace
++from dataclasses import dataclass, replace
++from types import SimpleNamespace
+ import unittest
+ 
+ try:
+@@ -36,9 +37,13 @@
+     def action(self, kind):
+         return next(a for a in self.last.actions if a.kind == kind)
+ 
++    def select_after_start(self):
++        self.send(E.SYSTEM_READY)
++        self.send(E.SWEEP_DONE, self.m.operation_token, at=self.at)
++
+     def navigate(self, goal=None):
+         if self.m.state == State.INIT:
+-            self.send(E.SYSTEM_READY)
++            self.select_after_start()
+         goal = goal or Goal("P", {"x": 1., "y": 2.})
+         self.send(E.GOAL_SELECTED, self.m.selection_token, goal=goal)
+         return self.m.nav_token
+@@ -59,6 +64,9 @@
+ 
+ 
+ class MissionTests(unittest.TestCase):
++    sign = dict(target_id="A", class_label="VALVE", position=(1.5, .1, .5),
++                robot_pose=(0., 0., 0.))
++
+     def assertAction(self, result, kind):
+         self.assertIn(kind, [a.kind for a in result.actions])
+ 
+@@ -90,6 +98,225 @@
+             else:
+                 self.assertTerminal(result, "all_required_ids_registered", completed=True)
+ 
++    def test_first_goal_waits_for_full_startup_sweep(self):
++        h = Harness()
++        result = h.send(E.SYSTEM_READY)
++        self.assertIsNone(h.action(A.START_SWEEP).data["goal"])
++        self.assertNotIn(A.SELECT_GOAL, [a.kind for a in result.actions])
++        self.assertAlmostEqual(h.m.operation_deadline - h.at, 20.)
++        self.assertAction(h.send(E.SWEEP_DONE, h.m.operation_token), A.SELECT_GOAL)
++
++    def test_startup_sweep_restarts_after_failed_or_successful_confirmation(self):
++        for outcome in (E.CONFIRM_FAILED, E.CONFIRM_SUCCEEDED):
++            with self.subTest(outcome=outcome):
++                h = Harness()
++                h.send(E.SYSTEM_READY)
++                old = h.m.operation_token
++                h.confirm()
++                result = h.send(outcome, h.m.operation_token)
++                self.assertAction(result, A.START_SWEEP)
++                self.assertIsNone(h.action(A.START_SWEEP).data["goal"])
++                self.assertNotEqual(old, h.m.operation_token)
++                self.assertNotIn(A.SELECT_GOAL, [a.kind for a in result.actions])
++
++    def test_startup_sweep_failure_or_timeout_uses_no_recovery(self):
++        for timeout in (False, True):
++            with self.subTest(timeout=timeout):
++                h = Harness()
++                h.send(E.SYSTEM_READY)
++                if timeout:
++                    self.assertAction(h.send(E.TICK, at=h.m.operation_deadline), A.CANCEL_NAV)
++                    result = h.send(E.CANCEL_ACK, h.m.cancel_token)
++                else:
++                    result = h.send(E.SWEEP_FAILED, h.m.operation_token)
++                self.assertAction(result, A.SELECT_GOAL)
++                self.assertEqual(h.m.recovery_count, 0)
++
++    def turning(self, h):
++        h.navigate()
++        h.send(E.CANDIDATE, **self.sign)
++        action = h.send(E.CANCEL_ACK, h.m.cancel_token).actions[-1]
++        self.assertEqual((action.kind, action.data["mode"]), (A.START_TURN, "align"))
++        self.assertEqual(action.data["position"], self.sign["position"])
++        return action.token
++
++    def test_turn_waits_for_new_stop_then_gives_full_confirmation_window(self):
++        h = Harness()
++        turn = self.turning(h)
++        self.assertFalse(h.send(E.TURN_DONE, turn + 1).actions)
++        self.assertFalse(h.send(E.TURN_DONE).actions)
++        result = h.send(E.TURN_DONE, turn, at=h.at + 5.)
++        self.assertAction(result, A.CANCEL_NAV)
++        self.assertNotIn(A.START_CONFIRM, [a.kind for a in result.actions])
++        self.assertEqual(h.m.candidate, "A")
++        self.assertFalse(h.send(E.TURN_FAILED, turn).actions)
++        h.send(E.CANCEL_ACK, h.m.cancel_token, at=h.at + 1.)
++        self.assertEqual(h.action(A.START_CONFIRM).data["deadline"], h.at + 10.)
++
++    def test_turn_refused_or_timeout_confirms_after_stop_with_no_recovery(self):
++        for timeout in (False, True):
++            with self.subTest(timeout=timeout):
++                h = Harness()
++                turn = self.turning(h)
++                result = h.send(E.TICK, at=h.m.operation_deadline) if timeout else h.send(E.TURN_FAILED, turn)
++                self.assertAction(result, A.CANCEL_NAV)
++                self.assertFalse(h.send(E.TURN_DONE, turn).actions)
++                self.assertAction(h.send(E.CANCEL_ACK, h.m.cancel_token), A.START_CONFIRM)
++                self.assertEqual(h.m.recovery_count, 0)
++
++    def test_turn_unconfirmed_stop_enters_recovery(self):
++        h = Harness()
++        turn = self.turning(h)
++        h.send(E.TURN_DONE, turn)
++        self.assertEqual(h.send(E.CANCEL_FAILED, h.m.cancel_token).state, State.HALT_RECOVER)
++        self.assertEqual(h.m.recovery_count, 1)
++
++    def test_offset_retry_at_most_once_and_unavailable_view_skips_retry(self):
++        for can_fit in (False, True):
++            with self.subTest(can_fit=can_fit):
++                h = Harness()
++                turn = self.turning(h)
++                h.send(E.TURN_SKIPPED, turn)
++                h.send(E.CONFIRM_FAILED, h.m.operation_token)
++                self.assertEqual(h.action(A.START_TURN).data["mode"], "retry")
++                self.assertEqual(h.m.candidate, "A")
++                if can_fit:
++                    h.send(E.TURN_DONE, h.m.operation_token)
++                    h.send(E.CANCEL_ACK, h.m.cancel_token)
++                    self.assertEqual(h.action(A.START_CONFIRM).data["attempt"], 2)
++                    result = h.send(E.CONFIRM_FAILED, h.m.operation_token)
++                else:
++                    result = h.send(E.TURN_SKIPPED, h.m.operation_token)
++                self.assertEqual(result.state, State.RESUME)
++                self.assertNotIn(A.START_TURN, [a.kind for a in result.actions])
++                self.assertIsNone(h.m.candidate)
++
++    def test_active_revisit_bypasses_translation_and_turns_before_confirm(self):
++        h = Harness(config=replace(Config(), confirmation_retries=0))
++        h.send(E.SYSTEM_READY)
++        h.send(E.CANDIDATE, **self.sign)
++        h.send(E.CANCEL_ACK, h.m.cancel_token)
++        h.send(E.TURN_SKIPPED, h.m.operation_token)
++        h.send(E.CONFIRM_FAILED, h.m.operation_token)
++        h.send(E.SWEEP_DONE, h.m.operation_token)
++        item = h.m.attempts.next_revisit()
++        self.assertEqual(item.attempts, 1)
++        self.assertIsNone(h.m.attempts.next_revisit())
++        nav = h.navigate(Goal("visit", SimpleNamespace(kind="revisit")))
++        h.send(E.NAV_ARRIVED, nav, **self.sign)
++        self.assertEqual(h.action(A.CANCEL_NAV).token, h.m.cancel_token)
++        h.send(E.CANCEL_ACK, h.m.cancel_token)
++        self.assertEqual(h.action(A.START_TURN).data["mode"], "align")
++        h.send(E.TURN_DONE, h.m.operation_token)
++        h.send(E.CANCEL_ACK, h.m.cancel_token)
++        self.assertEqual(h.action(A.START_CONFIRM).data["attempt"], 2)
++        h.send(E.CONFIRM_SUCCEEDED, h.m.operation_token)
++        h.send(E.REGISTRATION_RESULT, h.action(A.SUBMIT_REGISTRATION).token, accepted=True)
++        self.assertFalse(h.m.attempts.entries)
++        self.assertIsNone(h.m.saved_goal)
++
++    def test_more_candidates_never_consumes_no_goal_rechecks(self):
++        h = Harness(config=replace(Config(), no_goal_rechecks=0, stagnation_timeout_s=5.))
++        h.select_after_start()
++        for _ in range(7):
++            self.assertAction(h.send(E.SELECT_MORE, h.m.selection_token), A.SELECT_GOAL)
++        self.assertEqual(h.m.no_goal_count, 0)
++        self.assertTerminal(h.send(E.NO_GOAL, h.m.selection_token), "exploration_exhausted_incomplete")
++        h = Harness(config=replace(Config(), stagnation_timeout_s=5.))
++        h.select_after_start()
++        batch = [Event(E.SELECT_MORE, h.at+5., h.m.selection_token), Event(E.TICK, h.at+5.)]
++        self.assertTerminal(h.m.dispatch_many(batch), "persistent_stagnation")
++
++    def interrupt_wall(self, h, outcome):
++        wall = Goal("wall", SimpleNamespace(kind="wall_view", yaw=.24))
++        h.send(E.NAV_ARRIVED, h.navigate(wall))
++        self.assertEqual(h.action(A.START_SWEEP).data["goal"], wall)
++        interrupted = h.m.operation_token
++        h.confirm()
++        result = h.send(outcome, h.m.operation_token)
++        self.assertNotIn(A.FINISH_WALL_VIEW, [a.kind for a in result.actions])
++        self.assertNotIn(A.START_SWEEP, [a.kind for a in result.actions])
++        self.assertEqual(h.action(A.START_TURN).data["mode"], "wall_start")
++        self.assertEqual(h.action(A.START_TURN).data["goal"], wall)
++        self.assertFalse(h.send(E.SWEEP_DONE, interrupted).actions)
++        return wall, h.m.operation_token
++
++    def test_interrupted_wall_arc_realigns_then_stops_before_restarting(self):
++        for outcome in (E.CONFIRM_FAILED, E.CONFIRM_SUCCEEDED):
++            with self.subTest(outcome=outcome):
++                h = Harness()
++                wall, turn = self.interrupt_wall(h, outcome)
++                if outcome == E.CONFIRM_SUCCEEDED:
++                    reg = next(iter(h.m.pending_registrations))
++                    h.send(E.REGISTRATION_RESULT, reg, accepted=True)
++                self.assertFalse(h.send(E.TURN_DONE, turn + 1).actions)
++                result = h.send(E.TURN_DONE, turn)
++                self.assertAction(result, A.CANCEL_NAV)
++                self.assertNotIn(A.START_SWEEP, [a.kind for a in result.actions])
++                h.send(E.CANCEL_ACK, h.m.cancel_token)
++                self.assertEqual(h.action(A.START_SWEEP).data["goal"], wall)
++                result = h.send(E.SWEEP_DONE, h.m.operation_token)
++                self.assertEqual(h.action(A.FINISH_WALL_VIEW).data,
++                                 dict(goal=wall, swept=True, reason="sweep_done"))
++                self.assertAction(result, A.SELECT_GOAL)
++
++    def test_wall_arc_sensor_interruption_realigns_even_without_a_candidate(self):
++        h = Harness()
++        wall = Goal("wall", SimpleNamespace(kind="wall_view", yaw=.24))
++        h.send(E.NAV_ARRIVED, h.navigate(wall))
++        h.send(E.SENSOR_STALE)
++        h.recovered()
++        self.assertEqual(h.action(A.START_TURN).data["mode"], "wall_start")
++        self.assertAction(h.send(E.TURN_SKIPPED, h.m.operation_token), A.START_SWEEP)
++
++    def test_wall_realign_failure_or_timeout_skips_without_scanning_wrong_heading(self):
++        for timeout in (False, True):
++            with self.subTest(timeout=timeout):
++                h = Harness()
++                wall, turn = self.interrupt_wall(h, E.CONFIRM_FAILED)
++                if timeout:
++                    h.send(E.TICK, at=h.m.operation_deadline)
++                else:
++                    h.send(E.TURN_FAILED, turn)
++                self.assertAction(h.last, A.CANCEL_NAV)
++                self.assertFalse(h.send(E.TURN_DONE, turn).actions)
++                result = h.send(E.CANCEL_ACK, h.m.cancel_token)
++                report = h.action(A.FINISH_WALL_VIEW).data
++                self.assertEqual(report["goal"], wall)
++                self.assertFalse(report["swept"])
++                self.assertEqual(report["reason"], "wall_start_timeout" if timeout else "wall_start_failed")
++                self.assertNotIn(A.START_SWEEP, [a.kind for a in result.actions])
++                self.assertEqual(h.m.recovery_count, 0)
++
++    def test_wall_sweep_timeout_finishes_after_cancel_recovery(self):
++        h = Harness()
++        wall = Goal("wall", SimpleNamespace(kind="wall_view", yaw=.24))
++        h.send(E.NAV_ARRIVED, h.navigate(wall))
++        h.send(E.TICK, at=h.m.operation_deadline)
++        h.send(E.CANCEL_FAILED, h.m.cancel_token)
++        self.assertEqual(h.m.state, State.HALT_RECOVER)
++        h.recovered()
++        self.assertEqual(h.action(A.FINISH_WALL_VIEW).data,
++                         dict(goal=wall, swept=False, reason="sweep_timeout"))
++        self.assertAction(h.last, A.SELECT_GOAL)
++
++    def test_live_wall_length_in_goal_data_requires_current_goal_and_nav_token(self):
++        @dataclass(frozen=True)
++        class WallCandidate:
++            kind: str = "wall_view"
++            expected_wall_length_m: float = 1.3
++
++        strategy = FakeStrategy()
++        h = Harness(strategy=strategy)
++        nav = h.navigate(Goal("wall", WallCandidate()))
++        h.send(E.TICK, current_wall_length_m=0., wall_gain_goal_id="old")
++        h.send(E.TICK, current_wall_length_m=0., wall_gain_goal_id="wall", wall_gain_nav_token=nav - 1)
++        self.assertEqual(h.m.goal.data.expected_wall_length_m, 1.3)
++        h.send(E.TICK, at=6., current_wall_length_m=.65, current_gain_m2=None,
++               wall_gain_goal_id="wall", wall_gain_nav_token=nav)
++        self.assertEqual(strategy.calls[-1].goal.data.expected_wall_length_m, .65)
++        self.assertIsNone(strategy.calls[-1].data["current_gain_m2"])
++
+     def test_candidate_waits_for_cancel_then_resumes_same_goal(self):
+         h = Harness()
+         nav = h.navigate()
+@@ -121,7 +348,7 @@
+ 
+     def test_candidate_during_selection_requires_idle_cancel_ack(self):
+         h = Harness()
+-        h.send(E.SYSTEM_READY)
++        h.select_after_start()
+         selection = h.m.selection_token
+         h.send(E.CANDIDATE, target_id="A")
+         h.send(E.GOAL_SELECTED, selection, goal=Goal("late"))
+@@ -131,24 +358,29 @@
+         h.resume()
+         self.assertEqual(h.m.phase, Phase.SELECTING)
+ 
+-    def test_retry_cooldown_then_long_cooldown_never_abandons_id(self):
+-        cfg = replace(Config(), confirmation_retries=1, confirmation_cooldown_s=2,
+-                      confirmation_long_cooldown_s=20)
+-        h = Harness(config=cfg)
+-        h.navigate()
+-        for attempt in (1, 2, 3, 4):
+-            h.confirm()
+-            self.assertEqual(h.m.state, State.CONFIRM)
+-            failed_at = h.send(E.CONFIRM_FAILED, h.m.operation_token).records[-1].at
+-            self.assertEqual(h.m.failures["A"], attempt)
+-            expected = 2 if attempt < 2 else 20  # Short, then long from the limit on.
+-            self.assertAlmostEqual(h.m.cooldown_until["A"], failed_at + expected)
++    def test_retry_requires_translation_and_cooldown_and_is_limited_per_board(self):
++        h = Harness(config=replace(Config(), confirmation_retries=0))
++        h.navigate()
++        sign = dict(target_id="A", class_label="VALVE", position=(2., 0., .4))
++        for index in range(4):
++            pose = (.2 * index, 0., .5 * index)
++            h.send(E.CANDIDATE, **sign, robot_pose=pose)
++            h.send(E.CANCEL_ACK, h.m.cancel_token)
++            h.send(E.TURN_SKIPPED, h.m.operation_token)
++            self.assertEqual(h.action(A.START_CONFIRM).data["attempt"], index + 1)
++            h.send(E.CONFIRM_FAILED, h.m.operation_token)
++            failed_at = h.at
+             h.resume()
+-            result = h.send(E.CANDIDATE, target_id="A", at=failed_at + expected - .5)
+-            self.assertEqual(result.records[-1].reason, "candidate_cooling_down")
+-            self.assertFalse(result.actions)
+-            h.send(E.TICK, at=failed_at + expected)
+-        self.assertEqual(h.m.phase, Phase.NAVIGATING)
++            if index < 3:
++                result = h.send(E.CANDIDATE, at=failed_at + 1., **sign, robot_pose=(pose[0]+.2, 0., 0.))
++                self.assertEqual(result.records[-1].reason, "sign_cooldown")
++                result = h.send(E.CANDIDATE, at=failed_at + 2., **sign, robot_pose=(pose[0], 0., 2.))
++                self.assertEqual(result.records[-1].reason, "insufficient_translation")
++        result = h.send(E.CANDIDATE, at=failed_at + 3., **sign, robot_pose=(1., 0., 0.))
++        self.assertEqual(result.records[-1].reason, "sign_attempt_limit")
++        # The temporary ID is free for a different physical board of this class.
++        other = dict(sign, position=(2., 2., .4))
++        self.assertAction(h.send(E.CANDIDATE, **other), A.CANCEL_NAV)
+ 
+     def test_interrupted_sweep_is_repeated_without_goal_validation(self):
+         h = Harness()
+@@ -178,7 +410,8 @@
+         h.send(E.SENSOR_STALE)
+         h.recovered()
+         self.assertEqual(h.m.state, State.VIEWPOINT_SWEEP)
+-        self.assertEqual(h.m.failures["A"], 1)
++        self.assertEqual(h.m.attempts.match("A", None, "A").attempts, 1)
++        self.assertIsNotNone(h.m.attempts.match("A", None, "A").failed_at)
+ 
+     def test_candidate_while_navigating_still_validates_goal(self):
+         h = Harness()
+@@ -207,9 +440,11 @@
+         token = h.action(A.SUBMIT_REGISTRATION).token
+         h.send(E.REGISTRATION_RESULT, token, accepted=False)
+         self.assertNotIn("A", h.m.registered_ids)
+-        self.assertEqual(h.m.failures["A"], 1)
++        self.assertEqual(h.m.attempts.match("A", None, "A").attempts, 1)
++        self.assertIsNotNone(h.m.attempts.match("A", None, "A").failed_at)
+         h.send(E.REGISTRATION_RESULT, token, accepted=False)
+-        self.assertEqual(h.m.failures["A"], 1)
++        self.assertEqual(h.m.attempts.match("A", None, "A").attempts, 1)
++        self.assertIsNotNone(h.m.attempts.match("A", None, "A").failed_at)
+ 
+     def test_confirmation_timeout_enters_resume(self):
+         h = Harness()
+@@ -217,7 +452,8 @@
+         h.confirm()
+         h.send(E.TICK, at=h.m.operation_deadline)
+         self.assertEqual(h.m.state, State.RESUME)
+-        self.assertEqual(h.m.failures["A"], 1)
++        self.assertEqual(h.m.attempts.match("A", None, "A").attempts, 1)
++        self.assertIsNotNone(h.m.attempts.match("A", None, "A").failed_at)
+ 
+     def test_explicit_confirmation_timeout(self):
+         h = Harness()
+@@ -232,7 +468,8 @@
+         token = h.confirm()
+         result = h.send(E.CONFIRM_SUCCEEDED, token, at=h.m.operation_deadline)
+         self.assertNotIn(A.SUBMIT_REGISTRATION, [a.kind for a in result.actions])
+-        self.assertEqual(h.m.failures["A"], 1)
++        self.assertEqual(h.m.attempts.match("A", None, "A").attempts, 1)
++        self.assertIsNotNone(h.m.attempts.match("A", None, "A").failed_at)
+ 
+     def test_cancel_failed_enters_recovery_and_stale_ack_cannot_confirm(self):
+         h = Harness()
+@@ -267,13 +504,15 @@
+         old_confirm = h.confirm()
+         h.send(E.SENSOR_STALE)
+         self.assertEqual(h.m.recovery_source[0], State.CONFIRM)
+-        self.assertNotIn("A", h.m.failures)
++        self.assertIsNone(h.m.attempts.match("A", None, "A").failed_at)
+         h.send(E.CONFIRM_SUCCEEDED, old_confirm)
+         h.recovered()
+         self.assertEqual(h.m.state, State.RESUME)
+-        self.assertEqual(h.m.failures["A"], 1)
++        self.assertEqual(h.m.attempts.match("A", None, "A").attempts, 1)
++        self.assertIsNotNone(h.m.attempts.match("A", None, "A").failed_at)
+         h.send(E.SENSOR_RECOVERED)
+-        self.assertEqual(h.m.failures["A"], 1)
++        self.assertEqual(h.m.attempts.match("A", None, "A").attempts, 1)
++        self.assertIsNotNone(h.m.attempts.match("A", None, "A").failed_at)
+ 
+     def test_navigation_recovery_requires_ack_health_and_external_validity(self):
+         h = Harness()
+@@ -355,7 +594,7 @@
+ 
+     def test_no_goal_bounded_rechecks_are_incomplete(self):
+         h = Harness(config=replace(Config(), no_goal_rechecks=2))
+-        h.send(E.SYSTEM_READY)
++        h.select_after_start()
+         for attempt in range(3):
+             result = h.send(E.NO_GOAL, h.m.selection_token)
+             if attempt < 2:
+@@ -366,14 +605,14 @@
+ 
+     def test_duplicate_no_goal_does_not_consume_recheck_budget(self):
+         h = Harness()
+-        h.send(E.SYSTEM_READY)
++        h.select_after_start()
+         token = h.m.selection_token
+         h.send(E.NO_GOAL, token)
+         h.send(E.NO_GOAL, token)
+         self.assertEqual(h.m.no_goal_count, 1)
+ 
+     def test_budget_priority_in_every_active_state_and_cancel_phase(self):
+-        for desired in list(State)[:6] + [Phase.WAIT_CANCEL]:
++        for desired in [s for s in State if s not in (State.COMPLETED, State.TERMINATED)] + [Phase.WAIT_CANCEL]:
+             with self.subTest(state=desired):
+                 h = Harness()
+                 if desired != State.INIT:
+@@ -384,6 +623,9 @@
+                     h.confirm()
+                     if desired == State.RESUME:
+                         h.send(E.CONFIRM_FAILED, h.m.operation_token)
++                elif desired == State.TURNING:
++                    h.send(E.CANDIDATE, target_id='A', position=(1., 0., .5))
++                    h.send(E.CANCEL_ACK, h.m.cancel_token)
+                 elif desired == State.HALT_RECOVER:
+                     h.send(E.SENSOR_STALE)
+                 elif desired == Phase.WAIT_CANCEL:
+@@ -468,7 +710,7 @@
+             with self.subTest(source=source):
+                 h = Harness()
+                 if source == Phase.SELECTING:
+-                    h.send(E.SYSTEM_READY)
++                    h.select_after_start()
+                 elif source == State.RESUME:
+                     h.navigate()
+                     h.confirm()
+@@ -598,7 +840,7 @@
+         h.navigate()
+         h.confirm(None)
+         h.send(E.CONFIRM_FAILED, h.m.operation_token)
+-        self.assertEqual(h.m.failures[None], 1)
++        self.assertEqual(h.m.attempts.match(None, None, (None,)).attempts, 1)
+         result = h.send(E.REGISTERED_IDS, ids=[7, "exit-label", ("panel", 2), None])
+         self.assertTerminal(result, "all_required_ids_registered", True)
+ 
+@@ -606,7 +848,7 @@
+         h = Harness()
+         h.navigate()
+         h.confirm()
+-        self.assertEqual(len(h.m.history), 4)
++        self.assertEqual(len(h.m.history), 5)
+         record = h.m.history[-1]
+         self.assertEqual(record.at, h.at)
+         self.assertEqual(record.old_state, State.EXPLORE)
+@@ -680,7 +922,7 @@
+ 
+     def test_many_navigation_failures_do_not_hit_recovery_limit(self):
+         h = Harness()
+-        h.send(E.SYSTEM_READY)
++        h.select_after_start()
+         for index in range(6):  # Twice the default recovery_limit.
+             nav = h.navigate(Goal(index))
+             h.send(E.NAV_FAILED, nav)
+@@ -700,14 +942,14 @@
+ 
+     def test_navigation_failures_remain_bounded_by_stagnation(self):
+         h = Harness(config=replace(Config(), stagnation_timeout_s=30))
+-        h.send(E.SYSTEM_READY)
++        h.select_after_start()
+         for index in range(3):
+             h.send(E.NAV_FAILED, h.navigate(Goal(index)), at=h.at + 8)
+         self.assertTerminal(h.send(E.TICK, at=31.), "persistent_stagnation")
+ 
+     def test_selection_timeout_is_bounded_by_recovery(self):
+         h = Harness()
+-        h.send(E.SYSTEM_READY)
++        h.select_after_start()
+         h.send(E.TICK, at=h.m.selection_deadline)
+         self.assertEqual(h.m.state, State.HALT_RECOVER)
+ 
+@@ -730,7 +972,7 @@
+     def test_repeated_blocked_sweeps_never_reach_recovery_limit(self):
+         # tf_restamp_02: Spin refused four times (703) ended the run by recovery_limit.
+         h = Harness(config=replace(Config(), recovery_limit=1))
+-        h.send(E.SYSTEM_READY)
++        h.select_after_start()
+         for index in range(6):
+             h.send(E.GOAL_SELECTED, h.m.selection_token, goal=Goal(index))
+             h.send(E.NAV_ARRIVED, h.m.nav_token)
+@@ -740,7 +982,7 @@
+ 
+     def test_failed_sweep_does_not_count_as_progress(self):
+         h = Harness(config=replace(Config(), stagnation_timeout_s=30))
+-        h.send(E.SYSTEM_READY)
++        h.select_after_start()
+         h.send(E.GOAL_SELECTED, h.m.selection_token, goal=Goal(0))
+         h.send(E.NAV_ARRIVED, h.m.nav_token, at=5.)
+         h.send(E.SWEEP_FAILED, h.m.operation_token, at=6.)
+diff --git a/03_src/ros/g13_mission/g13_mission/node.py b/03_src/ros/g13_mission/g13_mission/node.py
+--- a/03_src/ros/g13_mission/g13_mission/node.py
++++ b/03_src/ros/g13_mission/g13_mission/node.py
+@@ -8,6 +8,7 @@
+ from pathlib import Path
+ import signal
+ import time
++from functools import partial
+ 
+ import numpy as np
+ import yaml
+@@ -33,7 +34,10 @@
+ from g13_interfaces.msg import MappedObservation
+ from g13_mission_logic.state_machine import MissionMachine, Config, State, Phase, Event, EventKind as E, ActionKind as A, TERMINAL
+ from g13_mission_logic.strategies import BaselineStrategy, Goal
++from g13_mission_logic.sign_motion import SignAttempts, aim_yaw, relative_yaw, retry_yaw
+ from g13_frontiers.frontier_selector import FrontierSelector, FrontierSettings, visible_unknown_area
++from g13_frontiers.revisit import revisit_viewpoints
++from g13_frontiers.wall_view import WallSettings, WallViews
+ from g13_target_register import TargetRegister, Confirmation
+ from .support import Association, Observation, ConfirmationEvidence, HealthMonitor, StopDetector, core_slot_busy
+ from .output import Output, plain
+@@ -89,6 +93,26 @@
+         self.plan_timeout = param("planner_attempt_timeout_s", 2.)
+         self.map_wait = param("fresh_map_wait_s", 6.)
+         self.sweep_angle = param("sweep_angle_rad", 2*math.pi)
++        self.attempts = SignAttempts(radius=self.association.radius,
++            cooldown_s=param("sign.cooldown_s", 2.), movement_m=param("sign.movement_m", .2),
++            max_attempts=param("sign.max_attempts", 4))
++        self.turn_threshold = math.radians(param("sign.turn_threshold_deg", 8.))
++        self.retry_offset = math.radians(param("sign.retry_offset_deg", 8.))
++        self.camera_x = param("camera.forward_m", .064)
++        self.camera_y = param("camera.left_m", -.047)
++        wall_defaults = WallSettings()
++        wall_parameters = {f.name: param("wall."+f.name, getattr(wall_defaults, f.name))
++                           for f in fields(wall_defaults) if f.name not in ("cam_x", "cam_y")}
++        self.wall_settings = WallSettings(**wall_parameters, cam_x=self.camera_x, cam_y=self.camera_y)
++        self.walls = WallViews(self.wall_settings) if self.wall_settings.enabled else None
++        self.wall_start_tolerance = math.radians(param("wall.start_tolerance_deg", 2.))
++        self.retry_camera = dict(cam_x=self.camera_x, cam_y=self.camera_y,
++            hfov_rad=math.radians(param("camera.horizontal_fov_deg", 60.)),
++            vfov_rad=math.radians(param("camera.vertical_fov_deg", 47.)),
++            sign_width=param("sign.width_m", .48), sign_height=param("sign.height_m", .32),
++            center_above_camera=param("sign.center_above_camera_m", .22))
++        self.revisit_shift = param("sign.revisit_shift_m", .2)
++        self.revisit_min_range = param("sign.revisit_min_range_m", 1.)
+         self.startup_timeout = param("startup_timeout_s", 90.)
+         self.seed = param("seed", 0)
+         self.health = HealthMonitor({k: param(k + "_stale_s", v) for k, v in
+@@ -116,6 +140,19 @@
+         self.grid = None
+         self.map_seq = 0
+         self.robot_xy = None
++        self.robot_pose = None
++        self.revisit_goals = {}
++        self.revisit_work = None
++        self.wall_map_seq = -1
++        self.wall_image_stamp = None
++        self.wall_images = deque(maxlen=max(2, math.ceil(10*self.health.limits["camera"])))
++        self.wall_summary_future = None
++        self.wall_gain = None
++        self.wall_counts = Counter(issued=0, arrived=0, rejected=0)
++        self.wall_reasons = Counter()
++        self.wall_issued_ids = set()
++        self.wall_nav_errors = {}
++        self.last_sign_turn = None
+         self.distance = 0.
+         self.previous_odom = None
+         self.last_odom_stamp = -1.
+@@ -168,7 +205,11 @@
+         return self.get_clock().now().nanoseconds / 1e9
+ 
+     def sample(self, sensor, message):
+-        self.health.observe(sensor, seconds(message.header.stamp), self.now())
++        stamp, now = seconds(message.header.stamp), self.now()
++        previous = self.health.samples.get(sensor)
++        self.health.observe(sensor, stamp, now)
++        if (sensor == "camera" and self.walls is not None and self.health.samples.get(sensor) != previous):
++            self.wall_images.append((stamp, now))
+ 
+     def on_map(self, message):
+         if message.header.frame_id != "map" or message.info.resolution <= 0:
+@@ -215,6 +256,16 @@
+         if not 0 <= now - stamp_ns/1e9 <= 1. or seconds(message.header.stamp) != seconds(message.observation_header.stamp):
+             self.output.log("adapter", {"at": now, "event": "observation_rejected", "reason": "stamp_mismatch_or_age"})
+             return
++        # A rejected sighting must not repeatedly refresh the reusable quota hold
++        # of an exhausted sign and prevent a different sign from claiming it.
++        if self.machine.candidate is None and (obs.usable() or self.association.mode == "trust_id"):
++            entry = self.attempts.match(obs.class_label, obs.position, obs.target_id)
++            reason = self.attempts.trigger_reason(entry, self.robot_pose, now)
++            if reason:
++                self.output.log("adapter", {"at": now, "event": "trigger_rejected", "reason": reason,
++                    "position": obs.position, "class_label": obs.class_label,
++                    "attempts": entry.attempts if entry else 0, "robot_pose": self.robot_pose})
++                return
+         key = self.association.associate(obs, busy=lambda slot: core_slot_busy(self.machine, slot, now))
+         if key is None or key in self.association.registered:
+             return
+@@ -228,7 +279,9 @@
+                     self.enqueue(E.CONFIRM_SUCCEEDED, self.confirm_token, evidence=evidence)
+                     self.confirm = None
+         elif obs.usable() or (not obs.valid and self.association.mode == "trust_id"):
+-            self.enqueue(E.CANDIDATE, target_id=key)
++            self.enqueue(E.CANDIDATE, target_id=key, class_label=obs.class_label,
++                         position=obs.position, robot_pose=self.robot_pose,
++                         fallback_id=key if self.association.mode == "trust_id" else None)
+ 
+     def submit(self, function, args, callback):
+         # Workers receive snapshots only. They NEVER call ROS or the mission core.
+@@ -250,9 +303,36 @@
+         try:
+             transform = self.tf.lookup_transform("map", "base_footprint", rclpy.time.Time())
+             self.robot_xy = (transform.transform.translation.x, transform.transform.translation.y)
++            self.robot_pose = (*self.robot_xy, yaw(transform.transform.rotation))
+             self.health.observe("tf", seconds(transform.header.stamp), now)
+         except TransformException:
+             self.robot_xy = None
++            self.robot_pose = None
++
++    def update_wall_coverage(self, now):
++        if self.walls is None or self.grid is None or self.robot_pose is None:
++            return
++        if self.wall_map_seq != self.map_seq:
++            self.wall_map_seq = self.map_seq
++            self.submit(self.walls.update_map, (*self.grid, self.robot_xy), lambda _: None)
++        # Associate each fresh image with its actual camera pose. A stopped camera
++        # cannot credit newly rotated views. Retain frames briefly when their TF
++        # is still in flight; a newer image must not erase an unprocessed one.
++        for _ in range(len(self.wall_images)):
++            stamp, receipt = self.wall_images.popleft()
++            if (stamp < self.machine.start_time or not 0 <= now-stamp <= self.health.limits["camera"]
++                    or not 0 <= now-receipt <= self.health.limits["camera"]):
++                continue
++            try:
++                tf = self.tf.lookup_transform("map", "base_footprint", rclpy.time.Time(nanoseconds=round(stamp*1e9)))
++            except TransformException:
++                self.wall_images.append((stamp, receipt))
++                continue
++            self.wall_image_stamp = stamp
++            pose = (tf.transform.translation.x, tf.transform.translation.y, yaw(tf.transform.rotation))
++            self.output.log("telemetry", {"event": "camera_view_pose", "image_stamp": stamp,
++                "at": now, "receipt": receipt, "robot_pose": pose, "map_seq": self.map_seq})
++            self.submit(self.walls.observe, (pose, True), lambda _: None)
+ 
+     def tick(self):
+         if self.done:
+@@ -277,7 +357,8 @@
+             ready = (not health_reasons and all(s["active"] for s in self.lifecycle.values()) and
+                      all(c.server_is_ready() for c in (self.nav, self.planner, self.spin_client)))
+             if ready:
+-                self.machine = MissionMachine(self.association.required, self.config, BaselineStrategy(), start_time=now)
++                self.machine = MissionMachine(self.association.required, self.config, BaselineStrategy(),
++                                              start_time=now, attempts=self.attempts)
+                 self.distance = 0.
+                 self.enqueue(E.SYSTEM_READY)
+                 self.get_logger().info(f"Ready at simulation time {now:.3f}")
+@@ -295,6 +376,7 @@
+         self.update_plans(now)
+         self.update_cancel(now)
+         if self.machine is not None and self.machine.state not in TERMINAL:
++            self.update_wall_coverage(now)
+             if self.shutdown_requested:
+                 self.enqueue(E.FATAL, error="operator_shutdown")
+                 self.shutdown_requested = False
+@@ -305,8 +387,9 @@
+             elif not health_reasons and self.machine.state == State.HALT_RECOVER and not self.machine.recovery_healthy:
+                 self.enqueue(E.SENSOR_RECOVERED)
+             self.health_was_stale = bool(health_reasons)
+-            if self.confirm and now >= self.confirm.deadline - 1/self.tick_hz:
+-                self.enqueue(E.CONFIRM_FAILED, self.confirm_token, reason="insufficient_or_inconsistent_evidence")
++            if self.confirm and now >= self.confirm.deadline:
++                self.enqueue(E.CONFIRM_FAILED, self.confirm_token, reason="insufficient_or_inconsistent_evidence",
++                             robot_pose=self.robot_pose)
+                 self.confirm = None
+             for op in self.operations:
+                 if (op["kind"] == "nav" and not op["terminal"] and not op["cancel_requested"] and
+@@ -314,7 +397,9 @@
+                     op["timeout_reported"] = True
+                     self.enqueue(E.NAV_TIMEOUT, op["token"])
+             self.update_gain()
+-            self.enqueue(E.TICK, current_gain_m2=self.current_gain)
++            self.enqueue(E.TICK, current_gain_m2=self.current_gain, robot_pose=self.robot_pose,
++                current_wall_length_m=self.wall_gain, wall_gain_goal_id=self.gain_key[1] if self.gain_key else None,
++                wall_gain_nav_token=self.gain_key[2] if self.gain_key else None)
+             batch = [Event(kind, now, token, data) for kind, token, data in self.events]
+             self.events.clear()
+             for event in batch:
+@@ -331,11 +416,20 @@
+             self.events.clear()
+         if now-self.last_telemetry >= 1. and self.grid is not None:
+             self.last_telemetry = now
+-            self.output.log("telemetry", {"at": now, "robot_xy": self.robot_xy, "distance_m": self.distance,
++            self.output.log("telemetry", {"at": now, "robot_xy": self.robot_xy, "robot_pose": self.robot_pose,
++                "distance_m": self.distance,
+                 "known_area_m2": float(np.count_nonzero(self.grid[0] >= 0)*self.grid[1]**2), "health": health_reasons})
+         if self.pending_save is not None and self.save_future is None:
+             verified = self.all_terminal() and self.stop.stopped(now)
+             if verified or now >= self.save_deadline:
++                if self.walls is not None:
++                    if self.wall_summary_future is None:
++                        self.wall_summary_future = self.compute.submit(self.walls.summary)
++                    if not self.wall_summary_future.done():
++                        return
++                    self.output.log("adapter", {"at": now, "event": "wall_coverage_summary",
++                        **self.wall_summary_future.result(), "counts": dict(self.wall_counts),
++                        "rejection_reasons": dict(self.wall_reasons)})
+                 self.final_stop_verified = verified
+                 self.output.log("nav_goals", {"at": now, "event": "final_stop_check", "verified": verified,
+                     "all_terminal": self.all_terminal(), "dwell_start": self.stop.since, "odom_stamp": self.stop.last})
+@@ -366,16 +460,30 @@
+                        "candidates": None, "index": 0, "planning": False}
+             self.selection = request
+             failed = data.get("failed_goal")
+-            if failed:
++            if failed and failed.data.kind == "wall_view":
++                self.wall_reject(failed.data, self.wall_nav_errors.pop(failed.goal_id, "navigation_timeout"))
++            elif failed and failed.data.kind != "revisit":
+                 self.submit(self.selector.defer, (failed.data, self.now()), lambda _: None)
+             self.start_selection(request)
+         elif kind == A.SEND_NAV:
+             self.start_navigation(token, data["goal"])
+         elif kind == A.START_SWEEP:
+             goal = Spin.Goal()
+-            goal.target_yaw = float(self.sweep_angle)
++            viewpoint = data.get("goal")
++            wall_arc = viewpoint is not None and viewpoint.data.kind == "wall_view"
++            goal.target_yaw = float(viewpoint.data.arc_rad if wall_arc else self.sweep_angle)
+             goal.time_allowance = Duration(seconds=max(.1, data["deadline"]-self.now()-2/self.tick_hz)).to_msg()
+-            self.send_motion("spin", token, goal, data["goal"])
++            self.send_motion("spin", token, goal, data.get("goal"))
++        elif kind == A.START_TURN:
++            if data["mode"] == "wall_start":
++                self.restore_wall_start(token, data)
++            else:
++                self.start_turn(token, data)
++        elif kind == A.FINISH_WALL_VIEW:
++            self.submit(self.walls.finish, (data["goal"].data, data["swept"]), lambda _: None)
++            self.output.log("adapter", {"at": self.now(), "event": "wall_sweep_finished", **data})
++            if not data["swept"]:
++                self.wall_reject(data["goal"].data, data["reason"])
+         elif kind == A.STOP:
+             self.begin_stop()
+         elif kind == A.CANCEL_NAV:
+@@ -384,6 +492,7 @@
+         elif kind == A.START_CONFIRM:
+             self.confirm_token = token
+             self.confirm_attempts += 1
++            self.log_confirm_heading(token, data)
+             self.confirm = ConfirmationEvidence(data["target_id"], self.association.required[data["target_id"]],
+                 self.now(), data["deadline"], self.minimum, self.spread)
+         elif kind == A.SUBMIT_REGISTRATION:
+@@ -395,7 +504,8 @@
+             if result.accepted:
+                 self.association.mark_registered(data["target_id"], (x, y, z))
+                 self.publish_markers()
+-            self.enqueue(E.REGISTRATION_RESULT, token, accepted=result.accepted, reason=result.reason)
++            self.enqueue(E.REGISTRATION_RESULT, token, accepted=result.accepted, reason=result.reason,
++                         robot_pose=self.robot_pose)
+         elif kind == A.VALIDATE_GOAL:
+             self.start_validation(token, data["goal"])
+         elif kind == A.SAVE_RESULT:
+@@ -404,9 +514,69 @@
+             self.begin_stop()
+ 
+     def selection_alive(self, request):
+-        return (self.machine is not None and self.machine.selection_token == request["token"] and
++        return (self.selection is request and self.machine is not None and self.machine.selection_token == request["token"] and
+                 self.machine.state == State.EXPLORE and self.machine.phase == Phase.SELECTING and
+                 self.machine.cancel_token is None and self.pending_save is None)
++
++    def start_turn(self, token, data):
++        mode, position = data["mode"], data["position"]
++        pose = self.robot_pose
++        desired = None
++        reason = None
++        if pose is None or position is None:
++            reason = "pose_or_sign_position_missing"
++        elif mode == "retry":
++            desired = retry_yaw(pose, position, self.retry_offset, **self.retry_camera)
++            if desired is None:
++                reason = "full_sign_would_not_fit"
++        else:
++            desired = aim_yaw(pose, position, self.camera_x, self.camera_y)
++            if desired is None:
++                reason = "aim_geometry_unavailable"
++        delta = None if desired is None else relative_yaw(desired, pose[2])
++        if mode == "align" and delta is not None and abs(delta) < self.turn_threshold:
++            reason = "within_alignment_tolerance"
++        self.last_sign_turn = {"token": token, "mode": mode, "target_id": data["target_id"],
++            "position": position, "start_pose": pose, "requested_yaw": desired, "relative_yaw": delta,
++            "outcome": "skipped" if reason else "pending"}
++        self.output.log("nav_goals", {"at": self.now(), "event": "sign_turn", **self.last_sign_turn,
++                                     "reason": reason})
++        if reason:
++            self.enqueue(E.TURN_SKIPPED, token, reason=reason)
++            return
++        goal = Spin.Goal()
++        goal.target_yaw = float(delta)
++        goal.time_allowance = Duration(seconds=max(.1, data["deadline"]-self.now()-2/self.tick_hz)).to_msg()
++        self.send_motion("turn", token, goal, self.machine.goal)
++
++    def restore_wall_start(self, token, data):
++        if self.robot_pose is None:
++            self.enqueue(E.TURN_FAILED, token, reason="wall_start_tf_unavailable")
++            return
++        goal = data["goal"]
++        delta = relative_yaw(goal.data.yaw, self.robot_pose[2])
++        self.output.log("nav_goals", {"at": self.now(), "event": "restore_arc_start",
++                                     "token": token, "goal": goal, "relative_yaw": delta})
++        if abs(delta) <= self.wall_start_tolerance:
++            self.enqueue(E.TURN_SKIPPED, token, reason="already_at_arc_start")
++            return
++        request = Spin.Goal()
++        request.target_yaw = float(delta)
++        request.time_allowance = Duration(seconds=max(.1, data["deadline"]-self.now()-2/self.tick_hz)).to_msg()
++        self.send_motion("arc_reset", token, request, goal)
++
++    def log_confirm_heading(self, token, data):
++        position = data.get("position")
++        pose = self.robot_pose
++        bearing = None if pose is None or position is None else aim_yaw(pose, position, self.camera_x, self.camera_y)
++        entry = self.attempts.match(data["class_label"], position, data["target_id"])
++        self.output.log("nav_goals", {"at": self.now(), "event": "confirmation_started",
++            "token": token, "target_id": data["target_id"], "class_label": data["class_label"],
++            "attempt": entry.attempts if entry else None, "mode": data["mode"],
++            "position": position, "robot_pose": pose, "deadline": data["deadline"],
++            "alignment_error_deg": None if bearing is None else math.degrees(relative_yaw(bearing, pose[2])),
++            "preceding_turn": self.last_sign_turn})
++        self.last_sign_turn = None
+ 
+     def start_selection(self, request):
+         if self.grid is None or self.robot_xy is None:
+@@ -427,22 +597,138 @@
+         self.final_frontier = info
+         self.output.log("adapter", {"at": self.now(), "event": "frontier_selection", "token": request["token"], "info": info})
+         request["candidates"] = candidates[:self.candidate_limit]
++        request["additional_frontiers"] = len(candidates) > self.candidate_limit
+         self.next_candidate(request)
++
++    def selection_done(self, request, more=False):
++        if self.selection_alive(request):
++            self.selection = None
++            self.enqueue(E.SELECT_MORE if more else E.NO_GOAL, request["token"])
++
++    def selection_has_more(self, request):
++        return bool(self.revisit_work or self.attempts.pending_revisit() or
++                    request.get("additional_frontiers") or request.get("wall_search"))
++
++    def wall_reject(self, candidate, reason):
++        self.wall_counts["rejected"] += 1
++        self.wall_reasons[reason] += 1
++        self.output.log("adapter", {"at": self.now(), "event": "wall_view_rejected",
++                                    "candidate": candidate, "reason": reason})
++
++    def select_wall(self, request):
++        if self.walls is None:
++            self.selection_done(request)
++            return
++        request["wall_search"] = True
++        def ranked(candidates):
++            if not self.selection_alive(request):
++                return
++            if self.revisit_work or self.attempts.pending_revisit():
++                self.selection_done(request, more=True)
++            elif candidates:
++                request.update(candidates=candidates[:self.candidate_limit], index=0)
++                self.next_candidate(request)
++            else:
++                self.selection_done(request)
++        self.submit(self.walls.candidates, (self.robot_xy, self.selector.settings.clearance), ranked)
++
++    def supplement(self, request):
++        """Ordinary frontiers and laser cleanup have first claim on selection."""
++        if self.revisit_work is not None or self.attempts.pending_revisit():
++            if self.now()+1/self.tick_hz >= request["deadline"]:
++                self.selection_done(request, more=True)
++                return
++            if self.revisit_work is None:
++                entry = self.attempts.next_revisit()
++                self.revisit_work = {"entry": entry, "rejected": set()}
++                self.output.log("adapter", {"at": self.now(), "event": "revisit_requested", "entry": entry})
++            work = self.revisit_work
++            entry = work["entry"]
++            if self.attempts.match(entry.class_label, entry.position, entry.fallback_id) is not entry or not self.attempts.can_attempt(entry):
++                self.revisit_work = None
++                self.selection_done(request, more=True)
++                return
++            request["revisit"] = entry
++            def candidates_ready(candidates):
++                if not self.selection_alive(request):
++                    return
++                candidates = [c for c in candidates if (c.x, c.y) not in work["rejected"]]
++                request.update(candidates=candidates, index=0)
++                if not candidates:
++                    self.revisit_work = None
++                    self.output.log("adapter", {"at": self.now(), "event": "revisit_skipped",
++                        "reason": "all_plans_rejected" if work["rejected"] else "no_safe_reachable_pose",
++                        "entry": entry})
++                self.next_candidate(request)
++            generate = partial(revisit_viewpoints, clearance=self.selector.settings.clearance,
++                shift_m=self.revisit_shift, min_range_m=self.revisit_min_range, cam_x=self.camera_x, cam_y=self.camera_y)
++            self.submit(generate, (*self.grid, self.robot_xy, entry), candidates_ready)
++        else:
++            self.select_wall(request)
+ 
+     def next_candidate(self, request):
+         if not self.selection_alive(request):
+             return
+-        if request["index"] >= len(request["candidates"]) or self.now() >= request["deadline"]:
+-            self.enqueue(E.NO_GOAL, request["token"])
+-            self.selection = None
++        if self.now() >= request["deadline"]:
++            self.selection_done(request, self.selection_has_more(request))
++            return
++        if request["index"] >= len(request["candidates"]):
++            if request.get("additional_frontiers") or request.get("wall_search"):
++                self.selection_done(request, more=True)
++            else:
++                self.supplement(request)
+             return
+         candidate = request["candidates"][request["index"]]
+         request["index"] += 1
+         request["planning"] = True
++        if candidate.kind == "wall_view":
++            if self.now()+1/self.tick_hz >= request["deadline"]:
++                self.selection_done(request, more=True)
++                return
++            def claimed(ok):
++                if not self.selection_alive(request):
++                    if ok:
++                        self.wall_reject(candidate, "selection_interrupted_before_plan")
++                    return
++                if not ok:
++                    self.next_candidate(request)
++                    return
++                if self.now() >= request["deadline"]:
++                    self.wall_reject(candidate, "selection_deadline_before_plan")
++                    self.selection_done(request, more=True)
++                    return
++                def wall_plan(ok, distance, reason):
++                    if not self.selection_alive(request):
++                        self.wall_reject(candidate, "selection_interrupted_during_plan")
++                        return
++                    if ok:
++                        self.selection = None
++                        goal = Goal(f"wall_view_{request['token']}_{request['index']}", candidate)
++                        self.enqueue(E.GOAL_SELECTED, request["token"], goal=goal)
++                    else:
++                        self.wall_reject(candidate, reason or "planner_rejected")
++                        self.next_candidate(request)
++                self.plan(candidate, min(request["deadline"], self.now()+self.plan_timeout), wall_plan)
++            self.submit(self.walls.claim, (candidate,), claimed)
++            return
+         def planned(ok, distance, reason):
+             if not self.selection_alive(request):
+                 return
+             request["planning"] = False
++            if candidate.kind == "revisit":
++                entry = request["revisit"]
++                if ok:
++                    self.revisit_work = None
++                    self.selection = None
++                    goal = Goal(f"revisit_{request['token']}", candidate)
++                    self.revisit_goals[goal.goal_id] = entry
++                    self.enqueue(E.GOAL_SELECTED, request["token"], goal=goal)
++                else:
++                    self.revisit_work["rejected"].add((candidate.x, candidate.y))
++                    self.output.log("adapter", {"at": self.now(), "event": "revisit_pose_rejected",
++                        "entry": entry, "pose": candidate, "reason": reason})
++                    self.next_candidate(request)
++                return
+             def checked(cost_reason):
+                 if not self.selection_alive(request):
+                     return
+@@ -510,8 +796,7 @@
+         request = self.selection
+         if request and self.selection_alive(request):
+             if now >= request["deadline"]:
+-                self.enqueue(E.NO_GOAL, request["token"])
+-                self.selection = None
++                self.selection_done(request, self.selection_has_more(request))
+             elif request.get("waiting_finish") and not self.finish_pending:
+                 self.start_selection(request)
+ 
+@@ -529,19 +814,46 @@
+             self.plan(goal.data, self.machine.validation_deadline-1/self.tick_hz, planned)
+         if self.grid is None:
+             self.enqueue(E.GOAL_VALIDATED, token, valid=False)
++        elif goal.data.kind == "wall_view":
++            def remaining(length):
++                if self.machine.validation_token != token:
++                    return
++                if length <= 0.:
++                    self.enqueue(E.GOAL_VALIDATED, token, valid=False)
++                    return
++                self.plan(goal.data, self.machine.validation_deadline-1/self.tick_hz,
++                    lambda ok, distance, reason: self.enqueue(E.GOAL_VALIDATED, token, valid=ok))
++            self.submit(self.walls.remaining_gain, (goal.data,), remaining)
++        elif goal.data.kind == "revisit":
++            entry = self.revisit_goals.get(goal.goal_id)
++            if not entry or self.attempts.match(entry.class_label, entry.position, entry.fallback_id) is not entry or not self.attempts.can_attempt(entry):
++                self.enqueue(E.GOAL_VALIDATED, token, valid=False)
++            else:
++                self.plan(goal.data, self.machine.validation_deadline-1/self.tick_hz,
++                    lambda ok, distance, reason: self.enqueue(E.GOAL_VALIDATED, token, valid=ok))
+         else:
+             self.submit(visible_unknown_area, (*self.grid, (goal.data.x, goal.data.y), self.selector.settings.gain_radius), gained)
+ 
+     def update_gain(self):
+         goal = self.machine.goal
+-        if goal is None or self.grid is None or self.machine.phase != Phase.NAVIGATING:
+-            self.current_gain = None
+-            return
+-        key = (self.map_seq, goal.goal_id)
++        if goal is None or self.grid is None or self.machine.phase != Phase.NAVIGATING or goal.data.kind == "revisit":
++            self.current_gain = self.wall_gain = self.gain_key = None
++            return
++        is_wall = goal.data.kind == "wall_view"
++        key = (self.map_seq, goal.goal_id, self.machine.nav_token, self.wall_image_stamp if is_wall else None)
+         if key != self.gain_key:
++            same_goal = self.gain_key is not None and self.gain_key[1:3] == key[1:3]
++            if not same_goal:
++                self.wall_gain = self.current_gain = None
+             self.gain_key = key
+-            self.submit(visible_unknown_area, (*self.grid, (goal.data.x, goal.data.y), self.selector.settings.gain_radius),
+-                        lambda gain: setattr(self, "current_gain", gain) if self.gain_key == key else None)
++            if is_wall:
++                def wall_gain(gain):
++                    if self.gain_key is not None and self.gain_key[1:3] == key[1:3]:
++                        self.wall_gain = gain
++                self.submit(self.walls.remaining_gain, (goal.data,), wall_gain)
++            else:
++                self.submit(visible_unknown_area, (*self.grid, (goal.data.x, goal.data.y), self.selector.settings.gain_radius),
++                            lambda gain: setattr(self, "current_gain", gain) if self.gain_key == key else None)
+ 
+     def start_navigation(self, token, goal):
+         def begun(before):
+@@ -550,7 +862,10 @@
+             request = NavigateToPose.Goal()
+             request.pose = self.target(goal.data)
+             self.send_motion("nav", token, request, goal, before)
+-        self.submit(self.selector.begin, (goal.data, *self.grid), begun)
++        if goal.data.kind in ("wall_view", "revisit"):
++            begun(None)
++        else:
++            self.submit(self.selector.begin, (goal.data, *self.grid), begun)
+ 
+     def send_motion(self, kind, token, request, goal, before=None):
+         if any(not op["terminal"] for op in self.operations):
+@@ -573,7 +888,11 @@
+         self.stop_pending = False
+         if op["kind"] == "nav":
+             self.goal_count += 1
+-        self.output.log("nav_goals", {"at": self.now(), "event": "sent", "kind": op["kind"], "token": op["token"], "goal": op["goal"]})
++            if op["goal"].data.kind == "wall_view" and op["goal"].goal_id not in self.wall_issued_ids:
++                self.wall_issued_ids.add(op["goal"].goal_id)
++                self.wall_counts["issued"] += 1
++        self.output.log("nav_goals", {"at": self.now(), "event": "sent", "kind": op["kind"], "token": op["token"],
++            "goal": op["goal"], "target_yaw": getattr(op["request"], "target_yaw", None)})
+         client = self.nav if op["kind"] == "nav" else self.spin_client
+         def accepted(future):
+             try:
+@@ -606,11 +925,37 @@
+         self.output.log("nav_goals", {"at": self.now(), "event": "finished", "kind": op["kind"],
+             "token": op["token"], "goal": op["goal"], "status": status, "error": error,
+             "cancel_requested": op["cancel_requested"]})
+-        if op["kind"] == "nav":
++        if op["kind"] == "nav" and op["goal"].data.kind == "wall_view":
++            if not op["cancel_requested"]:
++                if success:
++                    self.wall_counts["arrived"] += 1
++                else:
++                    self.wall_nav_errors[op["goal"].goal_id] = f"navigation_status_{status}_error_{error}"
++                self.enqueue(E.NAV_ARRIVED if success else E.NAV_FAILED, op["token"])
++            self.output.log("adapter", {"at": self.now(), "event": "wall_navigation_finished",
++                "goal": op["goal"], "status": status, "error": error, "cancel_requested": op["cancel_requested"]})
++        elif op["kind"] == "nav" and op["goal"].data.kind == "revisit":
++            entry = self.revisit_goals[op["goal"].goal_id]
++            if not op["cancel_requested"]:
++                key = None
++                if success and self.attempts.match(entry.class_label, entry.position, entry.fallback_id) is entry and self.attempts.can_attempt(entry):
++                    key = self.association.claim_revisit(entry.class_label, entry.position, entry.fallback_id,
++                        self.now(), lambda slot: core_slot_busy(self.machine, slot, self.now()))
++                self.output.log("adapter", {"at": self.now(), "event": "revisit_arrival" if success else "revisit_navigation_failed",
++                    "entry": entry, "target_id": key, "reason": self.association.last_reason if success else error})
++                self.enqueue(E.NAV_ARRIVED if success else E.NAV_FAILED, op["token"],
++                    target_id=key, position=entry.position, class_label=entry.class_label,
++                    fallback_id=key if self.association.mode == "trust_id" else None, robot_pose=self.robot_pose)
++        elif op["kind"] == "nav":
+             self.finish_pending.append({"op": op, "seq": self.map_seq, "deadline": self.now()+self.map_wait,
+                                         "success": success, "travel": self.distance-op["distance"]})
+             if not op["cancel_requested"]:
+                 self.enqueue(E.NAV_ARRIVED if success else E.NAV_FAILED, op["token"])
++        elif op["kind"] in ("turn", "arc_reset"):
++            if op["kind"] == "turn" and self.last_sign_turn and self.last_sign_turn["token"] == op["token"]:
++                self.last_sign_turn["outcome"] = "cancelled" if op["cancel_requested"] else ("success" if success else "failed")
++            if not op["cancel_requested"]:
++                self.enqueue(E.TURN_DONE if success else E.TURN_FAILED, op["token"], status=status, error=error)
+         elif success and not op["cancel_requested"]:
+             self.enqueue(E.SWEEP_DONE, op["token"])
+         elif not op["cancel_requested"]:
+@@ -726,6 +1071,9 @@
+             "known_area_m2": float(np.count_nonzero(self.grid[0] >= 0)*self.grid[1]**2) if self.grid else None,
+             "verified_stop": self.final_stop_verified, "all_actions_terminal": self.all_terminal(),
+             "final_frontier_diagnostics": self.final_frontier,
++            "wall_view_enabled": self.walls is not None, "wall_view_counts": dict(self.wall_counts),
++            "wall_view_rejection_reasons": dict(self.wall_reasons),
++            **(self.wall_summary_future.result() if self.wall_summary_future else {}),
+             "elapsed_sim_s": now-self.machine.start_time if self.machine else None,
+             "identity_rule_open": "Group decision pending; B's offline class/position matching exists on an unmerged branch"}
+ 
+diff --git a/03_src/ros/g13_mission/g13_mission/support.py b/03_src/ros/g13_mission/g13_mission/support.py
+--- a/03_src/ros/g13_mission/g13_mission/support.py
++++ b/03_src/ros/g13_mission/g13_mission/support.py
+@@ -30,7 +30,7 @@
+     class_position creates a permanent instance ONLY from an accepted
+     registration (the confirmed mean position). An unconfirmed sighting merely
+     holds a slot while the core still refers to it (waiting for cancel,
+-    confirming, cooling down, registration pending) or for `hold_s` after its
++    turning, confirming, registration pending) or for `hold_s` after its
+     latest sighting. A noisy or spurious sighting therefore never consumes a
+     class quota permanently.
+     """
+@@ -80,7 +80,7 @@
+             if not obs.usable():
+                 self.last_reason = "position_required"
+                 return None
+-            key = self._slot(obs, busy)
++            key = self._slot(obs.class_label, obs.position, obs.received_at, busy)
+             if key is None:
+                 return None
+         if obs.stamp_ns <= self.last_stamps.get(key, -1):
+@@ -89,8 +89,19 @@
+         self.last_stamps[key] = obs.stamp_ns
+         return key
+ 
+-    def _slot(self, obs, busy):
+-        label, position, now = obs.class_label, obs.position, obs.received_at
++    def claim_revisit(self, label, position, original_id, now, busy):
++        """Claim a live quota at arrival without fabricating a detection or image stamp."""
++        self.last_reason = ""
++        if self.mode == "trust_id":
++            key = original_id if self.inventory.get(original_id) == label else None
++        else:
++            key = self._slot(label, position, now, busy)
++        if key in self.registered:
++            self.last_reason = "already_registered"
++            return None
++        return key
++
++    def _slot(self, label, position, now, busy):
+         confirmed = [k for k, (c, p) in self.instances.items()
+                      if c == label and math.dist(p, position) <= self.radius]
+         if len(confirmed) > 1:
+@@ -130,20 +141,13 @@
+ 
+ 
+ def core_slot_busy(machine, slot, now):
+-    """True while the unchanged mission core still refers to a candidate slot.
+-
+-    Read-only use of core attributes: the candidate being cancelled for or
+-    confirmed, a confirmation interrupted by recovery, an active cooldown, or a
+-    registration waiting for its receipt.
+-    """
++    """Hold a slot throughout braking, turning, confirmation and registration."""
+     if machine is None:
+         return False
+     if machine.candidate == slot:
+         return True
+     failed = machine.recovery_failed_candidate
+     if failed is not None and failed[0] == slot:
+-        return True
+-    if machine.cooldown_until.get(slot, -1.) > now:
+         return True
+     return any(candidate == slot for candidate, _ in machine.pending_registrations.values())
+ 
+diff --git a/03_src/ros/g13_mission/scripts/record_motion_samples.py b/03_src/ros/g13_mission/scripts/record_motion_samples.py
+new file mode 100644
+--- /dev/null
++++ b/03_src/ros/g13_mission/scripts/record_motion_samples.py
+@@ -0,0 +1,34 @@
++"""Read-only validation recorder. Match cmd_vel receipt times to Spin action intervals."""
++import csv
++import sys
++
++import rclpy
++from geometry_msgs.msg import Twist
++from rclpy.node import Node
++from rclpy.parameter import Parameter
++from rclpy.qos import qos_profile_sensor_data
++
++
++def main():
++    rclpy.init()
++    node = Node('c_motion_validation', parameter_overrides=[Parameter('use_sim_time', value=True)])
++    try:
++        with open(sys.argv[1], 'x', newline='', buffering=1) as stream:
++            writer = csv.writer(stream)
++            writer.writerow(('sim_s', 'linear_x_m_s', 'angular_z_rad_s'))
++
++            def observe(message):
++                writer.writerow((node.get_clock().now().nanoseconds / 1e9,
++                                 message.linear.x, message.angular.z))
++
++            node.create_subscription(Twist, '/cmd_vel', observe, qos_profile_sensor_data)
++            rclpy.spin(node)
++    except (KeyboardInterrupt, rclpy.executors.ExternalShutdownException):
++        pass
++    finally:
++        node.destroy_node()
++        rclpy.try_shutdown()
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/03_src/ros/g13_mission/scripts/run_live_test.py b/03_src/ros/g13_mission/scripts/run_live_test.py
+--- a/03_src/ros/g13_mission/scripts/run_live_test.py
++++ b/03_src/ros/g13_mission/scripts/run_live_test.py
+@@ -71,6 +71,25 @@
+             process.wait(timeout=5)
+ 
+ 
++def simulation_copy(source, destination):
++    """Keep B's scenario intact. Replace only the scalar consumed by Nav2 Spin."""
++    import yaml
++
++    shutil.copytree(source, destination)
++    config = destination / 'config/tb3_demo.yaml'
++    original = config.read_bytes().decode('utf-8')
++    params = yaml.compose(original)
++    for key in ('behavior_server', 'ros__parameters', 'max_rotational_vel'):
++        params, = [value for name, value in params.value if name.value == key]
++    modified = original[:params.start_mark.index] + '0.5' + original[params.end_mark.index:]
++    expected = yaml.safe_load(original)
++    expected['behavior_server']['ros__parameters']['max_rotational_vel'] = .5
++    if yaml.safe_load(modified) != expected:
++        raise ValueError('Spin override changed other simulation settings')
++    config.write_bytes(modified.encode('utf-8'))
++    return destination
++
++
+ def main():
+     parser = argparse.ArgumentParser()
+     parser.add_argument('--test', choices=['exploration', 'mvp', 'fault', 'search'], required=True)
+@@ -80,10 +99,14 @@
+     parser.add_argument('--domain', type=int, default=183)
+     parser.add_argument('--slam-params-file', type=Path)
+     parser.add_argument('--log-root', type=Path, help='Parent directory for per-run test logs')
++    parser.add_argument('--motion-validation', action='store_true',
++                        help='Search motion/coverage trial; record commands and score motion separately from IDs')
+     parser.add_argument('--wall-limit', type=float, default=1200.)
+     args = parser.parse_args()
+     if args.test == 'search' and args.association_mode == 'trust_id':
+         parser.error('--test search requires class_position (the default for search)')
++    if args.motion_validation and args.test != 'search':
++        parser.error('--motion-validation is a search trial')
+     association_mode = args.association_mode or ('class_position' if args.test == 'search' else None)
+     c_root = Path(__file__).resolve().parents[4]
+     integration = c_root/'06_experiments/mission_integration_20261124'
+@@ -101,6 +124,9 @@
+     report = {'test': args.test, 'run_id': args.run_id, 'status': 'failed',
+               'domain': args.domain, 'partition': env['GZ_PARTITION'], 'runtime_truth': False}
+     detector_commands = []
++    sim = simulation_copy(sim, logs / ('single_exit_fixture' if args.test == 'mvp' else 'simulation'))
++    report['simulation_dir'] = str(sim)
++    report['test_spin_max_rad_s'] = .5
+     if args.test == 'search':
+         import yaml
+         from ament_index_python.packages import get_package_share_directory
+@@ -124,9 +150,7 @@
+                  '-p', 'evidence_dir:='+str(logs/'images'/label.lower())]))
+         report['detector_commands'] = dict(detector_commands)
+     if args.test == 'mvp':
+-        fixture = logs/'single_exit_fixture'
+-        shutil.copytree(sim, fixture)
+-        world = fixture/'config/underground_branch_signs.sdf.xacro'
++        world = sim/'config/underground_branch_signs.sdf.xacro'
+         tree = ET.parse(world)
+         world_element = tree.getroot().find('world')
+         for model in list(world_element.findall('model')):
+@@ -135,7 +159,6 @@
+         world_element.find("model[@name='sign_exit']/pose").text = '-0.8 0.12 0.34 0 0 '+str(math.pi+.45)
+         ET.register_namespace('xacro', 'http://www.ros.org/wiki/xacro')
+         tree.write(world, encoding='utf-8', xml_declaration=True)
+-        sim = fixture
+         report['fixture'] = {'source': 'B documented live single-board handoff placement',
+             'exit_pose': [-.8, .12, .34, 0., 0., math.pi+.45], 'manual_id': 'sign_exit',
+             'scope': 'controlled single-EXIT live fixture, not original-map identity or robustness validation'}
+@@ -178,6 +201,9 @@
+         processes.append((label, process))
+         return process
+     try:
++        if args.motion_validation:
++            start('motion_samples', [sys.executable, str(Path(__file__).with_name('record_motion_samples.py')),
++                                    str(logs/'motion_samples.csv')])
+         launch = start('launch', launch_cmd)
+         if args.test == 'fault':
+             start('camera_gate', [sys.executable, str(Path(__file__).with_name('camera_fault.py')),
+@@ -230,8 +256,13 @@
+         elif args.test == 'mvp':
+             passed = summary['completed'] and summary['registered_ids'] == ['sign_exit'] and summary['verified_stop']
+         elif args.test == 'search':
+-            passed = (summary['completed'] and summary['verified_stop']
+-                      and sorted(summary['registered_ids']) == report['expected_registered_ids'])
++            report['inventory_complete'] = sorted(summary['registered_ids']) == report['expected_registered_ids']
++            if args.motion_validation:
++                report['harness_criterion'] = 'Normal or budget termination and verified stop. Motion and coverage are evaluated separately.'
++                passed = summary['verified_stop'] and (summary['completed'] or
++                         summary['termination_reason'] in ('exploration_exhausted_incomplete', 'time_budget'))
++            else:
++                passed = summary['completed'] and summary['verified_stop'] and report['inventory_complete']
+         else:
+             transitions = [json.loads(line) for line in (results/args.run_id/'transitions.jsonl').read_text().splitlines()]
+             stops = [json.loads(line) for line in (results/args.run_id/'nav_goals.jsonl').read_text().splitlines()]
+diff --git a/03_src/ros/g13_mission/tests/test_action_adapter.py b/03_src/ros/g13_mission/tests/test_action_adapter.py
+--- a/03_src/ros/g13_mission/tests/test_action_adapter.py
++++ b/03_src/ros/g13_mission/tests/test_action_adapter.py
+@@ -4,12 +4,14 @@
+ The safety/evidence tests in test_support.py do not require ROS at all.
+ """
+ from concurrent.futures import Future
++from collections import deque
+ from types import SimpleNamespace
++import math
+ import unittest
+ try:
+     from g13_mission.node import MissionNode
+     from g13_mission.support import StopDetector
+-    from g13_mission_logic.state_machine import EventKind
++    from g13_mission_logic.state_machine import ActionKind, EventKind, Phase
+     ROS_AVAILABLE = True
+ except ImportError:
+     ROS_AVAILABLE = False
+@@ -136,6 +138,202 @@
+         self.assertEqual(h.events, [((EventKind.SWEEP_DONE, 9), {})])
+         self.assertEqual(h.sweep_failures, 0)
+ 
++    def test_startup_spin_without_goal_requests_a_full_relative_revolution(self):
++        h = self.harness()
++        h.sweep_angle, h.tick_hz = 2*math.pi, 5.
++        sent = []
++        h.send_motion = lambda *args: sent.append(args)
++        MissionNode.execute(h, SimpleNamespace(kind=ActionKind.START_SWEEP, token=18,
++                                               data={"goal": None, "deadline": 22.}))
++        self.assertEqual(sent[0][:2], ("spin", 18))
++        self.assertAlmostEqual(sent[0][2].target_yaw, 2*math.pi, places=5)
++        self.assertIsNone(sent[0][3])
++
++    def test_turn_uses_relative_yaw_across_pi_and_reports_separate_receipt(self):
++        h = self.harness()
++        h.robot_pose = (0., 0., math.radians(179))
++        h.camera_x = h.camera_y = 0.
++        h.turn_threshold = math.radians(1)
++        h.machine, h.tick_hz = SimpleNamespace(goal=None), 5.
++        sent = []
++        h.send_motion = lambda *args: sent.append(args)
++        position = (math.cos(math.radians(-179)), math.sin(math.radians(-179)), .5)
++        data = dict(mode="align", position=position, target_id="slot", deadline=12.)
++        MissionNode.start_turn(h, 19, data)
++        self.assertAlmostEqual(math.degrees(sent[0][2].target_yaw), 2., places=4)
++        op = dict(kind="turn", token=19, goal=None, terminal=False, cancel_requested=False)
++        MissionNode.motion_finished(h, op, 6, 703)
++        self.assertEqual(h.events[0][0], (EventKind.TURN_FAILED, 19))
++        self.assertTrue(op["terminal"])
++
++    def test_pending_revisit_requests_another_selection_if_planner_time_is_short(self):
++        h = self.harness()
++        h.attempts = SimpleNamespace(pending_revisit=lambda: True)
++        h.revisit_work, h.tick_hz = None, 5.
++        result = []
++        h.selection_done = lambda request, more=False: result.append(more)
++        MissionNode.supplement(h, {"deadline": 2.2})
++        self.assertEqual(result, [True])
++
++    def test_revisit_nav_claims_new_slot_without_changing_frontier_history(self):
++        h = self.harness()
++        entry = SimpleNamespace(class_label="VALVE", position=(1., 2., .5), fallback_id=None)
++        h.revisit_goals = {"revisit_2": entry}
++        h.attempts = SimpleNamespace(match=lambda *args: entry, can_attempt=lambda e: True)
++        h.association = SimpleNamespace(mode="class_position", last_reason="",
++                                        claim_revisit=lambda *args: "C_VALVE_2")
++        h.robot_pose, h.machine = (0., 0., 0.), None
++        op = dict(kind="nav", token=20, terminal=False, cancel_requested=False,
++                  goal=SimpleNamespace(goal_id="revisit_2", data=SimpleNamespace(kind="revisit")))
++        MissionNode.motion_finished(h, op, 4, 0)
++        self.assertEqual(h.events[0][0], (EventKind.NAV_ARRIVED, 20))
++        self.assertEqual(h.events[0][1]["target_id"], "C_VALVE_2")
++        self.assertEqual(h.events[0][1]["position"], entry.position)
++
++    def test_revisit_rejected_displaced_pose_plans_original_pose_next(self):
++        from g13_frontiers.frontier_core import Candidate
++        h = self.harness()
++        entry = SimpleNamespace(key=12)
++        points = [Candidate(x, 1., 0., 0, 1., 0., kind="revisit") for x in (1.2, 1.)]
++        r = dict(token=5, candidates=points, index=0, deadline=12., revisit=entry)
++        h.selection, h.plan_timeout = r, 2.
++        h.selection_alive = lambda req: req is h.selection
++        h.revisit_goals = {}
++        h.revisit_work = {"entry": entry, "rejected": set()}
++        planned = []
++        def plan(candidate, deadline, callback):
++            planned.append(candidate.x)
++            ok = candidate is points[-1]
++            callback(ok, 1. if ok else None, None if ok else "path_failed")
++        h.plan = plan
++        h.next_candidate = lambda req: MissionNode.next_candidate(h, req)
++        h.next_candidate(r)
++        self.assertEqual(planned, [1.2, 1.])
++        self.assertEqual(h.events[0][0], (EventKind.GOAL_SELECTED, 5))
++        self.assertEqual(h.events[0][1]["goal"].data.x, 1.)
++
++    def test_wall_validation_uses_remaining_length_and_nav2_planner(self):
++        h = self.harness()
++        h.grid, h.tick_hz = ("map",), 5.
++        h.machine = SimpleNamespace(validation_token=5, validation_deadline=8.)
++        goal = SimpleNamespace(data=SimpleNamespace(kind="wall_view"))
++        h.submit = lambda f, args, cb: cb(f(*args))
++        h.plan = lambda candidate, deadline, cb: cb(True, 1., None)
++        for length, valid in ((.05, True), (0., False)):
++            h.walls = SimpleNamespace(remaining_gain=lambda candidate: length)
++            MissionNode.start_validation(h, 5, goal)
++            self.assertEqual(h.events[-1], ((EventKind.GOAL_VALIDATED, 5), {"valid": valid}))
++
++    def test_wall_gain_updates_in_metres_and_keeps_laser_gain_empty(self):
++        h = self.harness()
++        h.grid, h.map_seq, h.wall_image_stamp, h.gain_key = ("map",), 10, 3., None
++        data = SimpleNamespace(kind="wall_view", expected_wall_length_m=.4)
++        h.machine = SimpleNamespace(goal=SimpleNamespace(goal_id="w", data=data), nav_token=8,
++                                    phase=Phase.NAVIGATING)
++        h.submit = lambda f, args, cb: cb(f(*args))
++        h.walls = SimpleNamespace(remaining_gain=lambda candidate: .25)
++        MissionNode.update_gain(h)
++        self.assertEqual(h.wall_gain, .25)
++        self.assertIsNone(h.current_gain)
++
++    def test_rejected_wall_batches_continue_until_last_viable_candidate(self):
++        h = self.harness()
++        candidates = [SimpleNamespace(kind="wall_view", x=i) for i in range(11)]
++        claimed = []
++        h.walls = SimpleNamespace(candidates=lambda *args: [c for c in candidates if c.x not in claimed],
++                                  claim=lambda c: (claimed.append(c.x) or True))
++        h.candidate_limit, h.tick_hz, h.plan_timeout = 3, 5., 2.
++        h.revisit_work = None
++        h.robot_xy, h.selector = (0., 0.), SimpleNamespace(settings=SimpleNamespace(clearance=.23))
++        h.attempts = SimpleNamespace(pending_revisit=lambda: None)
++        h.wall_reject = lambda *args: None
++        h.submit = lambda f, args, cb: cb(f(*args))
++        h.plan = lambda c, deadline, cb: cb(c.x == 10, 1., "path_failed")
++        h.selection_alive = lambda req: req is h.selection
++        h.next_candidate = lambda req: MissionNode.next_candidate(h, req)
++        h.selection_done = lambda req, more=False: MissionNode.selection_done(h, req, more)
++        for token in range(4):
++            r = h.selection = dict(token=token, deadline=12.)
++            MissionNode.select_wall(h, r)
++            expected = EventKind.GOAL_SELECTED if token == 3 else EventKind.SELECT_MORE
++            self.assertEqual(h.events[-1][0], (expected, token))
++        self.assertEqual(claimed, list(range(11)))
++        self.assertEqual(h.events[-1][1]["goal"].data.x, 10)
++        r = h.selection = dict(token=4, deadline=12.)
++        MissionNode.select_wall(h, r)
++        self.assertEqual(h.events[-1][0], (EventKind.NO_GOAL, 4))
++
++    def test_wall_disabled_skips_wall_goals_after_revisits(self):
++        h = self.harness()
++        h.walls, h.revisit_work = None, None
++        h.attempts = SimpleNamespace(pending_revisit=lambda: None)
++        h.selection_done = lambda req, more=False: h.events.append(("finished", more))
++        h.select_wall = lambda req: MissionNode.select_wall(h, req)
++        MissionNode.supplement(h, {})
++        self.assertEqual(h.events, [("finished", False)])
++
++    def test_new_revisit_preempts_ranked_wall_candidates(self):
++        h = self.harness()
++        h.robot_xy, h.revisit_work, h.candidate_limit = (0., 0.), None, 3
++        h.attempts = SimpleNamespace(pending_revisit=lambda: object())
++        h.selector = SimpleNamespace(settings=SimpleNamespace(clearance=.23))
++        h.walls = SimpleNamespace(candidates=lambda *args: [object()])
++        h.submit = lambda f, args, cb: cb(f(*args))
++        h.selection_alive = lambda req: True
++        h.selection_done = lambda req, more=False: h.events.append(("reselect", more))
++        MissionNode.select_wall(h, {})
++        self.assertEqual(h.events, [("reselect", True)])
++
++    def test_wall_view_cannot_enter_laser_history_or_consume_cleanup_budget(self):
++        from g13_frontiers.frontier_core import Candidate
++        from g13_frontiers.frontier_selector import FrontierSelector
++        selector = FrontierSelector()
++        c = Candidate(1., 1., 0., 0, 2., 1., kind="wall_view")
++        selector.defer(c, 0.)
++        self.assertIsNone(selector.begin(c, None, .1, None))
++        self.assertIsNone(selector.finish(c, None, None, .1, None, 0., True))
++        self.assertEqual(selector.visits + selector.cooldowns + selector.cleanup_attempts, [])
++        self.assertEqual(selector.cleanup_wall_travel_m, 0.)
++        self.assertEqual(selector.cleanup_no_gain, 0)
++
++    def test_wall_pose_uses_one_exposure_once_and_keeps_it_until_tf_arrives(self):
++        from tf2_ros import TransformException
++        h = self.harness()
++        h.grid, h.robot_pose, h.wall_map_seq, h.map_seq = ("grid",), (1., 0., 0.), 1, 1
++        h.wall_images = deque([(1., 1.), (1.8, 1.8)])
++        h.health = SimpleNamespace(limits={"camera": .5})
++        h.machine = SimpleNamespace(start_time=0.)
++        seen = []
++        h.walls = SimpleNamespace(observe=lambda pose, fresh: seen.append(pose))
++        h.submit = lambda f, args, cb: cb(f(*args))
++        tf = SimpleNamespace(transform=SimpleNamespace(translation=SimpleNamespace(x=1., y=0.),
++                        rotation=SimpleNamespace(x=0., y=0., z=0., w=1.)))
++        def too_early(*args):
++            raise TransformException("image stamp is ahead of current TF")
++        h.tf = SimpleNamespace(lookup_transform=too_early)
++        MissionNode.update_wall_coverage(h, 2.)
++        self.assertEqual(list(h.wall_images), [(1.8, 1.8)])
++        h.tf.lookup_transform = lambda *args: tf
++        MissionNode.update_wall_coverage(h, 2.2)
++        MissionNode.update_wall_coverage(h, 2.25)
++        self.assertEqual(seen, [(1., 0., 0.)])
++
++    def test_wall_arc_uses_own_angle_and_reset_uses_relative_start_heading(self):
++        from g13_mission_logic.strategies import Goal
++        h = self.harness()
++        h.sweep_angle, h.tick_hz = 2*math.pi, 5.
++        h.robot_pose = (0., 0., math.radians(-170.))
++        h.wall_start_tolerance = math.radians(2.)
++        goal = Goal("wall1", SimpleNamespace(kind="wall_view", arc_rad=math.radians(40.), yaw=math.radians(175.)))
++        sent = []
++        h.send_motion = lambda *args: sent.append(args)
++        data = {"goal": goal, "deadline": 10.}
++        MissionNode.restore_wall_start(h, 19, data)
++        self.assertEqual(sent[-1][0], "arc_reset")
++        self.assertAlmostEqual(math.degrees(sent[-1][2].target_yaw), -15., places=4)
++        MissionNode.execute(h, SimpleNamespace(kind=ActionKind.START_SWEEP, token=20, data=data))
++        self.assertAlmostEqual(math.degrees(sent[-1][2].target_yaw), 40., places=4)
++
+     def test_existing_lifecycle_service_must_be_active(self):
+         responses = iter([2, 3])
+         def call_async(request):
+diff --git a/03_src/ros/g13_mission/tests/test_identity_workflow.py b/03_src/ros/g13_mission/tests/test_identity_workflow.py
+--- a/03_src/ros/g13_mission/tests/test_identity_workflow.py
++++ b/03_src/ros/g13_mission/tests/test_identity_workflow.py
+@@ -1,4 +1,4 @@
+-"""Synthetic association -> unchanged core -> register workflow, WITHOUT ROS."""
++"""Synthetic association -> mission core -> register workflow, without ROS."""
+ import csv
+ from pathlib import Path
+ import sys
+@@ -28,6 +28,7 @@
+         def associate(observation):
+             return association.associate(observation, lambda slot: core_slot_busy(machine, slot, now))
+         send(E.SYSTEM_READY)
++        send(E.SWEEP_DONE, machine.operation_token)
+         send(E.GOAL_SELECTED, machine.selection_token, goal=Goal('synthetic_goal'))
+         for label, position, expected in [('VALVE', (0., 0., .5), 'C_VALVE_1'),
+                                            ('VALVE', (3., 0., .5), 'C_VALVE_2'),
+@@ -37,8 +38,10 @@
+                                    True, position, f'image_{t:.3f}.png')
+             key = associate(obs(now))
+             self.assertEqual(key, expected)
+-            send(E.CANDIDATE, target_id=key)
++            send(E.CANDIDATE, target_id=key, class_label=label, position=position,
++                 robot_pose=(0., -1., 0.), fallback_id=None)
+             send(E.CANCEL_ACK, machine.cancel_token)  # Synthetic core receipt only.
++            send(E.TURN_SKIPPED, machine.operation_token, reason="within_alignment_tolerance")
+             evidence = ConfirmationEvidence(key, label, now, now+8.)
+             for _ in range(3):
+                 now = round(now+.1, 8)
+@@ -71,10 +74,10 @@
+ 
+     def test_noisy_first_sighting_costs_one_attempt_not_a_slot(self):
+         """Far noisy estimate P' triggers C_VALVE_1; close views of the SAME board
+-        at P (0.75 m away) cannot feed that attempt, so it fails and cools down.
++        at P (0.75 m away) cannot feed that attempt, so it fails.
+         The board is then confirmed once as C_VALVE_2, and the second board
+-        still gets C_VALVE_1 after the cooldown. No board is registered twice."""
+-        association = Association({'truth_a': 'VALVE', 'truth_b': 'VALVE'}, 'class_position')
++        still gets C_VALVE_1 after its brief association hold. No duplicate registration."""
++        association = Association({'truth_a': 'VALVE', 'truth_b': 'VALVE'}, 'class_position', hold_s=3.)
+         machine = MissionMachine(association.required)
+         clock = [0.]
+         def send(kind, token=None, **data):
+@@ -85,10 +88,12 @@
+             t = clock[0]
+             obs = Observation(round(t*1e9), t, 'fixed_detector_id', 'VALVE', True, position, f'{t:.1f}.png')
+             return obs, association.associate(obs, lambda slot: core_slot_busy(machine, slot, t))
+-        def confirm(key, position):
+-            send(E.CANDIDATE, target_id=key)
++        def confirm(key, position, trigger_position=None):
++            send(E.CANDIDATE, target_id=key, class_label='VALVE', position=trigger_position or position,
++                 robot_pose=(0., -1., 0.), fallback_id=None)
+             self.assertEqual(machine.candidate, key)
+             send(E.CANCEL_ACK, machine.cancel_token)
++            send(E.TURN_SKIPPED, machine.operation_token)
+             self.assertEqual(machine.state, State.CONFIRM)
+             evidence = ConfirmationEvidence(key, 'VALVE', clock[0], clock[0]+8.)
+             added = []
+@@ -99,14 +104,16 @@
+ 
+         noisy, board_a, board_b = (0., 0., .5), (.75, 0., .5), (.75, 3.5, .5)
+         send(E.SYSTEM_READY)
++        send(E.SWEEP_DONE, machine.operation_token)
+         send(E.GOAL_SELECTED, machine.selection_token, goal=Goal('goal'))
+ 
+         _, first = see(noisy)
+         self.assertEqual(first, 'C_VALVE_1')
+-        evidence, added = confirm(first, board_a)
++        evidence, added = confirm(first, board_a, noisy)
+         self.assertEqual(added, [False, False, False])  # Close views map to C_VALVE_2.
+         send(E.CONFIRM_FAILED, machine.operation_token)
+-        self.assertTrue(core_slot_busy(machine, 'C_VALVE_1', clock[0]))  # Cooling down.
++        send(E.TURN_SKIPPED, machine.operation_token, reason="full_sign_would_not_fit")
++        self.assertFalse(core_slot_busy(machine, 'C_VALVE_1', clock[0]))
+         send(E.GOAL_VALIDATED, machine.validation_token, valid=True)
+ 
+         _, key_a = see(board_a)
+@@ -124,7 +131,7 @@
+         self.assertIsNone(during_cooldown)
+         self.assertEqual(association.last_reason, 'class_quota_reached')
+ 
+-        clock[0] += 11.  # Past the 10 s short cooldown of C_VALVE_1.
++        clock[0] += association.hold_s  # Failed positions are tracked independently of this slot.
+         _, key_b = see(board_b)
+         self.assertEqual(key_b, 'C_VALVE_1')
+         evidence, added = confirm(key_b, board_b)
+@@ -141,7 +148,7 @@
+         _, revisit = see((.8, 0., .5))
+         self.assertEqual(revisit, 'C_VALVE_2')  # Registered board: ignored by the node.
+ 
+-    def test_core_slot_busy_tracks_candidate_cooldown_and_receipt(self):
++    def test_core_slot_busy_tracks_turn_confirmation_and_receipt(self):
+         machine = MissionMachine(('C_EXIT_1',))
+         now = [0.]
+         def send(kind, token=None, **data):
+@@ -150,19 +157,28 @@
+         busy = lambda: core_slot_busy(machine, 'C_EXIT_1', now[0])
+         self.assertFalse(core_slot_busy(None, 'C_EXIT_1', 0.))
+         send(E.SYSTEM_READY)
++        send(E.SWEEP_DONE, machine.operation_token)
+         send(E.GOAL_SELECTED, machine.selection_token, goal=Goal('goal'))
+         self.assertFalse(busy())
+-        send(E.CANDIDATE, target_id='C_EXIT_1')
++        send(E.CANDIDATE, target_id='C_EXIT_1', class_label='EXIT', position=(1., 0., .5),
++             robot_pose=(0., 0., 0.), fallback_id=None)
+         self.assertTrue(busy())  # Waiting for the cancel barrier.
++        send(E.CANCEL_ACK, machine.cancel_token)
++        self.assertTrue(busy())  # Turning.
++        send(E.TURN_DONE, machine.operation_token)
++        self.assertTrue(busy())  # Braking after the turn.
+         send(E.CANCEL_ACK, machine.cancel_token)
+         self.assertTrue(busy())  # Confirming.
+         send(E.CONFIRM_FAILED, machine.operation_token)
+-        self.assertTrue(busy())  # Cooling down.
+-        now[0] += 10.
++        self.assertTrue(busy())  # Retry turn still holds the candidate.
++        send(E.TURN_SKIPPED, machine.operation_token)
+         self.assertFalse(busy())
+         send(E.GOAL_VALIDATED, machine.validation_token, valid=True)
+-        send(E.CANDIDATE, target_id='C_EXIT_1')
++        # A different physical sign can reclaim the same quota immediately.
++        send(E.CANDIDATE, target_id='C_EXIT_1', class_label='EXIT', position=(3., 0., .5),
++             robot_pose=(0., 0., 0.), fallback_id=None)
+         send(E.CANCEL_ACK, machine.cancel_token)
++        send(E.TURN_SKIPPED, machine.operation_token)
+         step = send(E.CONFIRM_SUCCEEDED, machine.operation_token, evidence={})
+         token = next(a.token for a in step.actions if a.kind == A.SUBMIT_REGISTRATION)
+         self.assertTrue(busy())  # Registration receipt pending.
+diff --git a/03_src/ros/g13_mission/tests/test_simulation_copy.py b/03_src/ros/g13_mission/tests/test_simulation_copy.py
+new file mode 100644
+--- /dev/null
++++ b/03_src/ros/g13_mission/tests/test_simulation_copy.py
+@@ -0,0 +1,30 @@
++import importlib.util
++from pathlib import Path
++import tempfile
++import unittest
++
++import yaml
++
++
++package = Path(__file__).resolve().parents[1]
++spec = importlib.util.spec_from_file_location('run_live_test', package / 'scripts/run_live_test.py')
++harness = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(harness)
++
++
++class SimulationCopyTests(unittest.TestCase):
++    def test_each_run_changes_only_behavior_server_spin_limit(self):
++        source = package.parents[2] / '06_experiments/mission_integration_20261124/members/sheng_lin/simulation'
++        relative = Path('config/tb3_demo.yaml')
++        original = (source / relative).read_bytes()
++        with tempfile.TemporaryDirectory() as directory:
++            dest = harness.simulation_copy(source, Path(directory) / 'run')
++            config = yaml.safe_load((dest / relative).read_bytes())
++            self.assertEqual(config['behavior_server']['ros__parameters']['max_rotational_vel'], .5)
++            self.assertEqual(config['behavior_server']['ros__parameters']['min_rotational_vel'], .4)
++            for p in source.rglob('*'):
++                if p.is_file():
++                    expected = (original.replace(b'max_rotational_vel: 1.0', b'max_rotational_vel: 0.5')
++                                if p == source / relative else p.read_bytes())
++                    self.assertEqual((dest / p.relative_to(source)).read_bytes(), expected, str(p))
++            self.assertEqual((source / relative).read_bytes(), original)

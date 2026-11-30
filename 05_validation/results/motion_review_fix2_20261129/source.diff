@@ -1,0 +1,593 @@
+diff -ru -x __pycache__ 05_validation/results/motion_review_fix2_20261129/before/03_src/frontiers/revisit.py 03_src/frontiers/revisit.py
+--- 05_validation/results/motion_review_fix2_20261129/before/03_src/frontiers/revisit.py	2026-11-29 03:16:03.055855100 +0000
++++ 03_src/frontiers/revisit.py	2026-11-29 04:34:15.461257900 +0000
+@@ -13,15 +13,23 @@
+ 
+ 
+ def revisit_viewpoints(data, resolution, origin, robot_xy, entry, *, clearance=.23,
+-                      shift_m=.2, min_range_m=1., cam_x=.064, cam_y=-.047):
++                      shift_m=.2, arrival_tolerance_m=.25, min_range_m=1., cam_x=.064, cam_y=-.047):
+     """Grid-safe candidates in preference order; the node checks each with Nav2.
+ 
+     Move along the original sightline towards the sign if the resulting view
+     has sufficient range. Otherwise move back. The original pose is the final
+     fallback and obeys the same range, clearance and connectivity checks.
++
++    Nav2 reports arrival anywhere within its xy goal tolerance
++    (`arrival_tolerance_m`, 0.25 m in B's general_goal_checker). A planned
++    shift of only `shift_m` can therefore end where the robot already was.
++    The displaced pose is planned for the worst arrival point instead: at
++    least `shift_m` from the failed pose and `min_range_m` from the sign.
+     """
+     if entry.failed_pose is None or entry.position is None:
+         return []
++    if not (math.isfinite(arrival_tolerance_m) and arrival_tolerance_m >= 0.):
++        raise ValueError("arrival tolerance must be finite and nonnegative")
+     x, y = entry.failed_pose[:2]
+     tx, ty = entry.position[:2]
+     dx, dy = x - tx, y - ty
+@@ -30,9 +38,10 @@
+         return []
+     # Keep both the base and the offset, centered camera outside the minimum.
+     min_distance = max(min_range_m, math.hypot(min_range_m + cam_x, cam_y))
+-    shifted = distance - shift_m
+-    if shifted < min_distance:
+-        shifted = max(distance + shift_m, min_distance)
++    move = shift_m + arrival_tolerance_m
++    shifted = distance - move
++    if shifted < min_distance + arrival_tolerance_m:
++        shifted = max(distance + move, min_distance + arrival_tolerance_m)
+     choices = [(tx + dx / distance * shifted, ty + dy / distance * shifted)]
+     if distance + 1.e-9 >= min_distance:
+         choices.append((x, y))
+diff -ru -x __pycache__ 05_validation/results/motion_review_fix2_20261129/before/03_src/frontiers/test_revisit.py 03_src/frontiers/test_revisit.py
+--- 05_validation/results/motion_review_fix2_20261129/before/03_src/frontiers/test_revisit.py	2026-11-29 03:16:45.495815800 +0000
++++ 03_src/frontiers/test_revisit.py	2026-11-29 04:40:02.762964500 +0000
+@@ -1,3 +1,4 @@
++import math
+ from pathlib import Path
+ import sys
+ from types import SimpleNamespace
+@@ -16,8 +17,10 @@
+         self.grid = np.zeros((50, 70), dtype=int)
+         self.entry = SimpleNamespace(failed_pose=(2.05, 2.05, 0.), position=(3.85, 2.05, .4))
+ 
+-    def candidates(self):
+-        return revisit_viewpoints(self.grid, .1, (0., 0., 0.), (1.05, 2.05), self.entry)
++    def candidates(self, **params):
++        # Geometry of the original policy: a goal reached exactly (no tolerance).
++        params.setdefault("arrival_tolerance_m", 0.)
++        return revisit_viewpoints(self.grid, .1, (0., 0., 0.), (1.05, 2.05), self.entry, **params)
+ 
+     def test_preferred_changed_view_then_original_pose(self):
+         shifted, original = self.candidates()
+@@ -46,3 +49,24 @@
+         self.grid[:, 16] = 0
+         self.grid[:, 20:24] = -1
+         self.assertEqual(self.candidates(), [])
++
++    def test_worst_nav2_arrival_still_moves_and_keeps_range(self):
++        # Branch run 11-29: a 0.2 m goal inside the 0.25 m Nav2 tolerance
++        # ended 8 mm from the failed pose. Plan for every arrival point instead.
++        tolerance, min_base = .25, math.hypot(1.064, -.047)
++        for sign_x, forward in ((3.85, True), (3.45, False)):
++            with self.subTest(sign_distance=sign_x - 2.05):
++                self.entry.position = (sign_x, 2.05, .4)
++                choices = revisit_viewpoints(self.grid, .1, (0., 0., 0.), (1.05, 2.05), self.entry)
++                self.assertEqual(len(choices), 2)  # Displaced pose, then the original pose.
++                shifted = choices[0]
++                self.assertEqual(shifted.x > self.entry.failed_pose[0], forward)
++                for k in range(72):
++                    angle = k * math.pi / 36
++                    ax = shifted.x + tolerance * math.cos(angle)
++                    ay = shifted.y + tolerance * math.sin(angle)
++                    self.assertGreaterEqual(math.dist((ax, ay), self.entry.failed_pose[:2]), .2 - 1.e-9)
++                    self.assertGreaterEqual(math.dist((ax, ay), self.entry.position[:2]), min_base - 1.e-9)
++                self.assertAlmostEqual(choices[1].x, self.entry.failed_pose[0])
++        with self.assertRaises(ValueError):
++            self.candidates(arrival_tolerance_m=-.1)
+diff -ru -x __pycache__ 05_validation/results/motion_review_fix2_20261129/before/03_src/frontiers/test_wall_view.py 03_src/frontiers/test_wall_view.py
+--- 05_validation/results/motion_review_fix2_20261129/before/03_src/frontiers/test_wall_view.py	2026-11-29 03:59:26.586981700 +0000
++++ 03_src/frontiers/test_wall_view.py	2026-11-29 04:36:48.558680800 +0000
+@@ -132,6 +132,34 @@
+         with self.assertRaises(ValueError):
+             WallSettings(min_gain_m=-.1)
+ 
++    def test_offered_candidates_are_distinct_alternatives(self):
++        def overlap(a, b):
++            a, b = set(a.target_ids), set(b.target_ids)
++            return len(a & b) / min(len(a), len(b))
++        every = self.views(seed_spacing_m=0., max_target_overlap=1.).candidates(self.pose[:2])
++        chosen = self.views().candidates(self.pose[:2])
++        self.assertTrue(chosen)
++        self.assertLess(len(chosen), len(every))
++        # Without suppression neighbouring seeds repeat nearly the same view.
++        self.assertTrue(any(overlap(a, b) > .5 for k, a in enumerate(every) for b in every[k+1:]))
++        self.assertTrue(all(overlap(a, b) <= .5 + 1.e-9 for k, a in enumerate(chosen) for b in chosen[k+1:]))
++        self.assertEqual([c.score for c in chosen], sorted((c.score for c in chosen), reverse=True))
++        self.assertGreaterEqual(chosen[0].expected_wall_length_m, .9 * max(c.expected_wall_length_m for c in every))
++        for bad in (dict(seed_spacing_m=-.1), dict(max_target_overlap=1.1), dict(max_target_overlap=-.1)):
++            with self.assertRaises(ValueError):
++                WallSettings(**bad)
++
++    def test_cached_line_of_sight_is_dropped_when_the_map_changes(self):
++        view = self.views()
++        self.assertTrue(len(view._visible(self.pose)))
++        self.assertTrue(view._los)
++        blocked = self.grid.copy()
++        blocked[20:37, 30] = 100  # Short occluder between the camera and the wall.
++        view.update_map(blocked, self.res, self.origin, self.pose[:2])
++        hits = view._visible(self.pose)
++        self.assertFalse(any(view.xy[i, 0] > 1.6 for i in hits))
++        self.assertEqual(view.observe(self.pose, True) > 0., bool(len(hits)))
++
+     def test_disabled_has_no_marks_goals_or_cost(self):
+         view = self.views(enabled=False)
+         self.assertEqual(view.observe(self.pose, True), 0.)
+diff -ru -x __pycache__ 05_validation/results/motion_review_fix2_20261129/before/03_src/frontiers/wall_view.py 03_src/frontiers/wall_view.py
+--- 05_validation/results/motion_review_fix2_20261129/before/03_src/frontiers/wall_view.py	2026-11-29 03:58:44.678851600 +0000
++++ 03_src/frontiers/wall_view.py	2026-11-29 04:35:59.003011400 +0000
+@@ -33,6 +33,13 @@
+     # A viewpoint must promise at least this much new wall (about one board
+     # width). Without it the greedy order spends most trips on single cells.
+     min_gain_m: float = .4
++    # Candidate seeds along each oriented side. One arc covers about 1.9 m of
++    # wall at the standoff, so seeding every 5 cm cell only repeated the same
++    # view (0 seeds every eligible cell, the previous behaviour).
++    seed_spacing_m: float = .2
++    # Drop a lower-ranked candidate whose targets overlap a kept one by more
++    # than this fraction of the smaller target set (1 keeps everything).
++    max_target_overlap: float = .5
+     cam_x: float = .064
+     cam_y: float = -.047
+ 
+@@ -44,6 +51,8 @@
+                 or not 0 < self.arc_rad <= math.pi
+                 or min(self.min_face_m, self.drift_m) <= 0 or self.path_cost < 0
+                 or not 0 <= self.min_gain_m < math.inf
++                or not 0 <= self.seed_spacing_m < math.inf
++                or not 0 <= self.max_target_overlap <= 1
+                 or self.max_viewpoints < 1 or self.max_attempts < 1):
+             raise ValueError("invalid camera wall-view parameters")
+ 
+@@ -188,6 +197,7 @@
+         self.lengths = np.array([])
+         self.tree = None
+         self._arcs = {}
++        self._los = {}  # (camera cell, surface cell) -> clear_view on the current map.
+ 
+     def update_map(self, data, resolution, origin, robot_xy):
+         if not self.settings.enabled or robot_xy is None:
+@@ -225,6 +235,17 @@
+             self.anchor_xy.append(self.xy[i].copy())
+             self.anchor_normals.append(self.normals[i].copy())
+         self._arcs.clear()
++        self._los.clear()
++
++    def _clear(self, camera_cell, surface_cell):
++        """Memoized clear_view: nearby arc poses share most camera/surface cell pairs."""
++        key = (*camera_cell, int(surface_cell[0]), int(surface_cell[1]))
++        hit = self._los.get(key)
++        if hit is None:
++            if len(self._los) >= 500000:  # Bound memory on very large maps.
++                self._los.clear()
++            hit = self._los[key] = clear_view(self.data, camera_cell, surface_cell)
++        return hit
+ 
+     def _visible(self, pose, nearby=None):
+         if self.tree is None:
+@@ -240,7 +261,7 @@
+         dx, dy = (self.xy[nearby] - [cx, cy]).T
+         nx, ny = self.normals[nearby].T
+         hits = nearby[_in_view(dx, dy, nx, ny, co, si, s)]
+-        return np.array([i for i in hits if clear_view(self.data, (r, c), self.cells[i])], dtype=int)
++        return np.array([i for i in hits if self._clear((r, c), self.cells[i])], dtype=int)
+ 
+     def observe(self, pose, camera_fresh):
+         if not self.settings.enabled or not camera_fresh or pose is None:
+@@ -289,7 +310,14 @@
+             for distance in dict.fromkeys((s.standoff_m, s.min_depth_m, s.max_depth_m)):
+                 options.append((angle, distance))
+         candidates = {}
++        # Sides are contiguous runs, so differences of this running length
++        # within one side measure distance along it.
++        along = np.cumsum(self.lengths)
++        last_seed = {}
+         for i in np.flatnonzero(eligible):
++            side = int(self.sides[i])
++            if side in last_seed and along[i] - last_seed[side] + 1.e-9 < s.seed_spacing_m:
++                continue
+             nx, ny = self.normals[i]
+             for angle, distance in options:
+                 co, si = math.cos(angle), math.sin(angle)
+@@ -310,6 +338,9 @@
+                 targets = hits[eligible[hits] & (self.sides[hits] == self.sides[i])]
+                 ids = tuple(int(k) for k in self.ids[targets])
+                 gain = float(self.lengths[hits[unseen[hits]]].sum())
++                # A feasible view from this seed (even a low-gain one) covers
++                # its neighbours; an infeasible seed passes the role on.
++                last_seed[side] = along[i]
+                 if gain + 1.e-9 < s.min_gain_m:
+                     break  # Leftover fragments stay unseen; not worth a trip.
+                 travel = float(distances[row, col]*self.res)
+@@ -319,7 +350,27 @@
+                 if key not in candidates or score > candidates[key].score:
+                     candidates[key] = candidate
+                 break
+-        return sorted(candidates.values(), key=lambda p: (-p.score, p.travel_distance, p.x, p.y, p.yaw))
++        ranked = sorted(candidates.values(), key=lambda p: (-p.score, p.travel_distance, p.x, p.y, p.yaw))
++        return self._distinct(ranked)
++
++    def _distinct(self, ranked):
++        """Greedy suppression of near-duplicates, so the first few planned are real alternatives.
++
++        Neighbouring seeds produce almost the same view (11-29 loop map: the
++        1st and 3rd candidates were 5 cm apart with 94% shared targets). A
++        planner rejection of one then predicts rejection of the other, and the
++        node only plans the first `candidates_per_request` before reselecting.
++        """
++        limit = self.settings.max_target_overlap
++        kept, kept_targets = [], []
++        for candidate in ranked:
++            targets = set(candidate.target_ids)
++            if any(len(targets & other) > limit * min(len(targets), len(other)) + 1.e-9
++                   for other in kept_targets):
++                continue
++            kept.append(candidate)
++            kept_targets.append(targets)
++        return kept
+ 
+     def claim(self, candidate):
+         s = self.settings
+diff -ru -x __pycache__ 05_validation/results/motion_review_fix2_20261129/before/03_src/mission_control/sign_motion.py 03_src/mission_control/sign_motion.py
+--- 05_validation/results/motion_review_fix2_20261129/before/03_src/mission_control/sign_motion.py	2026-11-29 03:58:44.814888900 +0000
++++ 03_src/mission_control/sign_motion.py	2026-11-29 04:37:25.169661000 +0000
+@@ -8,6 +8,20 @@
+     return math.atan2(math.sin(delta), math.cos(delta))
+ 
+ 
++def compensated_turn(delta, overshoot_rad):
++    """Relative Spin command expected to stop near `delta` despite a fixed overshoot.
++
++    11-29 motionfix runs: for every Spin of 10-360 deg the integrated
++    /cmd_vel up to the next motion exceeded the target by 3-7 deg (median
++    about 5.5), and the TF heading after 10-20 deg alignments was 5-6 deg past
++    the sign. The command is shortened by the measured overshoot, but never by
++    more than half, and never reversed: turns under 10 deg were not measured.
++    """
++    if not (math.isfinite(overshoot_rad) and overshoot_rad >= 0.):
++        raise ValueError("overshoot must be finite and nonnegative")
++    return math.copysign(abs(delta) - min(overshoot_rad, abs(delta) / 2.), delta)
++
++
+ def aim_yaw(pose, target, cam_x=.064, cam_y=-.047):
+     """World yaw that centers the target for a camera fixed to the rotating base."""
+     if pose is None or target is None:
+@@ -25,14 +39,18 @@
+ 
+ def retry_yaw(pose, target, offset_rad=math.radians(8.), *, cam_x=.064, cam_y=-.047,
+               hfov_rad=math.radians(60.), vfov_rad=math.radians(47.),
+-              sign_width=.48, sign_height=.32, center_above_camera=.22):
++              sign_width=.48, sign_height=.32, center_above_camera=.22, fit_margin_rad=0.):
+     """Return a retry heading only if the full upright sign fits for any sign yaw.
+ 
+     The heading lies |offset_rad| from the aimed heading, on the side opposite
+     the CURRENT heading error, so the robot always turns by about that much or
+     more. (Alignment is skipped within 8 deg; a fixed side could then leave the
+     view practically unchanged.) When already aimed, either side may be used.
++    The sign must also fit if the turn ends `fit_margin_rad` either side of
++    that heading (Spin stop error).
+     """
++    if not (math.isfinite(fit_margin_rad) and fit_margin_rad >= 0.):
++        raise ValueError("fit margin must be finite and nonnegative")
+     aligned = aim_yaw(pose, target, cam_x, cam_y)
+     if aligned is None:
+         return None
+@@ -41,8 +59,9 @@
+     sides = (first, -first) if abs(error) <= math.radians(.5) else (-math.copysign(1., error),)
+     for side in sides:
+         yaw = relative_yaw(aligned + side * step, 0.)
+-        if _sign_fits(yaw, pose, target, cam_x, cam_y, hfov_rad, vfov_rad,
+-                      sign_width, sign_height, center_above_camera):
++        if all(_sign_fits(relative_yaw(yaw + slack, 0.), pose, target, cam_x, cam_y, hfov_rad, vfov_rad,
++                          sign_width, sign_height, center_above_camera)
++               for slack in (-fit_margin_rad, 0., fit_margin_rad)):
+             return yaw
+     return None
+ 
+diff -ru -x __pycache__ 05_validation/results/motion_review_fix2_20261129/before/03_src/mission_control/test_sign_motion.py 03_src/mission_control/test_sign_motion.py
+--- 05_validation/results/motion_review_fix2_20261129/before/03_src/mission_control/test_sign_motion.py	2026-11-29 03:59:26.539934700 +0000
++++ 03_src/mission_control/test_sign_motion.py	2026-11-29 04:40:02.840057100 +0000
+@@ -1,7 +1,7 @@
+ import math
+ import unittest
+ 
+-from sign_motion import SignAttempts, aim_yaw, relative_yaw, retry_yaw
++from sign_motion import SignAttempts, aim_yaw, compensated_turn, relative_yaw, retry_yaw
+ 
+ 
+ class CameraAimingTests(unittest.TestCase):
+@@ -42,6 +42,27 @@
+                     self.assertLess(relative_yaw(yaw, aimed) * relative_yaw(pose[2], aimed), 0.)
+ 
+ 
++    def test_measured_overshoot_shortens_but_never_reverses_a_turn(self):
++        five = math.radians(5.)
++        # 11-29: commanded 19.9 / 14.7 / 10.6 deg ended 5.0-5.9 deg past the sign.
++        for delta, command in ((19.9, 14.9), (-12.6, -7.6), (10., 5.), (8., 4.), (-2., -1.), (0., 0.)):
++            with self.subTest(delta_deg=delta):
++                self.assertAlmostEqual(math.degrees(compensated_turn(math.radians(delta), five)), command)
++        self.assertAlmostEqual(compensated_turn(.3, 0.), .3)
++        for bad in (-.1, math.nan):
++            with self.assertRaises(ValueError):
++                compensated_turn(.3, bad)
++
++    def test_retry_fit_tolerates_the_stop_error_either_side(self):
++        pose, target = (0., 0., 0.), (1.5, 0., .4)
++        narrow = math.radians(40.)  # e.g. a narrower detector field: horizontal fit binds.
++        self.assertIsNotNone(retry_yaw(pose, target, hfov_rad=narrow))
++        self.assertIsNone(retry_yaw(pose, target, hfov_rad=narrow, fit_margin_rad=math.radians(5.)))
++        # Default 60 deg camera: the margin keeps the same 8 deg heading.
++        self.assertAlmostEqual(retry_yaw(pose, target, fit_margin_rad=math.radians(5.)), retry_yaw(pose, target))
++        with self.assertRaises(ValueError):
++            retry_yaw(pose, target, fit_margin_rad=-.1)
++
+ class PhysicalSignTests(unittest.TestCase):
+     def setUp(self):
+         self.ledger = SignAttempts()
+diff -ru -x __pycache__ 05_validation/results/motion_review_fix2_20261129/before/03_src/mission_control/test_state_machine.py 03_src/mission_control/test_state_machine.py
+--- 05_validation/results/motion_review_fix2_20261129/before/03_src/mission_control/test_state_machine.py	2026-11-29 03:59:26.494919500 +0000
++++ 03_src/mission_control/test_state_machine.py	2026-11-29 04:35:15.811739900 +0000
+@@ -215,6 +215,18 @@
+         self.assertFalse(h.m.attempts.entries)
+         self.assertIsNone(h.m.saved_goal)
+ 
++    def test_revisit_arrival_without_live_slot_reselects_and_never_confirms_none_id(self):
++        # The node omits target_id when no slot can be claimed. A legacy None
++        # ID in required_ids must not be mistaken for that missing slot.
++        h = Harness(required_ids=["A", None])
++        nav = h.navigate(Goal("visit", SimpleNamespace(kind="revisit")))
++        result = h.send(E.NAV_ARRIVED, nav, position=(1.5, .1, .5), class_label="VALVE",
++                        robot_pose=(0., 0., 0.))
++        self.assertEqual(result.records[-1].reason, "revisit_slot_unavailable")
++        self.assertAction(result, A.SELECT_GOAL)
++        self.assertNotIn(A.CANCEL_NAV, [a.kind for a in result.actions])
++        self.assertIsNone(h.m.candidate)
++
+     def test_more_candidates_never_consumes_no_goal_rechecks(self):
+         h = Harness(config=replace(Config(), no_goal_rechecks=0, stagnation_timeout_s=5.))
+         h.select_after_start()
+diff -ru -x __pycache__ 05_validation/results/motion_review_fix2_20261129/before/03_src/ros/g13_mission/g13_mission/node.py 03_src/ros/g13_mission/g13_mission/node.py
+--- 05_validation/results/motion_review_fix2_20261129/before/03_src/ros/g13_mission/g13_mission/node.py	2026-11-29 03:59:00.594902600 +0000
++++ 03_src/ros/g13_mission/g13_mission/node.py	2026-11-29 04:40:02.596579400 +0000
+@@ -34,7 +34,7 @@
+ from g13_interfaces.msg import MappedObservation
+ from g13_mission_logic.state_machine import MissionMachine, Config, State, Phase, Event, EventKind as E, ActionKind as A, TERMINAL
+ from g13_mission_logic.strategies import BaselineStrategy, Goal
+-from g13_mission_logic.sign_motion import SignAttempts, aim_yaw, relative_yaw, retry_yaw
++from g13_mission_logic.sign_motion import SignAttempts, aim_yaw, compensated_turn, relative_yaw, retry_yaw
+ from g13_frontiers.frontier_selector import FrontierSelector, FrontierSettings, visible_unknown_area
+ from g13_frontiers.revisit import revisit_viewpoints
+ from g13_frontiers.wall_view import WallSettings, WallViews
+@@ -105,13 +105,21 @@
+                            for f in fields(wall_defaults) if f.name not in ("cam_x", "cam_y")}
+         self.wall_settings = WallSettings(**wall_parameters, cam_x=self.camera_x, cam_y=self.camera_y)
+         self.walls = WallViews(self.wall_settings) if self.wall_settings.enabled else None
+-        self.wall_start_tolerance = math.radians(param("wall.start_tolerance_deg", 2.))
++        # Measured Spin overshoot (11-29 motionfix runs, about 5.5 deg); applied
++        # to sign turns and arc-start resets, not to 360 deg sweeps or arcs.
++        self.turn_overshoot = math.radians(param("motion.spin_overshoot_deg", 5.))
++        # 2 deg was below the residual Spin could reach (median 5.8 deg).
++        self.wall_start_tolerance = math.radians(param("wall.start_tolerance_deg", 4.))
+         self.retry_camera = dict(cam_x=self.camera_x, cam_y=self.camera_y,
+             hfov_rad=math.radians(param("camera.horizontal_fov_deg", 60.)),
+             vfov_rad=math.radians(param("camera.vertical_fov_deg", 47.)),
+             sign_width=param("sign.width_m", .48), sign_height=param("sign.height_m", .32),
+-            center_above_camera=param("sign.center_above_camera_m", .22))
++            center_above_camera=param("sign.center_above_camera_m", .22),
++            fit_margin_rad=math.radians(param("sign.retry_fit_margin_deg", 5.)))
+         self.revisit_shift = param("sign.revisit_shift_m", .2)
++        # Must equal Nav2 general_goal_checker.xy_goal_tolerance in B's
++        # tb3_demo.yaml (0.25 m); the displaced revisit pose is planned for it.
++        self.revisit_arrival_tolerance = param("sign.revisit_arrival_tolerance_m", .25)
+         self.revisit_min_range = param("sign.revisit_min_range_m", 1.)
+         self.startup_timeout = param("startup_timeout_s", 90.)
+         self.seed = param("seed", 0)
+@@ -536,16 +544,17 @@
+         delta = None if desired is None else relative_yaw(desired, pose[2])
+         if mode == "align" and delta is not None and abs(delta) < self.turn_threshold:
+             reason = "within_alignment_tolerance"
++        command = None if reason else compensated_turn(delta, self.turn_overshoot)
+         self.last_sign_turn = {"token": token, "mode": mode, "target_id": data["target_id"],
+             "position": position, "start_pose": pose, "requested_yaw": desired, "relative_yaw": delta,
+-            "outcome": "skipped" if reason else "pending"}
++            "commanded_yaw": command, "outcome": "skipped" if reason else "pending"}
+         self.output.log("nav_goals", {"at": self.now(), "event": "sign_turn", **self.last_sign_turn,
+                                      "reason": reason})
+         if reason:
+             self.enqueue(E.TURN_SKIPPED, token, reason=reason)
+             return
+         goal = Spin.Goal()
+-        goal.target_yaw = float(delta)
++        goal.target_yaw = float(command)
+         goal.time_allowance = Duration(seconds=max(.1, data["deadline"]-self.now()-2/self.tick_hz)).to_msg()
+         self.send_motion("turn", token, goal, self.machine.goal)
+ 
+@@ -555,16 +564,30 @@
+             return
+         goal = data["goal"]
+         delta = relative_yaw(goal.data.yaw, self.robot_pose[2])
++        skip = abs(delta) <= self.wall_start_tolerance
++        command = None if skip else compensated_turn(delta, self.turn_overshoot)
+         self.output.log("nav_goals", {"at": self.now(), "event": "restore_arc_start",
+-                                     "token": token, "goal": goal, "relative_yaw": delta})
+-        if abs(delta) <= self.wall_start_tolerance:
++                                     "token": token, "goal": goal, "relative_yaw": delta,
++                                     "commanded_yaw": command})
++        if skip:
+             self.enqueue(E.TURN_SKIPPED, token, reason="already_at_arc_start")
+             return
+         request = Spin.Goal()
+-        request.target_yaw = float(delta)
++        request.target_yaw = float(command)
+         request.time_allowance = Duration(seconds=max(.1, data["deadline"]-self.now()-2/self.tick_hz)).to_msg()
+         self.send_motion("arc_reset", token, request, goal)
+ 
++    def revisit_displacement(self, candidate, entry):
++        """Where the robot actually stopped, relative to the failed view and the sign."""
++        pose, failed = self.robot_pose, entry.failed_pose
++        planned = None if failed is None else math.dist((candidate.x, candidate.y), failed[:2])
++        moved = None if pose is None or failed is None else math.dist(pose[:2], failed[:2])
++        displaced = planned is not None and planned > 1.e-6  # Else the original-pose fallback.
++        return {"planned_displacement_m": planned, "arrival_displacement_m": moved,
++                "arrival_sign_range_m": None if pose is None else math.dist(pose[:2], entry.position[:2]),
++                "original_pose_fallback": not displaced,
++                "displacement_short": displaced and moved is not None and moved + 1.e-9 < self.revisit_shift}
++
+     def log_confirm_heading(self, token, data):
+         position = data.get("position")
+         pose = self.robot_pose
+@@ -674,7 +697,8 @@
+                         "entry": entry})
+                 self.next_candidate(request)
+             generate = partial(revisit_viewpoints, clearance=self.selector.settings.clearance,
+-                shift_m=self.revisit_shift, min_range_m=self.revisit_min_range, cam_x=self.camera_x, cam_y=self.camera_y)
++                shift_m=self.revisit_shift, arrival_tolerance_m=self.revisit_arrival_tolerance,
++                min_range_m=self.revisit_min_range, cam_x=self.camera_x, cam_y=self.camera_y)
+             self.submit(generate, (*self.grid, self.robot_xy, entry), candidates_ready)
+         else:
+             self.select_wall(request)
+@@ -951,15 +975,23 @@
+         elif op["kind"] == "nav" and op["goal"].data.kind == "revisit":
+             entry = self.revisit_goals[op["goal"].goal_id]
+             if not op["cancel_requested"]:
+-                key = None
+-                if success and self.attempts.match(entry.class_label, entry.position, entry.fallback_id) is entry and self.attempts.can_attempt(entry):
+-                    key = self.association.claim_revisit(entry.class_label, entry.position, entry.fallback_id,
+-                        self.now(), lambda slot: core_slot_busy(self.machine, slot, self.now()))
++                key, reason = None, error
++                if success:
++                    if (self.attempts.match(entry.class_label, entry.position, entry.fallback_id) is not entry
++                            or not self.attempts.can_attempt(entry)):
++                        reason = "entry_released_or_attempt_limit"
++                    else:
++                        key = self.association.claim_revisit(entry.class_label, entry.position, entry.fallback_id,
++                            self.now(), lambda slot: core_slot_busy(self.machine, slot, self.now()))
++                        reason = self.association.last_reason or (None if key is not None else "no_slot")
+                 self.output.log("adapter", {"at": self.now(), "event": "revisit_arrival" if success else "revisit_navigation_failed",
+-                    "entry": entry, "target_id": key, "reason": self.association.last_reason if success else error})
+-                self.enqueue(E.NAV_ARRIVED if success else E.NAV_FAILED, op["token"],
+-                    target_id=key, position=entry.position, class_label=entry.class_label,
+-                    fallback_id=key if self.association.mode == "trust_id" else None, robot_pose=self.robot_pose)
++                    "entry": entry, "target_id": key, "reason": reason, **self.revisit_displacement(op["goal"].data, entry)})
++                data = dict(position=entry.position, class_label=entry.class_label, robot_pose=self.robot_pose)
++                if key is not None:
++                    # Without a live slot the core must see no target at all:
++                    # a None value could match a legacy None ID.
++                    data.update(target_id=key, fallback_id=key if self.association.mode == "trust_id" else None)
++                self.enqueue(E.NAV_ARRIVED if success else E.NAV_FAILED, op["token"], **data)
+         elif op["kind"] == "nav":
+             self.finish_pending.append({"op": op, "seq": self.map_seq, "deadline": self.now()+self.map_wait,
+                                         "success": success, "travel": self.distance-op["distance"]})
+diff -ru -x __pycache__ 05_validation/results/motion_review_fix2_20261129/before/03_src/ros/g13_mission/tests/test_action_adapter.py 03_src/ros/g13_mission/tests/test_action_adapter.py
+--- 05_validation/results/motion_review_fix2_20261129/before/03_src/ros/g13_mission/tests/test_action_adapter.py	2026-11-29 03:59:26.650420800 +0000
++++ 03_src/ros/g13_mission/tests/test_action_adapter.py	2026-11-29 04:40:02.683785400 +0000
+@@ -154,6 +154,7 @@
+         h.robot_pose = (0., 0., math.radians(179))
+         h.camera_x = h.camera_y = 0.
+         h.turn_threshold = math.radians(1)
++        h.turn_overshoot = 0.  # Pure geometry here; compensation is tested separately.
+         h.machine, h.tick_hz = SimpleNamespace(goal=None), 5.
+         sent = []
+         h.send_motion = lambda *args: sent.append(args)
+@@ -166,6 +167,34 @@
+         self.assertEqual(h.events[0][0], (EventKind.TURN_FAILED, 19))
+         self.assertTrue(op["terminal"])
+ 
++    def test_sign_turn_and_arc_reset_are_shortened_by_measured_overshoot(self):
++        from g13_mission_logic.strategies import Goal
++        h = self.harness()
++        h.robot_pose = (0., 0., 0.)
++        h.camera_x = h.camera_y = 0.
++        h.turn_threshold, h.turn_overshoot = math.radians(8.), math.radians(5.)
++        h.wall_start_tolerance = math.radians(4.)
++        h.machine, h.tick_hz = SimpleNamespace(goal=None), 5.
++        sent = []
++        h.send_motion = lambda *args: sent.append(args)
++        bearing = math.radians(20.)
++        MissionNode.start_turn(h, 21, dict(mode="align", target_id="slot", deadline=12.,
++                                           position=(2*math.cos(bearing), 2*math.sin(bearing), .5)))
++        self.assertAlmostEqual(math.degrees(sent[-1][2].target_yaw), 15., places=4)
++        turn = next(row for name, row in h.logs if row.get("event") == "sign_turn")
++        self.assertAlmostEqual(math.degrees(turn["relative_yaw"]), 20., places=4)
++        self.assertAlmostEqual(math.degrees(turn["commanded_yaw"]), 15., places=4)
++        for start_deg, command in ((-15., -10.), (3., None)):
++            goal = Goal("wall", SimpleNamespace(kind="wall_view", yaw=math.radians(start_deg)))
++            count = len(sent)
++            MissionNode.restore_wall_start(h, 22, {"goal": goal, "deadline": 10.})
++            if command is None:  # Within the arc-start tolerance: no motion.
++                self.assertEqual(len(sent), count)
++                self.assertEqual(h.events[-1][0], (EventKind.TURN_SKIPPED, 22))
++            else:
++                self.assertEqual(sent[-1][0], "arc_reset")
++                self.assertAlmostEqual(math.degrees(sent[-1][2].target_yaw), command, places=4)
++
+     def test_pending_revisit_requests_another_selection_if_planner_time_is_short(self):
+         h = self.harness()
+         h.attempts = SimpleNamespace(pending_revisit=lambda: True)
+@@ -175,20 +204,40 @@
+         MissionNode.supplement(h, {"deadline": 2.2})
+         self.assertEqual(result, [True])
+ 
+-    def test_revisit_nav_claims_new_slot_without_changing_frontier_history(self):
+-        h = self.harness()
+-        entry = SimpleNamespace(class_label="VALVE", position=(1., 2., .5), fallback_id=None)
++    def revisit_arrival(self, h, slot, robot_pose, reason=""):
++        entry = SimpleNamespace(class_label="VALVE", position=(1., 2., .5), fallback_id=None,
++                                failed_pose=(0., 0., 0.))
+         h.revisit_goals = {"revisit_2": entry}
++        h.revisit_shift = .2
++        h.revisit_displacement = lambda candidate, item: MissionNode.revisit_displacement(h, candidate, item)
+         h.attempts = SimpleNamespace(match=lambda *args: entry, can_attempt=lambda e: True)
+-        h.association = SimpleNamespace(mode="class_position", last_reason="",
+-                                        claim_revisit=lambda *args: "C_VALVE_2")
+-        h.robot_pose, h.machine = (0., 0., 0.), None
++        def claim(*args):
++            h.association.last_reason = reason
++            return slot
++        h.association = SimpleNamespace(mode="class_position", last_reason="stale", claim_revisit=claim)
++        h.robot_pose, h.machine = robot_pose, None
+         op = dict(kind="nav", token=20, terminal=False, cancel_requested=False,
+-                  goal=SimpleNamespace(goal_id="revisit_2", data=SimpleNamespace(kind="revisit")))
++                  goal=SimpleNamespace(goal_id="revisit_2", data=SimpleNamespace(kind="revisit", x=-.45, y=0.)))
+         MissionNode.motion_finished(h, op, 4, 0)
++        return entry, next(row for name, row in h.logs if row.get("event") == "revisit_arrival")
++
++    def test_revisit_nav_claims_new_slot_without_changing_frontier_history(self):
++        h = self.harness()
++        entry, log = self.revisit_arrival(h, "C_VALVE_2", (-.3, 0., 0.))
+         self.assertEqual(h.events[0][0], (EventKind.NAV_ARRIVED, 20))
+         self.assertEqual(h.events[0][1]["target_id"], "C_VALVE_2")
+         self.assertEqual(h.events[0][1]["position"], entry.position)
++        self.assertAlmostEqual(log["planned_displacement_m"], .45)
++        self.assertAlmostEqual(log["arrival_displacement_m"], .3)
++        self.assertFalse(log["displacement_short"] or log["original_pose_fallback"])
++
++    def test_revisit_without_live_slot_sends_no_target_and_logs_short_move(self):
++        h = self.harness()
++        _, log = self.revisit_arrival(h, None, (-.0075, -.0021, 0.), reason="class_quota_reached")
++        self.assertEqual(h.events[0][0], (EventKind.NAV_ARRIVED, 20))
++        self.assertNotIn("target_id", h.events[0][1])  # Core: revisit_slot_unavailable.
++        self.assertEqual(log["reason"], "class_quota_reached")  # Not the stale reason.
++        self.assertTrue(log["displacement_short"])  # The 11-29 branch arrival: 7.8 mm.
+ 
+     def test_revisit_rejected_displaced_pose_plans_original_pose_next(self):
+         from g13_frontiers.frontier_core import Candidate
+@@ -325,6 +374,7 @@
+         h.sweep_angle, h.tick_hz = 2*math.pi, 5.
+         h.robot_pose = (0., 0., math.radians(-170.))
+         h.wall_start_tolerance = math.radians(2.)
++        h.turn_overshoot = 0.  # Pure geometry here; compensation is tested separately.
+         goal = Goal("wall1", SimpleNamespace(kind="wall_view", arc_rad=math.radians(40.), yaw=math.radians(175.)))
+         sent = []
+         h.send_motion = lambda *args: sent.append(args)

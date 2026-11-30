@@ -1,0 +1,154 @@
+{
+  "run": "motionfix2_branch_02",
+  "confirmation_triggers": [
+    {
+      "at": 11.0,
+      "cls": "EXIT",
+      "attempt": 1,
+      "mode": "align",
+      "during": "sweep at start-up"
+    },
+    {
+      "at": 22.8,
+      "cls": "EXIT",
+      "attempt": 2,
+      "mode": "retry",
+      "during": "sweep at start-up"
+    },
+    {
+      "at": 79.6,
+      "cls": "VALVE",
+      "attempt": 1,
+      "mode": "align",
+      "during": "sweep at frontier"
+    },
+    {
+      "at": 127.2,
+      "cls": "ELECTRIC",
+      "attempt": 1,
+      "mode": "align",
+      "during": "sweep at frontier"
+    }
+  ],
+  "revisits": [],
+  "sign_turns": [
+    {
+      "at": 8.8,
+      "mode": "align",
+      "requested_deg": -18.9,
+      "commanded_deg": -13.9,
+      "skipped": null,
+      "error_at_confirm_deg": 2.0
+    },
+    {
+      "at": 21.0,
+      "mode": "retry",
+      "requested_deg": 10.0,
+      "commanded_deg": 5.0,
+      "skipped": null,
+      "error_at_confirm_deg": -9.5
+    },
+    {
+      "at": 79.4,
+      "mode": "align",
+      "requested_deg": 5.5,
+      "commanded_deg": null,
+      "skipped": "within_alignment_tolerance",
+      "error_at_confirm_deg": 5.5
+    },
+    {
+      "at": 125.2,
+      "mode": "align",
+      "requested_deg": 10.8,
+      "commanded_deg": 5.8,
+      "skipped": null,
+      "error_at_confirm_deg": -1.8
+    }
+  ],
+  "arc_resets": [],
+  "spin_cmd_vel": [
+    {
+      "at": 0.0,
+      "kind": "spin",
+      "command_deg": 360.0,
+      "cmd_vel_deg": 200.4,
+      "excess_deg": -159.6,
+      "status": 5,
+      "cancelled": true
+    },
+    {
+      "at": 8.8,
+      "kind": "turn",
+      "command_deg": -13.9,
+      "cmd_vel_deg": -21.4,
+      "excess_deg": 7.4,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 21.0,
+      "kind": "turn",
+      "command_deg": 5.0,
+      "cmd_vel_deg": 11.2,
+      "excess_deg": 6.3,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 26.6,
+      "kind": "spin",
+      "command_deg": 360.0,
+      "cmd_vel_deg": 365.8,
+      "excess_deg": 5.8,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 49.2,
+      "kind": "spin",
+      "command_deg": 360.0,
+      "cmd_vel_deg": 366.1,
+      "excess_deg": 6.1,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 71.8,
+      "kind": "spin",
+      "command_deg": 360.0,
+      "cmd_vel_deg": 177.6,
+      "excess_deg": -182.4,
+      "status": 5,
+      "cancelled": true
+    },
+    {
+      "at": 84.0,
+      "kind": "spin",
+      "command_deg": 360.0,
+      "cmd_vel_deg": 365.3,
+      "excess_deg": 5.3,
+      "status": 4,
+      "cancelled": false
+    },
+    {
+      "at": 119.6,
+      "kind": "spin",
+      "command_deg": 360.0,
+      "cmd_vel_deg": 120.3,
+      "excess_deg": -239.7,
+      "status": 5,
+      "cancelled": true
+    },
+    {
+      "at": 125.2,
+      "kind": "turn",
+      "command_deg": 5.8,
+      "cmd_vel_deg": 12.7,
+      "excess_deg": 7.0,
+      "status": 4,
+      "cancelled": false
+    }
+  ],
+  "wall_selection": [],
+  "wall_rejections": []
+}

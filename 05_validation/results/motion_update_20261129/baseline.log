@@ -1,0 +1,202 @@
+frontiers.test_cleanup_efficiency (unittest.loader._FailedTest.frontiers.test_cleanup_efficiency) ... ERROR
+frontiers.test_clearance (unittest.loader._FailedTest.frontiers.test_clearance) ... ERROR
+frontiers.test_coverage (unittest.loader._FailedTest.frontiers.test_coverage) ... ERROR
+frontiers.test_frontier_cleanup (unittest.loader._FailedTest.frontiers.test_frontier_cleanup) ... ERROR
+frontiers.test_frontier_core (unittest.loader._FailedTest.frontiers.test_frontier_core) ... ERROR
+frontiers.test_frontier_selector (unittest.loader._FailedTest.frontiers.test_frontier_selector) ... ERROR
+frontiers.test_layout_evaluation (unittest.loader._FailedTest.frontiers.test_layout_evaluation) ... ERROR
+test_automatic_budget_preempts_success_at_boundary (mission_control.test_state_machine.MissionTests.test_automatic_budget_preempts_success_at_boundary) ... ok
+test_bad_strategy_output_and_exception_end_safely (mission_control.test_state_machine.MissionTests.test_bad_strategy_output_and_exception_end_safely) ... ok
+test_baseline_always_holds (mission_control.test_state_machine.MissionTests.test_baseline_always_holds) ... ok
+test_blocked_resweep_after_confirmation_moves_on (mission_control.test_state_machine.MissionTests.test_blocked_resweep_after_confirmation_moves_on) ... ok
+test_blocked_resweep_after_sensor_recovery_moves_on (mission_control.test_state_machine.MissionTests.test_blocked_resweep_after_sensor_recovery_moves_on) ... ok
+test_budget_priority_in_every_active_state_and_cancel_phase (mission_control.test_state_machine.MissionTests.test_budget_priority_in_every_active_state_and_cancel_phase) ... ok
+test_cancel_deadline_enters_recovery (mission_control.test_state_machine.MissionTests.test_cancel_deadline_enters_recovery) ... ok
+test_cancel_failed_enters_recovery_and_stale_ack_cannot_confirm (mission_control.test_state_machine.MissionTests.test_cancel_failed_enters_recovery_and_stale_ack_cannot_confirm) ... ok
+test_candidate_during_selection_requires_idle_cancel_ack (mission_control.test_state_machine.MissionTests.test_candidate_during_selection_requires_idle_cancel_ack) ... ok
+test_candidate_during_sweep_cancels_sweep_before_confirmation (mission_control.test_state_machine.MissionTests.test_candidate_during_sweep_cancels_sweep_before_confirmation) ... ok
+test_candidate_priority_over_arrival_and_reassessment (mission_control.test_state_machine.MissionTests.test_candidate_priority_over_arrival_and_reassessment) ... ok
+test_candidate_waits_for_cancel_then_resumes_same_goal (mission_control.test_state_machine.MissionTests.test_candidate_waits_for_cancel_then_resumes_same_goal) ... ok
+test_candidate_while_navigating_still_validates_goal (mission_control.test_state_machine.MissionTests.test_candidate_while_navigating_still_validates_goal) ... ok
+test_completion_priority_over_candidate_and_navigation (mission_control.test_state_machine.MissionTests.test_completion_priority_over_candidate_and_navigation) ... ok
+test_confirmation_timeout_enters_resume (mission_control.test_state_machine.MissionTests.test_confirmation_timeout_enters_resume) ... ok
+test_duplicate_no_goal_does_not_consume_recheck_budget (mission_control.test_state_machine.MissionTests.test_duplicate_no_goal_does_not_consume_recheck_budget) ... ok
+test_expired_cancel_ack_cannot_start_confirmation (mission_control.test_state_machine.MissionTests.test_expired_cancel_ack_cannot_start_confirmation) ... ok
+test_explicit_confirmation_timeout (mission_control.test_state_machine.MissionTests.test_explicit_confirmation_timeout) ... ok
+test_failed_sweep_does_not_count_as_progress (mission_control.test_state_machine.MissionTests.test_failed_sweep_does_not_count_as_progress) ... ok
+test_failed_sweep_selects_next_goal_without_recovery (mission_control.test_state_machine.MissionTests.test_failed_sweep_selects_next_goal_without_recovery) ... ok
+test_fake_switch_waits_for_cancel_and_ignores_old_nav_results (mission_control.test_state_machine.MissionTests.test_fake_switch_waits_for_cancel_and_ignores_old_nav_results) ... ok
+test_fatal_preempts_candidate_and_saves_failure (mission_control.test_state_machine.MissionTests.test_fatal_preempts_candidate_and_saves_failure) ... ok
+test_heterogeneous_hashable_ids_including_none (mission_control.test_state_machine.MissionTests.test_heterogeneous_hashable_ids_including_none) ... ok
+test_incomplete_registration_does_not_drop_simultaneous_navigation_result (mission_control.test_state_machine.MissionTests.test_incomplete_registration_does_not_drop_simultaneous_navigation_result) ... ok
+test_interrupted_sweep_is_repeated_after_failed_confirmation_and_recovery (mission_control.test_state_machine.MissionTests.test_interrupted_sweep_is_repeated_after_failed_confirmation_and_recovery) ... ok
+test_interrupted_sweep_is_repeated_without_goal_validation (mission_control.test_state_machine.MissionTests.test_interrupted_sweep_is_repeated_without_goal_validation) ... ok
+test_invalid_saved_goal_requests_new_selection (mission_control.test_state_machine.MissionTests.test_invalid_saved_goal_requests_new_selection) ... ok
+test_invalid_time_batch_and_configuration_rejected (mission_control.test_state_machine.MissionTests.test_invalid_time_batch_and_configuration_rejected) ... ok
+test_late_confirmation_success_is_failure (mission_control.test_state_machine.MissionTests.test_late_confirmation_success_is_failure) ... ok
+test_late_navigation_arrival_does_not_bypass_timeout (mission_control.test_state_machine.MissionTests.test_late_navigation_arrival_does_not_bypass_timeout) ... ok
+test_late_sensor_recovery_cannot_bypass_deadline (mission_control.test_state_machine.MissionTests.test_late_sensor_recovery_cannot_bypass_deadline) ... ok
+test_late_sweep_done_moves_on_without_recovery (mission_control.test_state_machine.MissionTests.test_late_sweep_done_moves_on_without_recovery) ... ok
+test_many_navigation_failures_do_not_hit_recovery_limit (mission_control.test_state_machine.MissionTests.test_many_navigation_failures_do_not_hit_recovery_limit) ... ok
+test_missing_registration_ack_is_bounded (mission_control.test_state_machine.MissionTests.test_missing_registration_ack_is_bounded) ... ok
+test_navigation_failure_reselects_without_recovery (mission_control.test_state_machine.MissionTests.test_navigation_failure_reselects_without_recovery) ... ok
+test_navigation_failures_remain_bounded_by_stagnation (mission_control.test_state_machine.MissionTests.test_navigation_failures_remain_bounded_by_stagnation) ... ok
+test_navigation_priority_over_reassessment (mission_control.test_state_machine.MissionTests.test_navigation_priority_over_reassessment) ... ok
+test_navigation_recovery_requires_ack_health_and_external_validity (mission_control.test_state_machine.MissionTests.test_navigation_recovery_requires_ack_health_and_external_validity) ... ok
+test_navigation_timeout_cancels_then_reselects_without_recovery (mission_control.test_state_machine.MissionTests.test_navigation_timeout_cancels_then_reselects_without_recovery) ... ok
+test_new_stale_invalidates_pending_recovery_validity (mission_control.test_state_machine.MissionTests.test_new_stale_invalidates_pending_recovery_validity) ... ok
+test_no_goal_bounded_rechecks_are_incomplete (mission_control.test_state_machine.MissionTests.test_no_goal_bounded_rechecks_are_incomplete) ... ok
+test_normal_explore_sweep_confirm_register_complete (mission_control.test_state_machine.MissionTests.test_normal_explore_sweep_confirm_register_complete) ... ok
+test_pending_and_registered_ids_do_not_trigger_confirmation (mission_control.test_state_machine.MissionTests.test_pending_and_registered_ids_do_not_trigger_confirmation) ... ok
+test_recovery_goal_validity_timeout_selects_again (mission_control.test_state_machine.MissionTests.test_recovery_goal_validity_timeout_selects_again) ... ok
+test_recovery_invalid_goal_selects_another (mission_control.test_state_machine.MissionTests.test_recovery_invalid_goal_selects_another) ... ok
+test_recovery_limit (mission_control.test_state_machine.MissionTests.test_recovery_limit) ... ok
+test_recovery_returns_to_sweep_with_new_scan_token (mission_control.test_state_machine.MissionTests.test_recovery_returns_to_sweep_with_new_scan_token) ... ok
+test_recovery_timeout_after_cancel (mission_control.test_state_machine.MissionTests.test_recovery_timeout_after_cancel) ... ok
+test_registration_rejection_counts_failure (mission_control.test_state_machine.MissionTests.test_registration_rejection_counts_failure) ... ok
+test_repeated_blocked_sweeps_never_reach_recovery_limit (mission_control.test_state_machine.MissionTests.test_repeated_blocked_sweeps_never_reach_recovery_limit) ... ok
+test_repeated_stale_does_not_reset_recovery_deadline (mission_control.test_state_machine.MissionTests.test_repeated_stale_does_not_reset_recovery_deadline) ... ok
+test_repeated_stale_retains_priority_over_completion (mission_control.test_state_machine.MissionTests.test_repeated_stale_retains_priority_over_completion) ... ok
+test_resume_validation_timeout_selects_again (mission_control.test_state_machine.MissionTests.test_resume_validation_timeout_selects_again) ... ok
+test_retry_cooldown_then_long_cooldown_never_abandons_id (mission_control.test_state_machine.MissionTests.test_retry_cooldown_then_long_cooldown_never_abandons_id) ... ok
+test_same_goal_switch_is_hold (mission_control.test_state_machine.MissionTests.test_same_goal_switch_is_hold) ... ok
+test_selection_timeout_is_bounded_by_recovery (mission_control.test_state_machine.MissionTests.test_selection_timeout_is_bounded_by_recovery) ... ok
+test_sensor_loss_during_confirmation_counts_one_failure_on_recovery (mission_control.test_state_machine.MissionTests.test_sensor_loss_during_confirmation_counts_one_failure_on_recovery) ... ok
+test_sensor_priority_preserves_registration_fact_without_completing_batch (mission_control.test_state_machine.MissionTests.test_sensor_priority_preserves_registration_fact_without_completing_batch) ... ok
+test_sensor_recovery_from_init_selection_and_resume (mission_control.test_state_machine.MissionTests.test_sensor_recovery_from_init_selection_and_resume) ... ok
+test_stagnation_terminates_without_success (mission_control.test_state_machine.MissionTests.test_stagnation_terminates_without_success) ... ok
+test_stale_or_tokenless_sweep_failure_is_ignored (mission_control.test_state_machine.MissionTests.test_stale_or_tokenless_sweep_failure_is_ignored) ... ok
+test_strategy_minimum_hold_and_reassessment_interval (mission_control.test_state_machine.MissionTests.test_strategy_minimum_hold_and_reassessment_interval) ... ok
+test_strategy_never_called_during_sweep_or_confirmation (mission_control.test_state_machine.MissionTests.test_strategy_never_called_during_sweep_or_confirmation) ... ok
+test_sweep_timeout_cancels_then_selects_without_recovery (mission_control.test_state_machine.MissionTests.test_sweep_timeout_cancels_then_selects_without_recovery) ... ok
+test_sweep_timeout_without_cancel_ack_enters_recovery (mission_control.test_state_machine.MissionTests.test_sweep_timeout_without_cancel_ack_enters_recovery) ... ok
+test_terminal_states_are_absorbing_with_no_repeated_save (mission_control.test_state_machine.MissionTests.test_terminal_states_are_absorbing_with_no_repeated_save) ... ok
+test_timeout_cancel_not_acknowledged_enters_recovery_then_selects (mission_control.test_state_machine.MissionTests.test_timeout_cancel_not_acknowledged_enters_recovery_then_selects) ... ok
+test_transition_records_include_phase_actions_event_time_reason (mission_control.test_state_machine.MissionTests.test_transition_records_include_phase_actions_event_time_reason) ... ok
+test_unacknowledged_recovery_cancellation_terminates (mission_control.test_state_machine.MissionTests.test_unacknowledged_recovery_cancellation_terminates) ... ok
+test_bad_z_class_reference_rejected (target_register.test_semantic_register.SemanticTests.test_bad_z_class_reference_rejected) ... ok
+test_csv_exact_contract_and_confirmation_time (target_register.test_semantic_register.SemanticTests.test_csv_exact_contract_and_confirmation_time) ... ok
+test_empty_csv_still_has_header (target_register.test_semantic_register.SemanticTests.test_empty_csv_still_has_header) ... ok
+test_generated_id_is_exported_verbatim (target_register.test_semantic_register.SemanticTests.test_generated_id_is_exported_verbatim) ... ok
+test_mixed_ids_keep_legacy_numeric_order (target_register.test_semantic_register.SemanticTests.test_mixed_ids_keep_legacy_numeric_order) ... ok
+test_string_configuration_rejects_blank (target_register.test_semantic_register.SemanticTests.test_string_configuration_rejects_blank) ... ok
+test_string_duplicate_preserves_original (target_register.test_semantic_register.SemanticTests.test_string_duplicate_preserves_original) ... ok
+test_completion_requires_every_required_id (target_register.test_target_register.TargetRegisterTests.test_completion_requires_every_required_id) ... ok
+test_duplicate_preserves_first_position_and_time (target_register.test_target_register.TargetRegisterTests.test_duplicate_preserves_first_position_and_time) ... ok
+test_failed_confirmation_can_later_succeed (target_register.test_target_register.TargetRegisterTests.test_failed_confirmation_can_later_succeed) ... ok
+test_initial_state (target_register.test_target_register.TargetRegisterTests.test_initial_state) ... ok
+test_invalid_configuration (target_register.test_target_register.TargetRegisterTests.test_invalid_configuration) ... ok
+test_invalid_evidence_never_changes_progress (target_register.test_target_register.TargetRegisterTests.test_invalid_evidence_never_changes_progress) ... ok
+test_json_snapshot (target_register.test_target_register.TargetRegisterTests.test_json_snapshot) ... ok
+test_repeated_insufficient_summaries_do_not_accumulate (target_register.test_target_register.TargetRegisterTests.test_repeated_insufficient_summaries_do_not_accumulate) ... ok
+test_valid_record (target_register.test_target_register.TargetRegisterTests.test_valid_record) ... ok
+
+======================================================================
+ERROR: frontiers.test_cleanup_efficiency (unittest.loader._FailedTest.frontiers.test_cleanup_efficiency)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: frontiers.test_cleanup_efficiency
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/test_cleanup_efficiency.py", line 5, in <module>
+    from frontier_core import Candidate, reachable_geometry, world_to_grid
+ModuleNotFoundError: No module named 'frontier_core'
+
+
+======================================================================
+ERROR: frontiers.test_clearance (unittest.loader._FailedTest.frontiers.test_clearance)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: frontiers.test_clearance
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/test_clearance.py", line 4, in <module>
+    from evaluate_clearance import centre_clearance
+ModuleNotFoundError: No module named 'evaluate_clearance'
+
+
+======================================================================
+ERROR: frontiers.test_coverage (unittest.loader._FailedTest.frontiers.test_coverage)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: frontiers.test_coverage
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/test_coverage.py", line 3, in <module>
+    from evaluate_coverage import enclosed_free
+ModuleNotFoundError: No module named 'evaluate_coverage'
+
+
+======================================================================
+ERROR: frontiers.test_frontier_cleanup (unittest.loader._FailedTest.frontiers.test_frontier_cleanup)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: frontiers.test_frontier_cleanup
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/test_frontier_cleanup.py", line 5, in <module>
+    from frontier_cleanup import clear_view, find_cleanup_viewpoints
+ModuleNotFoundError: No module named 'frontier_cleanup'
+
+
+======================================================================
+ERROR: frontiers.test_frontier_core (unittest.loader._FailedTest.frontiers.test_frontier_core)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: frontiers.test_frontier_core
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/test_frontier_core.py", line 4, in <module>
+    from frontier_core import find_frontiers, grid_to_world, world_to_grid
+ModuleNotFoundError: No module named 'frontier_core'
+
+
+======================================================================
+ERROR: frontiers.test_frontier_selector (unittest.loader._FailedTest.frontiers.test_frontier_selector)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: frontiers.test_frontier_selector
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/test_frontier_selector.py", line 5, in <module>
+    from frontier_core import Candidate, find_frontiers
+ModuleNotFoundError: No module named 'frontier_core'
+
+
+======================================================================
+ERROR: frontiers.test_layout_evaluation (unittest.loader._FailedTest.frontiers.test_layout_evaluation)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: frontiers.test_layout_evaluation
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+    __import__(name)
+  File "/workspace/IR_project/C_Exploration_Mission/03_src/frontiers/test_layout_evaluation.py", line 5, in <module>
+    from evaluate_layout import scene_rectangles, raster_reference
+ModuleNotFoundError: No module named 'evaluate_layout'
+
+
+----------------------------------------------------------------------
+Ran 92 tests in 0.011s
+
+FAILED (errors=7)

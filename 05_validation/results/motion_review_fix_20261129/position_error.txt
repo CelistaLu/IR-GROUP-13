@@ -1,0 +1,11 @@
+===== motionfix_branch_01
+  C_ELECTRIC_1  error 0.055 m  (along sight line +0.019, across -0.052) | viewed from 1.87 m, 26.3 deg off head-on
+  C_EXIT_1      error 0.015 m  (along sight line +0.001, across -0.015) | viewed from 1.32 m,  1.8 deg off head-on
+  C_VALVE_1     error 0.039 m  (along sight line +0.038, across +0.004) | viewed from 1.27 m,  7.0 deg off head-on
+===== motionfix_loop_01
+  C_ELECTRIC_1  error 0.061 m  (along sight line -0.005, across +0.061) | viewed from 1.36 m, 11.9 deg off head-on
+  C_ELECTRIC_2  error 0.068 m  (along sight line +0.046, across +0.050) | viewed from 1.40 m, 10.2 deg off head-on
+  C_EXIT_1      error 0.015 m  (along sight line +0.012, across +0.009) | viewed from 1.32 m,  1.9 deg off head-on
+  C_EXIT_2      error 0.054 m  (along sight line +0.052, across +0.018) | viewed from 1.48 m, 24.8 deg off head-on
+  C_VALVE_1     error 0.229 m  (along sight line +0.087, across -0.212) | viewed from 1.18 m, 18.0 deg off head-on
+  C_VALVE_2     error 0.137 m  (along sight line -0.134, across +0.028) | viewed from 1.75 m, 22.9 deg off head-on

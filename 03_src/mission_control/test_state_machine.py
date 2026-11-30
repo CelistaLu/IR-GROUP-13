@@ -1,5 +1,6 @@
 """Synthetic-event tests only: no ROS, truth, real time, sleeps or robot I/O."""
-from dataclasses import replace
+from dataclasses import dataclass, replace
+from types import SimpleNamespace
 import unittest
 
 try:
@@ -36,9 +37,13 @@ class Harness:
     def action(self, kind):
         return next(a for a in self.last.actions if a.kind == kind)
 
+    def select_after_start(self):
+        self.send(E.SYSTEM_READY)
+        self.send(E.SWEEP_DONE, self.m.operation_token, at=self.at)
+
     def navigate(self, goal=None):
         if self.m.state == State.INIT:
-            self.send(E.SYSTEM_READY)
+            self.select_after_start()
         goal = goal or Goal("P", {"x": 1., "y": 2.})
         self.send(E.GOAL_SELECTED, self.m.selection_token, goal=goal)
         return self.m.nav_token
@@ -59,6 +64,9 @@ class Harness:
 
 
 class MissionTests(unittest.TestCase):
+    sign = dict(target_id="A", class_label="VALVE", position=(1.5, .1, .5),
+                robot_pose=(0., 0., 0.))
+
     def assertAction(self, result, kind):
         self.assertIn(kind, [a.kind for a in result.actions])
 
@@ -89,6 +97,263 @@ class MissionTests(unittest.TestCase):
                 h.resume()
             else:
                 self.assertTerminal(result, "all_required_ids_registered", completed=True)
+
+    def test_first_goal_waits_for_full_startup_sweep(self):
+        h = Harness()
+        result = h.send(E.SYSTEM_READY)
+        self.assertIsNone(h.action(A.START_SWEEP).data["goal"])
+        self.assertNotIn(A.SELECT_GOAL, [a.kind for a in result.actions])
+        self.assertAlmostEqual(h.m.operation_deadline - h.at, 20.)
+        self.assertAction(h.send(E.SWEEP_DONE, h.m.operation_token), A.SELECT_GOAL)
+
+    def test_startup_sweep_restarts_after_failed_or_successful_confirmation(self):
+        for outcome in (E.CONFIRM_FAILED, E.CONFIRM_SUCCEEDED):
+            with self.subTest(outcome=outcome):
+                h = Harness()
+                h.send(E.SYSTEM_READY)
+                old = h.m.operation_token
+                h.confirm()
+                result = h.send(outcome, h.m.operation_token)
+                self.assertAction(result, A.START_SWEEP)
+                self.assertIsNone(h.action(A.START_SWEEP).data["goal"])
+                self.assertNotEqual(old, h.m.operation_token)
+                self.assertNotIn(A.SELECT_GOAL, [a.kind for a in result.actions])
+
+    def test_startup_sweep_failure_or_timeout_uses_no_recovery(self):
+        for timeout in (False, True):
+            with self.subTest(timeout=timeout):
+                h = Harness()
+                h.send(E.SYSTEM_READY)
+                if timeout:
+                    self.assertAction(h.send(E.TICK, at=h.m.operation_deadline), A.CANCEL_NAV)
+                    result = h.send(E.CANCEL_ACK, h.m.cancel_token)
+                else:
+                    result = h.send(E.SWEEP_FAILED, h.m.operation_token)
+                self.assertAction(result, A.SELECT_GOAL)
+                self.assertEqual(h.m.recovery_count, 0)
+
+    def turning(self, h):
+        h.navigate()
+        h.send(E.CANDIDATE, **self.sign)
+        action = h.send(E.CANCEL_ACK, h.m.cancel_token).actions[-1]
+        self.assertEqual((action.kind, action.data["mode"]), (A.START_TURN, "align"))
+        self.assertEqual(action.data["position"], self.sign["position"])
+        return action.token
+
+    def test_turn_waits_for_new_stop_then_gives_full_confirmation_window(self):
+        h = Harness()
+        turn = self.turning(h)
+        self.assertFalse(h.send(E.TURN_DONE, turn + 1).actions)
+        self.assertFalse(h.send(E.TURN_DONE).actions)
+        result = h.send(E.TURN_DONE, turn, at=h.at + 5.)
+        self.assertAction(result, A.CANCEL_NAV)
+        self.assertNotIn(A.START_CONFIRM, [a.kind for a in result.actions])
+        self.assertEqual(h.m.candidate, "A")
+        self.assertFalse(h.send(E.TURN_FAILED, turn).actions)
+        h.send(E.CANCEL_ACK, h.m.cancel_token, at=h.at + 1.)
+        self.assertEqual(h.action(A.START_CONFIRM).data["deadline"], h.at + 10.)
+
+    def test_turn_refused_or_timeout_confirms_after_stop_with_no_recovery(self):
+        for timeout in (False, True):
+            with self.subTest(timeout=timeout):
+                h = Harness()
+                turn = self.turning(h)
+                result = h.send(E.TICK, at=h.m.operation_deadline) if timeout else h.send(E.TURN_FAILED, turn)
+                self.assertAction(result, A.CANCEL_NAV)
+                self.assertFalse(h.send(E.TURN_DONE, turn).actions)
+                self.assertAction(h.send(E.CANCEL_ACK, h.m.cancel_token), A.START_CONFIRM)
+                self.assertEqual(h.m.recovery_count, 0)
+
+    def test_turn_unconfirmed_stop_enters_recovery(self):
+        h = Harness()
+        turn = self.turning(h)
+        h.send(E.TURN_DONE, turn)
+        self.assertEqual(h.send(E.CANCEL_FAILED, h.m.cancel_token).state, State.HALT_RECOVER)
+        self.assertEqual(h.m.recovery_count, 1)
+
+    def test_offset_retry_at_most_once_and_unavailable_view_skips_retry(self):
+        for can_fit in (False, True):
+            with self.subTest(can_fit=can_fit):
+                h = Harness()
+                turn = self.turning(h)
+                h.send(E.TURN_SKIPPED, turn)
+                h.send(E.CONFIRM_FAILED, h.m.operation_token)
+                self.assertEqual(h.action(A.START_TURN).data["mode"], "retry")
+                self.assertEqual(h.m.candidate, "A")
+                if can_fit:
+                    h.send(E.TURN_DONE, h.m.operation_token)
+                    h.send(E.CANCEL_ACK, h.m.cancel_token)
+                    self.assertEqual(h.action(A.START_CONFIRM).data["attempt"], 2)
+                    result = h.send(E.CONFIRM_FAILED, h.m.operation_token)
+                else:
+                    result = h.send(E.TURN_SKIPPED, h.m.operation_token)
+                self.assertEqual(result.state, State.RESUME)
+                self.assertNotIn(A.START_TURN, [a.kind for a in result.actions])
+                self.assertIsNone(h.m.candidate)
+
+    def test_active_revisit_bypasses_translation_and_turns_before_confirm(self):
+        h = Harness(config=replace(Config(), confirmation_retries=0))
+        h.send(E.SYSTEM_READY)
+        h.send(E.CANDIDATE, **self.sign)
+        h.send(E.CANCEL_ACK, h.m.cancel_token)
+        h.send(E.TURN_SKIPPED, h.m.operation_token)
+        h.send(E.CONFIRM_FAILED, h.m.operation_token)
+        h.send(E.SWEEP_DONE, h.m.operation_token)
+        item = h.m.attempts.next_revisit()
+        self.assertEqual(item.attempts, 1)
+        self.assertIsNone(h.m.attempts.next_revisit())
+        nav = h.navigate(Goal("visit", SimpleNamespace(kind="revisit")))
+        h.send(E.NAV_ARRIVED, nav, **self.sign)
+        self.assertEqual(h.action(A.CANCEL_NAV).token, h.m.cancel_token)
+        h.send(E.CANCEL_ACK, h.m.cancel_token)
+        self.assertEqual(h.action(A.START_TURN).data["mode"], "align")
+        h.send(E.TURN_DONE, h.m.operation_token)
+        h.send(E.CANCEL_ACK, h.m.cancel_token)
+        self.assertEqual(h.action(A.START_CONFIRM).data["attempt"], 2)
+        h.send(E.CONFIRM_SUCCEEDED, h.m.operation_token)
+        h.send(E.REGISTRATION_RESULT, h.action(A.SUBMIT_REGISTRATION).token, accepted=True)
+        self.assertFalse(h.m.attempts.entries)
+        self.assertIsNone(h.m.saved_goal)
+
+    def test_revisit_arrival_without_live_slot_reselects_and_never_confirms_none_id(self):
+        # The node omits target_id when no slot can be claimed. A legacy None
+        # ID in required_ids must not be mistaken for that missing slot.
+        h = Harness(required_ids=["A", None])
+        nav = h.navigate(Goal("visit", SimpleNamespace(kind="revisit")))
+        result = h.send(E.NAV_ARRIVED, nav, position=(1.5, .1, .5), class_label="VALVE",
+                        robot_pose=(0., 0., 0.))
+        self.assertEqual(result.records[-1].reason, "revisit_slot_unavailable")
+        self.assertAction(result, A.SELECT_GOAL)
+        self.assertNotIn(A.CANCEL_NAV, [a.kind for a in result.actions])
+        self.assertIsNone(h.m.candidate)
+
+    def test_more_candidates_never_consumes_no_goal_rechecks(self):
+        h = Harness(config=replace(Config(), no_goal_rechecks=0, stagnation_timeout_s=5.))
+        h.select_after_start()
+        for _ in range(7):
+            self.assertAction(h.send(E.SELECT_MORE, h.m.selection_token), A.SELECT_GOAL)
+        self.assertEqual(h.m.no_goal_count, 0)
+        self.assertTerminal(h.send(E.NO_GOAL, h.m.selection_token), "exploration_exhausted_incomplete")
+        h = Harness(config=replace(Config(), stagnation_timeout_s=5.))
+        h.select_after_start()
+        batch = [Event(E.SELECT_MORE, h.at+5., h.m.selection_token), Event(E.TICK, h.at+5.)]
+        self.assertTerminal(h.m.dispatch_many(batch), "persistent_stagnation")
+
+    def arrive_wall(self, h, wall):
+        """Arrive, accept the planned start heading as already correct, and start the arc."""
+        h.send(E.NAV_ARRIVED, h.navigate(wall))
+        h.send(E.TURN_SKIPPED, h.m.operation_token)
+        self.assertEqual(h.action(A.START_SWEEP).data["goal"], wall)
+
+    def test_first_wall_arrival_restores_start_heading_before_the_arc(self):
+        h = Harness()
+        wall = Goal("wall", SimpleNamespace(kind="wall_view", yaw=.24))
+        result = h.send(E.NAV_ARRIVED, h.navigate(wall))
+        self.assertEqual(h.m.state, State.TURNING)
+        self.assertEqual(h.action(A.START_TURN).data["mode"], "wall_start")
+        self.assertNotIn(A.START_SWEEP, [a.kind for a in result.actions])
+        result = h.send(E.TURN_DONE, h.m.operation_token)
+        self.assertAction(result, A.CANCEL_NAV)  # Verified stop before the arc.
+        self.assertNotIn(A.START_SWEEP, [a.kind for a in result.actions])
+        h.send(E.CANCEL_ACK, h.m.cancel_token)
+        self.assertEqual(h.action(A.START_SWEEP).data["goal"], wall)
+        self.assertFalse(h.m.sweep_interrupted)
+        self.assertEqual(h.m.recovery_count, 0)
+
+    def test_first_ordinary_arrival_still_sweeps_without_a_turn(self):
+        h = Harness()
+        result = h.send(E.NAV_ARRIVED, h.navigate())
+        self.assertAction(result, A.START_SWEEP)
+        self.assertNotIn(A.START_TURN, [a.kind for a in result.actions])
+
+    def interrupt_wall(self, h, outcome):
+        wall = Goal("wall", SimpleNamespace(kind="wall_view", yaw=.24))
+        self.arrive_wall(h, wall)
+        interrupted = h.m.operation_token
+        h.confirm()
+        result = h.send(outcome, h.m.operation_token)
+        self.assertNotIn(A.FINISH_WALL_VIEW, [a.kind for a in result.actions])
+        self.assertNotIn(A.START_SWEEP, [a.kind for a in result.actions])
+        self.assertEqual(h.action(A.START_TURN).data["mode"], "wall_start")
+        self.assertEqual(h.action(A.START_TURN).data["goal"], wall)
+        self.assertFalse(h.send(E.SWEEP_DONE, interrupted).actions)
+        return wall, h.m.operation_token
+
+    def test_interrupted_wall_arc_realigns_then_stops_before_restarting(self):
+        for outcome in (E.CONFIRM_FAILED, E.CONFIRM_SUCCEEDED):
+            with self.subTest(outcome=outcome):
+                h = Harness()
+                wall, turn = self.interrupt_wall(h, outcome)
+                if outcome == E.CONFIRM_SUCCEEDED:
+                    reg = next(iter(h.m.pending_registrations))
+                    h.send(E.REGISTRATION_RESULT, reg, accepted=True)
+                self.assertFalse(h.send(E.TURN_DONE, turn + 1).actions)
+                result = h.send(E.TURN_DONE, turn)
+                self.assertAction(result, A.CANCEL_NAV)
+                self.assertNotIn(A.START_SWEEP, [a.kind for a in result.actions])
+                h.send(E.CANCEL_ACK, h.m.cancel_token)
+                self.assertEqual(h.action(A.START_SWEEP).data["goal"], wall)
+                result = h.send(E.SWEEP_DONE, h.m.operation_token)
+                self.assertEqual(h.action(A.FINISH_WALL_VIEW).data,
+                                 dict(goal=wall, swept=True, reason="sweep_done"))
+                self.assertAction(result, A.SELECT_GOAL)
+
+    def test_wall_arc_sensor_interruption_realigns_even_without_a_candidate(self):
+        h = Harness()
+        wall = Goal("wall", SimpleNamespace(kind="wall_view", yaw=.24))
+        self.arrive_wall(h, wall)
+        h.send(E.SENSOR_STALE)
+        h.recovered()
+        self.assertEqual(h.action(A.START_TURN).data["mode"], "wall_start")
+        self.assertAction(h.send(E.TURN_SKIPPED, h.m.operation_token), A.START_SWEEP)
+
+    def test_wall_realign_failure_or_timeout_skips_without_scanning_wrong_heading(self):
+        for timeout in (False, True):
+            with self.subTest(timeout=timeout):
+                h = Harness()
+                wall, turn = self.interrupt_wall(h, E.CONFIRM_FAILED)
+                if timeout:
+                    h.send(E.TICK, at=h.m.operation_deadline)
+                else:
+                    h.send(E.TURN_FAILED, turn)
+                self.assertAction(h.last, A.CANCEL_NAV)
+                self.assertFalse(h.send(E.TURN_DONE, turn).actions)
+                result = h.send(E.CANCEL_ACK, h.m.cancel_token)
+                report = h.action(A.FINISH_WALL_VIEW).data
+                self.assertEqual(report["goal"], wall)
+                self.assertFalse(report["swept"])
+                self.assertEqual(report["reason"], "wall_start_timeout" if timeout else "wall_start_failed")
+                self.assertNotIn(A.START_SWEEP, [a.kind for a in result.actions])
+                self.assertEqual(h.m.recovery_count, 0)
+
+    def test_wall_sweep_timeout_finishes_after_cancel_recovery(self):
+        h = Harness()
+        wall = Goal("wall", SimpleNamespace(kind="wall_view", yaw=.24))
+        self.arrive_wall(h, wall)
+        h.send(E.TICK, at=h.m.operation_deadline)
+        h.send(E.CANCEL_FAILED, h.m.cancel_token)
+        self.assertEqual(h.m.state, State.HALT_RECOVER)
+        h.recovered()
+        self.assertEqual(h.action(A.FINISH_WALL_VIEW).data,
+                         dict(goal=wall, swept=False, reason="sweep_timeout"))
+        self.assertAction(h.last, A.SELECT_GOAL)
+
+    def test_live_wall_length_in_goal_data_requires_current_goal_and_nav_token(self):
+        @dataclass(frozen=True)
+        class WallCandidate:
+            kind: str = "wall_view"
+            expected_wall_length_m: float = 1.3
+
+        strategy = FakeStrategy()
+        h = Harness(strategy=strategy)
+        nav = h.navigate(Goal("wall", WallCandidate()))
+        h.send(E.TICK, current_wall_length_m=0., wall_gain_goal_id="old")
+        h.send(E.TICK, current_wall_length_m=0., wall_gain_goal_id="wall", wall_gain_nav_token=nav - 1)
+        self.assertEqual(h.m.goal.data.expected_wall_length_m, 1.3)
+        h.send(E.TICK, at=6., current_wall_length_m=.65, current_gain_m2=None,
+               wall_gain_goal_id="wall", wall_gain_nav_token=nav)
+        self.assertEqual(strategy.calls[-1].goal.data.expected_wall_length_m, .65)
+        self.assertIsNone(strategy.calls[-1].data["current_gain_m2"])
 
     def test_candidate_waits_for_cancel_then_resumes_same_goal(self):
         h = Harness()
@@ -121,7 +386,7 @@ class MissionTests(unittest.TestCase):
 
     def test_candidate_during_selection_requires_idle_cancel_ack(self):
         h = Harness()
-        h.send(E.SYSTEM_READY)
+        h.select_after_start()
         selection = h.m.selection_token
         h.send(E.CANDIDATE, target_id="A")
         h.send(E.GOAL_SELECTED, selection, goal=Goal("late"))
@@ -131,24 +396,29 @@ class MissionTests(unittest.TestCase):
         h.resume()
         self.assertEqual(h.m.phase, Phase.SELECTING)
 
-    def test_retry_cooldown_then_long_cooldown_never_abandons_id(self):
-        cfg = replace(Config(), confirmation_retries=1, confirmation_cooldown_s=2,
-                      confirmation_long_cooldown_s=20)
-        h = Harness(config=cfg)
+    def test_retry_requires_translation_and_cooldown_and_is_limited_per_board(self):
+        h = Harness(config=replace(Config(), confirmation_retries=0))
         h.navigate()
-        for attempt in (1, 2, 3, 4):
-            h.confirm()
-            self.assertEqual(h.m.state, State.CONFIRM)
-            failed_at = h.send(E.CONFIRM_FAILED, h.m.operation_token).records[-1].at
-            self.assertEqual(h.m.failures["A"], attempt)
-            expected = 2 if attempt < 2 else 20  # Short, then long from the limit on.
-            self.assertAlmostEqual(h.m.cooldown_until["A"], failed_at + expected)
+        sign = dict(target_id="A", class_label="VALVE", position=(2., 0., .4))
+        for index in range(4):
+            pose = (.2 * index, 0., .5 * index)
+            h.send(E.CANDIDATE, **sign, robot_pose=pose)
+            h.send(E.CANCEL_ACK, h.m.cancel_token)
+            h.send(E.TURN_SKIPPED, h.m.operation_token)
+            self.assertEqual(h.action(A.START_CONFIRM).data["attempt"], index + 1)
+            h.send(E.CONFIRM_FAILED, h.m.operation_token)
+            failed_at = h.at
             h.resume()
-            result = h.send(E.CANDIDATE, target_id="A", at=failed_at + expected - .5)
-            self.assertEqual(result.records[-1].reason, "candidate_cooling_down")
-            self.assertFalse(result.actions)
-            h.send(E.TICK, at=failed_at + expected)
-        self.assertEqual(h.m.phase, Phase.NAVIGATING)
+            if index < 3:
+                result = h.send(E.CANDIDATE, at=failed_at + 1., **sign, robot_pose=(pose[0]+.2, 0., 0.))
+                self.assertEqual(result.records[-1].reason, "sign_cooldown")
+                result = h.send(E.CANDIDATE, at=failed_at + 2., **sign, robot_pose=(pose[0], 0., 2.))
+                self.assertEqual(result.records[-1].reason, "insufficient_translation")
+        result = h.send(E.CANDIDATE, at=failed_at + 3., **sign, robot_pose=(1., 0., 0.))
+        self.assertEqual(result.records[-1].reason, "sign_attempt_limit")
+        # The temporary ID is free for a different physical board of this class.
+        other = dict(sign, position=(2., 2., .4))
+        self.assertAction(h.send(E.CANDIDATE, **other), A.CANCEL_NAV)
 
     def test_interrupted_sweep_is_repeated_without_goal_validation(self):
         h = Harness()
@@ -178,7 +448,8 @@ class MissionTests(unittest.TestCase):
         h.send(E.SENSOR_STALE)
         h.recovered()
         self.assertEqual(h.m.state, State.VIEWPOINT_SWEEP)
-        self.assertEqual(h.m.failures["A"], 1)
+        self.assertEqual(h.m.attempts.match("A", None, "A").attempts, 1)
+        self.assertIsNotNone(h.m.attempts.match("A", None, "A").failed_at)
 
     def test_candidate_while_navigating_still_validates_goal(self):
         h = Harness()
@@ -207,9 +478,11 @@ class MissionTests(unittest.TestCase):
         token = h.action(A.SUBMIT_REGISTRATION).token
         h.send(E.REGISTRATION_RESULT, token, accepted=False)
         self.assertNotIn("A", h.m.registered_ids)
-        self.assertEqual(h.m.failures["A"], 1)
+        self.assertEqual(h.m.attempts.match("A", None, "A").attempts, 1)
+        self.assertIsNotNone(h.m.attempts.match("A", None, "A").failed_at)
         h.send(E.REGISTRATION_RESULT, token, accepted=False)
-        self.assertEqual(h.m.failures["A"], 1)
+        self.assertEqual(h.m.attempts.match("A", None, "A").attempts, 1)
+        self.assertIsNotNone(h.m.attempts.match("A", None, "A").failed_at)
 
     def test_confirmation_timeout_enters_resume(self):
         h = Harness()
@@ -217,7 +490,8 @@ class MissionTests(unittest.TestCase):
         h.confirm()
         h.send(E.TICK, at=h.m.operation_deadline)
         self.assertEqual(h.m.state, State.RESUME)
-        self.assertEqual(h.m.failures["A"], 1)
+        self.assertEqual(h.m.attempts.match("A", None, "A").attempts, 1)
+        self.assertIsNotNone(h.m.attempts.match("A", None, "A").failed_at)
 
     def test_explicit_confirmation_timeout(self):
         h = Harness()
@@ -232,7 +506,8 @@ class MissionTests(unittest.TestCase):
         token = h.confirm()
         result = h.send(E.CONFIRM_SUCCEEDED, token, at=h.m.operation_deadline)
         self.assertNotIn(A.SUBMIT_REGISTRATION, [a.kind for a in result.actions])
-        self.assertEqual(h.m.failures["A"], 1)
+        self.assertEqual(h.m.attempts.match("A", None, "A").attempts, 1)
+        self.assertIsNotNone(h.m.attempts.match("A", None, "A").failed_at)
 
     def test_cancel_failed_enters_recovery_and_stale_ack_cannot_confirm(self):
         h = Harness()
@@ -267,13 +542,15 @@ class MissionTests(unittest.TestCase):
         old_confirm = h.confirm()
         h.send(E.SENSOR_STALE)
         self.assertEqual(h.m.recovery_source[0], State.CONFIRM)
-        self.assertNotIn("A", h.m.failures)
+        self.assertIsNone(h.m.attempts.match("A", None, "A").failed_at)
         h.send(E.CONFIRM_SUCCEEDED, old_confirm)
         h.recovered()
         self.assertEqual(h.m.state, State.RESUME)
-        self.assertEqual(h.m.failures["A"], 1)
+        self.assertEqual(h.m.attempts.match("A", None, "A").attempts, 1)
+        self.assertIsNotNone(h.m.attempts.match("A", None, "A").failed_at)
         h.send(E.SENSOR_RECOVERED)
-        self.assertEqual(h.m.failures["A"], 1)
+        self.assertEqual(h.m.attempts.match("A", None, "A").attempts, 1)
+        self.assertIsNotNone(h.m.attempts.match("A", None, "A").failed_at)
 
     def test_navigation_recovery_requires_ack_health_and_external_validity(self):
         h = Harness()
@@ -355,7 +632,7 @@ class MissionTests(unittest.TestCase):
 
     def test_no_goal_bounded_rechecks_are_incomplete(self):
         h = Harness(config=replace(Config(), no_goal_rechecks=2))
-        h.send(E.SYSTEM_READY)
+        h.select_after_start()
         for attempt in range(3):
             result = h.send(E.NO_GOAL, h.m.selection_token)
             if attempt < 2:
@@ -366,14 +643,14 @@ class MissionTests(unittest.TestCase):
 
     def test_duplicate_no_goal_does_not_consume_recheck_budget(self):
         h = Harness()
-        h.send(E.SYSTEM_READY)
+        h.select_after_start()
         token = h.m.selection_token
         h.send(E.NO_GOAL, token)
         h.send(E.NO_GOAL, token)
         self.assertEqual(h.m.no_goal_count, 1)
 
     def test_budget_priority_in_every_active_state_and_cancel_phase(self):
-        for desired in list(State)[:6] + [Phase.WAIT_CANCEL]:
+        for desired in [s for s in State if s not in (State.COMPLETED, State.TERMINATED)] + [Phase.WAIT_CANCEL]:
             with self.subTest(state=desired):
                 h = Harness()
                 if desired != State.INIT:
@@ -384,6 +661,9 @@ class MissionTests(unittest.TestCase):
                     h.confirm()
                     if desired == State.RESUME:
                         h.send(E.CONFIRM_FAILED, h.m.operation_token)
+                elif desired == State.TURNING:
+                    h.send(E.CANDIDATE, target_id='A', position=(1., 0., .5))
+                    h.send(E.CANCEL_ACK, h.m.cancel_token)
                 elif desired == State.HALT_RECOVER:
                     h.send(E.SENSOR_STALE)
                 elif desired == Phase.WAIT_CANCEL:
@@ -468,7 +748,7 @@ class MissionTests(unittest.TestCase):
             with self.subTest(source=source):
                 h = Harness()
                 if source == Phase.SELECTING:
-                    h.send(E.SYSTEM_READY)
+                    h.select_after_start()
                 elif source == State.RESUME:
                     h.navigate()
                     h.confirm()
@@ -598,7 +878,7 @@ class MissionTests(unittest.TestCase):
         h.navigate()
         h.confirm(None)
         h.send(E.CONFIRM_FAILED, h.m.operation_token)
-        self.assertEqual(h.m.failures[None], 1)
+        self.assertEqual(h.m.attempts.match(None, None, (None,)).attempts, 1)
         result = h.send(E.REGISTERED_IDS, ids=[7, "exit-label", ("panel", 2), None])
         self.assertTerminal(result, "all_required_ids_registered", True)
 
@@ -606,7 +886,7 @@ class MissionTests(unittest.TestCase):
         h = Harness()
         h.navigate()
         h.confirm()
-        self.assertEqual(len(h.m.history), 4)
+        self.assertEqual(len(h.m.history), 5)
         record = h.m.history[-1]
         self.assertEqual(record.at, h.at)
         self.assertEqual(record.old_state, State.EXPLORE)
@@ -680,7 +960,7 @@ class MissionTests(unittest.TestCase):
 
     def test_many_navigation_failures_do_not_hit_recovery_limit(self):
         h = Harness()
-        h.send(E.SYSTEM_READY)
+        h.select_after_start()
         for index in range(6):  # Twice the default recovery_limit.
             nav = h.navigate(Goal(index))
             h.send(E.NAV_FAILED, nav)
@@ -700,14 +980,14 @@ class MissionTests(unittest.TestCase):
 
     def test_navigation_failures_remain_bounded_by_stagnation(self):
         h = Harness(config=replace(Config(), stagnation_timeout_s=30))
-        h.send(E.SYSTEM_READY)
+        h.select_after_start()
         for index in range(3):
             h.send(E.NAV_FAILED, h.navigate(Goal(index)), at=h.at + 8)
         self.assertTerminal(h.send(E.TICK, at=31.), "persistent_stagnation")
 
     def test_selection_timeout_is_bounded_by_recovery(self):
         h = Harness()
-        h.send(E.SYSTEM_READY)
+        h.select_after_start()
         h.send(E.TICK, at=h.m.selection_deadline)
         self.assertEqual(h.m.state, State.HALT_RECOVER)
 
@@ -730,7 +1010,7 @@ class MissionTests(unittest.TestCase):
     def test_repeated_blocked_sweeps_never_reach_recovery_limit(self):
         # tf_restamp_02: Spin refused four times (703) ended the run by recovery_limit.
         h = Harness(config=replace(Config(), recovery_limit=1))
-        h.send(E.SYSTEM_READY)
+        h.select_after_start()
         for index in range(6):
             h.send(E.GOAL_SELECTED, h.m.selection_token, goal=Goal(index))
             h.send(E.NAV_ARRIVED, h.m.nav_token)
@@ -740,7 +1020,7 @@ class MissionTests(unittest.TestCase):
 
     def test_failed_sweep_does_not_count_as_progress(self):
         h = Harness(config=replace(Config(), stagnation_timeout_s=30))
-        h.send(E.SYSTEM_READY)
+        h.select_after_start()
         h.send(E.GOAL_SELECTED, h.m.selection_token, goal=Goal(0))
         h.send(E.NAV_ARRIVED, h.m.nav_token, at=5.)
         h.send(E.SWEEP_FAILED, h.m.operation_token, at=6.)
