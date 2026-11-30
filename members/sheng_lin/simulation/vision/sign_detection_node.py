@@ -17,7 +17,11 @@ from pnp_probe import BOARD, MAX_RMS_PX, OPTICAL_FRAME
 from sign_detector import SignDetector
 
 
-def unique_pose(detection, info):
+MAX_IPPE_TRANSLATION_DELTA_M = 0.02
+
+
+def unique_pose(detection, info, *, allow_ambiguous_orientation=True):
+    """Return a pose when IPPE resolves the sign centre within tolerance."""
     pixels = np.asarray(detection["corners_tl_tr_br_bl"], dtype=np.float64)
     camera_matrix = np.asarray(info.k, dtype=np.float64).reshape(3, 3)
     distortion = np.asarray(info.d, dtype=np.float64) if len(info.d) else None
@@ -39,7 +43,17 @@ def unique_pose(detection, info):
         min_depth = float((BOARD @ rotation.T + tvec.ravel())[:, 2].min())
         if math.isfinite(min_depth) and min_depth > 0 and rms <= MAX_RMS_PX:
             qualifying.append((rvec, tvec, rms))
-    return qualifying[0] if len(qualifying) == 1 else None
+    if len(qualifying) == 1:
+        return qualifying[0]
+    if len(qualifying) != 2 or not allow_ambiguous_orientation:
+        return None
+
+    first, second = qualifying
+    centre_delta = np.linalg.norm(first[1].ravel() - second[1].ravel())
+    if centre_delta <= MAX_IPPE_TRANSLATION_DELTA_M:
+        # A consistent centre can support mapping even when orientation is ambiguous.
+        return min(qualifying, key=lambda candidate: candidate[2])
+    return None
 
 
 class SignDetectionNode(Node):
@@ -111,7 +125,9 @@ class SignDetectionNode(Node):
             detections = []
             for candidate in accepted:
                 try:
-                    pose = unique_pose(candidate, info)
+                    pose = unique_pose(
+                    candidate, info, allow_ambiguous_orientation=not self.expected_class
+                )
                 except (cv2.error, ValueError) as error:
                     self.get_logger().warning(
                         f"PnP failed: {error}", throttle_duration_sec=5.0
@@ -120,7 +136,7 @@ class SignDetectionNode(Node):
 
                 if pose is None:
                     self.get_logger().debug(
-                        "PnP did not produce exactly one qualifying candidate"
+                        "PnP did not resolve a qualifying pose"
                     )
                     continue
 
