@@ -1,0 +1,77 @@
+name: ABC continuous detection full baseline
+on:
+  pull_request:
+    branches: [feature/b-runtime-id-evaluation]
+    paths:
+      - '.github/workflows/abc-full-integration.yml'
+      - 'members/yuxuan_lu/localization/scripts/*abc*'
+permissions:
+  contents: read
+jobs:
+  full-baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ea4a210d1a1e2c88aa603d8e402f8e90d78812e9
+          path: _a
+          sparse-checkout: |
+            members/sheng_lin/simulation/config
+            members/sheng_lin/simulation/models
+            members/sheng_lin/simulation/launch
+            members/sheng_lin/simulation/vision
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: b66dd8a2eaf135e59f0d1cda3b27be0b9c0cff2b
+          path: _c
+          sparse-checkout: 03_src
+          persist-credentials: false
+      - uses: ros-tooling/setup-ros@v0.7
+        with:
+          required-ros-distributions: jazzy
+      - name: Install integration dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri python3-numpy python3-scipy python3-yaml python3-opencv ros-jazzy-cv-bridge ros-jazzy-message-filters
+          rosdep update --rosdistro jazzy
+          rosdep install --from-paths members/yuxuan_lu/localization/src _c/03_src/ros/g13_mission --ignore-src --rosdistro jazzy -r -y
+      - name: Materialize pinned sources and build B plus C
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          INTEGRATION="$GITHUB_WORKSPACE/_c/06_experiments/mission_integration_20261124"
+          mkdir -p "$INTEGRATION/members/yuxuan_lu" "$INTEGRATION/members/sheng_lin" "$INTEGRATION/a_live/members/sheng_lin"
+          cp -a members/yuxuan_lu/localization "$INTEGRATION/members/yuxuan_lu/"
+          cp -a _a/members/sheng_lin/simulation "$INTEGRATION/members/sheng_lin/"
+          cp -a _a/members/sheng_lin/simulation "$INTEGRATION/a_live/members/sheng_lin/"
+          cd "$INTEGRATION/members/yuxuan_lu/localization"
+          colcon build --base-paths src "$GITHUB_WORKSPACE/_c/03_src/ros/g13_mission" --executor sequential
+          source install/setup.bash
+          bash scripts/test_offline.sh
+          python3 -c 'import g13_mission.node; print("Installed B+C imports passed")'
+      - name: Prepare single-detector integration entry
+        run: |
+          python3 members/yuxuan_lu/localization/scripts/prepare_abc_harness.py --c-root "$GITHUB_WORKSPACE/_c" --output "$GITHUB_WORKSPACE/abc_adapter"
+      - name: Full original branch-map baseline with real RGB detection
+        run: |
+          set -eo pipefail
+          source /opt/ros/jazzy/setup.bash
+          source _c/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/setup.bash
+          xvfb-run -a -s '-screen 0 1280x720x24' python3 members/yuxuan_lu/localization/scripts/run_abc_integration.py --c-root "$GITHUB_WORKSPACE/_c" --output "$GITHUB_WORKSPACE/abc_results"
+      - name: Preserve every integration result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: abc-full-integration-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            abc_results/
+            abc_adapter/
+            _c/results/
+            _c/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/log/
+          if-no-files-found: warn
+          retention-days: 30
