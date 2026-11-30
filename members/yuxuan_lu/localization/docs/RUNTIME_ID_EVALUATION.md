@@ -98,10 +98,25 @@ behavior must opt in explicitly; the new default deliberately supports runtime I
 ## Runtime boundary
 
 No runtime node imports this evaluator, and no truth lookup was added to A/B/C.
-B's current target_mapper and observation_markers still enforce the scene-ID
-allowlist. Those receive-side rules, provisional observation IDs, final confirmed
-output topics and online class/position association require a separate agreed
-interface adaptation. This change alone does not remove those runtime gates.
+
+The mapper now accepts A's continuous-mode detections with `target_id=""` when
+`class_label` occurs in the current scenario's configured `required_classes`.
+The ID remains empty on `/inspection/mapped_observations`: B transforms the
+observation at the original image time; C's `class_position` mode associates
+observations and generates instance IDs such as `C_VALVE_1` after mapping.
+Two same-class observations in one frame are forwarded independently. Their
+empty IDs are not an identity or a deduplication key.
+
+Nonempty input IDs still require an exact configured scene ID/class pair.
+Unknown named IDs, wrong classes, stale/future observations, invalid poses,
+bad reprojection errors, missing image references and unavailable image-time
+TF remain rejected. Empty input IDs are not accepted as final confirmed export
+IDs: C must assign nonempty unique instance IDs before offline scoring.
+
+The optional B `observation_markers` preview still displays only known scene IDs;
+anonymous observations are available on the mapped topic and in recorder rows,
+but do not receive preview instance markers. C owns confirmed-target markers.
+Final confirmed output topics and joint live acceptance remain integration work.
 
 ## Validation
 
@@ -112,3 +127,11 @@ assignment counterexample, ties under input permutation, duplicate instances,
 wrong classes, far/extra/missing predictions, 3-D alignment, malformed truth and
 records, legacy mode and output overwrite protection. These are deterministic
 scorer tests, not real mission results. Re-run with `bash scripts/test_offline.sh`.
+
+On 30 November, all 77 offline tests passed after the anonymous-input change.
+The four added tests cover allowed scene classes (including repeated-class
+inventories), rejected anonymous classes, strict named-ID matching, and unchanged
+time/frame/pose/evidence/reprojection guards. The mapper's existing queue and
+output code are unchanged, so input IDs and original image stamps remain intact.
+The continuous A detector plus B mapper plus C mission has not been rerun as a
+full live integration test for this change.

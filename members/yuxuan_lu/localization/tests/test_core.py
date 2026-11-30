@@ -93,6 +93,39 @@ class DetectionTests(unittest.TestCase):
             position=[0,0,2],orientation=[0,0,0,1],error=1.0,image_ref='frames/1.png',valid=True,
             required={'sign_valve':'VALVE'},optical_frame='camera_optical')
     def test_valid(self):validate_detection(**self.kwargs())
+    def test_anonymous_detection_accepts_each_scene_class(self):
+        required = {'electric_02':'ELECTRIC', 'electric_03':'ELECTRIC',
+                    'valve_02':'VALVE', 'valve_03':'VALVE', 'exit_02':'EXIT'}
+        for label in ('ELECTRIC', 'VALVE', 'EXIT'):
+            with self.subTest(label=label):
+                validate_detection(**(self.kwargs() | dict(target_id='', class_label=label,
+                                                           required=required)))
+    def test_anonymous_detection_rejects_classes_outside_scene(self):
+        for label, required in [('EXIT', {'valve':'VALVE'}),
+                                ('UNKNOWN', {'valve':'VALVE'}),
+                                ('', {'valve':'VALVE'}), ('VALVE', {})]:
+            with self.subTest(label=label, required=required), self.assertRaisesRegex(
+                    ValueError, 'unexpected_target_or_class'):
+                validate_detection(**(self.kwargs() | dict(target_id='', class_label=label,
+                                                           required=required)))
+    def test_nonempty_ids_still_require_exact_scene_identity_and_class(self):
+        required = {'sign_valve':'VALVE', 'sign_exit':'EXIT'}
+        for patch in ({'target_id':'unknown'}, {'target_id':'C_VALVE_1'},
+                      {'target_id':' '}, {'target_id':None},
+                      {'target_id':'sign_exit', 'class_label':'VALVE'}):
+            with self.subTest(patch=patch), self.assertRaisesRegex(
+                    ValueError, 'unexpected_target_or_class'):
+                validate_detection(**(self.kwargs() | dict(required=required) | patch))
+        validate_detection(**(self.kwargs() | dict(required=required)))
+    def test_anonymous_detection_keeps_quality_frame_and_time_guards(self):
+        cases=[{'stamp':0}, {'stamp':11}, {'stamp':8}, {'frame':'camera_link'},
+               {'image_ref':''}, {'valid':False}, {'error':float('nan')},
+               {'error':-1}, {'error':10}, {'position':[0,0,-2]},
+               {'position':[0,0,20]}, {'position':[float('nan'),0,2]},
+               {'orientation':[0,0,0,0]}]
+        for patch in cases:
+            with self.subTest(patch=patch), self.assertRaises(ValueError):
+                validate_detection(**(self.kwargs() | dict(target_id='') | patch))
     def test_rejected_conditions(self):
         cases=[{'stamp':0},{'stamp':11},{'stamp':8},{'frame':'camera_link'},
                {'target_id':'unknown'},{'class_label':'EXIT'},{'image_ref':''},{'valid':False},
