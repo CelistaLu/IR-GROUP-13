@@ -23,6 +23,7 @@ jobs:
             members/sheng_lin/simulation/config
             members/sheng_lin/simulation/models
             members/sheng_lin/simulation/launch
+            members/sheng_lin/simulation/scripts
             members/sheng_lin/simulation/vision
           persist-credentials: false
       - uses: actions/checkout@v4
