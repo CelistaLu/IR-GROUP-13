@@ -1,0 +1,7 @@
+{
+  "c_commit": "b66dd8a2eaf135e59f0d1cda3b27be0b9c0cff2b",
+  "original_sha256": "79e6fba8b595316f489531ae96e1d8ef722c052eeda7cc69f6d78ae93d84b877",
+  "adapted_sha256": "e186f8bac7f607a22ff770ac0b7e21cb923ff30e674914e05a899658008a6f27",
+  "runtime_changes": false,
+  "adapter": "/home/runner/work/IR-GROUP-13/IR-GROUP-13/_c/03_src/ros/g13_mission/scripts/run_continuous_test.py"
+}

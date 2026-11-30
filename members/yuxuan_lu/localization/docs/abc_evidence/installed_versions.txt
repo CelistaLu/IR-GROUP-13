@@ -1,0 +1,4 @@
+ros-jazzy-nav2-controller	1.3.14-1noble.20261109.090518
+ros-jazzy-rclcpp	28.1.23-1noble.20261105.084818
+ros-jazzy-rmw-fastrtps-cpp	8.4.5-1noble.20261105.065411
+ros-jazzy-slam-toolbox	2.8.5-1noble.20261105.115130

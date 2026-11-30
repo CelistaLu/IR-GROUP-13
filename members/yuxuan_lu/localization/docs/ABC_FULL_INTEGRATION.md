@@ -70,4 +70,59 @@ inspecting output, not an agreed formal scoring threshold. The audit reports
 geometric scoring separately from mission completion; a 3/3 registration result
 must not conceal position errors or extra predictions.
 
-The first live result will be appended after the run finishes.
+## First complete live result — 30 November 2026
+
+Actions run: https://github.com/CelistaLu/IR-GROUP-13/actions/runs/46471923034
+
+Integration code: `0ffbafc4d7674d9fc21d73e85dd4c97a3c3a6468`.
+Run ID: `abc_branch_01`. B+C built, B's 77 offline tests passed, the hash-checked
+single-detector adapter passed, and the full live harness and passive probe both
+returned 0. No synthetic detections or edited sign placements were used.
+
+| Check | Observed result |
+| --- | --- |
+| A detections | 109 real image-derived detections; all IDs empty |
+| Classes | EXIT 34, VALVE 40, ELECTRIC 35 |
+| B mapping | 109/109 valid; same counts and image stamps; no ID/class rejections |
+| Recorder observation rows | 109 |
+| C final registration | C_ELECTRIC_1, C_EXIT_1, C_VALVE_1; 3/3, none missing |
+| Mission simulation time | 134.595 s, start 3.009 / end 137.604 |
+| Wheel-odometry path length | 10.513 m |
+| Final NavigateToPose results | 3/3 succeeded, no aborts |
+| Controller future-TF errors | 0 |
+| Confirmations / recoveries / failed sweeps | 4 / 0 / 0 |
+| Stopping | verified_stop=true, all_actions_terminal=true |
+| Recorder | closed; all 3739 mission-window pose rows had map_valid=true |
+| Sampled original-image-time TF in mission | map 237/237, odom 237/237 |
+| Maximum mission map→odom receipt interval | 107.378 ms wall time |
+| System/monotonic steps over 0.1 s | None observed |
+
+The first EXIT confirmation timed out; an offset retry succeeded. Align-mode
+confirmation heading errors were approximately 4.77°, 6.03° and −0.006°. The
+EXIT retry deliberately used an offset and ended 10.19° away from the straight
+aim direction. This is recorded for C's motion review; the pilot does not claim
+that every motion-geometry threshold was independently accepted.
+
+After shutdown, the fixed-alignment offline audit matched all three C IDs to the
+original world signs. 3-D face-center errors: ELECTRIC 3.55 cm, EXIT 1.16 cm,
+VALVE 5.80 cm. All are inside the predeclared 0.10 m diagnostic gate. This gate
+is still not the group's frozen formal scoring rule. The three referenced
+320×240 PNG evidence images exist and decode successfully.
+
+Raw data artifact ID: `15403858049`, SHA256:
+`4795420f51c6d9b3d057247b1fe03c60623bd2f7d907b8454ca46816376d8f91`.
+The complete raw artifact is retained in Actions for 30 days. Portable audit,
+target CSV, summary and parameter/version snapshots are in `docs/abc_evidence/`.
+SIGINT-related process exit -2 lines remain in cleanup logs; normal measured stop
+and closed metadata do not mean every process returned exit code 0.
+
+An earlier setup attempt, Actions run `46470275831`, built B+C but failed one
+of B's 77 tests because A's `simulation/scripts` directory had been omitted from
+the sparse checkout. No simulator mission started in that attempt. The asset
+download scope was corrected without skipping tests or changing runtime code.
+Its build logs remain archived.
+
+This is one unseeded branch-map success, not a success-rate estimate, three-map
+acceptance, or baseline/proposed comparison. Proposed is not implemented in the
+pinned C source. Next validation should cover the six-sign loop/blocked maps,
+same-class instance association and repeated runs using the same version set.
