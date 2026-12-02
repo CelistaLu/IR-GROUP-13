@@ -61,6 +61,13 @@ class Association:
     def required(self):
         return dict(self._required)
 
+    def rebase_positions(self, transform_position):
+        """Move confirmed and temporary anchors into the new map coordinates."""
+        self.instances = {key: (label, transform_position(position))
+                          for key, (label, position) in self.instances.items()}
+        self.holds = {key: (label, transform_position(position), until)
+                      for key, (label, position, until) in self.holds.items()}
+
     def associate(self, obs, busy=lambda slot: False):
         """Return the key for one observation, or None with `last_reason`.
 

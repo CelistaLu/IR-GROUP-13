@@ -10,6 +10,7 @@ import math
 import unittest
 try:
     from g13_mission.node import MissionNode
+    from g13_mission.localization_guard import LocalizationGuard
     from g13_mission.support import StopDetector
     from g13_mission_logic.state_machine import ActionKind, EventKind, Phase
     ROS_AVAILABLE = True
@@ -39,6 +40,7 @@ class ActionAdapterTests(unittest.TestCase):
 
     def harness(self):
         h = SimpleNamespace()
+        h.localization = LocalizationGuard(lambda name, default: default)
         h.logs, h.events = [], []
         h.output = SimpleNamespace(log=lambda name, row: h.logs.append((name, row)))
         h.now = lambda: 2.
@@ -244,7 +246,7 @@ class ActionAdapterTests(unittest.TestCase):
         h = self.harness()
         entry = SimpleNamespace(key=12)
         points = [Candidate(x, 1., 0., 0, 1., 0., kind="revisit") for x in (1.2, 1.)]
-        r = dict(token=5, candidates=points, index=0, deadline=12., revisit=entry)
+        r = dict(token=5, candidates=points, index=0, deadline=12., revisit=entry, revisit_frame=None)
         h.selection, h.plan_timeout = r, 2.
         h.selection_alive = lambda req: req is h.selection
         h.revisit_goals = {}

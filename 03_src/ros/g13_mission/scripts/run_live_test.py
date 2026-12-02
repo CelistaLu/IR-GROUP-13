@@ -90,14 +90,23 @@ def simulation_copy(source, destination):
     return destination
 
 
+def record_command(logs):
+    return ['ros2', 'bag', 'record', '--storage', 'mcap', '--storage-preset-profile', 'zstd_fast',
+            '--disable-keyboard-controls', '--output', str(logs/'slam_inputs'),
+            '--topics', '/scan', '/tf', '/tf_static', '/clock', '/odom']
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--test', choices=['exploration', 'mvp', 'fault', 'search'], required=True)
-    parser.add_argument('--scene', choices=['branch', 'loop'], default='branch')
+    parser.add_argument('--scene', choices=['branch', 'loop', 'blocked'], default='branch')
+    parser.add_argument('--strategy', choices=['baseline', 'proposed'], default='baseline')
+    parser.add_argument('--detector', choices=['legacy', 'continuous'], default='legacy')
     parser.add_argument('--association-mode', choices=['trust_id', 'class_position'])
     parser.add_argument('--run-id', required=True)
     parser.add_argument('--domain', type=int, default=183)
     parser.add_argument('--slam-params-file', type=Path)
+    parser.add_argument('--record-slam-inputs', action='store_true')
     parser.add_argument('--log-root', type=Path, help='Parent directory for per-run test logs')
     parser.add_argument('--motion-validation', action='store_true',
                         help='Search motion/coverage trial; record commands and score motion separately from IDs')
@@ -105,6 +114,8 @@ def main():
                         help='Disable the camera wall-view phase (wall.enabled:=false); other motion changes stay on')
     parser.add_argument('--wall-limit', type=float, default=1200.)
     args = parser.parse_args()
+    if args.detector == 'continuous' and args.test != 'search':
+        parser.error('--detector continuous requires --test search with class_position')
     if args.test == 'search' and args.association_mode == 'trust_id':
         parser.error('--test search requires class_position (the default for search)')
     if args.motion_validation and args.test != 'search':
@@ -114,8 +125,9 @@ def main():
     integration = c_root/'06_experiments/mission_integration_20261124'
     workspace = integration/'members/yuxuan_lu/localization'
     sim = integration/'members/sheng_lin/simulation'
-    a_sim = integration/'a_live/members/sheng_lin/simulation'
-    logs = (args.log_root or c_root/'05_validation/results/mission_node_20261124')/args.run_id
+    a_tree = 'a_live_continuous' if args.detector == 'continuous' else 'a_live'
+    a_sim = integration/a_tree/'members/sheng_lin/simulation'
+    logs = (args.log_root or c_root/'05_validation/results/mission_node_20261124').resolve()/args.run_id
     logs.mkdir(parents=True, exist_ok=False)
     results = c_root/'results'
     if (results/args.run_id).exists():
@@ -139,18 +151,30 @@ def main():
         report.update(scene=args.scene, association_mode=association_mode,
                       inventory_path=str(inventory_path), required_class_counts=dict(counts),
                       expected_registered_ids=sorted(f'C_{label}_{i}' for label, count in counts.items()
-                                                     for i in range(1, count+1)),
-                      detector_id_semantics='Manual inventory placeholders, not visually recognized identities; C class_position ignores them.')
-        placeholders = {'branch': {'EXIT': 'sign_exit', 'VALVE': 'sign_valve', 'ELECTRIC': 'sign_electric'},
-                        'loop': {'EXIT': 'loop_sign_exit_00', 'VALVE': 'loop_sign_valve_02', 'ELECTRIC': 'loop_sign_electric_04'}}
-        report['detector_placeholder_ids'] = placeholders[args.scene]
-        for label, placeholder in placeholders[args.scene].items():
-            assert inventory[placeholder] == label
-            detector_commands.append(('detector_'+label.lower(),
+                                                     for i in range(1, count+1)))
+        if args.detector == 'continuous':
+            report.update(detector_mode='continuous', detector_revision='ea4a210',
+                          b_local_changes={'base_revision': 'f688e69',
+                                           'document': str(c_root.parents[1]/'B_local_changes_20261130.md')},
+                          allow_class_only_detections=True,
+                          detector_id_semantics='target_id is empty. C assigns identities from class and mapped position.')
+            detector_commands.append(('detector_continuous',
                 [sys.executable, str(a_sim/'vision/sign_detection_node.py'), '--ros-args',
-                 '-r', '__node:=sign_detector_'+label.lower(),
-                 '-p', 'use_sim_time:=true', '-p', 'target_id:='+placeholder, '-p', 'expected_class:='+label,
-                 '-p', 'evidence_dir:='+str(logs/'images'/label.lower())]))
+                 '-p', 'use_sim_time:=true', '-p', 'evidence_dir:='+str(logs/'images')]))
+        else:
+            report['detector_id_semantics'] = 'Manual inventory placeholders, not visually recognized identities; C class_position ignores them.'
+            loop_ids = {'EXIT': 'loop_sign_exit_00', 'VALVE': 'loop_sign_valve_02', 'ELECTRIC': 'loop_sign_electric_04'}
+            # B's blocked world keeps the loop boards and adds three obstacles.
+            placeholders = {'branch': {'EXIT': 'sign_exit', 'VALVE': 'sign_valve', 'ELECTRIC': 'sign_electric'},
+                            'loop': loop_ids, 'blocked': loop_ids}
+            report['detector_placeholder_ids'] = placeholders[args.scene]
+            for label, placeholder in placeholders[args.scene].items():
+                assert inventory[placeholder] == label
+                detector_commands.append(('detector_'+label.lower(),
+                    [sys.executable, str(a_sim/'vision/sign_detection_node.py'), '--ros-args',
+                     '-r', '__node:=sign_detector_'+label.lower(),
+                     '-p', 'use_sim_time:=true', '-p', 'target_id:='+placeholder, '-p', 'expected_class:='+label,
+                     '-p', 'evidence_dir:='+str(logs/'images'/label.lower())]))
         report['detector_commands'] = dict(detector_commands)
     if args.test == 'mvp':
         world = sim/'config/underground_branch_signs.sdf.xacro'
@@ -173,9 +197,12 @@ def main():
     launch_cmd = ['bash', '-c', launch_text, str(b_launcher), 'scenario:='+args.scene, 'navigation:=true',
                   'record:=true', 'rviz:=false', 'run_id:='+args.run_id,
                   'output_root:='+str(logs/'b_telemetry'), 'simulation_dir:='+str(sim)]
+    if args.detector == 'continuous':
+        launch_cmd.append('allow_class_only_detections:=true')
     mission_cmd = ['ros2', 'run', 'g13_mission', 'mission_node', '--ros-args',
                    '--params-file', str(c_root/'03_src/ros/g13_mission/config/mission.yaml'),
-                   '-p', 'run_id:='+args.run_id, '-p', 'output_root:='+str(results), '-p', 'scene:='+args.scene]
+                   '-p', 'run_id:='+args.run_id, '-p', 'output_root:='+str(results), '-p', 'scene:='+args.scene,
+                   '-p', 'strategy:='+args.strategy]
     if association_mode is not None:
         mission_cmd += ['-p', 'association_mode:='+association_mode]
     if args.slam_params_file:
@@ -193,6 +220,8 @@ def main():
                        str(logs/'association_trace.jsonl'), *mission_cmd[4:]]
         report['association_trace_method'] = 'Read-only sys.setprofile on installed Association return events; no runtime logic changes.'
     report['launch_command'], report['mission_command'] = launch_cmd, mission_cmd
+    if args.record_slam_inputs:
+        report['slam_record_command'] = record_command(logs)
     report['mission_source_sha256'] = {str(p.relative_to(c_root)): hashlib.sha256(p.read_bytes()).hexdigest()
         for p in (c_root/'03_src').rglob('*.py') if '__pycache__' not in str(p)}
     (logs/'test_context.json').write_text(json.dumps(report, indent=2))
@@ -206,6 +235,13 @@ def main():
         processes.append((label, process))
         return process
     try:
+        recorder = observer = None
+        if args.record_slam_inputs:
+            recorder = start('slam_bag_record', report['slam_record_command'])
+            observer_cmd = [sys.executable, str(Path(__file__).with_name('slam_observer.py')), '--logs', str(logs)]
+            if args.slam_params_file:
+                observer_cmd += ['--params', str(args.slam_params_file.resolve())]
+            observer = start('slam_observer', observer_cmd)
         if args.motion_validation:
             start('motion_samples', [sys.executable, str(Path(__file__).with_name('record_motion_samples.py')),
                                     str(logs/'motion_samples.csv')])
@@ -226,11 +262,13 @@ def main():
         while mission.poll() is None and time.monotonic()-start_wall < args.wall_limit:
             if not parameters_started and time.monotonic()-start_wall > 8:
                 parameters_started = True
-                start('slam_actual_params', ['ros2', 'param', 'dump', '/slam_toolbox'])
+                if not args.record_slam_inputs:
+                    start('slam_actual_params', ['ros2', 'param', 'dump', '/slam_toolbox'])
                 start('spin_actual_params', ['ros2', 'param', 'dump', '/behavior_server'])
                 start('selected_actual_params', [sys.executable,
                     str(Path(__file__).with_name('snapshot_parameters.py')),
-                    '--output', str(logs/'selected_actual_params.json')])
+                    '--output', str(logs/'selected_actual_params.json')] +
+                    (['--only-selected'] if args.record_slam_inputs else []))
             if args.test == 'fault' and (logs/'camera_fault.json').exists() and not fault_stopping:
                 # Allow genuine motion to resume before the bounded fault test ends.
                 if not report.get('recovery_observed_wall'):
@@ -241,12 +279,24 @@ def main():
             if launch.poll() is not None:
                 report['launcher_exit'] = launch.returncode
                 break
+            if recorder is not None and (recorder.poll() is not None or observer.poll() is not None):
+                report['slam_measurement_exit'] = {'bag': recorder.poll(), 'observer': observer.poll()}
+                break
             time.sleep(.5)  # Harness only, never a ROS callback.
         report['elapsed_wall_s'] = time.monotonic()-start_wall
         report['mission_exit_before_cleanup'] = mission.poll()
         if mission.poll() is None:
             report['harness_timeout_or_launcher_exit'] = True
         stop(mission, 'mission', report)
+        if observer is not None and observer.poll() is None:
+            (logs/'finish_slam_observer').touch()
+            try:
+                observer.wait(timeout=5.)
+            except subprocess.TimeoutExpired:
+                report['observer_shutdown_timeout'] = True
+        # Close the bag before Gazebo and /clock stop. rosbag2 writes its metadata on SIGINT.
+        if recorder is not None:
+            stop(recorder, 'slam_bag_record', report)
     finally:
         for label, process in reversed(processes):
             stop(process, label, report)
@@ -274,6 +324,18 @@ def main():
             passed = ((logs/'camera_fault.json').exists() and any(t['new_state'] == 'HALT_RECOVER' for t in transitions)
                       and any(s['event'] == 'verified_stop' for s in stops) and summary['verified_stop'])
         report['status'] = 'passed' if passed else 'failed'
+    if args.record_slam_inputs or (logs/'mission.log').stat().st_size:
+        command = [sys.executable, str(Path(__file__).with_name('slam_run_artifacts.py')), str(logs), str(summary_path)]
+        if args.record_slam_inputs:
+            command.append('--record')
+        completed = subprocess.run(command, capture_output=True, text=True)
+        if completed.returncode:
+            report['slam_metrics_error'] = completed.stderr
+        else:
+            report.update(json.loads(completed.stdout))
+        if args.record_slam_inputs and any(key in report for key in (
+                'slam_metrics_error', 'record_error', 'parameter_error', 'slam_measurement_exit')):
+            report['status'] = 'failed'
     (logs/'test_result.json').write_text(json.dumps(report, indent=2))
     print(json.dumps({k: v for k, v in report.items() if k not in ['mission_source_sha256', 'launch_command', 'mission_command']}, indent=2), flush=True)
     return 0 if report['status'] == 'passed' else 1

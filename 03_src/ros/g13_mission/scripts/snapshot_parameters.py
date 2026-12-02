@@ -9,6 +9,7 @@ from rcl_interfaces.srv import GetParameters
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--output', type=Path, required=True)
+parser.add_argument('--only-selected', action='store_true')
 args = parser.parse_args()
 rclpy.init()
 node = Node('mission_test_parameter_snapshot')
@@ -37,3 +38,6 @@ args.output.write_text(json.dumps(result, indent=2))
 print(json.dumps(result, indent=2), flush=True)
 node.destroy_node()
 rclpy.shutdown()
+if not args.only_selected:
+    from slam_observer import observe
+    observe(args.output.parent, probe=False, save_prefix=False)

@@ -1,6 +1,6 @@
 """ROS-independent target register. Coordinates and evidence come from upstream."""
 
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 import json
 import csv
 import math
@@ -41,6 +41,8 @@ class TargetRecord:
     z: float = 0.0
     image_ref: str = ""
     image_refs: tuple[str, ...] = ()
+    localization_epoch: int = 0
+    jumps_since_registration: int = 0
 
 
 @dataclass(frozen=True)
@@ -65,9 +67,16 @@ class TargetRegister:
         self._required_ids = frozenset(ids)
         self._min_valid_detections = min_valid_detections
         self._records: dict[int | str, TargetRecord] = {}
+        self.localization_epoch = 0
         self._required_classes = dict(required_classes or {})
         if set(self._required_classes) - self._required_ids:
             raise ValueError("class inventory contains an unexpected ID")
+
+    def note_localization_jump(self):
+        """Keep the coordinates measured at registration, including in the B CSV."""
+        self.localization_epoch += 1
+        self._records = {key: replace(record, jumps_since_registration=record.jumps_since_registration + 1)
+                         for key, record in self._records.items()}
 
     def register(self, evidence: Confirmation) -> RegistrationResult:
         """Accept a qualified required ID once; preserve its first record."""
@@ -99,7 +108,7 @@ class TargetRegister:
         self._records[evidence.target_id] = TargetRecord(
             evidence.target_id, evidence.x, evidence.y, evidence.frame_id,
             evidence.confirmed_at, count, evidence.class_label, evidence.z,
-            evidence.image_ref, tuple(evidence.image_refs),
+            evidence.image_ref, tuple(evidence.image_refs), self.localization_epoch,
         )
         return RegistrationResult(True, "registered")
 

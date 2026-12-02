@@ -1,7 +1,7 @@
 """Single-dispatch-thread ROS 2 adapter. No runtime world/truth subscriptions."""
 from collections import Counter, deque
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import asdict, fields
+from dataclasses import asdict, fields, replace
 import hashlib
 import json
 import math
@@ -33,7 +33,7 @@ from lifecycle_msgs.srv import GetState
 from tf2_ros import Buffer, TransformListener, TransformException
 from g13_interfaces.msg import MappedObservation
 from g13_mission_logic.state_machine import MissionMachine, Config, State, Phase, Event, EventKind as E, ActionKind as A, TERMINAL
-from g13_mission_logic.strategies import BaselineStrategy, Goal
+from g13_mission_logic.strategies import BaselineStrategy, Goal, ProposedStrategy
 from g13_mission_logic.sign_motion import SignAttempts, aim_yaw, compensated_turn, relative_yaw, retry_yaw
 from g13_frontiers.frontier_selector import FrontierSelector, FrontierSettings, visible_unknown_area
 from g13_frontiers.revisit import revisit_viewpoints
@@ -41,6 +41,9 @@ from g13_frontiers.wall_view import WallSettings, WallViews
 from g13_target_register import TargetRegister, Confirmation
 from .support import Association, Observation, ConfirmationEvidence, HealthMonitor, StopDetector, core_slot_busy
 from .output import Output, plain
+from .proposed import ProposedReassessment
+from .localization_guard import LocalizationGuard
+from .slam_jump import SE2
 
 
 def seconds(stamp):
@@ -65,9 +68,9 @@ class MissionNode(Node):
         self.run_id = param("run_id", "")
         if not self.run_id or Path(self.run_id).name != self.run_id:
             raise ValueError("run_id must be a nonempty new directory name")
-        self.strategy_name = param("strategy", "baseline")
-        if self.strategy_name != "baseline":
-            raise ValueError("Only baseline is implemented; live Proposed is not available")
+        self.configure_strategy(param)
+        self.localization = LocalizationGuard(param)
+        self.map_odom_stamp = None
         self.scene = param("scene", "branch")
         bshare = Path(get_package_share_directory("g13_localization"))
         inventory_path = Path(param("scenarios_file", str(bshare / "config/scenarios.yaml")))
@@ -209,6 +212,21 @@ class MissionNode(Node):
         self.timer = self.create_timer(1/self.tick_hz, self.tick)
         self.get_logger().info("Waiting for healthy inputs and Nav2; no mission budget consumed yet")
 
+    def configure_strategy(self, param):
+        self.strategy_name = param("strategy", "baseline")
+        if self.strategy_name == "baseline":
+            self.strategy = BaselineStrategy()
+            self.proposed = None
+        elif self.strategy_name == "proposed":
+            defaults = ProposedStrategy()
+            self.strategy = ProposedStrategy(**{f.name: param("proposed." + f.name, getattr(defaults, f.name))
+                                                for f in fields(defaults)})
+            self.proposed = ProposedReassessment(self, self.strategy, param("proposed.retry_interval_s", 5.))
+            self.switched_away = []
+            self.switched_goal_reselections = 0
+        else:
+            raise ValueError("strategy must be 'baseline' or 'proposed'")
+
     def now(self):
         return self.get_clock().now().nanoseconds / 1e9
 
@@ -264,6 +282,11 @@ class MissionNode(Node):
         if not 0 <= now - stamp_ns/1e9 <= 1. or seconds(message.header.stamp) != seconds(message.observation_header.stamp):
             self.output.log("adapter", {"at": now, "event": "observation_rejected", "reason": "stamp_mismatch_or_age"})
             return
+        reason = self.localization.observation_rejection(obs, self.association)
+        if reason:
+            self.output.log("adapter", {"at": now, "event": "observation_rejected", "reason": reason,
+                                       "image_stamp_ns": stamp_ns, "class_label": obs.class_label})
+            return
         # A rejected sighting must not repeatedly refresh the reusable quota hold
         # of an exhausted sign and prevent a different sign from claiming it.
         if self.machine.candidate is None and (obs.usable() or self.association.mode == "trust_id"):
@@ -308,6 +331,8 @@ class MissionNode(Node):
                 self.jobs.append((future, callback))
 
     def refresh_tf(self, now):
+        if self.pending_save is None:
+            self.observe_map_odom(now)
         try:
             transform = self.tf.lookup_transform("map", "base_footprint", rclpy.time.Time())
             self.robot_xy = (transform.transform.translation.x, transform.transform.translation.y)
@@ -316,6 +341,22 @@ class MissionNode(Node):
         except TransformException:
             self.robot_xy = None
             self.robot_pose = None
+
+    def observe_map_odom(self, now):
+        try:
+            sample = self.tf.lookup_transform("map", "odom", rclpy.time.Time())
+            stamp = seconds(sample.header.stamp)
+            if abs(now - stamp) <= self.health.limits["tf"]:
+                if self.map_odom_stamp is not None and stamp <= self.map_odom_stamp:
+                    return  # A cached sample cannot establish a fresh settling interval.
+                t = sample.transform
+                self.map_odom_stamp = stamp
+                self.localization.observe(self, now, SE2(t.translation.x, t.translation.y, yaw(t.rotation)))
+                return
+        except TransformException:
+            pass
+        self.map_odom_stamp = None
+        self.localization.observe(self, now, None)  # Existing TF health policy handles outages.
 
     def update_wall_coverage(self, now):
         if self.walls is None or self.grid is None or self.robot_pose is None:
@@ -365,7 +406,7 @@ class MissionNode(Node):
             ready = (not health_reasons and all(s["active"] for s in self.lifecycle.values()) and
                      all(c.server_is_ready() for c in (self.nav, self.planner, self.spin_client)))
             if ready:
-                self.machine = MissionMachine(self.association.required, self.config, BaselineStrategy(),
+                self.machine = MissionMachine(self.association.required, self.config, self.strategy,
                                               start_time=now, attempts=self.attempts)
                 self.distance = 0.
                 self.enqueue(E.SYSTEM_READY)
@@ -407,16 +448,22 @@ class MissionNode(Node):
             self.update_gain()
             self.enqueue(E.TICK, current_gain_m2=self.current_gain, robot_pose=self.robot_pose,
                 current_wall_length_m=self.wall_gain, wall_gain_goal_id=self.gain_key[1] if self.gain_key else None,
-                wall_gain_nav_token=self.gain_key[2] if self.gain_key else None)
+                wall_gain_nav_token=self.gain_key[2] if self.gain_key else None,
+                **(self.proposed.tick_data(now) if self.proposed is not None else {}))
             batch = [Event(kind, now, token, data) for kind, token, data in self.events]
             self.events.clear()
             for event in batch:
                 self.output.log("events", event)
+            old_goal = self.machine.goal
             step = self.machine.dispatch_many(batch)  # ONLY dispatch site/thread.
             for record in step.records:
                 self.output.log("transitions", record)
                 if record.reason == "strategy_requested_switch":
                     self.goal_switches += 1
+            if self.proposed is not None:
+                self.proposed.observe(step, now)
+                self.update_switch_history(step, old_goal, now)
+                self.proposed.schedule(now)
             self.publish_state(now)
             for action in step.actions:  # Never inside dispatch.
                 self.execute(action)
@@ -430,6 +477,8 @@ class MissionNode(Node):
         if self.pending_save is not None and self.save_future is None:
             verified = self.all_terminal() and self.stop.stopped(now)
             if verified or now >= self.save_deadline:
+                if self.proposed is not None and self.proposed.computing:
+                    return  # Account for the last worker result before freezing summary.
                 if self.walls is not None:
                     if self.wall_summary_future is None:
                         self.wall_summary_future = self.compute.submit(self.walls.summary)
@@ -448,6 +497,33 @@ class MissionNode(Node):
             except Exception as error:
                 self.get_logger().error(f"Result save failed: {error}")
             self.done = True
+
+    def update_switch_history(self, step, old_goal, now):
+        for record in step.records:
+            if record.reason == "strategy_requested_switch":
+                # Mark the outgoing operation before STOP can cancel it. Its
+                # result callback can precede the measured-stop acknowledgement.
+                cancel = next(a for a in record.actions if a.kind == A.CANCEL_NAV)
+                for op in reversed(self.operations):
+                    if op["kind"] == "nav" and op["token"] == cancel.data["nav_token"]:
+                        op["switch_cancel"] = True
+                        break
+            elif record.reason == "strategy_switch_applied":
+                self.submit(self.selector.defer, (old_goal.data, now), lambda _: None)
+                self.switched_away.append(old_goal)
+            elif record.reason == "goal_selected" and self.switched_away:
+                goal = next(a.data["goal"] for a in record.actions if a.kind == A.SEND_NAV)
+                if goal.data.kind != "frontier":
+                    continue
+                # A normal selection assigns a fresh goal_id even at the same
+                # position. Use the shared cooldown neighbourhood for attribution.
+                for previous in reversed(self.switched_away):
+                    separation = math.hypot(goal.data.x-previous.data.x, goal.data.y-previous.data.y)
+                    if separation < self.selector.settings.visit_radius:
+                        self.switched_goal_reselections += 1
+                        self.output.log("adapter", {"event": "switched_goal_reselected", "at": now,
+                            "goal": goal, "previous_goal": previous, "count": self.switched_goal_reselections})
+                        break
 
     def poll_lifecycle(self, now):
         if now < self.lifecycle_poll_at:
@@ -685,8 +761,12 @@ class MissionNode(Node):
                 self.selection_done(request, more=True)
                 return
             request["revisit"] = entry
+            request["revisit_frame"] = self.localization.stable_stamp_ns
             def candidates_ready(candidates):
                 if not self.selection_alive(request):
+                    return
+                if request["revisit_frame"] != self.localization.stable_stamp_ns:
+                    self.selection_done(request, more=True)
                     return
                 candidates = [c for c in candidates if (c.x, c.y) not in work["rejected"]]
                 request.update(candidates=candidates, index=0)
@@ -699,7 +779,8 @@ class MissionNode(Node):
             generate = partial(revisit_viewpoints, clearance=self.selector.settings.clearance,
                 shift_m=self.revisit_shift, arrival_tolerance_m=self.revisit_arrival_tolerance,
                 min_range_m=self.revisit_min_range, cam_x=self.camera_x, cam_y=self.camera_y)
-            self.submit(generate, (*self.grid, self.robot_xy, entry), candidates_ready)
+            # A settlement can reframe the live entry while this job is running.
+            self.submit(generate, (*self.grid, self.robot_xy, replace(entry)), candidates_ready)
         else:
             self.select_wall(request)
 
@@ -754,6 +835,9 @@ class MissionNode(Node):
             request["planning"] = False
             if candidate.kind == "revisit":
                 entry = request["revisit"]
+                if request["revisit_frame"] != self.localization.stable_stamp_ns:
+                    self.selection_done(request, more=True)
+                    return
                 if ok:
                     self.revisit_work = None
                     self.selection = None
@@ -977,7 +1061,9 @@ class MissionNode(Node):
             if not op["cancel_requested"]:
                 key, reason = None, error
                 if success:
-                    if (self.attempts.match(entry.class_label, entry.position, entry.fallback_id) is not entry
+                    if self.localization.reject_trigger():
+                        reason = "localization_unstable"
+                    elif (self.attempts.match(entry.class_label, entry.position, entry.fallback_id) is not entry
                             or not self.attempts.can_attempt(entry)):
                         reason = "entry_released_or_attempt_limit"
                     else:
@@ -993,8 +1079,9 @@ class MissionNode(Node):
                     data.update(target_id=key, fallback_id=key if self.association.mode == "trust_id" else None)
                 self.enqueue(E.NAV_ARRIVED if success else E.NAV_FAILED, op["token"], **data)
         elif op["kind"] == "nav":
-            self.finish_pending.append({"op": op, "seq": self.map_seq, "deadline": self.now()+self.map_wait,
-                                        "success": success, "travel": self.distance-op["distance"]})
+            if not op.get("switch_cancel"):
+                self.finish_pending.append({"op": op, "seq": self.map_seq, "deadline": self.now()+self.map_wait,
+                                            "success": success, "travel": self.distance-op["distance"]})
             if not op["cancel_requested"]:
                 self.enqueue(E.NAV_ARRIVED if success else E.NAV_FAILED, op["token"])
         elif op["kind"] in ("turn", "arc_reset"):
@@ -1109,10 +1196,16 @@ class MissionNode(Node):
             "core_termination_reason": data["reason"], "core_completed": bool(data["completed"]),
             "completed": bool(data["completed"]) and self.final_stop_verified,
             "registered_ids": [r.target_id for r in self.register.records], "missing_ids": self.register.missing_ids,
+            **self.localization.summary(self.register.records),
             "required_class_counts": dict(self.association.counts), "registered_class_counts": dict(counts),
             "missing_class_counts": {c: max(0, n-counts[c]) for c, n in self.association.counts.items()},
             "recoveries": self.machine.recovery_count if self.machine else 0,
             "confirmation_attempts": self.confirm_attempts, "goal_switches": self.goal_switches,
+            "goal_switches_definition": "goal_switches counts strategy_requested_switch requests",
+            "goal_switch_requests": self.goal_switches,
+            "effective_goal_switches": self.machine.effective_switches if self.machine else 0,
+            "switched_goal_reselections": self.switched_goal_reselections if self.proposed is not None else 0,
+            **(self.proposed.summary() if self.proposed is not None else {}),
             "navigation_goals": self.goal_count, "sweeps_failed": self.sweep_failures, "distance_m": self.distance,
             "known_area_m2": float(np.count_nonzero(self.grid[0] >= 0)*self.grid[1]**2) if self.grid else None,
             "verified_stop": self.final_stop_verified, "all_actions_terminal": self.all_terminal(),
@@ -1135,6 +1228,8 @@ class MissionNode(Node):
 
     def close_workers(self):
         self.compute.shutdown(wait=True)
+        if self.proposed is not None:
+            self.proposed.close(self.last_now)
         self.output.close()
 
 

@@ -156,6 +156,24 @@ class SignAttempts:
         entry.start_pose = tuple(robot_pose) if robot_pose is not None else None
         return entry
 
+    def undo_start(self, entry, previous):
+        """Undo only this confirmation window, retaining any earlier failed attempts."""
+        if previous is None:
+            self.entries.pop(entry.key)
+        else:
+            entry.position, entry.start_pose = previous
+            entry.attempts -= 1
+
+    def reframe(self, transform):
+        """Move the spatial ledger into the new map frame without replacing entries."""
+        for entry in self.entries.values():
+            if entry.position is not None:
+                entry.position = transform.position(entry.position)
+            if entry.start_pose is not None:
+                entry.start_pose = transform.pose(entry.start_pose)
+            if entry.failed_pose is not None:
+                entry.failed_pose = transform.pose(entry.failed_pose)
+
     def fail(self, entry, robot_pose, now):
         entry.failed_at = now
         entry.failed_pose = tuple(robot_pose) if robot_pose is not None else entry.start_pose

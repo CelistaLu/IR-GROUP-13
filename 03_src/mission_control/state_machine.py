@@ -18,6 +18,7 @@ class State(str, Enum):
     VIEWPOINT_SWEEP = "VIEWPOINT_SWEEP"
     TURNING = "TURNING"
     CONFIRM = "CONFIRM"
+    LOCALIZATION_HOLD = "LOCALIZATION_HOLD"
     RESUME = "RESUME"
     HALT_RECOVER = "HALT_RECOVER"
     COMPLETED = "COMPLETED"
@@ -51,6 +52,8 @@ class EventKind(str, Enum):
     CONFIRM_SUCCEEDED = "CONFIRM_SUCCEEDED"
     CONFIRM_FAILED = "CONFIRM_FAILED"
     CONFIRM_TIMEOUT = "CONFIRM_TIMEOUT"
+    LOCALIZATION_JUMP = "LOCALIZATION_JUMP"
+    LOCALIZATION_SETTLED = "LOCALIZATION_SETTLED"
     SENSOR_STALE = "SENSOR_STALE"
     SENSOR_RECOVERED = "SENSOR_RECOVERED"
     BUDGET_EXHAUSTED = "BUDGET_EXHAUSTED"
@@ -146,6 +149,7 @@ class Step:
 
 PRIORITY = {
     EventKind.BUDGET_EXHAUSTED: 0, EventKind.FATAL: 0,
+    EventKind.LOCALIZATION_JUMP: .5, EventKind.LOCALIZATION_SETTLED: .5,
     EventKind.SENSOR_STALE: 1,
     EventKind.REGISTRATION_RESULT: 2, EventKind.REGISTERED_IDS: 2,
     EventKind.CANDIDATE: 3,
@@ -170,6 +174,8 @@ class MissionMachine:
         self.now = self.start_time = self.last_progress = float(start_time)
         self.history = []
         self.goal = self.saved_goal = None
+        self._switched_goal = None
+        self.effective_switches = 0
         self.nav_token = self.operation_token = None
         self.goal_started_at = self.last_reassessment = self.now
         self.operation_deadline = None
@@ -183,6 +189,8 @@ class MissionMachine:
         self.recheck_at = None
         self.no_goal_count = 0
         self.sign_record = None
+        self._previous_attempt = None
+        self.localization_unstable = False
         self.sign_position = None
         self.robot_pose = None
         self.stop_retries = 0
@@ -205,6 +213,11 @@ class MissionMachine:
     @property
     def complete(self):
         return set(self.required_ids) <= self.registered_ids
+
+    @property
+    def goal_from_switch(self):
+        return (self._switched_goal is not None and self.goal is not None
+                and self.goal.goal_id == self._switched_goal.goal_id)
 
     def _token(self):
         self._serial += 1
@@ -254,6 +267,12 @@ class MissionMachine:
                 if e.kind in (EventKind.REGISTRATION_RESULT, EventKind.REGISTERED_IDS):
                     self._registration(e)
                     reason = "registration_fact_retained_completion_deferred"
+                elif (e.kind in (EventKind.CANCEL_ACK, EventKind.CANCEL_FAILED)
+                      and self.state == State.HALT_RECOVER and self.recovery_source[0] == State.LOCALIZATION_HOLD
+                      and e.token is not None and e.token == self.cancel_token):
+                    # A second sensor-stale edge can coincide with the only
+                    # receipt for our verified stop. Health is checked by _restore.
+                    reason = self._handle(e)
                 else:
                     reason = "suppressed_by_higher_priority"
             elif self.now - self.start_time >= self.config.mission_budget_s:
@@ -275,7 +294,10 @@ class MissionMachine:
                                 self.phase, tuple(self._actions), reason)
             records.append(record)
             actions.extend(self._actions)
-            if (self.state != old or self.phase != old_phase or self._actions
+            # A jump invalidates obsolete sign tokens itself. Keep concurrent
+            # cancellation receipts and independent health/navigation events.
+            if e.kind != EventKind.LOCALIZATION_JUMP and (
+                    self.state != old or self.phase != old_phase or self._actions
                     or e.kind == EventKind.SENSOR_STALE):
                 barrier = rank if barrier is None else min(barrier, rank)
         self.history.extend(records)
@@ -312,7 +334,7 @@ class MissionMachine:
 
     def _select(self, failed_goal=None):
         self._state(State.EXPLORE, Phase.SELECTING)
-        self.goal = None
+        self.goal = self._switched_goal = None
         self.sweep_interrupted = False
         self.nav_token = self.operation_token = None
         self.selection_token = self._token()
@@ -376,6 +398,8 @@ class MissionMachine:
         self.nav_token = None
 
     def _candidate(self, data, revisit=False):
+        if self.localization_unstable:
+            return "localization_unstable"
         candidate = data["target_id"]
         if candidate not in self.required_ids:
             return "not_required"
@@ -424,6 +448,8 @@ class MissionMachine:
         self._state(State.CONFIRM)
         self.operation_token = self._token()
         self.operation_deadline = self.now + self.config.confirmation_timeout_s
+        self._previous_attempt = ((self.sign_record.position, self.sign_record.start_pose)
+                                  if self.sign_record is not None else None)
         self.sign_record = self.attempts.start(self.sign_label, self.sign_position,
                                                self.robot_pose, self.now, fallback_id=self.sign_fallback)
         self._emit(ActionKind.START_CONFIRM, self.operation_token,
@@ -451,6 +477,7 @@ class MissionMachine:
         self._emit(ActionKind.VALIDATE_GOAL, self.validation_token, goal=goal)
 
     def _confirmation_done(self, success, evidence=None):
+        self._previous_attempt = None
         if success:
             token = self._token()
             self.pending_registrations[token] = (
@@ -468,6 +495,29 @@ class MissionMachine:
         self.candidate = self.sign_record = None
         self._resume()
         return "confirmation_succeeded" if success else "confirmation_failed"
+
+    def _localization_jump(self):
+        self.localization_unstable = True
+        if not (self.cancel_purpose in ("align", "confirm") or self.state == State.CONFIRM
+                or (self.state == State.TURNING and self.turn_mode != "wall_start")):
+            return "localization_jump"
+        if self.state == State.CONFIRM:
+            self.attempts.undo_start(self.sign_record, self._previous_attempt)
+        self._previous_attempt = self.candidate = self.sign_record = self.sign_position = None
+        self._state(State.LOCALIZATION_HOLD)
+        if self.cancel_token is None:
+            self._cancel("localization")
+        else:
+            # The original stop is already in flight; accept its existing receipt.
+            self.cancel_purpose = "localization"
+        return "localization_confirmation_aborted"
+
+    def reframe_sign_memory(self, transform):
+        self.attempts.reframe(transform)
+        if self.recovery_failed_candidate is not None:
+            candidate, pose, failed_at = self.recovery_failed_candidate
+            if pose is not None:
+                self.recovery_failed_candidate = candidate, transform.pose(pose), failed_at
 
     def _halt(self, reason):
         if self.state == State.HALT_RECOVER:
@@ -494,6 +544,10 @@ class MissionMachine:
         source, phase, goal = self.recovery_source
         if self.wall_failure is not None:
             self._finish_sweep(False, self.wall_failure)
+        elif source == State.LOCALIZATION_HOLD:
+            self._state(State.LOCALIZATION_HOLD)
+            if not self.localization_unstable:
+                self._resume()
         elif source in (State.CONFIRM, State.TURNING):
             if self.recovery_failed_candidate is not None:
                 _, pose, failed_at = self.recovery_failed_candidate
@@ -517,6 +571,13 @@ class MissionMachine:
 
     def _handle(self, e):
         k = e.kind
+        if k == EventKind.LOCALIZATION_JUMP:
+            return self._localization_jump()
+        if k == EventKind.LOCALIZATION_SETTLED:
+            self.localization_unstable = False
+            # TICK or the stop receipt resumes the mission after any higher
+            # priority sensor fault in this batch has also been processed.
+            return "localization_settled"
         if k == EventKind.TICK:
             return self._tick(e)
         if k == EventKind.SYSTEM_READY and self.state == State.INIT:
@@ -540,6 +601,9 @@ class MissionMachine:
                 self._turn("align")
             elif purpose in ("align", "confirm"):
                 self._confirm()
+            elif purpose == "localization":
+                if not self.localization_unstable:
+                    self._resume()
             elif purpose == "wall_sweep":
                 self._sweep()
             elif purpose == "skip_wall":
@@ -547,6 +611,9 @@ class MissionMachine:
             elif purpose == "switch":
                 goal, self.replacement = self.replacement, None
                 self._navigate(goal)
+                self._switched_goal = goal
+                self.effective_switches += 1
+                return "strategy_switch_applied"
             elif purpose == "reselect":
                 failed, self.failed_goal = self.failed_goal, None
                 self._select(failed)
@@ -593,6 +660,7 @@ class MissionMachine:
                 if k == EventKind.NAV_ARRIVED:
                     if self.now - self.goal_started_at >= self.config.navigation_timeout_s:
                         return self._navigation_failed("navigation_timeout", active=False)
+                    self._switched_goal = None
                     self.last_progress = self.now
                     if getattr(self.goal.data, "kind", None) == "revisit":
                         reason = "revisit_slot_unavailable"
@@ -678,6 +746,7 @@ class MissionMachine:
         Repeated failures stay bounded by stagnation and the mission budget.
         """
         failed = self.goal
+        self._switched_goal = None
         self.saved_goal = None  # The failed goal is never resumed implicitly.
         if active:
             self.failed_goal = failed
@@ -708,6 +777,11 @@ class MissionMachine:
             if self.now >= self.cancel_deadline:
                 return self._halt("cancel_ack_timeout")
             return "waiting_for_cancel"
+        if self.state == State.LOCALIZATION_HOLD:
+            if self.localization_unstable:
+                return "waiting_for_localization"
+            self._resume()
+            return "localization_stop_resumed"
         if self.state == State.RESUME:
             if self.saved_goal is None or self.now >= self.validation_deadline:
                 self.saved_goal = None
@@ -760,7 +834,8 @@ class MissionMachine:
                 self.last_reassessment = self.now
                 try:
                     decision = self.strategy.reassess(ReassessmentContext(
-                        self.now, self.goal, self.goal_started_at, dict(e.data)))
+                        self.now, self.goal, self.goal_started_at, dict(e.data, nav_token=self.nav_token),
+                        self.goal_from_switch, self.effective_switches))
                 except Exception:
                     return self._end(False, "strategy_exception")
                 if (not isinstance(decision, Decision) or
