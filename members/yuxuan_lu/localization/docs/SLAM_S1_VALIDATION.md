@@ -106,6 +106,10 @@ root cause. Runtime truth remains disallowed; these labels are post-run only.
 ## Reproduction/version limits and handoff to D
 
 - B base before this change: `38766d69e7a579fe102b39776d63cd57ca2e5015`.
+- C's online harness recorded a locally modified B workspace based on
+  `f688e69`, rather than an exact run of this B branch. The handoff identifies
+  those local changes but does not supply a complete B runtime snapshot.
+  Parameter validation must not be described as a new full-stack run of this PR.
 - C runs used `b66dd8a` plus uncommitted changes. The supplied `source_at_run`
   and patch identify them, but the currently pushed C head still does not
   contain them. C must publish a corresponding source commit before D can
