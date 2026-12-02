@@ -130,6 +130,11 @@ def transform_pose(translation, rotation, position, orientation):
 def validate_detection(stamp, now, frame, target_id, class_label, position,
                        orientation, error, image_ref, valid, required,
                        optical_frame, max_age=1.0, max_error=3.0, max_range=8.0):
+    """Accept anonymous observations by scene class; named IDs keep strict matching.
+
+    An empty ID is forwarded unchanged. C owns class/position association and
+    assigns instance IDs after mapping; B never invents a scene or runtime ID.
+    """
     if not valid:
         raise ValueError('detector_invalid')
     finite(stamp, now, error, *position)
@@ -141,7 +146,9 @@ def validate_detection(stamp, now, frame, target_id, class_label, position,
         raise ValueError('stale_observation')
     if frame != optical_frame:
         raise ValueError('unexpected_optical_frame')
-    if target_id not in required or required[target_id] != class_label:
+    identity_allowed = (class_label in required.values() if target_id == '' else
+                        target_id in required and required[target_id] == class_label)
+    if not identity_allowed:
         raise ValueError('unexpected_target_or_class')
     if not image_ref:
         raise ValueError('missing_image_reference')
