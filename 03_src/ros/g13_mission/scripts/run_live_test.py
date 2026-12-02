@@ -136,7 +136,8 @@ def main():
                GZ_PARTITION='c_mission_'+args.run_id, OMP_NUM_THREADS='2', OPENBLAS_NUM_THREADS='1',
                LIBGL_ALWAYS_SOFTWARE='1', LP_NUM_THREADS='2')
     report = {'test': args.test, 'run_id': args.run_id, 'status': 'failed',
-              'domain': args.domain, 'partition': env['GZ_PARTITION'], 'runtime_truth': False}
+              'domain': args.domain, 'partition': env['GZ_PARTITION'], 'runtime_truth': False,
+              'teammate_source_versions': json.loads((integration/'source_versions.json').read_text())}
     detector_commands = []
     sim = simulation_copy(sim, logs / ('single_exit_fixture' if args.test == 'mvp' else 'simulation'))
     report['simulation_dir'] = str(sim)
@@ -153,10 +154,9 @@ def main():
                       expected_registered_ids=sorted(f'C_{label}_{i}' for label, count in counts.items()
                                                      for i in range(1, count+1)))
         if args.detector == 'continuous':
+            # B 60116ee (PR #8 merged) maps empty-ID detections of scene classes by
+            # default, so the launch needs no class-only switch.
             report.update(detector_mode='continuous', detector_revision='18ed6ef',
-                          b_local_changes={'base_revision': 'f688e69',
-                                           'document': str(c_root.parents[1]/'B_local_changes_20261130.md')},
-                          allow_class_only_detections=True,
                           detector_id_semantics='target_id is empty. C assigns identities from class and mapped position.')
             detector_commands.append(('detector_continuous',
                 [sys.executable, str(a_sim/'vision/sign_detection_node.py'), '--ros-args',
@@ -197,8 +197,6 @@ def main():
     launch_cmd = ['bash', '-c', launch_text, str(b_launcher), 'scenario:='+args.scene, 'navigation:=true',
                   'record:=true', 'rviz:=false', 'run_id:='+args.run_id,
                   'output_root:='+str(logs/'b_telemetry'), 'simulation_dir:='+str(sim)]
-    if args.detector == 'continuous':
-        launch_cmd.append('allow_class_only_detections:=true')
     mission_cmd = ['ros2', 'run', 'g13_mission', 'mission_node', '--ros-args',
                    '--params-file', str(c_root/'03_src/ros/g13_mission/config/mission.yaml'),
                    '-p', 'run_id:='+args.run_id, '-p', 'output_root:='+str(results), '-p', 'scene:='+args.scene,

@@ -11,7 +11,9 @@ repo = c_root.parent / '.repo_review/IR-GROUP-13.git'
 destination = c_root / '06_experiments/mission_integration_20261124'
 destination.mkdir(parents=True, exist_ok=False)
 sources = [
-    ('f688e69248e4e1028f13c06395b59ae8b329467d', destination,
+    # B feature/b-runtime-id-evaluation after PR #8 (S1 slam.yaml, empty-ID detections).
+    # members/sheng_lin/simulation is byte-identical to the earlier pin f688e69.
+    ('60116eed03f242f57ea114999730e0f89f1ab53d', destination,
      ['members/yuxuan_lu/localization', 'members/sheng_lin/simulation']),
     ('6306b80a61f9e86d7f803a6d7b9be2dfcb774863', destination / 'a_live',
      ['members/sheng_lin/simulation/vision']),

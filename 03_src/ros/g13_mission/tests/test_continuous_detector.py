@@ -77,12 +77,19 @@ class DetectorCommandTests(unittest.TestCase):
         self.assertEqual(report['detector_commands'], {'detector_continuous': [sys.executable,
             str(INTEGRATION/'a_live_continuous/members/sheng_lin/simulation/vision/sign_detection_node.py'), '--ros-args',
             '-p', 'use_sim_time:=true', '-p', 'evidence_dir:='+str(logs/'images')]})
-        self.assertIn('allow_class_only_detections:=true', report['launch_command'])
-        self.assertNotIn('allow_class_only_detections:=true', report['mission_command'])
+        # B 60116ee accepts empty IDs by default: no class-only switch, no local B patch.
+        script = B/'scripts/start_with_a.sh'
+        self.assertEqual(report['launch_command'], ['bash', '-c', script.read_text(), str(script), 'scenario:=branch',
+            'navigation:=true', 'record:=true', 'rviz:=false', 'run_id:='+logs.name,
+            'output_root:='+str(logs/'b_telemetry'), 'simulation_dir:='+str(logs/'simulation')])
+        self.assertFalse(any('allow_class_only' in part for part in report['mission_command']))
+        self.assertNotIn('allow_class_only_detections', report)
+        self.assertNotIn('b_local_changes', report)
         self.assertEqual(report['detector_revision'], '18ed6ef')
-        self.assertEqual(report['b_local_changes']['base_revision'], 'f688e69')
-        self.assertEqual(Path(report['b_local_changes']['document']).name, 'B_local_changes_20261130.md')
-        self.assertIs(report['allow_class_only_detections'], True)
+        self.assertEqual(report['teammate_source_versions'], {
+            '.': '60116eed03f242f57ea114999730e0f89f1ab53d',
+            'a_live': '6306b80a61f9e86d7f803a6d7b9be2dfcb774863',
+            'a_live_continuous': '18ed6efe2099808f5b1ee6701513974aa84a7e07'})
         self.assertNotIn('detector_placeholder_ids', report)
 
     def test_continuous_requires_search_and_class_position(self):
@@ -93,6 +100,22 @@ class DetectorCommandTests(unittest.TestCase):
                     self.assertRaises(SystemExit) as error:
                 launcher.main()
             self.assertEqual(error.exception.code, 2)
+
+
+class PinnedBAnonymousDetectionTests(unittest.TestCase):
+    """The continuous entry passes no class-only switch; the pinned B mapper must accept empty IDs itself."""
+    def test_installed_b_accepts_empty_ids_only_for_scene_classes(self):
+        import yaml
+        from g13_localization.core import validate_detection
+        required = yaml.safe_load((B/'src/g13_localization/config/scenarios.yaml').read_text())['blocked']['targets']
+        valid = dict(stamp=10, now=10.2, frame='optical', position=[0, 0, 2], orientation=[0, 0, 0, 1],
+                     error=1., image_ref='frames/1.png', valid=True, required=required, optical_frame='optical')
+        for label in sorted(set(required.values())):
+            with self.subTest(label=label):
+                validate_detection(target_id='', class_label=label, **valid)
+        for target_id, label in (('', 'UNKNOWN'), ('C_EXIT_1', 'EXIT')):
+            with self.subTest(target_id=target_id, label=label), self.assertRaisesRegex(ValueError, 'unexpected_target_or_class'):
+                validate_detection(target_id=target_id, class_label=label, **valid)
 
 
 class EmptyIdObservationTests(unittest.TestCase):

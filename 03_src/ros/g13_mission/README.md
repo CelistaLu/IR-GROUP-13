@@ -50,6 +50,11 @@ parameter does not reconfigure B. B uses `transform_timeout: 0.2` without explic
 `restamp_tf`; the historical C configuration uses `restamp_tf: true` and
 `transform_timeout: 2.0`. These are different experiment conditions.
 
+From B `60116ee` (PR #8), B's `slam.yaml` itself carries the five S1 loop-closure
+values, so S1 runs need no `--slam-params-file`. The same B revision maps
+empty-ID detections of scene classes by default; the continuous-detector entry
+therefore passes no class-only launch switch and needs no local B patch.
+
 ## Identity and completion
 
 * `trust_id` is the default. ID/class pairs must match the selected inventory.
@@ -63,8 +68,10 @@ parameter does not reconfigure B. B uses `transform_timeout: 0.2` without explic
 * Scoring: `summary.json` and `run_context.json` record `b_evaluator_matching`.
   `trust_id` CSVs work with B's fixed-ID scorer. `class_position` CSVs need B's
   offline one-to-one class/position matcher, the default from B revision
-  `7ca8486` (`feature/b-runtime-id-evaluation`, not yet in B's integration branch
-  `f688e69`). The group still has to confirm this policy and freeze its tolerance.
+  `7ca8486` (`feature/b-runtime-id-evaluation`). Since 2 December 2026 C's
+  integration workspace pins that branch at `60116ee` (PR #8 merged), so the
+  installed scorer has it; the earlier pin `f688e69` did not. The group still has
+  to confirm this policy and freeze its tolerance.
 
 ### When a sign becomes an instance (`class_position`)
 
