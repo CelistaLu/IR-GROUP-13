@@ -2,6 +2,14 @@
 
 ROS 2 Jazzy components for measured-wheel odometry, integration with A's underground simulation, timestamped target-pose transformation, logging and offline evaluation.
 
+## Update: 2 December 2026 — S1 SLAM settings
+
+The default `slam.yaml` now uses the five reviewed S1 loop-closure parameters.
+Scan/node spacing remains 0.05 m / 0.05 rad. Read
+[SLAM_S1_VALIDATION.md](docs/SLAM_S1_VALIDATION.md) for the evidence, known
+10–17 cm local-map tradeoff, blocked-scene scoring and remaining version handoff.
+This configuration update is not a completed three-map system acceptance.
+
 ## Update: 16 November 2026
 
 The three-map integration update adds scenario selection, explicit per-scene target inventories,
@@ -163,3 +171,4 @@ The three-map update is on `feature/b-three-map-integration`, proposed for `feat
 Use one canonical repository working copy for future edits. Changes made in a separate extracted simulation directory are not automatically included in Git commits. Exclude build/install/log outputs and large experiment recordings from source commits.
 
 See [References and development record](docs/REFERENCES_AND_AI.md) for sources and the project disclosure.
+
