@@ -153,7 +153,7 @@ def main():
                       expected_registered_ids=sorted(f'C_{label}_{i}' for label, count in counts.items()
                                                      for i in range(1, count+1)))
         if args.detector == 'continuous':
-            report.update(detector_mode='continuous', detector_revision='ea4a210',
+            report.update(detector_mode='continuous', detector_revision='18ed6ef',
                           b_local_changes={'base_revision': 'f688e69',
                                            'document': str(c_root.parents[1]/'B_local_changes_20261130.md')},
                           allow_class_only_detections=True,

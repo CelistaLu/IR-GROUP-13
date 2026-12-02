@@ -15,6 +15,9 @@ sources = [
      ['members/yuxuan_lu/localization', 'members/sheng_lin/simulation']),
     ('6306b80a61f9e86d7f803a6d7b9be2dfcb774863', destination / 'a_live',
      ['members/sheng_lin/simulation/vision']),
+    # Continuous detector for --detector continuous (A features/A_vision_continuous).
+    ('18ed6efe2099808f5b1ee6701513974aa84a7e07', destination / 'a_live_continuous',
+     ['members/sheng_lin/simulation/vision']),
 ]
 manifest = {}
 for revision, output, paths in sources:

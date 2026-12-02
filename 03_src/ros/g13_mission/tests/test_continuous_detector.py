@@ -79,7 +79,7 @@ class DetectorCommandTests(unittest.TestCase):
             '-p', 'use_sim_time:=true', '-p', 'evidence_dir:='+str(logs/'images')]})
         self.assertIn('allow_class_only_detections:=true', report['launch_command'])
         self.assertNotIn('allow_class_only_detections:=true', report['mission_command'])
-        self.assertEqual(report['detector_revision'], 'ea4a210')
+        self.assertEqual(report['detector_revision'], '18ed6ef')
         self.assertEqual(report['b_local_changes']['base_revision'], 'f688e69')
         self.assertEqual(Path(report['b_local_changes']['document']).name, 'B_local_changes_20261130.md')
         self.assertIs(report['allow_class_only_detections'], True)
