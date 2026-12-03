@@ -417,7 +417,7 @@ class MissionMachine:
             if entry is None or not self.attempts.can_attempt(entry):
                 return "revisit_entry_unavailable"
         else:
-            reason = self.attempts.trigger_reason(entry, self.robot_pose, self.now)
+            reason = self.attempts.trigger_reason(entry, self.robot_pose, self.now, position)
             if reason:
                 return reason
         self.saved_goal = None if revisit else self.goal

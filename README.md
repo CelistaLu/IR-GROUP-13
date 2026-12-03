@@ -91,6 +91,9 @@ a run, to score coverage, map quality and sign positions.
   - Limits: 2 attempts per wall segment and 40 viewpoints per run. The robot sweeps a +40° arc on arrival.
   - Switch: `wall.enabled`. This goes beyond the proposal's method.
 - **Revisit** ([revisit.py](03_src/frontiers/revisit.py)). One revisit per sign that failed confirmation, from a moved viewpoint. The move is planned so that Nav2's 0.25 m goal tolerance still leaves at least 0.2 m of real displacement.
+  - Since 3 Dec the revisit goes in front of the board first. A line fitted to the mapped wall within 0.35 m of the sign gives the board's facing direction. Viewpoints lie 0°, ±20° or ±40° off that direction, about 1.3 m or 1.6 m from the sign, reachable and with line of sight; square-on comes first.
+  - Reason: in loop runs (29 Nov–1 Dec) one ELECTRIC board failed every confirmation at 1.4–1.8 m and a 73–76° angle to the board. The old revisit moved along the same sightline, so the angle did not change.
+  - If no single wall line is found (a corner, clutter or no mapped wall), the old sightline move and then the original pose are used.
 
 ### 4.2 Mission state machine: [03_src/mission_control](03_src/mission_control)
 
@@ -106,6 +109,12 @@ a run, to score coverage, map quality and sign positions.
 - **Cancel barrier.** A new action starts only after the old one is cancelled *and* the robot is verified to have stopped.
 - **Navigation failures and timeouts** select a new goal directly; they do not use recovery attempts. **Refused or aborted sweeps**, such as Nav2 Spin error 703 (collision ahead), also select a new goal instead of retrying the same viewpoint.
 - **Confirmation failures** do not use recovery attempts. After a failure the robot makes one 8° offset retry at the same stop. The same sign can trigger again only after at least 2 s and 0.2 m of robot movement. Each sign has at most 4 confirmation attempts per run; after that it is given up for the rest of the run.
+- **Confirmation range** (since 3 Dec, `sign.max_confirm_range_m` = 2.5 m). A candidate more than 2.5 m from the robot does not stop the robot and uses no attempt; it can trigger again once the robot is nearer.
+  - Reason: in D's two branch runs of 3 Dec, the ELECTRIC board at the end of the corridor was seen head-on from 4.1–5.4 m. All 4 attempts were used there within the first 131 s, with no detection while stopped. Later, 292 and 94 detections from within 2.5 m were refused by the attempt limit, and the board was never registered.
+  - Over the local runs up to 3 Dec, confirmations started 2.5 m or more away succeeded in 7 of 34.
+- **Confirmation angle** (since 3 Dec, `sign.max_confirm_incidence_deg` = 60°). The board's facing direction comes from the mapped wall behind it (the same line fit as the revisit). A candidate seen more than 60° off that direction does not stop the robot and uses no attempt. The sign is instead queued for a square-on revisit, like a failed sign. Without a single wall line there is no angle check.
+  - Reason: with the camera within 2.5 m, confirmations started more than 60° off the board succeeded in 4 of 30, against 137 of 185 at 60° or less (local and D runs up to 3 Dec).
+  - Offline replay on those runs' final maps: the map-based angle is within 1.0° of the true one (median; 90th percentile 3.9°). The gate would have stopped 30 confirmations, of which 25 failed.
 - **Limits.** 600 s mission budget, 3 recovery cycles per run, 120 s stagnation limit. Running out of exploration before all signs are found ends the run as *incomplete*.
 - **Sign motion** ([sign_motion.py](03_src/mission_control/sign_motion.py)):
   - First a full start-up sweep. After stopping, the robot turns the camera to the sign and skips the turn if it is within 8°.

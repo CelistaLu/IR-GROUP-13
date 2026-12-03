@@ -1,6 +1,6 @@
 """Exercise TF edges and the real observation callback without starting a ROS node."""
 from collections import deque
-from types import SimpleNamespace
+from types import MethodType, SimpleNamespace
 import unittest
 from unittest.mock import Mock
 
@@ -22,8 +22,11 @@ def make_node(policy, enabled=True):
     node = SimpleNamespace(localization=guard, register=TargetRegister(association.required, min_valid_detections=1),
                            association=association, attempts=machine.attempts, machine=machine, output=Mock(),
                            events=deque(), robot_pose=(0., 0., 0.), confirm=None, confirm_token=None, revisit_work=None,
-                           get_logger=Mock(), now=lambda: node.clock, clock=0.)
+                           get_logger=Mock(), now=lambda: node.clock, clock=0., grid=None, max_incidence=60.,
+                           camera_x=.064, camera_y=-.047)
     node.enqueue = lambda kind, token=None, **data: node.events.append((kind, token, data))
+    node.confirmed_nearby = MethodType(MissionNode.confirmed_nearby, node)
+    node.view_incidence = MethodType(MissionNode.view_incidence, node)
     machine.dispatch(Event(E.SYSTEM_READY, 0.))
     return node
 

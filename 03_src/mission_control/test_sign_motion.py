@@ -77,6 +77,46 @@ class PhysicalSignTests(unittest.TestCase):
         self.assertEqual(self.ledger.trigger_reason(entry, (.199, 1., 0.), 22.), "insufficient_translation")
         self.assertIsNone(self.ledger.trigger_reason(entry, (.2, 1., 0.), 22.))
 
+    def test_far_sign_waits_without_using_an_attempt(self):
+        ledger = SignAttempts(max_range_m=2.5)
+        far, near = (3.01, 1., .4), (2.5, 1., .4)
+        self.assertEqual(ledger.trigger_reason(None, self.pose, 1., far), "sign_too_far")
+        self.assertIsNone(ledger.trigger_reason(None, self.pose, 1., near))
+        # Without a map position or a robot pose the gate cannot apply.
+        self.assertIsNone(ledger.trigger_reason(None, self.pose, 1., None))
+        self.assertIsNone(ledger.trigger_reason(None, None, 1., far))
+        entry = ledger.start("ELECTRIC", near, self.pose, 1.)
+        ledger.fail(entry, self.pose, 2.)
+        self.assertEqual(ledger.trigger_reason(entry, (-.6, 1., 0.), 10., near), "sign_too_far")
+        self.assertEqual(entry.attempts, 1)
+        self.assertIsNone(ledger.trigger_reason(entry, (.3, 1., 0.), 10., near))
+        # The default keeps the previous behaviour.
+        self.assertIsNone(SignAttempts().trigger_reason(None, self.pose, 1., (50., 1., .4)))
+        for bad in (0., -1., float("nan")):
+            with self.assertRaises(ValueError):
+                SignAttempts(max_range_m=bad)
+
+    def test_steep_sighting_wants_a_revisit_without_an_attempt(self):
+        seen_from = (1.4, 2.5, 0.)
+        entry = self.ledger.defer("ELECTRIC", self.sign, seen_from)
+        self.assertEqual((entry.attempts, entry.failed_at, entry.failed_pose), (0, None, seen_from))
+        self.assertIsNone(self.ledger.trigger_reason(entry, self.pose, 1., self.sign))
+        self.assertIs(self.ledger.defer("ELECTRIC", (1.6, 1., .4), (0., 0., 0.)), entry)
+        self.assertEqual(entry.failed_pose, seen_from)  # The first steep view is kept.
+        self.assertIs(self.ledger.next_revisit(), entry)
+        self.assertIsNone(self.ledger.next_revisit())
+        # A real failure replaces the stand-in pose.
+        self.ledger.start("ELECTRIC", self.sign, self.pose, 5.)
+        self.ledger.fail(entry, self.pose, 6.)
+        self.assertEqual(entry.failed_pose, self.pose)
+        self.assertIsNone(self.ledger.defer("ELECTRIC", None, self.pose))
+        self.assertIsNone(self.ledger.defer("ELECTRIC", self.sign, None))
+        exhausted = SignAttempts(max_attempts=1)
+        spent = exhausted.start("VALVE", self.sign, self.pose, 1.)
+        exhausted.defer("VALVE", self.sign, seen_from)
+        self.assertIsNone(exhausted.pending_revisit())
+        self.assertEqual(spent.attempts, 1)
+
     def test_same_class_slots_do_not_share_attempt_caps(self):
         for _ in range(4):
             entry = self.ledger.start("EXIT", self.sign, self.pose, 1.)

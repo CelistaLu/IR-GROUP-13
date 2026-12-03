@@ -93,17 +93,28 @@ class SignAttempt:
     failed_pose: tuple | None = None
     failed_at: float | None = None
     revisited: bool = False
+    deferred: bool = False  # Seen only from too steep an angle; wants a revisit.
 
 
 class SignAttempts:
-    """One entry per spatially associated sign, independent of transient class slots."""
-    def __init__(self, radius=.5, cooldown_s=2., movement_m=.2, max_attempts=4):
+    """One entry per spatially associated sign, independent of transient class slots.
+
+    `max_range_m` gates new confirmations by the robot's distance to the mapped
+    sign. Branch runs 12-03: an ELECTRIC board seen head-on down a corridor
+    used all 4 attempts from 4.1-5.4 m in the first 131 s (no detection at
+    all while stopped there), so hundreds of later detections from 0.9-2.5 m
+    were refused by the attempt limit. Over the local runs to 12-03,
+    confirmations started 2.5 m or more away succeeded in 7 of 34.
+    """
+    def __init__(self, radius=.5, cooldown_s=2., movement_m=.2, max_attempts=4, max_range_m=math.inf):
         if (not all(math.isfinite(n) for n in (radius, cooldown_s, movement_m))
                 or radius <= 0 or cooldown_s < 0 or movement_m <= 0
-                or type(max_attempts) is not int or max_attempts < 1):
+                or type(max_attempts) is not int or max_attempts < 1
+                or math.isnan(max_range_m) or max_range_m <= 0):
             raise ValueError("invalid sign retry limits")
         self.radius, self.cooldown_s = radius, cooldown_s
         self.movement_m, self.max_attempts = movement_m, max_attempts
+        self.max_range_m = max_range_m
         self.entries = {}
         self._next_key = 1
 
@@ -127,9 +138,13 @@ class SignAttempts:
     def can_attempt(self, entry):
         return entry is None or (entry.key in self.entries and entry.attempts < self.max_attempts)
 
-    def trigger_reason(self, entry, robot_pose, now):
+    def trigger_reason(self, entry, robot_pose, now, position=None):
         if not self.can_attempt(entry):
             return "sign_attempt_limit"
+        # Too far: wait until the robot is nearer. No attempt is used.
+        if (position is not None and robot_pose is not None
+                and math.dist(robot_pose[:2], position[:2]) > self.max_range_m + 1.e-9):
+            return "sign_too_far"
         if entry is None or entry.failed_at is None:
             return None
         if now < entry.failed_at + self.cooldown_s:
@@ -178,13 +193,34 @@ class SignAttempts:
         entry.failed_at = now
         entry.failed_pose = tuple(robot_pose) if robot_pose is not None else entry.start_pose
 
+    def defer(self, label, position, robot_pose, fallback_id=None):
+        """Remember a sign seen only from too steep an angle, without using an attempt.
+
+        It becomes a revisit candidate like a failed sign. The pose it was seen
+        from stands in for the failed pose (the revisit plans from it) until a
+        real failure replaces it. Loop runs 11-29 to 12-03: confirmations
+        started more than 60 deg off the board's normal succeeded in 4 of 30
+        (camera within 2.5 m), against 137 of 185 at 60 deg or less.
+        """
+        if position is None or robot_pose is None:
+            return None
+        entry = self.match(label, position, fallback_id)
+        if entry is None:
+            entry = SignAttempt(self._next_key, label, tuple(position), fallback_id)
+            self._next_key += 1
+            self.entries[entry.key] = entry
+        if entry.failed_pose is None:
+            entry.failed_pose = tuple(robot_pose)
+        entry.deferred = True
+        return entry
+
     def registered(self, entry):
         if entry is not None:
             self.entries.pop(entry.key, None)
 
     def pending_revisit(self):
         return next((entry for entry in self.entries.values()
-                     if entry.failed_at is not None and entry.position is not None
+                     if (entry.failed_at is not None or entry.deferred) and entry.position is not None
                      and entry.failed_pose is not None and not entry.revisited
                      and self.can_attempt(entry)), None)
 

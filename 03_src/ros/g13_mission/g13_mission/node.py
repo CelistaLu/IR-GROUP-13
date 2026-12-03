@@ -36,7 +36,7 @@ from g13_mission_logic.state_machine import MissionMachine, Config, State, Phase
 from g13_mission_logic.strategies import BaselineStrategy, Goal, ProposedStrategy
 from g13_mission_logic.sign_motion import SignAttempts, aim_yaw, compensated_turn, relative_yaw, retry_yaw
 from g13_frontiers.frontier_selector import FrontierSelector, FrontierSettings, visible_unknown_area
-from g13_frontiers.revisit import revisit_viewpoints
+from g13_frontiers.revisit import revisit_viewpoints, view_incidence_deg
 from g13_frontiers.wall_view import WallSettings, WallViews
 from g13_target_register import TargetRegister, Confirmation
 from .support import Association, Observation, ConfirmationEvidence, HealthMonitor, StopDetector, core_slot_busy
@@ -98,7 +98,10 @@ class MissionNode(Node):
         self.sweep_angle = param("sweep_angle_rad", 2*math.pi)
         self.attempts = SignAttempts(radius=self.association.radius,
             cooldown_s=param("sign.cooldown_s", 2.), movement_m=param("sign.movement_m", .2),
-            max_attempts=param("sign.max_attempts", 4))
+            max_attempts=param("sign.max_attempts", 4),
+            max_range_m=param("sign.max_confirm_range_m", 2.5))
+        # Steeper candidates wait for a square-on revisit instead (no attempt used).
+        self.max_incidence = param("sign.max_confirm_incidence_deg", 60.)
         self.turn_threshold = math.radians(param("sign.turn_threshold_deg", 8.))
         self.retry_offset = math.radians(param("sign.retry_offset_deg", 8.))
         self.camera_x = param("camera.forward_m", .064)
@@ -291,11 +294,18 @@ class MissionNode(Node):
         # of an exhausted sign and prevent a different sign from claiming it.
         if self.machine.candidate is None and (obs.usable() or self.association.mode == "trust_id"):
             entry = self.attempts.match(obs.class_label, obs.position, obs.target_id)
-            reason = self.attempts.trigger_reason(entry, self.robot_pose, now)
+            reason = self.attempts.trigger_reason(entry, self.robot_pose, now, obs.position)
+            incidence = None
+            if not reason and not self.confirmed_nearby(obs):
+                incidence = self.view_incidence(obs.position)
+                if incidence is not None and incidence > self.max_incidence + 1.e-9:
+                    reason = "sign_too_oblique"
+                    self.attempts.defer(obs.class_label, obs.position, self.robot_pose)
             if reason:
                 self.output.log("adapter", {"at": now, "event": "trigger_rejected", "reason": reason,
                     "position": obs.position, "class_label": obs.class_label,
-                    "attempts": entry.attempts if entry else 0, "robot_pose": self.robot_pose})
+                    "attempts": entry.attempts if entry else 0, "robot_pose": self.robot_pose,
+                    "incidence_deg": incidence})
                 return
         key = self.association.associate(obs, busy=lambda slot: core_slot_busy(self.machine, slot, now))
         if key is None or key in self.association.registered:
@@ -313,6 +323,21 @@ class MissionNode(Node):
             self.enqueue(E.CANDIDATE, target_id=key, class_label=obs.class_label,
                          position=obs.position, robot_pose=self.robot_pose,
                          fallback_id=key if self.association.mode == "trust_id" else None)
+
+    def confirmed_nearby(self, obs):
+        """A confirmed sign of this class is here already; never defer it for a revisit."""
+        return obs.position is not None and any(
+            label == obs.class_label and math.dist(position, obs.position) <= self.association.radius
+            for label, position in self.association.instances.values())
+
+    def view_incidence(self, position):
+        """Camera angle off the board's normal, or None (no map, pose or single wall line)."""
+        if position is None or self.grid is None or self.robot_pose is None:
+            return None
+        x, y, heading = self.robot_pose
+        camera = (x + math.cos(heading) * self.camera_x - math.sin(heading) * self.camera_y,
+                  y + math.sin(heading) * self.camera_x + math.cos(heading) * self.camera_y)
+        return view_incidence_deg(*self.grid, camera, position[:2])
 
     def submit(self, function, args, callback):
         # Workers receive snapshots only. They NEVER call ROS or the mission core.

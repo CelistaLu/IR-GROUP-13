@@ -9,7 +9,78 @@ import numpy as np
 # The standalone discovery command exposes frontiers directly. Resolve its
 # sibling module from source as well when no ROS installation is present.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from revisit import revisit_viewpoints
+from revisit import revisit_viewpoints, sign_surface, view_incidence_deg
+
+
+class FrontalRevisitTests(unittest.TestCase):
+    """A board on a mapped wall: go in front of it instead of along the old sightline."""
+    def setUp(self):
+        self.grid = np.zeros((50, 70), dtype=int)
+        self.grid[10, 10:61] = 100  # Wall face at y = 1.1 m; the board faces +y.
+        self.sign = (3.5, 1.15, .34)
+        # 11-29/12-01 loop runs: failed 1.6 m from the board, 75 deg off its normal.
+        angle = math.radians(75.)
+        self.failed = (self.sign[0] + 1.6 * math.sin(angle), self.sign[1] + 1.6 * math.cos(angle), 0.)
+        self.reach = math.hypot(1.064, -.047) + .25
+
+    def candidates(self, failed=None):
+        failed = failed or self.failed
+        entry = SimpleNamespace(failed_pose=failed, position=self.sign)
+        return revisit_viewpoints(self.grid, .1, (0., 0., 0.), failed[:2], entry)
+
+    def off_normal_deg(self, candidate):
+        return math.degrees(math.atan2(abs(candidate.x - self.sign[0]), candidate.y - self.sign[1]))
+
+    def test_surface_normal_points_to_the_side_it_was_seen_from(self):
+        (nx, ny), cell = sign_surface(self.grid, .1, (0., 0., 0.), self.sign[:2], self.failed[:2])
+        self.assertAlmostEqual(nx, 0., places=6)
+        self.assertAlmostEqual(ny, 1., places=6)
+        self.assertEqual(cell[0], 10)
+        (_, ny), _ = sign_surface(self.grid, .1, (0., 0., 0.), self.sign[:2], (3.5, .3))
+        self.assertAlmostEqual(ny, -1., places=6)
+
+    def test_oblique_failure_goes_square_on_first(self):
+        choices = self.candidates()
+        first = choices[0]
+        self.assertEqual(first.kind, "revisit")
+        self.assertAlmostEqual(first.x, self.sign[0])
+        self.assertAlmostEqual(first.y, self.sign[1] + self.reach)
+        self.assertLess(self.off_normal_deg(first), 1.)
+        # Faces the board: the board is ahead of the camera, not beside it.
+        self.assertLess(abs(math.atan2(math.sin(first.yaw + math.pi / 2), math.cos(first.yaw + math.pi / 2))), .1)
+        # The original sightline policy remains as the fallback, ending at the failed pose.
+        self.assertAlmostEqual(choices[-1].x, self.failed[0])
+        self.assertAlmostEqual(choices[-1].y, self.failed[1])
+        frontal = [c for c in choices[:-2]]
+        self.assertTrue(all(self.off_normal_deg(c) <= 40. + 1.e-6 for c in frontal))
+        self.assertEqual([round(self.off_normal_deg(c)) for c in frontal][:3], [0, 0, 20])
+
+    def test_already_square_on_failure_moves_to_a_different_view(self):
+        failed = (self.sign[0], self.sign[1] + self.reach, -math.pi / 2)
+        first = self.candidates(failed)[0]
+        self.assertGreaterEqual(math.dist((first.x, first.y), failed[:2]), .45 - 1.e-9)
+        self.assertAlmostEqual(self.off_normal_deg(first), 20., places=4)
+
+    def test_blocked_square_on_view_uses_the_next_angle(self):
+        self.grid[20:30, 33:38] = 100  # A pillar in front of the board.
+        first = self.candidates()[0]
+        self.assertGreater(self.off_normal_deg(first), 1.)
+        self.assertLessEqual(self.off_normal_deg(first), 40. + 1.e-6)
+
+    def test_view_incidence_from_the_mapped_wall(self):
+        origin = (0., 0., 0.)
+        self.assertAlmostEqual(view_incidence_deg(self.grid, .1, origin, (3.5, 2.5), self.sign[:2]), 0., places=4)
+        self.assertAlmostEqual(view_incidence_deg(self.grid, .1, origin, self.failed[:2], self.sign[:2]), 75., places=4)
+        self.assertIsNone(view_incidence_deg(np.zeros_like(self.grid), .1, origin, (3.5, 2.5), self.sign[:2]))
+
+    def test_corner_or_free_space_keeps_the_sightline_policy(self):
+        self.grid[10:21, 35] = 100  # A second wall through the board: no single surface.
+        self.assertIsNone(sign_surface(self.grid, .1, (0., 0., 0.), self.sign[:2], self.failed[:2]))
+        shifted = self.candidates()[0]
+        # Collinear with the board and the failed pose.
+        cross = ((shifted.x - self.sign[0]) * (self.failed[1] - self.sign[1])
+                 - (shifted.y - self.sign[1]) * (self.failed[0] - self.sign[0]))
+        self.assertAlmostEqual(cross, 0., places=6)
 
 
 class RevisitViewpointTests(unittest.TestCase):

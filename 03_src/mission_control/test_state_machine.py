@@ -7,10 +7,12 @@ try:
     from .state_machine import (ActionKind as A, Config, Event, EventKind as E,
                                 MissionMachine, Phase, State)
     from .strategies import BaselineStrategy, Decision, Goal, ReassessmentContext
+    from .sign_motion import SignAttempts
 except ImportError:
     from state_machine import (ActionKind as A, Config, Event, EventKind as E,
                                MissionMachine, Phase, State)
     from strategies import BaselineStrategy, Decision, Goal, ReassessmentContext
+    from sign_motion import SignAttempts
 
 
 class FakeStrategy:
@@ -419,6 +421,19 @@ class MissionTests(unittest.TestCase):
         # The temporary ID is free for a different physical board of this class.
         other = dict(sign, position=(2., 2., .4))
         self.assertAction(h.send(E.CANDIDATE, **other), A.CANCEL_NAV)
+
+    def test_far_candidate_keeps_navigating_and_keeps_its_attempts(self):
+        h = Harness(attempts=SignAttempts(max_range_m=2.5))
+        token = h.navigate()
+        sign = dict(target_id="A", class_label="ELECTRIC", position=(5., 0., .34))
+        result = h.send(E.CANDIDATE, **sign, robot_pose=(0., 0., 0.))
+        self.assertEqual(result.records[-1].reason, "sign_too_far")
+        self.assertFalse(result.actions)
+        self.assertEqual((h.m.state, h.m.nav_token), (State.EXPLORE, token))
+        self.assertAction(h.send(E.CANDIDATE, **sign, robot_pose=(3., 0., 0.)), A.CANCEL_NAV)
+        h.send(E.CANCEL_ACK, h.m.cancel_token)
+        h.send(E.TURN_SKIPPED, h.m.operation_token)
+        self.assertEqual(h.action(A.START_CONFIRM).data["attempt"], 1)
 
     def test_interrupted_sweep_is_repeated_without_goal_validation(self):
         h = Harness()

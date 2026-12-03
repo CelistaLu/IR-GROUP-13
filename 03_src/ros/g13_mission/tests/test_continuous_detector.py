@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sys
 import tempfile
-from types import SimpleNamespace
+from types import MethodType, SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
@@ -124,7 +124,10 @@ class EmptyIdObservationTests(unittest.TestCase):
         machine = MissionMachine(association.required)
         node = SimpleNamespace(machine=machine, attempts=machine.attempts, association=association, output=Mock(),
             events=[], robot_pose=(0., 0., 0.), confirm=None, confirm_attempts=0,
-            log_confirm_heading=Mock(), minimum=3, spread=.3)
+            log_confirm_heading=Mock(), minimum=3, spread=.3, grid=None, max_incidence=60.,
+            camera_x=.064, camera_y=-.047)
+        node.confirmed_nearby = MethodType(MissionNode.confirmed_nearby, node)
+        node.view_incidence = MethodType(MissionNode.view_incidence, node)
         node.now = lambda: node.clock
         node.localization = LocalizationGuard(lambda name, default: default)
         node.enqueue = lambda kind, token=None, **data: node.events.append(Event(kind, node.clock, token, data))
