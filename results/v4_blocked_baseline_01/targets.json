@@ -1,0 +1,99 @@
+{
+  "schema_version": 2,
+  "required_ids": [
+    "C_ELECTRIC_1",
+    "C_ELECTRIC_2",
+    "C_EXIT_1",
+    "C_EXIT_2",
+    "C_VALVE_1",
+    "C_VALVE_2"
+  ],
+  "min_valid_detections": 3,
+  "runtime_complete": false,
+  "missing_ids": [
+    "C_VALVE_1",
+    "C_VALVE_2"
+  ],
+  "records": [
+    {
+      "target_id": "C_ELECTRIC_1",
+      "x": 7.055585394562587,
+      "y": -4.915146672902438,
+      "frame_id": "map",
+      "first_confirmed_at": 390.042,
+      "valid_detection_count": 3,
+      "class_label": "ELECTRIC",
+      "z": 0.326139713863109,
+      "image_ref": "390_000000000.png",
+      "image_refs": [
+        "389_601000000.png",
+        "389_802000000.png",
+        "390_000000000.png"
+      ],
+      "localization_epoch": 0,
+      "jumps_since_registration": 0,
+      "confirm_source": "near",
+      "confirm_distance_m": 2.264605006864049
+    },
+    {
+      "target_id": "C_ELECTRIC_2",
+      "x": 10.496154332370532,
+      "y": 0.07262358734091545,
+      "frame_id": "map",
+      "first_confirmed_at": 155.421,
+      "valid_detection_count": 3,
+      "class_label": "ELECTRIC",
+      "z": 0.32826958900974235,
+      "image_ref": "155_400000000.png",
+      "image_refs": [
+        "155_001000000.png",
+        "155_202000000.png",
+        "155_400000000.png"
+      ],
+      "localization_epoch": 0,
+      "jumps_since_registration": 0,
+      "confirm_source": "near",
+      "confirm_distance_m": 1.8525551745531124
+    },
+    {
+      "target_id": "C_EXIT_1",
+      "x": -1.4099395651612177,
+      "y": -0.010277073880553787,
+      "frame_id": "map",
+      "first_confirmed_at": 11.04,
+      "valid_detection_count": 3,
+      "class_label": "EXIT",
+      "z": 0.3253111752072068,
+      "image_ref": "11_001000000.png",
+      "image_refs": [
+        "10_602000000.png",
+        "10_800000000.png",
+        "11_001000000.png"
+      ],
+      "localization_epoch": 0,
+      "jumps_since_registration": 0,
+      "confirm_source": "near",
+      "confirm_distance_m": 1.4067917046803993
+    },
+    {
+      "target_id": "C_EXIT_2",
+      "x": 0.5197810158722526,
+      "y": -3.430732390460967,
+      "frame_id": "map",
+      "first_confirmed_at": 269.442,
+      "valid_detection_count": 3,
+      "class_label": "EXIT",
+      "z": 0.32577192922760234,
+      "image_ref": "269_400000000.png",
+      "image_refs": [
+        "269_001000000.png",
+        "269_202000000.png",
+        "269_400000000.png"
+      ],
+      "localization_epoch": 0,
+      "jumps_since_registration": 0,
+      "confirm_source": "near",
+      "confirm_distance_m": 2.177218363118539
+    }
+  ]
+}

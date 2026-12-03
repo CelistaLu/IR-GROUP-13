@@ -1,0 +1,43 @@
+run v4_branch_baseline_01 (baseline, branch) against C freeze 4749fd1
+RESULT PASS
+exit code 0
+
+run v4_branch_proposed_01 (proposed, branch) against C freeze 4749fd1
+RESULT PASS
+exit code 0
+
+run v4_loop_baseline_01 (baseline, loop) against C freeze 4749fd1
+RESULT PASS
+exit code 0
+
+run v4_loop_proposed_01 (proposed, loop) against C freeze 4749fd1
+RESULT PASS
+exit code 0
+
+run v4_blocked_baseline_01 (baseline, blocked) against C freeze 4749fd1
+RESULT PASS
+exit code 0
+
+run v4_blocked_proposed_01 (proposed, blocked) against C freeze 4749fd1
+RESULT PASS
+exit code 0
+
+# Negative check (expected FAIL)
+
+# third-version run (25c3d6f)
+run v3f_branch_baseline_01 (baseline, branch) against C freeze 4749fd1
+FAIL C source sha256: 03_src/frontiers/revisit.py = '91899ada45ed808539d6236b56bb9e6cd2f273dfd24fb75b4c3286bbbc2ced80', frozen '044dc256106f55dbf89a3718998450bc69089cb2f01ee0112b989de42433679e'
+FAIL C source sha256: 03_src/frontiers/test_revisit.py = '6855e2356b5aa3f3b24263144578e233313515416ee5502af56fbe2dd2991fe1', frozen 'd2e4d3ebb28f11c121f140c21455f9d0b2d0f513ecb24b69bcc2c8cc0b32943b'
+FAIL C source sha256: 03_src/mission_control/sign_motion.py = '03a414aa6b266b266cf3a3c4a5ace60f50a9b80cd46b16d26283253236497f11', frozen '57d12e4f79dd4111287a51130d3334de66ac5f8b885eb89fc1ddf222e213f3ec'
+FAIL C source sha256: 03_src/mission_control/state_machine.py = 'a64dad8ef8e49f9f56b9648b3a5bb656ed54af71d94c1decc58a03e7d729727d', frozen '1bb178309a8fd80a2aed5a6e680e012a0dd048853b3521bca5a8c479d839e7a5'
+FAIL C source sha256: 03_src/mission_control/test_sign_motion.py = '0bbf26748c9c61be51e07aba62d58a297fe8cf450b47cfd946ce30cfb179efef', frozen '9d17caee1f9925aa9bc4432b622b613b98c935bdbc0742a30791f073ed0f8d95'
+FAIL C source sha256: 03_src/mission_control/test_state_machine.py = 'f3b1c1eaebf66c75777299cf9bf05bea74ab5bf20d7a4c57bd3d5cd851fe1ad4', frozen '5e83b8582d494f08f65c81466665532f4bd4d967389ea5a94d6ebca48dec174b'
+FAIL C source sha256: 03_src/ros/g13_mission/g13_mission/node.py = 'ebd8949dba1de6a6908ec748740f5c5ac3c604966f6ed1c6f3740ee44daa25ab', frozen 'd9b8fad6b3b2cac6eda2dc3a7df4e654d1af71adef9398a53be44bab1b2f623e'
+FAIL C source sha256: 03_src/ros/g13_mission/g13_mission/support.py = '358912fef9e9ed0493970685b545f08c0c3b388267e008f0ea67971fd7d924d5', frozen '0a76f12aabc50819d4ac8d99a15447b31730d411d04412f2ed5dad489aa914c8'
+FAIL C source sha256: 03_src/ros/g13_mission/tests/test_action_adapter.py = '09c5a943e88a659f080d5a866d9f6486143e180f50dcfbfba811f26351dd6d2a', frozen '24af0f0a6552ba276993b37e5770eef0e1894a4e829591de46c700f60a96d2de'
+FAIL C source sha256: 03_src/ros/g13_mission/tests/test_provisional_output.py missing
+FAIL C source sha256: 03_src/ros/g13_mission/tests/test_slam_jump_association.py = '271182b1b8f85b5cec20d98a81be2a80287771427133c1ef50de9bdf8d7c4226', frozen '69c2610acb5bd8eecdec4f0cfe0b580b91d2615bd62d5c746428f6595e2d519e'
+FAIL C source sha256: 03_src/ros/g13_mission/tests/test_switch_adapter.py = '1a97cbc3dc361538157e04d4f3437f779aaeb39068c809c98dc71a4f40ae351f', frozen '13a3631c3241ad1c4782307c28b909a4fd4cae8a84fbe072f5882d776f5599e2'
+FAIL C source sha256: 03_src/target_register/target_register.py = 'ddf3cba6fc7e2da349794738678717dddb53acd9de84fd75c7fd566a37550d00', frozen '580adc6fa90f81c1aefd62c99ed8117f9991bdc1cff2bd17bf07d0fe57c64aad'
+RESULT FAIL (13)
+exit code 1

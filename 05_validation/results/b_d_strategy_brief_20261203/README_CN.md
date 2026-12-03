@@ -2,16 +2,16 @@
 
 给 B 和 D 跑批量实验用。C 负责解释策略、分析异常；批量运行由 B 和 D 负责。
 
-- 本说明最初只描述现有代码。**12-03 晚 C 两次修改确认规则并重新冻结**，当前版本是 `25c3d6f`（第三版），冻结清单见 [c_freeze_20261203_v3](../c_freeze_20261203_v3/README_CN.md)；改了什么见 §4.1、§5.4 和分支 README §4.1、§4.2。
+- **当前版本为第四版 `4749fd1`**，取代第三版 `25c3d6f`。远处确认只作备用，具体规则见 §4.1、§5.4 和分支 README §4.1–4.2。[第四版冻结清单](../c_freeze_20261203_v4/README_CN.md)
 - 所有结果都来自 Gazebo 仿真，不是实体机器人。
-- 搭建工作区和版本核对见 12-02 交给 D 的复测说明 `README_for_D_CN.md`（单独交付，没有上传到本分支）。本文不重复。
-- **评分规则以本文第 8 节为准。** 那是 12-03 小组确认的版本；D 说明里给 blocked 指定的真值文件是错的，见 8.3。
+- 工作区更新、重新编译（colcon build）和逐局核对见第四版交接包随附的 `README_for_D_CN.md`。
+- **纠错。** 第三版冻结说明和给 D 的说明中，C 把位置误差要求写成了尚不清楚。小组已于 12-03 确定 §8.1 的规则：误差 ≤10 cm 的匹配数为主，同时报告 ≤25 cm 的匹配数与运行时登记数。blocked 的真值文件见 §8.3。
 
 ## 0. 先说结论
 
-1. **C 的版本已更新为 `25c3d6f`（12-03 第三次冻结）。** 相对第一次冻结的 `ab5b10d`，新增 3 个参数（`sign.max_confirm_range_m` = 2.5 m，`sign.max_confirm_incidence_deg` = 60°，`sign.max_far_attempts` = 4），其余参数不变；为牌子停车的时间不再计入停滞计时。第二次冻结的 `df89566` 已被取代：它对 2.5 m 以外的牌子一律不确认，按 D 的 8 局记录回放会丢掉 32 次登记中的 10 次。用 `ab5b10d`、`df89566` 跑的局各自单独作为一个批次，不和新版本的局混在一起统计。
+1. **第四版仅将远处确认结果暂存（provisional），优先尝试近处登记。** 任务结束时仍缺少近处登记的牌子，采用备用登记（fallback）。第一版 `ab5b10d`、第二版 `df89566`、第三版 `25c3d6f` 的运行各自单独统计，第四版另算一批。
 2. **Baseline 和 Proposed 的启动命令只差 `--strategy` 这一个参数。** 我对比了最近 5 局（固定版本冒烟 1 局，以及 12-01 S1 回归的 branch、blocked 各 2 局）的 `run_context.json`。109 个任务参数里，不同的只有：`strategy`、只有 Proposed 才读取的 6 个 `proposed.*`、`scene`、`run_id`，以及 12-01 由入口传入的 `slam_params_file`。其余全部相同。
-3. **参数已冻结（`25c3d6f`）。** 批量实验期间不要改。如果必须改，前后结果分批记录，不能混在一起比较。
+3. **第四版使用冻结参数（`4749fd1`）。** 沿用 2.5 m 距离门限、60° 角度门限和每块牌各 4 次的近、远预算。暂存与备用登记是两种策略共用的固定行为，无新增参数。
 
 ## 1. 启动命令
 
@@ -46,7 +46,7 @@ bash 03_src/ros/g13_mission/scripts/live.sh --test search --motion-validation \
 - 一次只跑一局。开跑前确认没有残留的 Gazebo/ROS 进程。
 - C 跑批次时会先确认 `systemd-timesyncd` 没有运行，并在旁边监测系统时钟。出现回跳就中止这一局，并保留记录。
 - 失败的局也要保留，不要用重跑来替换。
-- **每局跑完后，用 C 的冻结核对脚本检查一遍。** 确认这一局用的是冻结的代码、参数和运行选项，见 [c_freeze_20261203_v3](../c_freeze_20261203_v3/README_CN.md)（12-03 第三次冻结，取代 [c_freeze_20261203_v2](../c_freeze_20261203_v2/README_CN.md) 和 [c_freeze_20261203](../c_freeze_20261203/README_CN.md)）。结果为 `FAIL` 的局不要并进正式结果。
+- **每局跑完后用第四版冻结核对脚本检查。** 核对源码、参数和运行选项。结果为 `FAIL` 的局单独保留，排查后再决定归入哪一批。[第四版冻结说明](../c_freeze_20261203_v4/README_CN.md)
 - **建议（C 的建议，不是已定的规则）：** 同一场景按 Baseline、Proposed、Baseline、Proposed 交替跑，避免一种策略的局集中在同一时段。
 
 **`test_result.json` 的 `status`：**
@@ -54,7 +54,8 @@ bash 03_src/ros/g13_mission/scripts/live.sh --test search --motion-validation \
 - 加了 `--motion-validation` 后，满足下面两条就是 `passed`：
   - 最终已验证停稳；
   - 结束原因是“全部登记”“预算到点”或“探索耗尽”之一。
-- 所以 blocked 局预算到点也算 `passed`；它按设计有一块牌看不到，不会全部完成。
+- **blocked 的可观测上限是 5/6，每局都会跑满 600 s 仿真预算。** 世界坐标 (0, 4.05) m 处的挡板 `blocked_north_branch` 宽 2.56 m、高 0.9 m，遮住北支路的 `loop_sign_valve_02`。C 和 D 现有的 16 局 blocked（含第四版两局）都没有检测到这块牌。预算到点且最终停稳可记 `passed`。
+- **比较 blocked 时看登记数和逐牌确认时间。** `targets.json` 的 `first_confirmed_at` 是最终采用的证据确认时刻。跨局比较所用时间可减去该局 `summary.json.start_sim_time`。`far_fallback` 记录保留原远处确认时刻。总用时由 600 s 预算决定，不用于比较两种策略。
 - 其他结束原因一律为 `failed`，请按第 6 节把材料发给 C。
 
 ## 2. Baseline 与 Proposed 的区别
@@ -104,9 +105,9 @@ bash 03_src/ros/g13_mission/scripts/live.sh --test search --motion-validation \
 
 | `termination_reason` | 条件 | `completed` | `status` |
 |---|---|---|---|
-| `all_required_ids_registered` | 场景清单中各类别的牌子都已登记 | true | passed |
+| `all_required_ids_registered` | 任务运行期间，所有必需名额均已收到登记回执，且没有待用的暂存结果 | true | passed |
 | `time_budget` | 用满 600 仿真秒 | false | passed |
-| `exploration_exhausted_incomplete` | 选点器答复“没有目标”，之后每 2 s 复查一次，连续 3 次仍没有 | false | passed |
+| `exploration_exhausted_incomplete` | 可用前沿、补扫、重访和墙面补看已耗尽，选点器仍按原规则每 2 s 复查，连续 3 次均无新目标 | false | passed |
 | `persistent_stagnation` | 连续 120 s 没有进展。进展指：到达导航目标、旋转扫描完成、登记被接受。12-03 起（第三版），为牌子停车的时间（等待停稳、转向、确认）不计入这 120 s，`summary.json` 用 `sign_stop_s` 记录这段时间 | false | failed |
 | `recovery_limit` | 第 4 次进入故障恢复（每局最多 3 次） | false | failed |
 | `recovery_timeout` | 一次恢复超过 20 s 仍未完成 | false | failed |
@@ -118,7 +119,8 @@ bash 03_src/ros/g13_mission/scripts/live.sh --test search --motion-validation \
 | `final_stop_unverified` | 以上任一情况结束，但最终停稳没有验证成功 | false | failed |
 
 - `summary.json` 里的 `core_termination_reason` 保留状态机给出的原始原因；`termination_reason` 只在最终停稳未验证时才和它不同。
-- `completed` 为 true 需要两个条件同时成立：全部登记，并且最终已验证停稳。
+- `completed` 为 true 需要在运行期间就收齐登记回执，并在结束时验证停稳。暂存不算登记。任何结束原因都先按原规则判定，再将尚存的远处证据提交备用登记，最后写 `targets.json` 和 `summary.json`。因此备用登记补齐最后一个名额时，最终登记数可以达标，任务仍保留预算到点或探索耗尽等实际原因。
+- 主动重访与等待近处证据可能使一局用时变长。只有牌子停车（等待停稳、转向、确认）从 120 s 停滞计时扣除，前往重访点的行驶时间仍计入。
 
 ### 4.2 运动的停止（停稳屏障）
 
@@ -178,18 +180,19 @@ bash 03_src/ros/g13_mission/scripts/live.sh --test search --motion-validation \
 
 ### 5.4 牌子确认与重试
 
-1. **看到候选牌子：** 已登记、正在等回执、处于冷却中的牌子不会触发。12-03 起，离机器人超过 2.5 m 才开始的确认算远处确认（`sign.max_confirm_range_m`），每块牌单独有 4 次（`sign.max_far_attempts`，第三版新增），不占近处的 4 次；远处次数用完后，远处候选不停车、走近后再触发；近处 4 次用完则放弃这块牌。相机偏离牌面法线超过 60° 的候选不触发、不占次数（`sign.max_confirm_incidence_deg`），而是记为待重访，之后去牌子正前方确认。原因见分支 README §4.2。
-2. **停稳后转向：** 把相机转向牌子；偏差小于 8° 就不转。转向时补偿 5° 的 Spin 过冲。
-3. **确认：** 10 s 窗口内，需要至少 3 张时间戳不同的图像，两两之间三维位置差都小于 0.3 m，然后提交登记（回执时限 5 s）。
-4. **失败后：**
-   - 同一停靠点偏转 8° 再试 1 次；
-   - 之后继续探索。同一块牌子再次触发，需要距上次失败至少 2 s，并且机器人至少移动了 0.2 m；
-   - 为牌子停车的时间不计入 120 s 停滞计时（第三版）。原因：一块难确认的牌子最多要停 8 次（近处 4 次、远处 4 次），每次约 10 s；12-03 重跑的一局 blocked 里，一块 ELECTRIC 连续失败 6 次，占了 120 s 中的 69 s，任务在 283 s 被判为停滞结束；
-   - 每块牌子每局最多 4 次确认机会（远处另有 4 次，见第 1 条）。近处次数用完后这块牌子本局放弃，`summary.json` 里会出现在 `missing_ids` / `missing_class_counts` 中；
-   - 每块确认失败的牌子有 1 次换位置重访机会。选点顺序是：普通前沿和激光补扫优先，然后是重访，最后是墙面补看。
-   - 12-03 起，重访先去牌子正前方（偏离牌面法线 0°、±20°、±40°，离牌子约 1.3 m 或 1.6 m），找不到单一墙面或到不了时才沿原视线挪动。沿视线的点先放在 2.5 m 以内（离牌子最多 2.25 m，留出 Nav2 的到达误差），都到不了才用更远的点（第三版）。原因见分支 README §4.1。
+1. **候选与门限。** 确认窗口开始时，以机器人基座到候选牌子的水平距离分类。≤2.5 m 为近处，>2.5 m 为远处。相机视线偏离牌面法线超过 60° 的候选排入重访（revisit），不消耗尝试。已登记、等待登记回执或冷却中的牌子沿用原处理。
+2. **停稳与取证。** 机器人停稳后转向牌子。偏差小于 8° 时跳过转向，转向时补偿 5° 的旋转（Spin）过冲。同一 10 s 确认窗口内，至少 3 张不同时间戳的有效图像须两两三维位置差小于 0.3 m。停稳后按当时的位姿重新判断距离：近处触发的牌子停稳时已超过 2.5 m，且远处次数已用完或已有暂存时，放弃这次确认、不消耗次数，恢复原任务（转换原因 `confirmation_range_unavailable`）。第三版把这种情况算作一次近处尝试；第四版这样改，是为了保证近处登记都在 2.5 m 以内。
+3. **远处暂存，近处优先。** 每块牌各有 4 次近处、4 次远处预算。失败才消耗远处次数。第一次远处确认成功就保留位置、原确认时刻和图像证据，该牌后续的远处候选直接跳过，余下的近处次数保留。近处确认成功则正常提交登记（5 s 回执时限），登记被接受后丢弃暂存结果。近处次数用尽仍保留已有的远处证据。
+4. **失败与重访。** 同一停靠点允许偏转 8° 再试 1 次。之后同牌再次触发需要距上次失败至少 2 s、机器人位移至少 0.2 m。普通前沿和激光补扫优先，随后处理重访，最后做墙面补看。暂存的牌子也会主动重访，优先牌面正前方（相对法线 0°、±20°、±40°，约 1.3 m 或 1.6 m）。暂存牌子的候选重访点都在 2.25 m 以内，给导航（Nav2）的 0.25 m 到达容差留余量。近点不可达时保留暂存。只有尚无暂存的普通失败牌子，才沿用第三版的更远备选点。到达重访点时也检查 60° 入射角，超过则不开始确认（`adapter.jsonl` 的 `revisit_arrival`，原因 `sign_too_oblique`）；第三版到达重访点时不检查角度。
+5. **结束与日志。** 见 §4.1。两种策略都使用同一套规则；`sign_stop_s` 仍累计等待停稳、转向牌子和确认的仿真秒数。
 
-> 注意：分支 README §4.2 里“确认失败冷却 10 s，第 3 次起 60 s；必须找的牌子永远不会放弃”这句是 11-15 的旧规则，已经不适用。以本节为准。
+| 日志 | 第四版字段与读法 |
+|---|---|
+| `targets.json` | 每条记录的 `confirm_source` 为 `near` 或 `far_fallback`，`confirm_distance_m` 为确认窗口开始时的水平距离（m）。`first_confirmed_at` 和图像引用对应最终采用的确认窗口。 |
+| `summary.json` | `provisional_count`、`provisional_ids` 统计本局曾暂存的牌子，包含后来被近处登记替换的牌。`far_fallback_count`、`far_fallback_ids` 只统计实际采用备用证据的登记。 |
+| `nav_goals.jsonl` | `provisional_stored`、`provisional_discarded`、`far_fallback_registered` 对应暂存、接受近处结果后丢弃、结束时备用登记。 |
+| `transitions.jsonl` | 状态转换的 `actions` 中可见 `STORE_PROVISIONAL`、`DISCARD_PROVISIONAL` 和带 `confirm_source=far_fallback` 的 `SUBMIT_REGISTRATION`。 |
+| `START_CONFIRM` | 原有 `attempt` 表示近处已用次数，尚未做过近处确认时，远处窗口会显示 0。判别远处确认并读取该窗口对应的远处次数，看 `far` 和 `far_attempts`。 |
 
 ## 6. 遇到异常时请发给 C 的材料
 
@@ -214,8 +217,8 @@ bash 03_src/ros/g13_mission/scripts/live.sh --test search --motion-validation \
 ## 7. 参数总表（固定版本实际生效值）
 
 - **来源：** [mission.yaml](../../../03_src/ros/g13_mission/config/mission.yaml) 加上代码默认值。
-- **记录位置：** 每局会把全部参数写进 `results/<run_id>/run_context.json` 的 `parameters` 字段，可以逐局核对。`25c3d6f` 起共 112 个（`df89566` 新增 2 个确认门限参数，`25c3d6f` 再新增远处确认次数）。
-- **状态：** 已冻结（`25c3d6f`，见 [c_freeze_20261203_v3](../c_freeze_20261203_v3/README_CN.md)）。
+- **记录位置。** `results/<run_id>/run_context.json` 的 `parameters` 保存实际加载值。第四版沿用第三版参数集：Baseline 共 106 项，Proposed 共 112 项，其中 100 项固定共用、6 项逐局核对，另有 6 项 Proposed 专用。
+- **当前冻结版本为 `4749fd1`（第四版）。** [逐局核对方法](../c_freeze_20261203_v4/README_CN.md)
 
 | 类别 | 参数 | 值 |
 |---|---|---|
@@ -234,8 +237,8 @@ bash 03_src/ros/g13_mission/scripts/live.sh --test search --motion-validation \
 | 牌子 | `min_valid_detections` / `confirmation_spread_m` | 3 帧 / 0.3 m |
 | | `association_radius_m` / `association_hold_s` | 0.5 m / 2 s |
 | | `sign.max_attempts` / `sign.cooldown_s` / `sign.movement_m` | 4 次 / 2 s / 0.2 m |
-| | `sign.max_confirm_range_m` / `sign.max_confirm_incidence_deg`（`df89566` 新增） | 2.5 m / 60° |
-| | `sign.max_far_attempts`（`25c3d6f` 新增，2.5 m 以外开始的确认单独计次） | 4 |
+| | `sign.max_confirm_range_m` / `sign.max_confirm_incidence_deg`（按确认开始的水平距离分档，按入射角筛选） | 2.5 m / 60° |
+| | `sign.max_far_attempts`（第四版沿用；远处失败单独计次，首次成功即暂存） | 4 |
 | | `sign.turn_threshold_deg` / `sign.retry_offset_deg` / `motion.spin_overshoot_deg` | 8° / 8° / 5° |
 | 健康与停稳 | `scan_stale_s` / `odom_stale_s` / `tf_stale_s` / `camera_stale_s` / `map_stale_s` | 2 / 1 / 2 / 2 / 10 s |
 | | `stop_dwell_s` / `stop_max_gap_s` | 1 s / 0.25 s（阈值 0.02 m/s、0.05 rad/s） |
@@ -273,7 +276,7 @@ bash 03_src/ros/g13_mission/scripts/live.sh --test search --motion-validation \
 | blocked 分母 | 6 块；另外单独统计可观测的 5 块 |
 
 - 对齐文件由评估方制作和校验。
-- C 这边冻结的代码、任务参数和运行选项，以及逐局核对脚本，见 [c_freeze_20261203_v3](../c_freeze_20261203_v3/README_CN.md)（`25c3d6f`）。前两次冻结 [c_freeze_20261203](../c_freeze_20261203/README_CN.md)（`ab5b10d`）和 [c_freeze_20261203_v2](../c_freeze_20261203_v2/README_CN.md)（`df89566`）的局各自另算一个批次。
+- C 侧当前代码提交为 `4749fd1`，任务参数、运行选项和逐局核对脚本见[第四版冻结清单](../c_freeze_20261203_v4/README_CN.md)。历史运行按各自的代码另算一批。[第一版 `ab5b10d`](../c_freeze_20261203/README_CN.md) · [第二版 `df89566`](../c_freeze_20261203_v2/README_CN.md) · [第三版 `25c3d6f`](../c_freeze_20261203_v3/README_CN.md)
 - 建议（C 的建议）：冻结时记下对齐文件和换算后真值文件的 SHA256，每局评分结果都引用这两个哈希。
 - 正式实验期间如果必须修改代码，修改前后分批记录，不混在一起统计。
 
@@ -305,3 +308,17 @@ C 用世界文件独立算出的牌面中心（世界坐标，单位 m）如下�
   - 其中使用 S1 SLAM 的 9 局共 36 条登记：≤ 10 cm 的占 86%，≤ 25 cm 的占 100%。
 - 落在 10–25 cm 之间的登记几乎都在 loop 上，大多是 ELECTRIC。
 - **这些数字不进入正式结果。** 正式结果按 8.2 的统一一对一评分重新计算。
+
+### 8.5 第四版六局参考运行
+
+第四版动机来自 C 本地和 D 使用 `ab5b10d` 的合计 188 条登记。开始确认时距离 ≤2.5 m 的登记有 93% 达到 10 cm（误差中位数 0.03 m），2.5–3.5 m、3.5–4.5 m 和 >4.5 m 三组分别为 39%、30%、22%。远处证据在 25 cm 容差下仍有 78%–100% 达标。D 的六局 blocked 中，`loop_sign_electric_04` 约四局只能在远处看到。
+
+第三版六局为 ≤10 cm 17/28、≤25 cm 26/28，其中 11 个超出 10 cm 容差的登记有 10 个来自远处。第二版四局为 ≤10 cm 16/17。分母均为对应批次的登记数。第四版六局逐局表及时间指标见[第四版冻结说明](../c_freeze_20261203_v4/README_CN.md)。
+
+| 批次（每个条件 1 局） | branch + loop（4 局）：登记 / ≤10 cm / ≤25 cm | branch + loop 用时（s） | blocked（2 局）：登记 / ≤10 cm / ≤25 cm | 合计：登记 / ≤10 cm / ≤25 cm |
+|---|---|---|---|---|
+| 第二版 `final_*`（`df89566`，远处一律不确认） | 17 / 16 / 17 | 267、175、601（预算到点）、547 | C 未跑 | 17 / 16 / 17 |
+| 第三版 `v3f_*`（`25c3d6f`，远处成功即登记） | 18 / 12 / 16 | 95、145、446、322 | 10 / 5 / 10 | 28 / 17 / 26 |
+| 第四版 `v4_*`（`4749fd1`，远处只作备用） | 18 / 16 / 18 | 152、136、440、370 | 9 / 6 / 8 | 27 / 22 / 26 |
+
+用时依次为 branch Baseline、branch Proposed、loop Baseline、loop Proposed。三个版本的场景组成和局数不同，每个条件只有 1 局，路线差异很大，这张表只说明趋势，不能当作策略或版本优劣的统计结论。

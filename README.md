@@ -44,15 +44,15 @@ Team boundaries ([02_interfaces/interface_contract.md](02_interfaces/interface_c
 | Part | Status | Where |
 |---|---|---|
 | Frontier exploration, shared by both strategies | Done. 100 % reachable-area coverage in the final simulation run on each of the four layouts | [03_src/frontiers](03_src/frontiers), §5.2 |
-| Mission state machine (pure Python, no ROS) | Done. 125 unit tests | [03_src/mission_control](03_src/mission_control) |
+| Mission state machine (pure Python, no ROS) | Done. 138 unit tests | [03_src/mission_control](03_src/mission_control) |
 | Target register and sign identity | Done. `trust_id` and `class_position` modes | [03_src/target_register](03_src/target_register), [support.py](03_src/ros/g13_mission/g13_mission/support.py) |
 | ROS 2 mission node `g13_mission` | Done. Runs inside B's launcher with A's detector | [03_src/ros/g13_mission](03_src/ros/g13_mission), §5.3 |
 | Sign-approach motion, camera wall view, revisits | Done | §4.1, §4.2, §5.5 |
 | Baseline strategy | Done | [strategies.py](03_src/mission_control/strategies.py) |
 | Proposed strategy | Implemented and piloted. Parameters frozen on 3 December | [proposed.py](03_src/ros/g13_mission/g13_mission/proposed.py), §4.3, §5.6 |
 | SLAM jump guard | Implemented | [slam_jump.py](03_src/ros/g13_mission/g13_mission/slam_jump.py), [localization_guard.py](03_src/ros/g13_mission/g13_mission/localization_guard.py) |
-| Frozen parameter set | **Not done** | §7 |
-| Formal paired experiments | **Not started** (D's retest with pinned versions is next) | §7 |
+| Frozen parameter set | Done. Fourth freeze at `4749fd1` (3 Dec) | [c_freeze_20261203_v4](05_validation/results/c_freeze_20261203_v4/README_CN.md) |
+| Formal paired experiments | **Not started** (D runs the batch with the fourth freeze) | §7 |
 | Report chapter and peer review | **Not started** | [07_report/outline.md](07_report/outline.md), [08_handover/checklist.md](08_handover/checklist.md) |
 
 ## 3. How C fits into the team system
@@ -113,6 +113,7 @@ a run, to score coverage, map quality and sign positions.
 - **Confirmation range in v4.** The horizontal distance from the robot base to the mapped sign at the start of confirmation sets the range band. At ≤2.5 m a successful confirmation submits the near evidence for registration. Above 2.5 m a success stores the position and evidence under the sign's ID and queues a near revisit. It uses no near attempt. Further far confirmations of that sign are suppressed. An accepted near registration discards its provisional result.
   - A stored result does not satisfy the mission inventory. On every terminal path the remaining stored results are submitted as far fallbacks before the result files are written. The original end reason and completion decision are retained. Confirming the last visible signs from afar can therefore lengthen a run.
   - The range is checked again once the robot has stopped, because braking or turning can carry a near trigger past 2.5 m. If the sign then has no far attempt left, or already has provisional evidence, the confirmation is dropped without using an attempt and the mission resumes. V3 counted such a start as a near attempt. This keeps every near registration within 2.5 m. Transition reason: `confirmation_range_unavailable`.
+  - Six reference runs of v4 (one per scene and strategy, 3 Dec): 22 of 27 registrations within 10 cm and 26 within 25 cm, against 17/28 and 26/28 for v3. All 10 provisional results were later replaced by near registrations, so no far fallback was used. [Freeze and run details](05_validation/results/c_freeze_20261203_v4/README_CN.md)
   - Each sign has four near attempts and a separate budget of four far failures. V4 uses the existing range, incidence and retry parameters. Across 188 historical registrations the 10 cm match rates were 93% at ≤2.5 m, 39% at 2.5–3.5 m, 30% at 3.5–4.5 m and 22% beyond 4.5 m.
   - Reason: in D's two branch runs of 3 Dec, the ELECTRIC board at the end of the corridor was seen head-on from 4.1–5.4 m. All 4 attempts were used there within the first 131 s, with no detection while stopped. Later, 292 and 94 detections from within 2.5 m were refused by the attempt limit, and the board was never registered.
   - Version 2 (`df89566`) refused far confirmations. In four of D's six blocked runs (`ab5b10d`), one ELECTRIC board was only seen from 3.9–4.8 m. Across the six runs 10 of 23 far starts succeeded. One board succeeded on its fourth far attempt.
@@ -191,7 +192,7 @@ The group retained the following Proposed parameters for the 3 December freezes.
 
 | Part | Branch | Commit |
 |---|---|---|
-| C mission code and test entry | `features/C_mission_planning` | `ab5b10d` (later commits add records only) |
+| C mission code and test entry | `features/C_mission_planning` | `4749fd1` (fourth freeze; later commits add records only) |
 | B localization / SLAM / target mapping | `feature/b-runtime-id-evaluation` | `60116ee` (PR #8 merged; `slam.yaml` = S1) |
 | A continuous detector (`--detector continuous`) | `features/A_vision_continuous` | `18ed6ef` |
 | A single-sign detector (`--detector legacy`) | `features/A_vision` | `6306b80` |
@@ -200,14 +201,14 @@ The group retained the following Proposed parameters for the 3 December freezes.
 
 ### 5.1 Unit tests
 
-Current suites at `ab5b10d`:
+Current suites at `4749fd1`:
 
 | Suite | Result |
 |---|---|
-| mission_control | 125/125 |
-| frontiers | 56/59 (needs NumPy/SciPy) |
+| mission_control | 138/138 |
+| frontiers | 65/68 (needs NumPy/SciPy) |
 | target_register | 17/17 |
-| ros/g13_mission/tests | 107/107 (needs ROS message types) |
+| ros/g13_mission/tests | 111/111 (needs ROS message types) |
 
 The 3 frontier errors are in `test_layout_evaluation`, which looks for A's world files at an outdated
 path. They are unrelated to the mission code. The suites grew with each step: 60 core tests on
@@ -375,7 +376,7 @@ For the team's batch runs, the confirmed parameters, launch commands, Baseline/P
   - selection timeouts still use recovery attempts;
   - the planner's `worldToMap failed` warnings appear in every scene and are not investigated;
   - Gazebo exits with −11 on SIGINT after a verified stop.
-- **Outdated docs.** [g13_mission/README.md](03_src/ros/g13_mission/README.md) and [mission_control/README.md](03_src/mission_control/README.md) still say that Proposed is not implemented. This README is the current description.
+- **Outdated docs.** [g13_mission/README.md](03_src/ros/g13_mission/README.md) still says that Proposed is not implemented. This README is the current description.
 
 **Done locally but not yet in this branch:** the SLAM jump-guard validation and replay analysis,
 the SLAM parameter-control report with its replay kit, the S1 regression report, the B-pin smoke
@@ -399,6 +400,10 @@ check, and the handoff package for D.
 | 2 Dec | [ab5b10d](https://github.com/CelistaLu/IR-GROUP-13/commit/ab5b10d) | B pinned at `60116ee` (S1 SLAM, empty-ID detections accepted by default) |
 | 3 Dec | [6275902](https://github.com/CelistaLu/IR-GROUP-13/commit/6275902) | Proposed evidence: threshold notes, pilot batch, 15 Proposed runs |
 | 3 Dec | [b112979](https://github.com/CelistaLu/IR-GROUP-13/commit/b112979) | The 11 Baseline runs that pair with them |
+| 3 Dec | [be2e98d](https://github.com/CelistaLu/IR-GROUP-13/commit/be2e98d) | First freeze manifest and per-run check (code `ab5b10d`) |
+| 3 Dec | [df89566](https://github.com/CelistaLu/IR-GROUP-13/commit/df89566), [2207566](https://github.com/CelistaLu/IR-GROUP-13/commit/2207566) | Confirmation range and angle gates, square-on revisit; second freeze |
+| 3 Dec | [25c3d6f](https://github.com/CelistaLu/IR-GROUP-13/commit/25c3d6f), [eb76d6a](https://github.com/CelistaLu/IR-GROUP-13/commit/eb76d6a) | Separate far-confirmation budget, sign stops out of the stagnation clock; third freeze |
+| 3 Dec | [4749fd1](https://github.com/CelistaLu/IR-GROUP-13/commit/4749fd1) and the next commit | Far confirmations held as provisional, near registration first, far fallback at the end; fourth freeze |
 
 ## 9. Repository map
 
