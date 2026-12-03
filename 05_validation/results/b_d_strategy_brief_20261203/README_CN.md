@@ -4,7 +4,8 @@
 
 - 本说明只描述现有代码，**没有改动任何代码或参数**。
 - 所有结果都来自 Gazebo 仿真，不是实体机器人。
-- 搭建工作区、版本核对和评分方法见 12-02 交给 D 的复测说明 `README_for_D_CN.md`（单独交付，没有上传到本分支）。本文不重复。
+- 搭建工作区和版本核对见 12-02 交给 D 的复测说明 `README_for_D_CN.md`（单独交付，没有上传到本分支）。本文不重复。
+- **评分规则以本文第 8 节为准。** 那是 12-03 小组确认的版本；D 说明里给 blocked 指定的真值文件是错的，见 8.3。
 
 ## 0. 先说结论
 
@@ -240,3 +241,61 @@ bash 03_src/ros/g13_mission/scripts/live.sh --test search --motion-validation \
 | SLAM 跳变 | `slam.guard_enabled` | true |
 | | `slam.jump_window_s` / `slam.jump_translation_m` / `slam.jump_yaw_deg` | 2 s / 0.5 m / 5° |
 | | `slam.settle_s` / `slam.settle_translation_m` / `slam.settle_yaw_deg` / `slam.settle_timeout_s` | 3 s / 0.05 m / 1° / 15 s |
+
+## 8. 评估规则（2026-12-03 小组确认，正式实验期间冻结）
+
+### 8.1 主结果怎么报
+
+- 主结果表里并列三项：
+  1. 位置误差 ≤ **10 cm** 的匹配数（主要门槛）；
+  2. 位置误差 ≤ **25 cm** 的匹配数；
+  3. **运行时登记数**，即 `summary.json` 的 `registered_ids` 数量，单独一列。
+- 报告里把 1 和 2 写成“类别和位置都达标的数量”，**不能直接说成找到了几块**。
+- 未匹配的登记也要保留并列出，在评分结果中对应 `unmatched_prediction_ids`。
+- 这两个容差在 B 的评分器里同时是配对门槛：超出容差的登记记为误报，对应的真值牌记为漏检。距离按三维计算。
+
+### 8.2 冻结的内容
+
+以下内容一起冻结，两种策略完全相同：
+
+| 项目 | 冻结值 |
+|---|---|
+| 评分器 | B `60116ee` 的 `scripts/evaluate_targets.py`（核心是 `g13_localization/evaluation.py`） |
+| 配对模式 | `class_position`：同类别，一对一，先让匹配数最多，再让总距离最小 |
+| 容差 | 0.10 m（主要）和 0.25 m（并列），分别各跑一次评分器 |
+| 对齐文件 | `world_from_map` 由出生位姿和 TF 固定：branch 为 x = −2.0，loop / blocked 为 x = −4.5；y = 0，yaw = 0，z = 0.01。**不根据检测结果拟合，也不补偏移** |
+| 真值参考点 | 牌面中心，见 8.3 |
+| blocked 分母 | 6 块；另外单独统计可观测的 5 块 |
+
+- 对齐文件由评估方制作和校验。
+- 建议（C 的建议）：冻结时记下对齐文件和换算后真值文件的 SHA256，每局评分结果都引用这两个哈希。
+- 正式实验期间如果必须修改代码，修改前后分批记录，不混在一起统计。
+
+### 8.3 真值参考点
+
+- 原 JSON 的 `position` 是牌模型原点，也就是板子的中心。牌面在它的朝向方向上前移板厚的一半（0.02 m / 2 = 1 cm）。
+- 评估统一使用牌面中心：按模型 `yaw` 换算这 1 cm，生成新的真值文件。**原 JSON 保留不改。**
+- **blocked 的真值文件要用 `underground_loop_signs.json`。** D 说明里写的 `underground_blocked.json` 只记录了三个新增障碍物，没有牌子；把它交给评分器会直接报错。我核对过，blocked 世界文件里的 6 块牌，位置和朝向都与 `underground_loop_signs.json` 完全一致。
+
+C 用世界文件独立算出的牌面中心（世界坐标，单位 m）如下，可以和评估方换算出的真值文件互相核对：
+
+| 场景 | 牌 | 牌面中心 (x, y, z) |
+|---|---|---|
+| branch | `sign_electric` | (3.390, 0.000, 0.34) |
+| branch | `sign_valve` | (0.090, 2.300, 0.34) |
+| branch | `sign_exit` | (−3.390, 0.000, 0.34) |
+| loop / blocked | `loop_sign_exit_00` | (−5.890, 0.000, 0.34) |
+| loop / blocked | `loop_sign_exit_01` | (−4.000, −3.390, 0.34) |
+| loop / blocked | `loop_sign_valve_02` | (0.000, 5.090, 0.34) |
+| loop / blocked | `loop_sign_valve_03` | (−0.400, 1.610, 0.34) |
+| loop / blocked | `loop_sign_electric_04` | (2.500, −4.890, 0.34) |
+| loop / blocked | `loop_sign_electric_05` | (5.890, 0.000, 0.34) |
+
+### 8.4 历史粗算：只用来说明门槛的敏感性
+
+- **算法：** 用出生点做临时对齐，计算到最近同类真值牌的三维距离；不是一对一配对，真值也没有换算到牌面。排除了已知发生过 SLAM 跳变的 2 局。大多数局用的是旧检测器。
+- **结果：**
+  - 全部 28 局共 115 条登记：误差中位数 3.8 cm，最大 22.3 cm；≤ 10 cm 的占 83%，≤ 25 cm 的占 100%。
+  - 其中使用 S1 SLAM 的 9 局共 36 条登记：≤ 10 cm 的占 86%，≤ 25 cm 的占 100%。
+- 落在 10–25 cm 之间的登记几乎都在 loop 上，大多是 ELECTRIC。
+- **这些数字不进入正式结果。** 正式结果按 8.2 的统一一对一评分重新计算。
