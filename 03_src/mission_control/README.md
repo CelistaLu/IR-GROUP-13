@@ -1,8 +1,25 @@
 # mission_control：纯 Python 任务状态机
 
-本目录实现确定性的 `事件 → 新状态、动作列表、转换记录` 核心。没有 ROS、文件读写、系统时钟、地图计算或真值输入。动作只是数据，必须由未来的外部执行器执行。当前测试全部使用模拟事件，不代表 ROS 集成或机器人测试成功。
+本目录实现确定性的 `事件 → 新状态、动作列表、转换记录` 核心。ROS 2 节点负责执行动作并持久化结果。核心测试使用模拟事件，在线验证使用 Gazebo 仿真（simulation）。
 
-Baseline 和未来 Proposed 使用同一 `MissionMachine`。策略唯一入口是正在导航时的 `strategy.reassess(context)`。本次实现 Baseline；测试中的 `FakeStrategy` 只返回预定目标，不是 Proposed 算法。
+基线策略（Baseline）和途中重估策略（Proposed）共用 `MissionMachine`。策略入口是正常导航期间的 `strategy.reassess(context)`。
+
+## 第四版的牌子确认与登记
+
+确认窗口（confirmation window）开始时，按机器人基座与牌子估计位置的水平距离分组。近处上限为 2.5 m，牌面入射角上限为 60°。每块牌子各有 4 次近处机会和 4 次远处失败额度。
+
+| 时机 | 状态机与节点的处理 |
+| --- | --- |
+| 远处首次确认成功 | 暂存（provisional）该牌的位置、证据与确认时间。保留近处机会，屏蔽后续远处确认，安排近处重访（revisit）。 |
+| 选择暂存牌的重访点 | 优先尝试牌面正前方。候选点到牌子至多 2.25 m，给导航（Nav2）的到达误差留出 0.25 m。近点不可达时保留远处证据。 |
+| 停稳后开始确认前 | 按停稳时的位姿重新判断距离。近处触发的牌子停稳时已超过 2.5 m，且远处额度已用完或已有暂存时，放弃这次确认、不消耗次数，恢复原任务（转换原因 `confirmation_range_unavailable`）。第三版把这种情况算作一次近处尝试。 |
+| 到达重访点 | 节点同样检查 60° 入射角，超过则不开始确认（`revisit_arrival`，原因 `sign_too_oblique`）。第三版到达重访点时不检查角度。 |
+| 近处确认成功 | 用近处证据提交登记。回执接受后丢弃该牌的暂存证据。 |
+| 任务结束 | 结束条件只看已接受的登记。前沿和重访耗尽时沿用探索耗尽原因。预算、停滞、故障等其他出口也在写结果前将剩余暂存证据兜底登记（fallback），保留原结束原因。 |
+
+`targets.json` 中的 `confirm_source` 为 `near` 或 `far_fallback`，`confirm_distance_m` 为确认窗口开始时的水平距离。`first_confirmed_at` 记录该条证据确认的仿真时刻。摘要（summary）用 `provisional_count`、`provisional_ids` 统计曾经暂存的牌，用 `far_fallback_count`、`far_fallback_ids` 统计实际兜底登记的牌。
+
+`START_CONFIRM.attempt` 沿用近处已用次数。还没有近处尝试时，远处窗口的 `attempt` 显示 0。识别远处窗口和读取远处次数时请看 `far`、`far_attempts`。
 
 ## 文件与测试
 
@@ -15,7 +32,7 @@ Baseline 和未来 Proposed 使用同一 `MissionMachine`。策略唯一入口�
 在项目根目录运行，无第三方依赖：
 
 ```powershell
-python -B -m unittest discover -s C_Exploration_Mission/03_src/mission_control -p "test_*.py" -v
+python -B -m unittest discover -s 03_src/mission_control -p "test_*.py" -v
 ```
 
 也可以在本目录运行 `python -B -m unittest -v`。`-B` 禁止生成字节码缓存。测试输出中的数量与结果才是实际执行证据。
@@ -97,8 +114,9 @@ assert step.phase.value == "NAVIGATING"
 | `SEND_NAV` | `goal`；导航结果使用此动作的 token |
 | `CANCEL_NAV` | `nav_token`，可能为 None；停止原导航/扫描后回复取消动作 token |
 | `START_SWEEP` | `goal, deadline`；执行共用有界扫描 |
-| `START_CONFIRM` | `target_id, deadline`；执行有界确认 |
-| `SUBMIT_REGISTRATION` | `target_id, evidence`；提交登记并回复接受/拒绝 |
+| `START_CONFIRM` | 执行有界确认，记录近处次数、远处标记与远处次数 |
+| `STORE_PROVISIONAL` / `DISCARD_PROVISIONAL` | 暂存远处证据，或在近处登记被接受后释放该证据 |
+| `SUBMIT_REGISTRATION` | 用近处证据或结束时的备用证据提交登记 |
 | `VALIDATE_GOAL` | `goal`；请求外部根据当前在线条件返回有效性 |
 | `STOP` | 停止机器人，并停止扫描/确认中的运动 |
 | `SAVE_RESULT` | `completed, reason, registered_ids, missing_ids`；外部持久化 |
@@ -120,7 +138,7 @@ assert step.phase.value == "NAVIGATING"
 | EXPLORE 或 VIEWPOINT_SWEEP | 新的可确认候选 | 保存目标、STOP、取消；等待回执 |
 | 等待候选取消 | 取消已确认 | CONFIRM；此时才开始确认计时 |
 | 等待取消 | 取消失败/到期 | HALT_RECOVER；STOP、重新建立取消屏障 |
-| CONFIRM | 确认成功 | RESUME；提交登记、STOP、请求旧目标有效性 |
+| CONFIRM | 确认成功 | 近处提交登记，远处暂存并排入重访。之后恢复原任务 |
 | CONFIRM | 失败/超时 | 计失败和冷却；RESUME；请求有效性 |
 | CONFIRM，候选是在扫描中发现的 | 成功/失败/超时 | 不经 RESUME、不请求有效性；STOP 后在原视点重新开始一次有界扫描 |
 | NAVIGATING | 导航失败，或到达晚于导航时限 | EXPLORE/SELECTING；直接请求选点（附 `failed_goal`），不进入恢复 |
@@ -162,18 +180,19 @@ assert step.phase.value == "NAVIGATING"
 
 ## 配置默认值
 
-全部时限和次数在冻结的 `Config` 中；可通过 `Config(...)` 或 `dataclasses.replace` 创建实验配置。数值为实现默认值，尚未经过 ROS 预实验冻结。
+状态机时限在不可变的 `Config` 中。节点用 `sign.*` 配置牌子的视角和重试次数，两种策略共用下表的参数值。每局实际生效的参数保存在 `run_context.json`。
 
 | 字段 | 默认值 | 含义 |
 | --- | --- | --- |
 | `mission_budget_s` | 600 | 从 start_time 开始的总预算 |
 | `navigation_timeout_s` | 60 | 每次导航请求时限 |
 | `cancel_timeout_s` | 5 | 取消完成等待时限 |
-| `sweep_timeout_s` | 15 | 每次扫描上限；超时后取消并重新选点 |
+| `sweep_timeout_s` | 20 | 每次扫描上限 |
 | `confirmation_timeout_s` | 10 | 从取消完成后开始的确认上限 |
-| `confirmation_retries` | 2 | 初次失败后仍使用短冷却的额外尝试数；累计失败达到 1+该值后改用长冷却 |
-| `confirmation_cooldown_s` | 10 | 前几次确认失败后该 ID 的短冷却 |
-| `confirmation_long_cooldown_s` | 60 | 累计失败达到上限后，每次失败的长冷却；不永久放弃该 ID |
+| `confirmation_retries` | 1 | 一次停车中首次失败后可尝试的额外窗口数 |
+| `sign.cooldown_s` / `sign.movement_m` | 2 s / 0.2 m | 失败后重新触发所需的间隔和移动距离 |
+| `sign.max_attempts` / `sign.max_far_attempts` | 4 / 4 | 每块牌子的近处次数和独立的远处失败额度 |
+| `sign.max_confirm_range_m` / `sign.max_confirm_incidence_deg` | 2.5 m / 60° | 近处边界和已知牌面法线时的最大入射角 |
 | `recovery_limit` | 3 | 全程最多允许进入的恢复周期数；普通导航失败/超时不计入 |
 | `recovery_timeout_s` | 20 | 每个恢复周期总时限 |
 | `goal_validation_timeout_s` | 5 | 等待旧目标有效性上限 |
@@ -185,7 +204,7 @@ assert step.phase.value == "NAVIGATING"
 | `minimum_hold_s` | 5 | 每次导航开始后允许重估的最早时间 |
 | `reassess_interval_s` | 1 | 策略调用的最小间隔 |
 
-三个次数字段允许 0，其余时限必须为正的有限数。成功恢复不清空全程恢复次数。重试不是自动重复确认：需要冷却到期后再次收到该 ID 的候选。失败次数不清零，但不会永久放弃所需 ID：累计失败达到 `1 + confirmation_retries` 后，每次失败改用长冷却，冷却结束后仍可再次确认。已登记、待登记回执、冷却中、非任务 ID 均不会开始确认。
+成功恢复后保留全程恢复次数。已登记、待登记回执、冷却中、非任务 ID 均不会触发新的确认。近处次数耗尽后停止重试，已有暂存证据可在任务结束时兜底。
 
 这里的“进展”采用保守的任务级定义：系统就绪、导航到达、扫描完成、接受登记回执会更新计时；扫描失败不算进展；切换目标、重试和发送导航不重置停滞计时。为牌子停车的时间（等待停稳、转向、确认）从计时中扣除，见约定 10。核心没有距离或里程进展判断，未来可另行定义进展事件。
 
@@ -207,7 +226,7 @@ assert step.phase.value == "NAVIGATING"
 
 主要未完成原因：`time_budget`、`exploration_exhausted_incomplete`、`persistent_stagnation`、`unrecoverable_fault`。恢复上限/超时、恢复时取消仍失败、登记回执缺失及策略错误另外保留具体故障原因：`recovery_limit`、`recovery_timeout`、`unrecoverable_cancel_failure`、`registration_ack_timeout`、`invalid_strategy_decision`、`strategy_exception`。
 
-## 本次明确采用的约定与待对接事项
+## 历史实现记录（当前确认策略见上方第四版）
 
 1. “确认成功”与“登记接受”分开，新增登记回执/快照；不直接调用已有 TargetRegister。已有模块当前只收整数 ID，且 `complete` 实际为属性，本核心保持通用 ID；今后需在适配层对齐，不能悄悄强转字符串 ID。
 2. 旧目标有效性没有原输入事件，因此新增 `GOAL_VALIDATED` 与 `VALIDATE_GOAL`。无回应或迟到视为不能继续旧目标，重新选点。

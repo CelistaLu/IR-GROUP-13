@@ -206,13 +206,14 @@ class ActionAdapterTests(unittest.TestCase):
         MissionNode.supplement(h, {"deadline": 2.2})
         self.assertEqual(result, [True])
 
-    def revisit_arrival(self, h, slot, robot_pose, reason=""):
+    def revisit_arrival(self, h, slot, robot_pose, reason="", incidence=None):
         entry = SimpleNamespace(class_label="VALVE", position=(1., 2., .5), fallback_id=None,
                                 failed_pose=(0., 0., 0.))
         h.revisit_goals = {"revisit_2": entry}
         h.revisit_shift = .2
         h.revisit_displacement = lambda candidate, item: MissionNode.revisit_displacement(h, candidate, item)
-        h.attempts = SimpleNamespace(match=lambda *args: entry, can_attempt=lambda e: True)
+        h.attempts = SimpleNamespace(match=lambda *args: entry, can_attempt=lambda e, pose: True)
+        h.view_incidence, h.max_incidence = lambda position: incidence, 60.
         def claim(*args):
             h.association.last_reason = reason
             return slot
@@ -240,6 +241,12 @@ class ActionAdapterTests(unittest.TestCase):
         self.assertNotIn("target_id", h.events[0][1])  # Core: revisit_slot_unavailable.
         self.assertEqual(log["reason"], "class_quota_reached")  # Not the stale reason.
         self.assertTrue(log["displacement_short"])  # The 11-29 branch arrival: 7.8 mm.
+
+    def test_revisit_arrival_applies_incidence_gate_before_claiming_slot(self):
+        h = self.harness()
+        _, log = self.revisit_arrival(h, "C_VALVE_1", (-.3, 0., 0.), incidence=65.)
+        self.assertNotIn("target_id", h.events[0][1])
+        self.assertEqual(log["reason"], "sign_too_oblique")
 
     def test_revisit_rejected_displaced_pose_plans_original_pose_next(self):
         from g13_frontiers.frontier_core import Candidate

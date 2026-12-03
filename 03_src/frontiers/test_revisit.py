@@ -143,6 +143,15 @@ class RevisitViewpointTests(unittest.TestCase):
         choices = revisit_viewpoints(self.grid, .1, (0., 0., 0.), (1.05, 2.05), self.entry, max_range_m=2.5)
         self.assertEqual([round(self.entry.position[0] - c.x, 6) for c in choices], [3.35, 3.8])
 
+    def test_provisional_sign_only_gets_near_goals_even_when_far_goals_are_reachable(self):
+        self.entry.position = (5.85, 2.05, .4)
+        self.entry.provisional = True
+        choices = self.candidates(arrival_tolerance_m=.25, max_range_m=2.5)
+        self.assertEqual(len(choices), 1)
+        self.assertAlmostEqual(math.dist((choices[0].x, choices[0].y), self.entry.position[:2]), 2.25)
+        self.grid[14:27, 33:40] = 100
+        self.assertEqual(self.candidates(arrival_tolerance_m=.25, max_range_m=2.5), [])
+
     def test_worst_nav2_arrival_still_moves_and_keeps_range(self):
         # Branch run 11-29: a 0.2 m goal inside the 0.25 m Nav2 tolerance
         # ended 8 mm from the failed pose. Plan for every arrival point instead.

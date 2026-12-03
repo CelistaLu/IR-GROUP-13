@@ -27,6 +27,8 @@ class Confirmation:
     z: float = 0.0
     image_ref: str = ""
     image_refs: tuple[str, ...] = ()
+    confirm_source: str | None = None
+    confirm_distance_m: float | None = None
 
 
 @dataclass(frozen=True)
@@ -43,6 +45,8 @@ class TargetRecord:
     image_refs: tuple[str, ...] = ()
     localization_epoch: int = 0
     jumps_since_registration: int = 0
+    confirm_source: str | None = None
+    confirm_distance_m: float | None = None
 
 
 @dataclass(frozen=True)
@@ -109,6 +113,7 @@ class TargetRegister:
             evidence.target_id, evidence.x, evidence.y, evidence.frame_id,
             evidence.confirmed_at, count, evidence.class_label, evidence.z,
             evidence.image_ref, tuple(evidence.image_refs), self.localization_epoch,
+            confirm_source=evidence.confirm_source, confirm_distance_m=evidence.confirm_distance_m,
         )
         return RegistrationResult(True, "registered")
 

@@ -101,6 +101,7 @@ class SwitchAdapterTests(unittest.TestCase):
         n.confirm_attempts = n.goal_count = n.sweep_failures = n.seed = 0
         n.run_id = n.scene = "mock"
         n.register = SimpleNamespace(records=[], missing_ids=["exit"])
+        n.provisional_ids = []
         n.association = SimpleNamespace(counts={"exit": 1}, mode="trust_id")
         n.final_stop_verified = False
         n.spawn = n.walls = n.wall_summary_future = None

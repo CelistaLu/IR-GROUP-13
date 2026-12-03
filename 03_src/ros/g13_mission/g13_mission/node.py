@@ -181,6 +181,7 @@ class MissionNode(Node):
         self.stop_pending = False
         self.confirm = None
         self.confirm_token = None
+        self.provisional_ids = []
         self.pending_save = None
         self.save_future = None
         self.done = False
@@ -605,17 +606,50 @@ class MissionNode(Node):
             self.log_confirm_heading(token, data)
             self.confirm = ConfirmationEvidence(data["target_id"], self.association.required[data["target_id"]],
                 self.now(), data["deadline"], self.minimum, self.spread)
+        elif kind == A.STORE_PROVISIONAL:
+            key = data["target_id"]
+            evidence = data["evidence"]
+            self.association.mark_provisional(key, evidence["position"])
+            self.provisional_ids.append(key)
+            self.output.log("nav_goals", {"at": self.now(), "event": "provisional_stored",
+                "target_id": key, "confirmed_at": evidence["confirmed_at"], "position": evidence["position"],
+                "confirm_distance_m": data["confirm_distance_m"]})
+        elif kind == A.DISCARD_PROVISIONAL:
+            self.output.log("nav_goals", {"at": self.now(), "event": "provisional_discarded",
+                "target_id": data["target_id"]})
         elif kind == A.SUBMIT_REGISTRATION:
             evidence = data["evidence"]
-            x, y, z = evidence["position"]
-            result = self.register.register(Confirmation(data["target_id"], evidence["count"],
+            key, source = data["target_id"], data["confirm_source"]
+            if source == "far_fallback" and key in self.association.registered:
+                # A near registration can already be accepted when a
+                # terminal event takes priority over its acknowledgement in the core.
+                self.output.log("nav_goals", {"at": self.now(), "event": "provisional_discarded",
+                    "target_id": key, "reason": "near_registration_already_accepted"})
+                return
+            position = evidence["position"]
+            jump = self.localization.detector.active
+            active_jump_corrected = source == "far_fallback" and self.localization.enabled and jump is not None
+            if active_jump_corrected:
+                # Settled jumps have already reframed the evidence in the core.
+                # A terminal event can arrive before this jump settles.
+                position = jump.correction.position(position)
+            x, y, z = position
+            result = self.register.register(Confirmation(key, evidence["count"],
                 evidence["transform_valid"], "map", x, y, evidence["confirmed_at"],
-                evidence["class_label"], z, evidence["image_refs"][-1], tuple(evidence["image_refs"])))
+                evidence["class_label"], z, evidence["image_refs"][-1], tuple(evidence["image_refs"]),
+                confirm_source=source, confirm_distance_m=data["confirm_distance_m"]))
             if result.accepted:
-                self.association.mark_registered(data["target_id"], (x, y, z))
+                self.association.mark_registered(key, (x, y, z))
                 self.publish_markers()
-            self.enqueue(E.REGISTRATION_RESULT, token, accepted=result.accepted, reason=result.reason,
-                         robot_pose=self.robot_pose)
+            if source == "far_fallback":
+                self.output.log("nav_goals", {"at": self.now(), "event":
+                    "far_fallback_registered" if result.accepted else "far_fallback_rejected",
+                    "target_id": key, "reason": result.reason, "position": position,
+                    "active_jump_corrected": active_jump_corrected, "localization_epoch": self.register.localization_epoch,
+                    "confirmed_at": evidence["confirmed_at"], "confirm_distance_m": data["confirm_distance_m"]})
+            else:
+                self.enqueue(E.REGISTRATION_RESULT, token, accepted=result.accepted, reason=result.reason,
+                             robot_pose=self.robot_pose)
         elif kind == A.VALIDATE_GOAL:
             self.start_validation(token, data["goal"])
         elif kind == A.SAVE_RESULT:
@@ -1089,11 +1123,14 @@ class MissionNode(Node):
             if not op["cancel_requested"]:
                 key, reason = None, error
                 if success:
+                    incidence = self.view_incidence(entry.position)
                     if self.localization.reject_trigger():
                         reason = "localization_unstable"
                     elif (self.attempts.match(entry.class_label, entry.position, entry.fallback_id) is not entry
-                            or not self.attempts.can_attempt(entry)):
+                            or not self.attempts.can_attempt(entry, self.robot_pose)):
                         reason = "entry_released_or_attempt_limit"
+                    elif incidence is not None and incidence > self.max_incidence + 1.e-9:
+                        reason = "sign_too_oblique"
                     else:
                         key = self.association.claim_revisit(entry.class_label, entry.position, entry.fallback_id,
                             self.now(), lambda slot: core_slot_busy(self.machine, slot, self.now()))
@@ -1215,6 +1252,7 @@ class MissionNode(Node):
     def summary(self, now):
         data = self.pending_save
         counts = Counter(r.class_label for r in self.register.records)
+        fallbacks = [r.target_id for r in self.register.records if r.confirm_source == "far_fallback"]
         return {"run_id": self.run_id, "strategy": self.strategy_name, "scene": self.scene,
             "association_mode": self.association.mode, **self.evaluator_contract(),
             "spawn_pose": self.spawn, "seed": None, "requested_seed_metadata": self.seed,
@@ -1224,6 +1262,8 @@ class MissionNode(Node):
             "core_termination_reason": data["reason"], "core_completed": bool(data["completed"]),
             "completed": bool(data["completed"]) and self.final_stop_verified,
             "registered_ids": [r.target_id for r in self.register.records], "missing_ids": self.register.missing_ids,
+            "provisional_count": len(self.provisional_ids), "provisional_ids": list(self.provisional_ids),
+            "far_fallback_count": len(fallbacks), "far_fallback_ids": fallbacks,
             **self.localization.summary(self.register.records),
             "required_class_counts": dict(self.association.counts), "registered_class_counts": dict(counts),
             "missing_class_counts": {c: max(0, n-counts[c]) for c, n in self.association.counts.items()},

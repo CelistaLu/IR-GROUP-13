@@ -3,9 +3,9 @@
 **Owner:** Yutian Wu (member C) · **Branch:** `features/C_mission_planning` · **Last updated:** 3 December 2026
 
 > **Scope of the evidence.** Every result in this branch comes from Gazebo simulation
-> (ROS 2 Jazzy on Windows 11 + WSL2). Nothing has been run on a physical robot. Random
-> seeds were not controlled, most configurations have only one or two runs, and the
-> Proposed-strategy parameters are **not frozen yet**. Failed runs are kept, not replaced.
+> (ROS 2 Jazzy on Windows 11 + WSL2). Most configurations have one or two runs with
+> uncontrolled seeds. The group froze the Proposed parameters on 3 December.
+> Each freeze has its own run batch, including failed runs.
 
 ## Contents
 
@@ -49,7 +49,7 @@ Team boundaries ([02_interfaces/interface_contract.md](02_interfaces/interface_c
 | ROS 2 mission node `g13_mission` | Done. Runs inside B's launcher with A's detector | [03_src/ros/g13_mission](03_src/ros/g13_mission), §5.3 |
 | Sign-approach motion, camera wall view, revisits | Done | §4.1, §4.2, §5.5 |
 | Baseline strategy | Done | [strategies.py](03_src/mission_control/strategies.py) |
-| Proposed strategy | Implemented and piloted. Parameters are provisional | [proposed.py](03_src/ros/g13_mission/g13_mission/proposed.py), §4.3, §5.6 |
+| Proposed strategy | Implemented and piloted. Parameters frozen on 3 December | [proposed.py](03_src/ros/g13_mission/g13_mission/proposed.py), §4.3, §5.6 |
 | SLAM jump guard | Implemented | [slam_jump.py](03_src/ros/g13_mission/g13_mission/slam_jump.py), [localization_guard.py](03_src/ros/g13_mission/g13_mission/localization_guard.py) |
 | Frozen parameter set | **Not done** | §7 |
 | Formal paired experiments | **Not started** (D's retest with pinned versions is next) | §7 |
@@ -90,11 +90,11 @@ a run, to score coverage, map quality and sign positions.
   - Viewpoints are ranked by new wall length / (1 + 0.5 × path). Each must add at least 0.4 m of wall.
   - Limits: 2 attempts per wall segment and 40 viewpoints per run. The robot sweeps a +40° arc on arrival.
   - Switch: `wall.enabled`. This goes beyond the proposal's method.
-- **Revisit** ([revisit.py](03_src/frontiers/revisit.py)). One revisit per sign that failed confirmation, from a moved viewpoint. The move is planned so that Nav2's 0.25 m goal tolerance still leaves at least 0.2 m of real displacement.
+- **Revisit** ([revisit.py](03_src/frontiers/revisit.py)). Failed confirmations and signs with provisional far evidence enter the revisit queue. The robot first tries a different viewpoint in front of the board.
   - Since 3 Dec the revisit goes in front of the board first. A line fitted to the mapped wall within 0.35 m of the sign gives the board's facing direction. Viewpoints lie 0°, ±20° or ±40° off that direction, about 1.3 m or 1.6 m from the sign, reachable and with line of sight; square-on comes first.
   - Reason: in loop runs (29 Nov–1 Dec) one ELECTRIC board failed every confirmation at 1.4–1.8 m and a 73–76° angle to the board. The old revisit moved along the same sightline, so the angle did not change.
   - If no single wall line is found (a corner, clutter or no mapped wall), the old sightline move and then the original pose are used.
-  - The sightline poses are kept within the 2.5 m confirmation range for every Nav2 arrival point (at most 2.25 m from the sign) before any farther pose is tried. In the first runs with far confirmations (3 Dec), the sightline revisit after a failure from 3.7 m or 4.7 m stopped 3.2 m and 4.4 m from the board. A farther pose is used only when no nearer one can be reached.
+  - For provisional signs every goal lies within 2.25 m of the sign, allowing for Nav2's 0.25 m arrival tolerance. If all such poses are unreachable, the far evidence remains available at mission end. After an ordinary failure without provisional evidence, a farther viewpoint can still be tried if the near poses are unreachable.
 
 ### 4.2 Mission state machine: [03_src/mission_control](03_src/mission_control)
 
@@ -109,12 +109,16 @@ a run, to score coverage, map quality and sign positions.
   6. strategy re-assessment.
 - **Cancel barrier.** A new action starts only after the old one is cancelled *and* the robot is verified to have stopped.
 - **Navigation failures and timeouts** select a new goal directly; they do not use recovery attempts. **Refused or aborted sweeps**, such as Nav2 Spin error 703 (collision ahead), also select a new goal instead of retrying the same viewpoint.
-- **Confirmation failures** do not use recovery attempts. After a failure the robot makes one 8° offset retry at the same stop. The same sign can trigger again only after at least 2 s and 0.2 m of robot movement. Each sign has at most 4 confirmation attempts per run; after that it is given up for the rest of the run.
-- **Confirmation range** (since 3 Dec, `sign.max_confirm_range_m` = 2.5 m, `sign.max_far_attempts` = 4). A confirmation started with the robot more than 2.5 m from the sign is a far one. Far confirmations have their own 4 attempts per sign and never use the 4 near attempts. When the far attempts are used up, a far candidate does not stop the robot; it can trigger again once the robot is nearer. When the near attempts are used up, the sign is given up.
+- **Confirmation failures** do not use recovery attempts. One 8° offset retry is available at the same stop. A new detection trigger after failure needs at least 2 s and 0.2 m of robot movement.
+- **Confirmation range in v4.** The horizontal distance from the robot base to the mapped sign at the start of confirmation sets the range band. At ≤2.5 m a successful confirmation submits the near evidence for registration. Above 2.5 m a success stores the position and evidence under the sign's ID and queues a near revisit. It uses no near attempt. Further far confirmations of that sign are suppressed. An accepted near registration discards its provisional result.
+  - A stored result does not satisfy the mission inventory. On every terminal path the remaining stored results are submitted as far fallbacks before the result files are written. The original end reason and completion decision are retained. Confirming the last visible signs from afar can therefore lengthen a run.
+  - The range is checked again once the robot has stopped, because braking or turning can carry a near trigger past 2.5 m. If the sign then has no far attempt left, or already has provisional evidence, the confirmation is dropped without using an attempt and the mission resumes. V3 counted such a start as a near attempt. This keeps every near registration within 2.5 m. Transition reason: `confirmation_range_unavailable`.
+  - Each sign has four near attempts and a separate budget of four far failures. V4 uses the existing range, incidence and retry parameters. Across 188 historical registrations the 10 cm match rates were 93% at ≤2.5 m, 39% at 2.5–3.5 m, 30% at 3.5–4.5 m and 22% beyond 4.5 m.
   - Reason: in D's two branch runs of 3 Dec, the ELECTRIC board at the end of the corridor was seen head-on from 4.1–5.4 m. All 4 attempts were used there within the first 131 s, with no detection while stopped. Later, 292 and 94 detections from within 2.5 m were refused by the attempt limit, and the board was never registered.
-  - Why far confirmations are still allowed: the first version (`df89566`) refused them altogether. In D's six blocked runs of 3 Dec (`ab5b10d`), one ELECTRIC board could only be seen from 3.9–4.8 m in four of them, and 10 of the 23 confirmations started beyond 2.5 m succeeded. Replaying the logged confirmations of D's eight runs, refusing far confirmations would have lost 10 of the 32 registrations; separate budgets keep all 32. One board there succeeded only at its fourth far attempt, hence 4.
+  - Version 2 (`df89566`) refused far confirmations. In four of D's six blocked runs (`ab5b10d`), one ELECTRIC board was only seen from 3.9–4.8 m. Across the six runs 10 of 23 far starts succeeded. One board succeeded on its fourth far attempt.
   - Over the local runs up to 3 Dec, confirmations started 2.5 m or more away succeeded in 7 of 34.
 - **Confirmation angle** (since 3 Dec, `sign.max_confirm_incidence_deg` = 60°). The board's facing direction comes from the mapped wall behind it (the same line fit as the revisit). A candidate seen more than 60° off that direction does not stop the robot and uses no attempt. The sign is instead queued for a square-on revisit, like a failed sign. Without a single wall line there is no angle check.
+  - Since v4 the same 60° check also applies when the robot arrives at a revisit pose, for failed and provisional signs alike. V3 skipped it there. A refused arrival is logged as `revisit_arrival` with reason `sign_too_oblique`.
   - Reason: with the camera within 2.5 m, confirmations started more than 60° off the board succeeded in 4 of 30, against 137 of 185 at 60° or less (local and D runs up to 3 Dec).
   - Offline replay on those runs' final maps: the map-based angle is within 1.0° of the true one (median; 90th percentile 3.9°). The gate would have stopped 30 confirmations, of which 25 failed.
 - **Limits.** 600 s mission budget, 3 recovery cycles per run, 120 s stagnation limit. Running out of exploration before all signs are found ends the run as *incomplete*.
@@ -124,7 +128,7 @@ a run, to score coverage, map quality and sign positions.
 - **Sign motion** ([sign_motion.py](03_src/mission_control/sign_motion.py)):
   - First a full start-up sweep. After stopping, the robot turns the camera to the sign and skips the turn if it is within 8°.
   - It makes one 8° offset retry per stop and compensates the measured 5° Spin overshoot.
-  - Each sign gets at most 4 attempts per run. A new trigger needs 0.2 m of movement and 2 s.
+  - A far success preserves all unused near attempts. In `START_CONFIRM`, the legacy `attempt` field counts near starts and can show 0 for a far start. Use `far` and `far_attempts` for the far counter.
   - Spin speed is limited to 0.5 rad/s, but only in C's per-run simulation copy; the team launch file is unchanged.
 
 ### 4.3 Strategies: Baseline and Proposed
@@ -141,7 +145,7 @@ to an ordinary frontier.
   - The new goal is sent only after the old goal's cancel is acknowledged.
   - The abandoned goal cools down for 30 s and is not counted as a failed visit.
 
-Proposed parameters ([config/mission.yaml](03_src/ros/g13_mission/config/mission.yaml)). All are **trial values**, chosen from historical logs in [proposed_20261130/offline_evidence.md](05_validation/results/proposed_20261130/offline_evidence.md):
+The group retained the following Proposed parameters for the 3 December freezes. Their original selection used historical logs. [Configuration](03_src/ros/g13_mission/config/mission.yaml) · [Pilot evidence](05_validation/results/proposed_20261130/offline_evidence.md)
 
 | Parameter | Value | Meaning |
 |---|---|---|
@@ -355,13 +359,10 @@ For the team's batch runs, the confirmed parameters, launch commands, Baseline/P
 
 **Still to do**
 
-- **Freeze parameters before the formal runs.** This covers the Proposed trial values, the association radius and hold time, and the confirmation cooldowns. All are still provisional.
 - **Formal experiments.** D retests with the pinned versions in §4.6.
   - The planned matrix was 3 layouts × 2 starts × 3 noise seeds × 2 strategies = 36 runs ([06_experiments/README.md](06_experiments/README.md)).
   - The current launcher has one spawn per scene and no seed parameter, so the matrix becomes scene × strategy × repeats. The group has to decide the number of repeats.
-- **Group decisions:**
-  - the scorer's position tolerance and the `world_from_map` alignment (from D/B);
-  - whether B's truth `position` is the sign-face centre, which is the point C exports.
+- **Position scoring.** The group uses same-class one-to-one 3D matching to sign-face centres with fixed spawn alignment. Report the number matched within 10 cm as the primary result and the 25 cm count alongside it. Outside tolerance the prediction is a false positive and the unmatched truth is a false negative. See the strategy brief §8.1–8.3.
 - **Write-up.** Report chapter ([07_report/outline.md](07_report/outline.md)), handover checklist and one teammate peer review.
 
 **Known limitations**

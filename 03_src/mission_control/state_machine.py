@@ -5,10 +5,10 @@ import math
 from typing import Any, Hashable, Mapping
 
 try:
-    from .sign_motion import SignAttempts
+    from .sign_motion import SignAttempt, SignAttempts
     from .strategies import BaselineStrategy, Decision, Goal, ReassessmentContext
 except ImportError:  # unittest discovery with this directory as the start path
-    from sign_motion import SignAttempts
+    from sign_motion import SignAttempt, SignAttempts
     from strategies import BaselineStrategy, Decision, Goal, ReassessmentContext
 
 
@@ -73,6 +73,8 @@ class ActionKind(str, Enum):
     START_TURN = "START_TURN"
     FINISH_WALL_VIEW = "FINISH_WALL_VIEW"
     START_CONFIRM = "START_CONFIRM"
+    STORE_PROVISIONAL = "STORE_PROVISIONAL"
+    DISCARD_PROVISIONAL = "DISCARD_PROVISIONAL"
     SUBMIT_REGISTRATION = "SUBMIT_REGISTRATION"
     STOP = "STOP"
     SAVE_RESULT = "SAVE_RESULT"
@@ -160,6 +162,13 @@ PRIORITY = {
 TERMINAL = {State.COMPLETED, State.TERMINATED}
 
 
+@dataclass
+class ProvisionalConfirmation:
+    entry: SignAttempt
+    evidence: Mapping
+    confirm_distance_m: float
+
+
 class MissionMachine:
     def __init__(self, required_ids, config=None, strategy=None, *, start_time=0., attempts=None):
         ids = tuple(required_ids)
@@ -201,6 +210,7 @@ class MissionMachine:
         self.turn_mode = None
         self.registration_records = {}
         self.pending_registrations = {}
+        self.provisional = {}
         self.recovery_count = 0
         self.recovery_source = None
         self.recovery_deadline = None
@@ -302,7 +312,8 @@ class MissionMachine:
             # A jump invalidates obsolete sign tokens itself. Keep concurrent
             # cancellation receipts and independent health/navigation events.
             if e.kind != EventKind.LOCALIZATION_JUMP and (
-                    self.state != old or self.phase != old_phase or self._actions
+                    self.state != old or self.phase != old_phase
+                    or any(a.kind != ActionKind.DISCARD_PROVISIONAL for a in self._actions)
                     or e.kind == EventKind.SENSOR_STALE):
                 barrier = rank if barrier is None else min(barrier, rank)
         self.history.extend(records)
@@ -340,14 +351,29 @@ class MissionMachine:
             self._emit(ActionKind.CANCEL_NAV, self._token(), nav_token=self.nav_token)
         self._emit(ActionKind.STOP)
         self._state(State.COMPLETED if success else State.TERMINATED)
+        # The register executes these synchronously, before snapshotting results.
+        # Fallback does not change the reason exploration actually ended.
+        for target_id, held in self.provisional.items():
+            self._emit(ActionKind.SUBMIT_REGISTRATION, self._token(), target_id=target_id,
+                       evidence=held.evidence, confirm_source="far_fallback",
+                       confirm_distance_m=held.confirm_distance_m)
         self._emit(ActionKind.SAVE_RESULT, completed=success, reason=reason,
                    registered_ids=tuple(i for i in self.required_ids if i in self.registered_ids),
                    missing_ids=tuple(i for i in self.required_ids if i not in self.registered_ids))
         return reason
 
+    def _discard_provisional(self, target_id):
+        held = self.provisional.pop(target_id, None)
+        if held is not None:
+            self.attempts.registered(held.entry)
+            self._emit(ActionKind.DISCARD_PROVISIONAL, target_id=target_id)
+
     def _registration(self, e):
         if e.kind == EventKind.REGISTERED_IDS:
             ids = set(e.data.get("ids", ()))
+            for target_id in tuple(self.provisional):
+                if target_id in ids:
+                    self._discard_provisional(target_id)
             self.registered_ids.update(ids.intersection(self.required_ids))
             return True
         if e.kind == EventKind.REGISTRATION_RESULT and e.token in self.pending_registrations:
@@ -358,6 +384,7 @@ class MissionMachine:
             if e.data["accepted"]:
                 self.registered_ids.add(candidate)
                 self.attempts.registered(entry)
+                self._discard_provisional(candidate)
                 self.last_progress = self.now
             else:
                 self.attempts.fail(entry, self.robot_pose, self.now)
@@ -442,11 +469,16 @@ class MissionMachine:
         # Legacy ID-only callers may use any hashable ID, including None.
         fallback = data.get("fallback_id", candidate if candidate is not None else (None,))
         entry = self.attempts.match(label, position, fallback_id=fallback)
+        held = self.provisional.get(candidate)
+        if (held is not None and held.entry is not entry) or (
+                entry is not None and entry.provisional and held is None):
+            return "provisional_slot_mismatch"
         if any(candidate == item[0] for item in self.pending_registrations.values()) or (
                 entry is not None and any(record is entry for record in self.registration_records.values())):
             return "registration_pending"
         if revisit:
-            if entry is None or not self.attempts.can_attempt(entry):
+            if (entry is None or not self.attempts.can_attempt(entry, self.robot_pose, position)
+                    or (entry.provisional and self.robot_pose is None)):
                 return "revisit_entry_unavailable"
         else:
             reason = self.attempts.trigger_reason(entry, self.robot_pose, self.now, position)
@@ -477,6 +509,13 @@ class MissionMachine:
                        class_label=self.sign_label, deadline=self.operation_deadline)
 
     def _confirm(self):
+        # Recheck the stopped pose: braking or turning can take a near trigger
+        # outside the near range, even on arrival at a planned revisit.
+        if (not self.attempts.can_attempt(self.sign_record, self.robot_pose, self.sign_position)
+                or (self.sign_record is not None and self.sign_record.provisional and self.robot_pose is None)):
+            self.candidate = self.sign_record = None
+            self._resume()
+            return False
         self._state(State.CONFIRM)
         self.operation_token = self._token()
         self.operation_deadline = self.now + self.config.confirmation_timeout_s
@@ -487,7 +526,9 @@ class MissionMachine:
         self._emit(ActionKind.START_CONFIRM, self.operation_token,
                    target_id=self.candidate, position=self.sign_position, class_label=self.sign_label,
                    mode=self.turn_mode, attempt=self.sign_record.attempts, far=self.sign_record.last_far,
+                   far_attempts=self.sign_record.far_attempts,
                    deadline=self.operation_deadline)
+        return True
 
     def _resume(self):
         if self.sweep_interrupted:
@@ -511,22 +552,37 @@ class MissionMachine:
 
     def _confirmation_done(self, success, evidence=None):
         self._previous_attempt = None
-        if success:
+        entry = self.sign_record
+        position = self.sign_position if self.sign_position is not None else entry.position
+        if success and entry.start_pose is not None and position is not None:
+            distance = math.dist(entry.start_pose[:2], position[:2])
+        else:
+            distance = None
+        provisional = success and entry.last_far
+        if provisional:
+            self.attempts.store_provisional(entry, evidence["position"])
+            self.provisional[self.candidate] = ProvisionalConfirmation(entry, evidence, distance)
+            self._emit(ActionKind.STORE_PROVISIONAL, target_id=self.candidate, evidence=evidence,
+                       confirm_distance_m=distance)
+        elif success:
             token = self._token()
             self.pending_registrations[token] = (
                 self.candidate, self.now + self.config.registration_timeout_s)
             self.registration_records[token] = self.sign_record
             self._emit(ActionKind.SUBMIT_REGISTRATION, token,
-                       target_id=self.candidate, evidence=evidence)
+                       target_id=self.candidate, evidence=evidence, confirm_source="near",
+                       confirm_distance_m=distance)
         else:
             self.attempts.fail(self.sign_record, self.robot_pose, self.now)
             if (self.sign_position is not None and self.stop_retries < self.config.confirmation_retries
-                    and self.attempts.can_attempt(self.sign_record, self.robot_pose)):
+                    and self.attempts.can_attempt(self.sign_record, self.robot_pose, self.sign_position)):
                 self.stop_retries += 1
                 self._turn("retry")
                 return "confirmation_failed_try_offset"
         self.candidate = self.sign_record = None
         self._resume()
+        if provisional:
+            return "far_confirmation_stored"
         return "confirmation_succeeded" if success else "confirmation_failed"
 
     def _localization_jump(self):
@@ -546,6 +602,10 @@ class MissionMachine:
 
     def reframe_sign_memory(self, transform):
         self.attempts.reframe(transform)
+        for held in self.provisional.values():
+            # A later fallback is registered in the current map coordinates.
+            # Leave the original event and its image/time history intact.
+            held.evidence = dict(held.evidence, position=transform.position(held.evidence["position"]))
         if self.recovery_failed_candidate is not None:
             candidate, pose, failed_at = self.recovery_failed_candidate
             if pose is not None:
@@ -632,7 +692,8 @@ class MissionMachine:
             if purpose == "align" and self.sign_position is not None:
                 self._turn("align")
             elif purpose in ("align", "confirm"):
-                self._confirm()
+                if not self._confirm():
+                    return "confirmation_range_unavailable"
             elif purpose == "localization":
                 if not self.localization_unstable:
                     self._resume()
@@ -738,7 +799,8 @@ class MissionMachine:
                     self.candidate = self.sign_record = None
                     self._resume()
                     return "retry_view_unavailable"
-                self._confirm()  # No motion was sent after the verified stop.
+                if not self._confirm():  # No motion was sent after the verified stop.
+                    return "confirmation_range_unavailable"
                 return "already_aligned_or_no_position"
             if k in (EventKind.TURN_DONE, EventKind.TURN_FAILED, EventKind.TURN_SKIPPED):
                 self._cancel("confirm")

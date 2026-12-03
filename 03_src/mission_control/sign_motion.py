@@ -94,6 +94,7 @@ class SignAttempt:
     failed_at: float | None = None
     revisited: bool = False
     deferred: bool = False  # Seen only from too steep an angle; wants a revisit.
+    provisional: bool = False  # A successful far confirmation is held for this sign.
     far_attempts: int = 0  # Confirmations started beyond max_range_m (own budget).
     last_far: bool = False  # Which budget the latest start used, for undo_start.
 
@@ -159,11 +160,14 @@ class SignAttempts:
             position = entry.position
         if not self.is_far(position, robot_pose):
             return True
-        return (entry.far_attempts if entry is not None else 0) < self.max_far_attempts
+        return ((entry is None or not entry.provisional)
+                and (entry.far_attempts if entry is not None else 0) < self.max_far_attempts)
 
     def trigger_reason(self, entry, robot_pose, now, position=None):
         if not self.can_attempt(entry):
             return "sign_attempt_limit"
+        if entry is not None and entry.provisional and robot_pose is None:
+            return "missing_robot_pose"
         # Too far and no far attempt left: wait until the robot is nearer.
         if not self.can_attempt(entry, robot_pose, position):
             return "sign_too_far"
@@ -179,20 +183,20 @@ class SignAttempts:
 
     def start(self, label, position, robot_pose, now, fallback_id=None):
         entry = self.match(label, position, fallback_id)
+        if not self.can_attempt(entry, robot_pose, position):
+            raise ValueError("sign attempt limit reached at this range")
         if entry is None:
             if position is None and fallback_id is None:
                 raise ValueError("position or trusted ID is required")
             entry = SignAttempt(self._next_key, label, None, fallback_id)
             self._next_key += 1
             self.entries[entry.key] = entry
-        if not self.can_attempt(entry):
-            raise ValueError("sign attempt limit reached")
-        if position is not None:
+        # A provisional slot is spatially anchored at the far evidence mean.
+        # A failed near sighting must not drag that anchor away from the one
+        # reserved by the association adapter.
+        if position is not None and not entry.provisional:
             entry.position = tuple(position)
-        # The distance can cross the range while the robot stops; a far start
-        # without far attempts left then counts as a near one.
-        entry.last_far = (self.is_far(entry.position, robot_pose)
-                          and entry.far_attempts < self.max_far_attempts)
+        entry.last_far = self.is_far(position if position is not None else entry.position, robot_pose)
         if entry.last_far:
             entry.far_attempts += 1
         else:
@@ -225,6 +229,15 @@ class SignAttempts:
         entry.failed_at = now
         entry.failed_pose = tuple(robot_pose) if robot_pose is not None else entry.start_pose
 
+    def store_provisional(self, entry, position):
+        # The in-flight far attempt only consumes the budget on failure.
+        entry.far_attempts -= 1
+        entry.provisional = True
+        entry.position = tuple(position)
+        entry.failed_pose = entry.start_pose  # Revisit planner's original sightline.
+        entry.failed_at = None
+        entry.revisited = False  # Even a success on an earlier failed sign's revisit.
+
     def defer(self, label, position, robot_pose, fallback_id=None):
         """Remember a sign seen only from too steep an angle, without using an attempt.
 
@@ -252,7 +265,7 @@ class SignAttempts:
 
     def pending_revisit(self):
         return next((entry for entry in self.entries.values()
-                     if (entry.failed_at is not None or entry.deferred) and entry.position is not None
+                     if (entry.failed_at is not None or entry.deferred or entry.provisional) and entry.position is not None
                      and entry.failed_pose is not None and not entry.revisited
                      and self.can_attempt(entry)), None)
 

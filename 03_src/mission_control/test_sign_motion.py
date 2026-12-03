@@ -136,12 +136,11 @@ class PhysicalSignTests(unittest.TestCase):
         self.assertEqual((entry.far_attempts, entry.attempts), (0, 1))
         ledger.start("VALVE", sign, far, 4.)
         ledger.fail(entry, far, 5.)
-        # Triggered near, stopped just beyond the range, no far attempt left:
-        # counted as a near attempt instead of failing.
+        # A near trigger can stop over the boundary. The new window must not
+        # use a near attempt or produce a near registration from this pose.
         beyond = (2.4, 1., 0.)
-        ledger.start("VALVE", sign, beyond, 6.)
-        self.assertEqual((entry.far_attempts, entry.attempts, entry.last_far), (1, 2, False))
-        ledger.undo_start(entry, previous)
+        with self.assertRaises(ValueError):
+            ledger.start("VALVE", sign, beyond, 6.)
         self.assertEqual((entry.far_attempts, entry.attempts), (1, 1))
         for bad in (-1, 1.5, True):
             with self.assertRaises(ValueError):

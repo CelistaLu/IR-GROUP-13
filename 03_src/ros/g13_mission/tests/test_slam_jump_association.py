@@ -10,6 +10,24 @@ def sighting(label, position, at):
 
 
 class AssociationRebaseTests(unittest.TestCase):
+    def test_provisional_anchor_survives_expired_hold_and_rebase_until_near_registration(self):
+        association = Association({"v": "VALVE", "w": "VALVE"}, "class_position")
+        position = (1., 0., .3)
+        first = association.associate(sighting("VALVE", position, 1.))
+        association.mark_provisional(first, position)
+        self.assertFalse(association.registered)
+        self.assertFalse(association.instances)
+        self.assertNotIn(first, association.holds)
+        association.rebase_positions(SE2(3., -2., 0.).position)
+        other = association.associate(sighting("VALVE", (1., 0., .3), 100.))
+        self.assertNotEqual(first, other)
+        near = (4.1, -2., .3)
+        self.assertEqual(association.claim_revisit("VALVE", near, None, 101., lambda key: False), first)
+        self.assertEqual(association.associate(sighting("VALVE", near, 102.)), first)
+        association.mark_registered(first, near)
+        self.assertEqual(association.instances[first], ("VALVE", near))
+        self.assertFalse(association.provisional)
+
     def test_confirmed_and_held_positions_move_without_changing_slot_history(self):
         association = Association({"v": "VALVE", "e": "EXIT"}, "class_position")
         valve = association.associate(sighting("VALVE", (1., 0., .3), 1.))

@@ -487,6 +487,117 @@ class MissionTests(unittest.TestCase):
         self.assertEqual(h.send(E.TICK, at=progress + stopped + 29.).state, State.EXPLORE)
         self.assertTerminal(h.send(E.TICK, at=progress + stopped + 30.), "persistent_stagnation")
 
+    def store_far(self, **config):
+        h = Harness(required_ids=["A"], config=replace(Config(), confirmation_retries=0, **config),
+                    attempts=SignAttempts(max_range_m=2.5, max_far_attempts=4))
+        sign = dict(target_id="A", class_label="VALVE", position=(5., 0., .34))
+        h.navigate()
+        h.send(E.CANDIDATE, **sign, robot_pose=(0., 0., 0.))
+        h.send(E.CANCEL_ACK, h.m.cancel_token)
+        h.send(E.TURN_SKIPPED, h.m.operation_token)
+        self.assertEqual(h.action(A.START_CONFIRM).data["far_attempts"], 1)
+        evidence = dict(position=(5.125, 0., .34), confirmed_at=h.at, image_refs=("far1", "far2", "far3"))
+        result = h.send(E.CONFIRM_SUCCEEDED, h.m.operation_token, evidence=evidence)
+        self.assertNotIn(A.SUBMIT_REGISTRATION, [a.kind for a in result.actions])
+        self.assertEqual(h.action(A.STORE_PROVISIONAL).data, {
+            "target_id": "A", "evidence": evidence, "confirm_distance_m": 5.})
+        self.assertEqual(h.m.registered_ids, set())
+        self.assertFalse(h.m.complete)
+        entry = h.m.attempts.pending_revisit()
+        self.assertEqual((entry.attempts, entry.far_attempts, entry.provisional), (0, 0, True))
+        self.assertEqual((entry.position, entry.failed_pose), (evidence["position"], (0., 0., 0.)))
+        return h, dict(sign, position=entry.position)
+
+    def test_provisional_accepts_near_boundary_and_discards_only_after_registration(self):
+        h, sign = self.store_far()
+        h.resume()
+        result = h.send(E.CANDIDATE, **sign, robot_pose=(1., 0., 0.))
+        self.assertEqual(result.records[-1].reason, "sign_too_far")
+        self.assertFalse(result.actions)
+        h.send(E.CANDIDATE, **sign, robot_pose=(2.625, 0., 0.))
+        h.send(E.CANCEL_ACK, h.m.cancel_token)
+        h.send(E.TURN_SKIPPED, h.m.operation_token)
+        start = h.action(A.START_CONFIRM).data
+        self.assertEqual((start["attempt"], start["far"], start["far_attempts"]), (1, False, 0))
+        evidence = dict(position=(5.01, .01, .34), image_refs=("near1", "near2", "near3"))
+        h.send(E.CONFIRM_SUCCEEDED, h.m.operation_token, evidence=evidence)
+        submit = h.action(A.SUBMIT_REGISTRATION)
+        self.assertEqual(submit.data, dict(target_id="A", evidence=evidence,
+                                          confirm_source="near", confirm_distance_m=2.5))
+        self.assertIn("A", h.m.provisional)
+        result = h.send(E.REGISTRATION_RESULT, submit.token, accepted=True)
+        self.assertTerminal(result, "all_required_ids_registered", True)
+        self.assertAction(result, A.DISCARD_PROVISIONAL)
+        self.assertNotIn(A.SUBMIT_REGISTRATION, [a.kind for a in result.actions])
+        self.assertFalse(h.m.provisional)
+        self.assertIsNone(h.m.attempts.pending_revisit())
+
+    def test_provisional_near_trigger_that_stops_far_cannot_start_confirmation(self):
+        h, sign = self.store_far()
+        h.resume()
+        h.send(E.CANDIDATE, **sign, robot_pose=(2.64, 0., 0.))
+        h.send(E.CANCEL_ACK, h.m.cancel_token)
+        result = h.send(E.TURN_SKIPPED, h.m.operation_token, robot_pose=(2.5, 0., 0.))
+        self.assertEqual(result.records[-1].reason, "confirmation_range_unavailable")
+        self.assertNotIn(A.START_CONFIRM, [a.kind for a in result.actions])
+        self.assertEqual(h.m.provisional["A"].entry.attempts, 0)
+
+    def test_near_failure_preserves_provisional_identity_for_next_near_sighting(self):
+        h, sign = self.store_far()
+        h.resume()
+        # Both sightings lie within the reserved 0.5 m cluster, on opposite
+        # sides of its centre. Their distance from each other exceeds 0.5 m.
+        h.send(E.CANDIDATE, **dict(sign, position=(5.5, 0., .34)), robot_pose=(3.5, 0., 0.))
+        h.send(E.CANCEL_ACK, h.m.cancel_token)
+        h.send(E.TURN_SKIPPED, h.m.operation_token)
+        h.send(E.CONFIRM_FAILED, h.m.operation_token)
+        self.assertEqual(h.m.provisional["A"].entry.position, sign["position"])
+        h.resume()
+        second = dict(sign, position=(4.75, 0., .34))
+        h.send(E.CANDIDATE, at=h.at + 3., **second, robot_pose=(2.25, 0., 0.))
+        h.send(E.CANCEL_ACK, h.m.cancel_token)
+        h.send(E.TURN_SKIPPED, h.m.operation_token)
+        start = h.action(A.START_CONFIRM).data
+        self.assertEqual((start["attempt"], start["far"]), (2, False))
+        h.send(E.CONFIRM_SUCCEEDED, h.m.operation_token, evidence=second)
+        self.assertEqual(h.action(A.SUBMIT_REGISTRATION).data["confirm_distance_m"], 2.5)
+
+    def test_provisional_keeps_exploring_then_falls_back_for_every_termination(self):
+        for reason in ("exploration_exhausted_incomplete", "time_budget", "persistent_stagnation",
+                       "unrecoverable_fault"):
+            with self.subTest(reason=reason):
+                h, _ = self.store_far(no_goal_rechecks=0)
+                h.resume(valid=False)
+                held = h.m.provisional["A"]
+                if reason == "exploration_exhausted_incomplete":
+                    # No near pose can be reached; the selector has exhausted this revisit.
+                    self.assertIs(h.m.attempts.next_revisit(), held.entry)
+                    self.assertIsNone(h.m.attempts.next_revisit())
+                    result = h.send(E.NO_GOAL, h.m.selection_token)
+                elif reason == "persistent_stagnation":
+                    result = h.send(E.TICK, at=h.at + h.m.config.stagnation_timeout_s)
+                else:
+                    result = h.send(E.FATAL if reason == "unrecoverable_fault" else E.BUDGET_EXHAUSTED)
+                self.assertTerminal(result, reason)
+                actions = [a.kind for a in result.actions]
+                self.assertLess(actions.index(A.SUBMIT_REGISTRATION), actions.index(A.SAVE_RESULT))
+                self.assertEqual(h.action(A.SUBMIT_REGISTRATION).data, {
+                    "target_id": "A", "evidence": held.evidence,
+                    "confirm_source": "far_fallback", "confirm_distance_m": 5.})
+                self.assertFalse(h.send(E.TICK).actions)
+
+    def test_provisional_reframes_for_revisit_and_fallback_and_keeps_original_history(self):
+        h, _ = self.store_far()
+        original = h.action(A.STORE_PROVISIONAL).data["evidence"]
+        shift = SimpleNamespace(position=lambda pos: (pos[0] + 2., *pos[1:]),
+                                pose=lambda pose: (pose[0] + 2., *pose[1:]))
+        h.m.reframe_sign_memory(shift)
+        self.assertEqual(h.m.attempts.pending_revisit().position[0], 7.125)
+        h.send(E.FATAL)
+        fallback = h.action(A.SUBMIT_REGISTRATION).data["evidence"]
+        self.assertEqual(fallback, dict(original, position=(7.125, 0., .34)))
+        self.assertEqual(original["position"][0], 5.125)
+
     def test_progress_during_a_sign_stop_restarts_the_clock(self):
         h = Harness(config=replace(Config(), stagnation_timeout_s=30, confirmation_retries=0))
         h.navigate()

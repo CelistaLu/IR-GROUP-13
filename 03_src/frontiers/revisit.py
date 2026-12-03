@@ -1,4 +1,4 @@
-"""Replaceable viewpoint policy for a failed confirmation."""
+"""Viewpoints for retrying a failed confirmation or improving a far one."""
 import math
 
 import numpy as np
@@ -96,7 +96,8 @@ def revisit_viewpoints(data, resolution, origin, robot_xy, entry, *, clearance=.
     `max_range_m` of the sign for every arrival point. 12-03 runs: after a
     failure from 3.7 m or 4.7 m the sightline revisit stopped 3.2 m and
     4.4 m away. The far shift and a far original pose come last, for signs
-    that can only be reached from far.
+    that can only be reached from far. A provisional sign already has far
+    evidence, so every candidate for it must allow a near arrival.
     """
     if entry.failed_pose is None or entry.position is None:
         return []
@@ -113,7 +114,12 @@ def revisit_viewpoints(data, resolution, origin, robot_xy, entry, *, clearance=.
     move = shift_m + arrival_tolerance_m
     _, _, distances = reachable_geometry(data, resolution, origin, robot_xy, clearance)
 
+    near_limit = max_range_m - arrival_tolerance_m
+    near_only = getattr(entry, "provisional", False)
+
     def reachable(vx, vy):
+        if near_only and math.hypot(vx - tx, vy - ty) > near_limit + 1.e-9:
+            return None, None
         c, r = world_to_grid(vx, vy, resolution, origin)
         if 0 <= r < distances.shape[0] and 0 <= c < distances.shape[1] and distances[r, c] >= 0:
             return (r, c), float(distances[r, c] * resolution)
@@ -144,7 +150,6 @@ def revisit_viewpoints(data, resolution, origin, robot_xy, entry, *, clearance=.
     shifted = distance - move
     if shifted < min_distance + arrival_tolerance_m:
         shifted = max(distance + move, min_distance + arrival_tolerance_m)
-    near_limit = max_range_m - arrival_tolerance_m
     near_shift = min(shifted, near_limit) if near_limit + 1.e-9 >= min_distance + arrival_tolerance_m else None
     original_near = min_distance <= distance + 1.e-9 and distance <= max_range_m + 1.e-9
     along = [near_shift] if near_shift is not None else []

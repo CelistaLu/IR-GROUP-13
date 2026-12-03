@@ -27,8 +27,8 @@ class Observation:
 class Association:
     """trust_id: inventory IDs. class_position: C-generated slots `C_<CLASS>_<n>`.
 
-    class_position creates a permanent instance ONLY from an accepted
-    registration (the confirmed mean position). An unconfirmed sighting merely
+    class_position reserves a slot at the mean position of a successful far
+    confirmation. Only registration makes it a confirmed instance. A raw sighting
     holds a slot while the core still refers to it (waiting for cancel,
     turning, confirming, registration pending) or for `hold_s` after its
     latest sighting. A noisy or spurious sighting therefore never consumes a
@@ -52,6 +52,7 @@ class Association:
             self._required = {f"C_{label}_{i}": label for label, n in sorted(self.counts.items())
                               for i in range(1, n + 1)}
         self.instances = {}  # slot -> (class, confirmed position); permanent
+        self.provisional = {}  # same shape; retained until near or fallback registration
         self.holds = {}      # slot -> (class, latest position, held_until); unconfirmed
         self.registered = set()
         self.last_stamps = {}
@@ -65,6 +66,8 @@ class Association:
         """Move confirmed and temporary anchors into the new map coordinates."""
         self.instances = {key: (label, transform_position(position))
                           for key, (label, position) in self.instances.items()}
+        self.provisional = {key: (label, transform_position(position))
+                            for key, (label, position) in self.provisional.items()}
         self.holds = {key: (label, transform_position(position), until)
                       for key, (label, position, until) in self.holds.items()}
 
@@ -109,13 +112,14 @@ class Association:
         return key
 
     def _slot(self, label, position, now, busy):
-        confirmed = [k for k, (c, p) in self.instances.items()
-                     if c == label and math.dist(p, position) <= self.radius]
-        if len(confirmed) > 1:
+        anchors = [key for group in (self.instances, self.provisional)
+                   for key, (c, p) in group.items()
+                   if c == label and math.dist(p, position) <= self.radius]
+        if len(anchors) > 1:
             self.last_reason = "ambiguous_cluster"
             return None
-        if confirmed:
-            return confirmed[0]  # Already registered: the caller ignores it.
+        if anchors:
+            return anchors[0]
         # Release holds the core no longer needs and that were not seen recently.
         for k in [k for k, (_, _, until) in self.holds.items() if now >= until and not busy(k)]:
             del self.holds[k]
@@ -128,7 +132,7 @@ class Association:
             key = held[0]
         else:
             free = [k for k, c in self._required.items()
-                    if c == label and k not in self.instances and k not in self.holds]
+                    if c == label and k not in self.instances and k not in self.provisional and k not in self.holds]
             if not free:
                 self.last_reason = "class_quota_reached"
                 return None
@@ -137,6 +141,12 @@ class Association:
         self.holds[key] = (label, tuple(position), now + self.hold_s)
         return key
 
+    def mark_provisional(self, key, position):
+        """Reserve the confirmed board's quota without reporting it as registered."""
+        if self.mode == "class_position":
+            self.provisional[key] = (self._required[key], tuple(position))
+            self.holds.pop(key, None)
+
     def mark_registered(self, key, position=None):
         """Record an ACCEPTED registration; class_position anchors it permanently."""
         self.registered.add(key)
@@ -144,6 +154,7 @@ class Association:
             if position is None or len(position) != 3 or not all(math.isfinite(v) for v in position):
                 raise ValueError("class_position registration needs the confirmed position")
             self.instances[key] = (self._required[key], tuple(position))
+            self.provisional.pop(key, None)
             self.holds.pop(key, None)
 
 
