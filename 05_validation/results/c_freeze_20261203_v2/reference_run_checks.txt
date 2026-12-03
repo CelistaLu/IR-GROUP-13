@@ -1,0 +1,16 @@
+run final_branch_baseline_01 (baseline, branch) against C freeze df89566
+RESULT PASS
+exit code 0
+
+run final_branch_proposed_01 (proposed, branch) against C freeze df89566
+RESULT PASS
+exit code 0
+
+run final_loop_baseline_01 (baseline, loop) against C freeze df89566
+RESULT PASS
+exit code 0
+
+run final_loop_proposed_01 (proposed, loop) against C freeze df89566
+RESULT PASS
+exit code 0
+

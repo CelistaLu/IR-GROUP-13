@@ -2,16 +2,16 @@
 
 给 B 和 D 跑批量实验用。C 负责解释策略、分析异常；批量运行由 B 和 D 负责。
 
-- 本说明只描述现有代码，**没有改动任何代码或参数**。
+- 本说明最初只描述现有代码。**12-03 晚 C 改了确认规则并重新冻结**，新版本是 `df89566`，冻结清单见 [c_freeze_20261203_v2](../c_freeze_20261203_v2/README_CN.md)；改了什么见 §5.4 和分支 README §4.1、§4.2。
 - 所有结果都来自 Gazebo 仿真，不是实体机器人。
 - 搭建工作区和版本核对见 12-02 交给 D 的复测说明 `README_for_D_CN.md`（单独交付，没有上传到本分支）。本文不重复。
 - **评分规则以本文第 8 节为准。** 那是 12-03 小组确认的版本；D 说明里给 blocked 指定的真值文件是错的，见 8.3。
 
 ## 0. 先说结论
 
-1. **C 的版本不变，仍是 `ab5b10d`。** 当前分支头 `90fad0f` 之后的提交只加了记录和 README；`03_src` 与 `ab5b10d` 逐字节相同（`git diff ab5b10d -- 03_src` 为空）。
+1. **C 的版本已更新为 `df89566`（12-03 第二次冻结）。** 相对上一次冻结的 `ab5b10d`，改了 `03_src` 里的 9 个文件，新增 2 个参数（`sign.max_confirm_range_m` = 2.5 m，`sign.max_confirm_incidence_deg` = 60°），其余参数不变。用 `ab5b10d` 跑的局单独作为一个批次，不和新版本的局混在一起统计。
 2. **Baseline 和 Proposed 的启动命令只差 `--strategy` 这一个参数。** 我对比了最近 5 局（固定版本冒烟 1 局，以及 12-01 S1 回归的 branch、blocked 各 2 局）的 `run_context.json`。109 个任务参数里，不同的只有：`strategy`、只有 Proposed 才读取的 6 个 `proposed.*`、`scene`、`run_id`，以及 12-01 由入口传入的 `slam_params_file`。其余全部相同。
-3. **所有参数都是试用值，还没有冻结。** 批量实验期间请不要改。如果改了，前后结果不能混在一起比较。
+3. **参数已冻结（`df89566`）。** 批量实验期间不要改。如果必须改，前后结果分批记录，不能混在一起比较。
 
 ## 1. 启动命令
 
@@ -46,7 +46,7 @@ bash 03_src/ros/g13_mission/scripts/live.sh --test search --motion-validation \
 - 一次只跑一局。开跑前确认没有残留的 Gazebo/ROS 进程。
 - C 跑批次时会先确认 `systemd-timesyncd` 没有运行，并在旁边监测系统时钟。出现回跳就中止这一局，并保留记录。
 - 失败的局也要保留，不要用重跑来替换。
-- **每局跑完后，用 C 的冻结核对脚本检查一遍。** 确认这一局用的是冻结的代码、参数和运行选项，见 [c_freeze_20261203](../c_freeze_20261203/README_CN.md)。结果为 `FAIL` 的局不要并进正式结果。
+- **每局跑完后，用 C 的冻结核对脚本检查一遍。** 确认这一局用的是冻结的代码、参数和运行选项，见 [c_freeze_20261203_v2](../c_freeze_20261203_v2/README_CN.md)（12-03 第二次冻结，取代 [c_freeze_20261203](../c_freeze_20261203/README_CN.md)）。结果为 `FAIL` 的局不要并进正式结果。
 - **建议（C 的建议，不是已定的规则）：** 同一场景按 Baseline、Proposed、Baseline、Proposed 交替跑，避免一种策略的局集中在同一时段。
 
 **`test_result.json` 的 `status`：**
@@ -213,8 +213,8 @@ bash 03_src/ros/g13_mission/scripts/live.sh --test search --motion-validation \
 ## 7. 参数总表（固定版本实际生效值）
 
 - **来源：** [mission.yaml](../../../03_src/ros/g13_mission/config/mission.yaml) 加上代码默认值。
-- **记录位置：** 每局会把全部 109 个参数写进 `results/<run_id>/run_context.json` 的 `parameters` 字段，可以逐局核对。
-- **状态：** 全部是试用值，未冻结。
+- **记录位置：** 每局会把全部参数写进 `results/<run_id>/run_context.json` 的 `parameters` 字段，可以逐局核对。`df89566` 起共 111 个（新增 2 个确认门限参数）。
+- **状态：** 已冻结（`df89566`，见 [c_freeze_20261203_v2](../c_freeze_20261203_v2/README_CN.md)）。
 
 | 类别 | 参数 | 值 |
 |---|---|---|
@@ -233,6 +233,7 @@ bash 03_src/ros/g13_mission/scripts/live.sh --test search --motion-validation \
 | 牌子 | `min_valid_detections` / `confirmation_spread_m` | 3 帧 / 0.3 m |
 | | `association_radius_m` / `association_hold_s` | 0.5 m / 2 s |
 | | `sign.max_attempts` / `sign.cooldown_s` / `sign.movement_m` | 4 次 / 2 s / 0.2 m |
+| | `sign.max_confirm_range_m` / `sign.max_confirm_incidence_deg`（`df89566` 新增） | 2.5 m / 60° |
 | | `sign.turn_threshold_deg` / `sign.retry_offset_deg` / `motion.spin_overshoot_deg` | 8° / 8° / 5° |
 | 健康与停稳 | `scan_stale_s` / `odom_stale_s` / `tf_stale_s` / `camera_stale_s` / `map_stale_s` | 2 / 1 / 2 / 2 / 10 s |
 | | `stop_dwell_s` / `stop_max_gap_s` | 1 s / 0.25 s（阈值 0.02 m/s、0.05 rad/s） |
@@ -270,7 +271,7 @@ bash 03_src/ros/g13_mission/scripts/live.sh --test search --motion-validation \
 | blocked 分母 | 6 块；另外单独统计可观测的 5 块 |
 
 - 对齐文件由评估方制作和校验。
-- C 这边冻结的代码、任务参数和运行选项，以及逐局核对脚本，见 [c_freeze_20261203](../c_freeze_20261203/README_CN.md)。
+- C 这边冻结的代码、任务参数和运行选项，以及逐局核对脚本，见 [c_freeze_20261203_v2](../c_freeze_20261203_v2/README_CN.md)（`df89566`）。上一次冻结 [c_freeze_20261203](../c_freeze_20261203/README_CN.md)（`ab5b10d`）的局另算一个批次。
 - 建议（C 的建议）：冻结时记下对齐文件和换算后真值文件的 SHA256，每局评分结果都引用这两个哈希。
 - 正式实验期间如果必须修改代码，修改前后分批记录，不混在一起统计。
 

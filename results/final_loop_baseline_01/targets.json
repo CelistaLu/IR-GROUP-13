@@ -1,0 +1,108 @@
+{
+  "schema_version": 2,
+  "required_ids": [
+    "C_ELECTRIC_1",
+    "C_ELECTRIC_2",
+    "C_EXIT_1",
+    "C_EXIT_2",
+    "C_VALVE_1",
+    "C_VALVE_2"
+  ],
+  "min_valid_detections": 3,
+  "runtime_complete": false,
+  "missing_ids": [
+    "C_ELECTRIC_2"
+  ],
+  "records": [
+    {
+      "target_id": "C_ELECTRIC_1",
+      "x": 7.0265640578421475,
+      "y": -4.964247162068418,
+      "frame_id": "map",
+      "first_confirmed_at": 165.222,
+      "valid_detection_count": 3,
+      "class_label": "ELECTRIC",
+      "z": 0.3238667278561722,
+      "image_ref": "165_201000000.png",
+      "image_refs": [
+        "164_802000000.png",
+        "165_000000000.png",
+        "165_201000000.png"
+      ],
+      "localization_epoch": 0,
+      "jumps_since_registration": 0
+    },
+    {
+      "target_id": "C_EXIT_1",
+      "x": -1.4080765222341196,
+      "y": -0.0055703007059652865,
+      "frame_id": "map",
+      "first_confirmed_at": 11.022,
+      "valid_detection_count": 3,
+      "class_label": "EXIT",
+      "z": 0.3252635865232561,
+      "image_ref": "11_001000000.png",
+      "image_refs": [
+        "10_602000000.png",
+        "10_800000000.png",
+        "11_001000000.png"
+      ],
+      "localization_epoch": 0,
+      "jumps_since_registration": 0
+    },
+    {
+      "target_id": "C_EXIT_2",
+      "x": 0.5174676614974801,
+      "y": -3.432891273010128,
+      "frame_id": "map",
+      "first_confirmed_at": 254.82,
+      "valid_detection_count": 3,
+      "class_label": "EXIT",
+      "z": 0.3257582504102333,
+      "image_ref": "254_802000000.png",
+      "image_refs": [
+        "254_400000000.png",
+        "254_601000000.png",
+        "254_802000000.png"
+      ],
+      "localization_epoch": 0,
+      "jumps_since_registration": 0
+    },
+    {
+      "target_id": "C_VALVE_1",
+      "x": 4.551728013791595,
+      "y": 5.117061884981945,
+      "frame_id": "map",
+      "first_confirmed_at": 123.24,
+      "valid_detection_count": 3,
+      "class_label": "VALVE",
+      "z": 0.3215922806027045,
+      "image_ref": "123_201000000.png",
+      "image_refs": [
+        "122_802000000.png",
+        "123_000000000.png",
+        "123_201000000.png"
+      ],
+      "localization_epoch": 0,
+      "jumps_since_registration": 0
+    },
+    {
+      "target_id": "C_VALVE_2",
+      "x": 4.149511753912626,
+      "y": 1.608167028819679,
+      "frame_id": "map",
+      "first_confirmed_at": 225.222,
+      "valid_detection_count": 3,
+      "class_label": "VALVE",
+      "z": 0.3256489135456541,
+      "image_ref": "225_201000000.png",
+      "image_refs": [
+        "224_802000000.png",
+        "225_000000000.png",
+        "225_201000000.png"
+      ],
+      "localization_epoch": 0,
+      "jumps_since_registration": 0
+    }
+  ]
+}
