@@ -105,7 +105,7 @@ a run, to score coverage, map quality and sign positions.
   6. strategy re-assessment.
 - **Cancel barrier.** A new action starts only after the old one is cancelled *and* the robot is verified to have stopped.
 - **Navigation failures and timeouts** select a new goal directly; they do not use recovery attempts. **Refused or aborted sweeps**, such as Nav2 Spin error 703 (collision ahead), also select a new goal instead of retrying the same viewpoint.
-- **Confirmation failures** cool the sign down for 10 s for the first two failures and 60 s after that. A required sign is never permanently given up.
+- **Confirmation failures** do not use recovery attempts. After a failure the robot makes one 8° offset retry at the same stop. The same sign can trigger again only after at least 2 s and 0.2 m of robot movement. Each sign has at most 4 confirmation attempts per run; after that it is given up for the rest of the run.
 - **Limits.** 600 s mission budget, 3 recovery cycles per run, 120 s stagnation limit. Running out of exploration before all signs are found ends the run as *incomplete*.
 - **Sign motion** ([sign_motion.py](03_src/mission_control/sign_motion.py)):
   - First a full start-up sweep. After stopping, the robot turns the camera to the sign and skips the turn if it is within 8°.
@@ -334,6 +334,8 @@ bash 03_src/ros/g13_mission/scripts/live.sh --test search --motion-validation \
 ```
 
 More detail on launching, identity modes and stop guarantees: [g13_mission/README.md](03_src/ros/g13_mission/README.md).
+
+For the team's batch runs, the confirmed parameters, launch commands, Baseline/Proposed difference, and switching, stop and recovery rules are summarised (in Chinese) in [b_d_strategy_brief_20261203](05_validation/results/b_d_strategy_brief_20261203/README_CN.md).
 
 ## 7. Open items and known limitations
 
