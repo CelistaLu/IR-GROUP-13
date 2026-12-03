@@ -1,0 +1,6 @@
+pilot_loop_proposed_01: true pose (-0.70,-1.98,+477deg) vs believed (-0.78,+0.54,+114deg): shift 2.52 m, turn -362.7 deg
+   scan similarity true vs believed: 49% of rays within 0.2 m
+   controls (same shift, 4 other free directions): median 12%, max 18%
+pilot_loop_proposed_02: true pose (+3.24,-2.47,+94deg) vs believed (+4.00,-2.50,+90deg): shift 0.76 m, turn -3.5 deg
+   scan similarity true vs believed: 44% of rays within 0.2 m
+   controls (same shift, 8 other free directions): median 4%, max 43%

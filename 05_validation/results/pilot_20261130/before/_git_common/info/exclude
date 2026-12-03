@@ -1,0 +1,10 @@
+# git ls-files --others --exclude-from=.git/info/exclude
+# Lines that start with '#' are comments.
+# For a project mostly in C, the following would be a good set of
+# exclude patterns (uncomment them if you want to use them):
+# *.[oa]
+# *~
+
+# Local integration workspace (pinned A/B sources and colcon build output); never commit.
+/06_experiments/mission_integration_20261124/members/
+/06_experiments/mission_integration_20261124/a_live/

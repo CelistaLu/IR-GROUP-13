@@ -1,0 +1,97 @@
+{
+  "run_id": "pilot_loop_proposed_01",
+  "strategy": "proposed",
+  "scene": "loop",
+  "association_mode": "class_position",
+  "b_evaluator_compatible": true,
+  "b_evaluator_matching": "class_position",
+  "b_evaluator_min_revision": "7ca8486 (feature/b-runtime-id-evaluation)",
+  "spawn_pose": [
+    -4.5,
+    0.0,
+    0.01,
+    0.0
+  ],
+  "seed": null,
+  "requested_seed_metadata": 0,
+  "seed_controlled": false,
+  "start_sim_time": 4.002,
+  "end_sim_time": 533.202,
+  "termination_reason": "all_required_ids_registered",
+  "core_termination_reason": "all_required_ids_registered",
+  "core_completed": true,
+  "completed": true,
+  "registered_ids": [
+    "C_ELECTRIC_1",
+    "C_ELECTRIC_2",
+    "C_EXIT_1",
+    "C_EXIT_2",
+    "C_VALVE_1",
+    "C_VALVE_2"
+  ],
+  "missing_ids": [],
+  "required_class_counts": {
+    "EXIT": 2,
+    "VALVE": 2,
+    "ELECTRIC": 2
+  },
+  "registered_class_counts": {
+    "ELECTRIC": 2,
+    "EXIT": 2,
+    "VALVE": 2
+  },
+  "missing_class_counts": {
+    "EXIT": 0,
+    "VALVE": 0,
+    "ELECTRIC": 0
+  },
+  "recoveries": 0,
+  "confirmation_attempts": 7,
+  "goal_switches": 1,
+  "goal_switches_definition": "goal_switches counts strategy_requested_switch requests",
+  "goal_switch_requests": 1,
+  "effective_goal_switches": 1,
+  "switched_goal_reselections": 0,
+  "proposed_alternatives_by_outcome": {
+    "switched": 1
+  },
+  "proposed_alternatives_by_reason": {
+    "switch_applied": 1
+  },
+  "proposed_no_switch": 0,
+  "proposed_throttled": 0,
+  "proposed_throttled_by_reason": {},
+  "navigation_goals": 27,
+  "sweeps_failed": 0,
+  "distance_m": 52.99785044006483,
+  "known_area_m2": 88.71500264391305,
+  "verified_stop": true,
+  "all_actions_terminal": true,
+  "final_frontier_diagnostics": {
+    "raw_frontier_cells": 675,
+    "clusters": 9,
+    "reachable_candidates": 0,
+    "robot_in_safe_free_space": true,
+    "safe_frontier_cells": 210,
+    "cooldown_filtered": 0,
+    "low_gain_filtered": 0,
+    "history_filtered": 0,
+    "eligible_candidates": 0
+  },
+  "wall_view_enabled": true,
+  "wall_view_counts": {
+    "issued": 16,
+    "arrived": 15,
+    "rejected": 0
+  },
+  "wall_view_rejection_reasons": {},
+  "wall_total_m": 64.0115736595103,
+  "wall_seen_m": 23.041491764178573,
+  "wall_abandoned_m": 0.9242771773452425,
+  "wall_unseen_m": 40.97008189533173,
+  "wall_remaining_m": 40.045804717986485,
+  "wall_viewpoint_attempts": 16,
+  "elapsed_sim_s": 529.2,
+  "identity_rule_open": "Group decision pending; B's offline class/position matching exists on an unmerged branch",
+  "output_errors": []
+}

@@ -1,0 +1,34 @@
+# C test variant S1. Source: 06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/src/g13_localization/config/slam.yaml
+# Old values below are the expected S0 values, verified separately on the active node.
+# loop_match_minimum_response_coarse: S0 0.35 -> S1 0.5
+# loop_match_minimum_response_fine: S0 0.45 -> S1 0.6
+# loop_match_minimum_chain_size: S0 10 -> S1 20
+# loop_search_maximum_distance: S0 3.0 -> S1 1.5
+# loop_search_space_dimension: S0 8.0 -> S1 4.0
+slam_toolbox:
+  ros__parameters:
+    use_sim_time: true
+    mode: mapping
+    odom_frame: odom
+    map_frame: map
+    base_frame: base_footprint
+    scan_topic: /scan
+    use_scan_matching: true
+    use_scan_barycenter: true
+    resolution: 0.05
+    max_laser_range: 20.0
+    minimum_time_interval: 0.1
+    minimum_travel_distance: 0.05
+    minimum_travel_heading: 0.05
+    transform_publish_period: 0.02
+    map_update_interval: 1.0
+    transform_timeout: 0.2
+    tf_buffer_duration: 30.0
+    throttle_scans: 1
+    do_loop_closing: true
+    enable_interactive_mode: false
+    loop_match_minimum_response_coarse: 0.5
+    loop_match_minimum_response_fine: 0.6
+    loop_match_minimum_chain_size: 20
+    loop_search_maximum_distance: 1.5
+    loop_search_space_dimension: 4.0

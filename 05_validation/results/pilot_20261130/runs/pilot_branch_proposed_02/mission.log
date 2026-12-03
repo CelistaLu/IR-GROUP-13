@@ -1,0 +1,28 @@
+[WARN] [1796011924.263716583] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1796011924.264013620] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [1796011924.755347154] [g13_mission]: Waiting for healthy inputs and Nav2; no mission budget consumed yet
+[INFO] [1796011932.483187040] [g13_mission]: Ready at simulation time 3.402
+[INFO] [1796011932.505165475] [g13_mission]: {"at": 3.402, "state": "VIEWPOINT_SWEEP", "phase": null, "registered_ids": [], "association_mode": "class_position"}
+[INFO] [1796011940.291938312] [g13_mission]: {"at": 11.202, "state": "TURNING", "phase": null, "registered_ids": [], "association_mode": "class_position"}
+[INFO] [1796011940.490043471] [g13_mission]: {"at": 11.4, "state": "CONFIRM", "phase": null, "registered_ids": [], "association_mode": "class_position"}
+[INFO] [1796011950.492482424] [g13_mission]: {"at": 21.402, "state": "TURNING", "phase": null, "registered_ids": [], "association_mode": "class_position"}
+[INFO] [1796011952.294106006] [g13_mission]: {"at": 23.202, "state": "CONFIRM", "phase": null, "registered_ids": [], "association_mode": "class_position"}
+[INFO] [1796011952.892761055] [g13_mission]: {"at": 23.802, "state": "VIEWPOINT_SWEEP", "phase": null, "registered_ids": [], "association_mode": "class_position"}
+[INFO] [1796011967.091913354] [g13_mission]: {"at": 38.001, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": ["C_EXIT_1"], "association_mode": "class_position"}
+[INFO] [1796011967.490088250] [g13_mission]: {"at": 38.4, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": ["C_EXIT_1"], "association_mode": "class_position"}
+[INFO] [1796011975.290438269] [g13_mission]: {"at": 46.2, "state": "VIEWPOINT_SWEEP", "phase": null, "registered_ids": ["C_EXIT_1"], "association_mode": "class_position"}
+[INFO] [1796011988.292608804] [g13_mission]: {"at": 59.202, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": ["C_EXIT_1"], "association_mode": "class_position"}
+[INFO] [1796011988.690661027] [g13_mission]: {"at": 59.601, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": ["C_EXIT_1"], "association_mode": "class_position"}
+[INFO] [1796012000.690971393] [g13_mission]: {"at": 71.601, "state": "VIEWPOINT_SWEEP", "phase": null, "registered_ids": ["C_EXIT_1"], "association_mode": "class_position"}
+[INFO] [1796012013.690441708] [g13_mission]: {"at": 84.6, "state": "EXPLORE", "phase": "SELECTING", "registered_ids": ["C_EXIT_1"], "association_mode": "class_position"}
+[INFO] [1796012014.092293664] [g13_mission]: {"at": 85.002, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": ["C_EXIT_1"], "association_mode": "class_position"}
+[INFO] [1796012015.293324191] [g13_mission]: {"at": 86.202, "state": "EXPLORE", "phase": "WAIT_CANCEL", "registered_ids": ["C_EXIT_1"], "association_mode": "class_position"}
+[INFO] [1796012016.691401575] [g13_mission]: {"at": 87.6, "state": "TURNING", "phase": null, "registered_ids": ["C_EXIT_1"], "association_mode": "class_position"}
+[INFO] [1796012016.891749239] [g13_mission]: {"at": 87.801, "state": "CONFIRM", "phase": null, "registered_ids": ["C_EXIT_1"], "association_mode": "class_position"}
+[INFO] [1796012017.493315725] [g13_mission]: {"at": 88.401, "state": "RESUME", "phase": null, "registered_ids": ["C_EXIT_1"], "association_mode": "class_position"}
+[INFO] [1796012017.890778833] [g13_mission]: {"at": 88.8, "state": "EXPLORE", "phase": "NAVIGATING", "registered_ids": ["C_VALVE_1", "C_EXIT_1"], "association_mode": "class_position"}
+[INFO] [1796012037.493949563] [g13_mission]: {"at": 108.402, "state": "EXPLORE", "phase": "WAIT_CANCEL", "registered_ids": ["C_VALVE_1", "C_EXIT_1"], "association_mode": "class_position"}
+[INFO] [1796012039.093096428] [g13_mission]: {"at": 110.001, "state": "TURNING", "phase": null, "registered_ids": ["C_VALVE_1", "C_EXIT_1"], "association_mode": "class_position"}
+[INFO] [1796012039.292375629] [g13_mission]: {"at": 110.202, "state": "CONFIRM", "phase": null, "registered_ids": ["C_VALVE_1", "C_EXIT_1"], "association_mode": "class_position"}
+[INFO] [1796012039.894524128] [g13_mission]: {"at": 110.802, "state": "RESUME", "phase": null, "registered_ids": ["C_VALVE_1", "C_EXIT_1"], "association_mode": "class_position"}
+[INFO] [1796012040.091570058] [g13_mission]: {"at": 111.0, "state": "COMPLETED", "phase": null, "registered_ids": ["C_VALVE_1", "C_ELECTRIC_1", "C_EXIT_1"], "association_mode": "class_position"}

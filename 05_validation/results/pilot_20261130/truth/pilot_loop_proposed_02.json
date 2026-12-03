@@ -1,0 +1,55 @@
+{
+  "run": "pilot_loop_proposed_02",
+  "registered_vs_truth": [
+    {
+      "target_id": "C_ELECTRIC_1",
+      "class": "ELECTRIC",
+      "nearest_same_class_board": "loop_sign_electric_04",
+      "horizontal_error_m": 0.4748257890706338
+    },
+    {
+      "target_id": "C_EXIT_1",
+      "class": "EXIT",
+      "nearest_same_class_board": "loop_sign_exit_00",
+      "horizontal_error_m": 0.06502067913532728
+    },
+    {
+      "target_id": "C_EXIT_2",
+      "class": "EXIT",
+      "nearest_same_class_board": "loop_sign_exit_01",
+      "horizontal_error_m": 0.0284193349679896
+    },
+    {
+      "target_id": "C_VALVE_1",
+      "class": "VALVE",
+      "nearest_same_class_board": "loop_sign_valve_03",
+      "horizontal_error_m": 0.012176259033620416
+    },
+    {
+      "target_id": "C_VALVE_2",
+      "class": "VALVE",
+      "nearest_same_class_board": "loop_sign_valve_02",
+      "horizontal_error_m": 0.07093838868567325
+    }
+  ],
+  "signs_with_good_view": {
+    "count": 2,
+    "of": 6,
+    "first_seen_mission_s": {
+      "loop_sign_exit_00": 6.000000000000001,
+      "loop_sign_valve_03": 319.2
+    }
+  },
+  "world_source": "05_validation/results/pilot_20261130/runs/pilot_loop_proposed_02/simulation/config/underground_loop_obstacles_signs.sdf.xacro",
+  "world_from_map_spawn_xyz_yaw": [
+    -4.5,
+    0.0,
+    0.01,
+    0.0
+  ],
+  "truth_board_count": 6,
+  "horizontal_error_median_m": 0.06502067913532728,
+  "horizontal_error_max_m": 0.4748257890706338,
+  "duplicate_nearest_board_ids": [],
+  "camera_frames_evaluated": 3000
+}

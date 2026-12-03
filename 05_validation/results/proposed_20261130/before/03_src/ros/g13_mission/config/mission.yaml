@@ -1,0 +1,25 @@
+g13_mission:
+  ros__parameters:
+    use_sim_time: true
+    strategy: baseline
+    scene: branch
+    association_mode: trust_id
+    association_radius_m: 0.5
+    association_hold_s: 2.0
+    min_valid_detections: 3
+    confirmation_spread_m: 0.3
+    tick_hz: 5.0
+    candidates_per_request: 3
+    planner_attempt_timeout_s: 2.0
+    fresh_map_wait_s: 6.0
+    sweep_angle_rad: 6.283185307179586
+    scan_stale_s: 2.0
+    odom_stale_s: 1.0
+    tf_stale_s: 2.0
+    camera_stale_s: 2.0
+    map_stale_s: 10.0
+    stop_dwell_s: 1.0
+    stop_max_gap_s: 0.25
+    startup_timeout_s: 90.0
+    # Unfrozen pilot settings. All core Config and FrontierSettings fields are
+    # also exposed as core.<field> and frontier.<field> parameters.

@@ -1,0 +1,252 @@
+{
+  "run_id": "pilot_branch_baseline_01",
+  "summary_saved": true,
+  "harness_status": "passed",
+  "mission": {
+    "scene": "branch",
+    "strategy": "baseline",
+    "termination_reason": "time_budget",
+    "completed": false,
+    "verified_stop": true,
+    "elapsed_sim_s": 601.8000000000001,
+    "distance_m": 59.28216168170758,
+    "registered_ids": [
+      "C_ELECTRIC_1",
+      "C_VALVE_1"
+    ],
+    "required_class_counts": {
+      "ELECTRIC": 1,
+      "VALVE": 1,
+      "EXIT": 1
+    },
+    "registered_class_counts": {
+      "ELECTRIC": 1,
+      "VALVE": 1
+    },
+    "recoveries": 0,
+    "sweeps_failed": 1,
+    "nav_102": 0,
+    "tf_extrapolation_log_lines": 0,
+    "clock_steps": 0,
+    "clock_backward_steps": 0,
+    "monitor_report_saved": true,
+    "monitor_stop_reason": null,
+    "clock_step_lines": []
+  },
+  "perception": {
+    "publisher_log_files": [
+      "detector_continuous.log"
+    ],
+    "published": 118,
+    "published_by_class": {
+      "EXIT": 13,
+      "VALVE": 44,
+      "ELECTRIC": 61
+    },
+    "source_frames": 118,
+    "multi_sign_frames": 0,
+    "publications_per_frame_histogram": {
+      "1": 118
+    },
+    "images_files": 118,
+    "images_bytes": 358818,
+    "mapped_csv_present": true,
+    "mapped_valid": 118,
+    "mapped_invalid": 0,
+    "invalid_by_reason": {},
+    "mapped_by_class": {
+      "EXIT": 13,
+      "VALVE": 44,
+      "ELECTRIC": 61
+    },
+    "mapped_id_counts": {
+      "empty": 118
+    },
+    "publications_also_in_mapped_csv": 118,
+    "published_without_mapped_record": 0,
+    "mapped_without_published_log": 0,
+    "b_run_context_class_only": true,
+    "b_start_logged_true": true
+  },
+  "confirmation": {
+    "triggered": 4,
+    "triggers_by_reason": {
+      "candidate_waiting_for_cancel": 3,
+      "revisit_waiting_for_stop": 1
+    },
+    "started": 6,
+    "succeeded": 2,
+    "confirmed_by_attempt_entry": {
+      "1": {
+        "class_label": "EXIT",
+        "registered": false,
+        "attempts": [
+          {
+            "at": 13.002,
+            "slot": "C_EXIT_1",
+            "position": [
+              -1.403399981717941,
+              -0.0029565877463906404,
+              0.3263105646646659
+            ],
+            "attempt": 1,
+            "mode": "align"
+          },
+          {
+            "at": 25.002,
+            "slot": "C_EXIT_1",
+            "position": [
+              -1.403399981717941,
+              -0.0029565877463906404,
+              0.3263105646646659
+            ],
+            "attempt": 2,
+            "mode": "retry"
+          },
+          {
+            "at": 288.801,
+            "slot": "C_EXIT_1",
+            "position": [
+              -1.403399981717941,
+              -0.0029565877463906404,
+              0.3263105646646659
+            ],
+            "attempt": 3,
+            "mode": "align"
+          },
+          {
+            "at": 300.801,
+            "slot": "C_EXIT_1",
+            "position": [
+              -1.403399981717941,
+              -0.0029565877463906404,
+              0.3263105646646659
+            ],
+            "attempt": 4,
+            "mode": "retry"
+          }
+        ],
+        "count": 4,
+        "at_limit": true
+      },
+      "2": {
+        "class_label": "VALVE",
+        "registered": true,
+        "attempts": [
+          {
+            "at": 90.801,
+            "slot": "C_VALVE_1",
+            "position": [
+              2.100277809349298,
+              2.306374842924467,
+              0.3252627392335459
+            ],
+            "attempt": 1,
+            "mode": "align"
+          }
+        ],
+        "count": 1,
+        "at_limit": false
+      },
+      "3": {
+        "class_label": "ELECTRIC",
+        "registered": true,
+        "attempts": [
+          {
+            "at": 132.402,
+            "slot": "C_ELECTRIC_1",
+            "position": [
+              5.437843599536894,
+              -0.03709762820457185,
+              0.3271952824496264
+            ],
+            "attempt": 1,
+            "mode": "align"
+          }
+        ],
+        "count": 1,
+        "at_limit": false
+      }
+    }
+  },
+  "distance_to_frontier_m": {
+    "threshold_m2": 0.25,
+    "guard_m": 2.0,
+    "minimum_hold_s": 5.0,
+    "otherwise_eligible_low_near_ticks": 107,
+    "strategy_hold_calls_inside_guard": 29,
+    "low_gain_strategy_hold_calls_inside_guard": 19,
+    "low_ticks_without_valid_pose": 0,
+    "ordinary_navigation_segments": 5,
+    "all_low_ticks": {
+      "count": 120,
+      "min": 0.0048,
+      "q1": 0.3141,
+      "median": 0.7786,
+      "q3": 1.048,
+      "max": 1.2904,
+      "below_guard": 120,
+      "at_or_beyond_guard": 0
+    },
+    "after_hold_low_ticks": {
+      "count": 107,
+      "min": 0.0048,
+      "q1": 0.2698,
+      "median": 0.682,
+      "q3": 1.1769,
+      "max": 1.2904,
+      "below_guard": 107,
+      "at_or_beyond_guard": 0
+    },
+    "first_low_after_hold_per_segment": {
+      "count": 5,
+      "min": 0.0411,
+      "q1": 0.5383,
+      "median": 0.8842,
+      "q3": 0.9724,
+      "max": 1.2904,
+      "below_guard": 5,
+      "at_or_beyond_guard": 0
+    }
+  },
+  "walls": {
+    "wall_view_counts": {
+      "issued": 20,
+      "arrived": 19,
+      "rejected": 1
+    },
+    "wall_view_rejection_reasons": {
+      "sweep_failed": 1
+    },
+    "wall_total_m": 32.0890765753099,
+    "wall_seen_m": 26.12633427416687,
+    "wall_abandoned_m": 2.344919956246739,
+    "wall_remaining_m": 3.6178223448962954,
+    "selection_timings_s": {
+      "compute_wall_s": {
+        "count": 20,
+        "min": 0.0869,
+        "q1": 0.1166,
+        "median": 0.1678,
+        "q3": 0.2449,
+        "max": 0.3568
+      },
+      "latency_wall_s": {
+        "count": 20,
+        "min": 0.1976,
+        "q1": 0.198,
+        "median": 0.2008,
+        "q3": 0.3988,
+        "max": 0.4017
+      },
+      "latency_sim_s": {
+        "count": 20,
+        "min": 0.198,
+        "q1": 0.198,
+        "median": 0.201,
+        "q3": 0.399,
+        "max": 0.402
+      }
+    }
+  }
+}

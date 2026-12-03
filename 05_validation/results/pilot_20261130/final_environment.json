@@ -1,0 +1,7 @@
+{
+  "timesyncd": "inactive",
+  "time_daemons": [],
+  "ros_gazebo_processes": [],
+  "closed_batch_cli_daemons": [],
+  "free_bytes": 9180790784
+}

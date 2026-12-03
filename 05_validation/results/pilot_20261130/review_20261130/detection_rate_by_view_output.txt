@@ -1,0 +1,8 @@
+runs: pilot_smoke_branch_baseline_01, pilot_branch_baseline_01, pilot_branch_baseline_02, pilot_branch_proposed_01, pilot_branch_proposed_02, pilot_loop_baseline_01, pilot_loop_baseline_02
+detected / frames with the board in view (range rows x incidence columns)
+                        0-10 deg         10-20 deg         20-30 deg         30-60 deg
+   0.8-1.2 m        68/123 (55%)       26/52 (50%)          0/6 (0%)       52/81 (64%)
+   1.2-1.6 m       230/959 (24%)     231/256 (90%)         4/7 (57%)       31/36 (86%)
+   1.6-2.0 m          0/365 (0%)          0/2 (0%)     190/201 (95%)       34/42 (81%)
+   2.0-2.5 m          0/205 (0%)         0/11 (0%)         3/8 (38%)       34/40 (85%)
+   2.5-3.0 m          0/113 (0%)                 -         0/21 (0%)        1/129 (1%)

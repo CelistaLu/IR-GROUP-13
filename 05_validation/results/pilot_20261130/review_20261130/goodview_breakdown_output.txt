@@ -1,0 +1,5 @@
+pilot_loop_proposed_01: frames 2640 | full check 0/6 | geometry only (no map) 2/6 | full check, frames before 261 s: 0/6
+pilot_loop_baseline_01: frames 2813 | full check 4/6 | geometry only (no map) 5/6
+final map pilot_loop_proposed_01 vs pilot_loop_baseline_01: occupied cells within 0.10 m 28%, within 0.25 m 42% (n=6325)
+final map pilot_loop_baseline_02 vs pilot_loop_baseline_01: occupied cells within 0.10 m 88%, within 0.25 m 100% (n=3429)
+final map pilot_loop_proposed_02 vs pilot_loop_baseline_01: occupied cells within 0.10 m 39%, within 0.25 m 62% (n=6679)

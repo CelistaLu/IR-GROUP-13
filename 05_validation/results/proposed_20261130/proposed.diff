@@ -1,0 +1,1161 @@
+--- a/03_src/mission_control/state_machine.py
++++ b/03_src/mission_control/state_machine.py
+@@ -170,6 +170,8 @@
+         self.now = self.start_time = self.last_progress = float(start_time)
+         self.history = []
+         self.goal = self.saved_goal = None
++        self._switched_goal = None
++        self.effective_switches = 0
+         self.nav_token = self.operation_token = None
+         self.goal_started_at = self.last_reassessment = self.now
+         self.operation_deadline = None
+@@ -205,6 +207,11 @@
+     @property
+     def complete(self):
+         return set(self.required_ids) <= self.registered_ids
++
++    @property
++    def goal_from_switch(self):
++        return (self._switched_goal is not None and self.goal is not None
++                and self.goal.goal_id == self._switched_goal.goal_id)
+ 
+     def _token(self):
+         self._serial += 1
+@@ -312,7 +319,7 @@
+ 
+     def _select(self, failed_goal=None):
+         self._state(State.EXPLORE, Phase.SELECTING)
+-        self.goal = None
++        self.goal = self._switched_goal = None
+         self.sweep_interrupted = False
+         self.nav_token = self.operation_token = None
+         self.selection_token = self._token()
+@@ -547,6 +554,9 @@
+             elif purpose == "switch":
+                 goal, self.replacement = self.replacement, None
+                 self._navigate(goal)
++                self._switched_goal = goal
++                self.effective_switches += 1
++                return "strategy_switch_applied"
+             elif purpose == "reselect":
+                 failed, self.failed_goal = self.failed_goal, None
+                 self._select(failed)
+@@ -593,6 +603,7 @@
+                 if k == EventKind.NAV_ARRIVED:
+                     if self.now - self.goal_started_at >= self.config.navigation_timeout_s:
+                         return self._navigation_failed("navigation_timeout", active=False)
++                    self._switched_goal = None
+                     self.last_progress = self.now
+                     if getattr(self.goal.data, "kind", None) == "revisit":
+                         reason = "revisit_slot_unavailable"
+@@ -678,6 +689,7 @@
+         Repeated failures stay bounded by stagnation and the mission budget.
+         """
+         failed = self.goal
++        self._switched_goal = None
+         self.saved_goal = None  # The failed goal is never resumed implicitly.
+         if active:
+             self.failed_goal = failed
+@@ -760,7 +772,8 @@
+                 self.last_reassessment = self.now
+                 try:
+                     decision = self.strategy.reassess(ReassessmentContext(
+-                        self.now, self.goal, self.goal_started_at, dict(e.data)))
++                        self.now, self.goal, self.goal_started_at, dict(e.data, nav_token=self.nav_token),
++                        self.goal_from_switch, self.effective_switches))
+                 except Exception:
+                     return self._end(False, "strategy_exception")
+                 if (not isinstance(decision, Decision) or
+--- a/03_src/mission_control/strategies.py
++++ b/03_src/mission_control/strategies.py
+@@ -1,5 +1,6 @@
+ """ROS-independent policy boundary. A policy cannot execute robot actions."""
+ from dataclasses import dataclass, field
++import math
+ from typing import Any, Hashable, Mapping, Protocol
+ 
+ 
+@@ -18,6 +19,19 @@
+     goal: Goal
+     goal_started_at: float
+     data: Mapping[str, Any] = field(default_factory=dict)
++    goal_from_switch: bool = False
++    effective_switches: int = 0
++
++
++@dataclass(frozen=True)
++class AlternativeResult:
++    """Current value and ranked, reachable replacement from one map snapshot."""
++    goal_id: Hashable
++    nav_token: int
++    map_seq: int
++    produced_at: float
++    current_gain_m2: float | None
++    replacement: Goal | None
+ 
+ 
+ @dataclass(frozen=True)
+@@ -42,3 +56,71 @@
+ class BaselineStrategy:
+     def reassess(self, context: ReassessmentContext) -> Decision:
+         return Decision.hold()
++
++
++def valid_gain(value):
++    return (isinstance(value, (int, float)) and not isinstance(value, bool)
++            and math.isfinite(value) and value >= 0)
++
++
++@dataclass(frozen=True)
++class ProposedStrategy:
++    threshold_m2: float = .25
++    result_ttl_s: float = 3.
++    max_map_lag: int = 3
++    max_switches: int = 3
++
++    def __post_init__(self):
++        for name in ("threshold_m2", "result_ttl_s"):
++            value = getattr(self, name)
++            if not valid_gain(value) or value == 0:
++                raise ValueError(f"{name} must be finite and positive")
++        for name in ("max_map_lag", "max_switches"):
++            value = getattr(self, name)
++            if type(value) is not int or value < 0:
++                raise ValueError(f"{name} must be a nonnegative integer")
++
++    def rejection_reason(self, context: ReassessmentContext) -> str | None:
++        if getattr(context.goal.data, "kind", None) != "frontier":
++            return "not_frontier"
++        if context.goal_from_switch:
++            return "goal_from_switch"
++        if context.effective_switches >= self.max_switches:
++            return "switch_limit"
++
++        result = context.data.get("alternative")
++        if not isinstance(result, AlternativeResult):
++            return "no_alternative"
++        if result.goal_id != context.goal.goal_id:
++            return "goal_changed"
++        if type(result.nav_token) is not int or result.nav_token != context.data.get("nav_token"):
++            return "nav_token_changed"
++        latest = context.data.get("map_seq")
++        if (type(result.map_seq) is not int or type(latest) is not int
++                or not 0 <= result.map_seq <= latest):
++            return "invalid_map_seq"
++        if latest - result.map_seq > self.max_map_lag:
++            return "map_lag"
++        if not valid_gain(result.produced_at) or not 0 <= context.now - result.produced_at <= self.result_ttl_s:
++            return "expired"
++        if not valid_gain(result.current_gain_m2):
++            return "invalid_current_gain"
++        if result.current_gain_m2 >= self.threshold_m2:
++            return "current_gain_at_or_above_threshold"
++
++        candidate = result.replacement
++        if not isinstance(candidate, Goal):
++            return "no_alternative"
++        if getattr(candidate.data, "kind", None) != "frontier":
++            return "alternative_not_frontier"
++        if candidate.goal_id == context.goal.goal_id:
++            return "same_goal"
++        gain = getattr(candidate.data, "expected_gain_m2", None)
++        if not valid_gain(gain) or gain < self.threshold_m2:
++            return "alternative_below_threshold"
++        return None
++
++    def reassess(self, context: ReassessmentContext) -> Decision:
++        if self.rejection_reason(context) is not None:
++            return Decision.hold()
++        return Decision.switch(context.data["alternative"].replacement)
+--- /dev/null
++++ b/03_src/mission_control/test_proposed_strategy.py
+@@ -0,0 +1,225 @@
++"""Offline policy and real state-machine handoff tests."""
++from dataclasses import replace
++from types import SimpleNamespace
++import unittest
++from unittest.mock import patch
++
++try:
++    from .state_machine import ActionKind as A, Config, EventKind as E, Phase, State
++    from .strategies import AlternativeResult, Decision, Goal, ProposedStrategy, ReassessmentContext
++    from .test_state_machine import Harness
++except ImportError:
++    from state_machine import ActionKind as A, Config, EventKind as E, Phase, State
++    from strategies import AlternativeResult, Decision, Goal, ProposedStrategy, ReassessmentContext
++    from test_state_machine import Harness
++
++
++def frontier(goal_id, gain=.5, kind="frontier", opportunistic=False):
++    return Goal(goal_id, SimpleNamespace(kind=kind, expected_gain_m2=gain,
++                                         opportunistic=opportunistic))
++
++
++class ProposedPolicyTests(unittest.TestCase):
++    def setUp(self):
++        self.policy = ProposedStrategy(threshold_m2=.25, result_ttl_s=3., max_map_lag=3, max_switches=2)
++        self.old = frontier("old")
++        self.new = frontier("new", gain=.25)
++        self.result = AlternativeResult("old", 5, 10, 8., .24, self.new)
++
++    def context(self, **data):
++        tick = dict(alternative=self.result, map_seq=10, nav_token=5)
++        tick.update(data)
++        return ReassessmentContext(10., self.old, 0., tick)
++
++    def assert_hold(self, context, reason):
++        self.assertEqual(self.policy.rejection_reason(context), reason)
++        self.assertEqual(self.policy.reassess(context), Decision.hold())
++
++    def test_high_and_invalid_snapshot_values_hold_even_when_live_gain_is_low(self):
++        for gain, reason in ((.25, "current_gain_at_or_above_threshold"),
++                             (1., "current_gain_at_or_above_threshold"),
++                             (None, "invalid_current_gain"), (float("nan"), "invalid_current_gain"),
++                             (float("inf"), "invalid_current_gain"), (-.1, "invalid_current_gain")):
++            with self.subTest(gain=gain):
++                result = replace(self.result, current_gain_m2=gain)
++                self.assert_hold(self.context(alternative=result, current_gain_m2=.01), reason)
++
++    def test_missing_low_value_and_nonfrontier_replacements_hold(self):
++        for candidate, reason in ((None, "no_alternative"), (frontier("low", .24), "alternative_below_threshold"),
++                                  (frontier("bad", float("nan")), "alternative_below_threshold"),
++                                  (frontier("clean", kind="cleanup"), "alternative_not_frontier"),
++                                  (self.old, "same_goal")):
++            with self.subTest(candidate=candidate):
++                self.assert_hold(self.context(alternative=replace(self.result, replacement=candidate)), reason)
++        self.assert_hold(self.context(alternative=None), "no_alternative")
++
++    def test_goal_and_token_must_match(self):
++        self.assert_hold(self.context(alternative=replace(self.result, goal_id="retired")), "goal_changed")
++        self.assert_hold(self.context(nav_token=6), "nav_token_changed")
++
++    def test_snapshot_lag_and_expiry_independently_invalidate_result(self):
++        self.assert_hold(self.context(map_seq=14), "map_lag")
++        self.assert_hold(self.context(map_seq=9), "invalid_map_seq")
++        self.assert_hold(self.context(alternative=replace(self.result, produced_at=6.99)), "expired")
++        self.assert_hold(self.context(alternative=replace(self.result, produced_at=10.1)), "expired")
++
++    def test_lagged_snapshot_can_switch_at_threshold_and_ttl_boundary(self):
++        for lag in (0, 1, 2, 3):
++            with self.subTest(lag=lag):
++                context = self.context(map_seq=10+lag, current_gain_m2=10.,
++                                       alternative=replace(self.result, produced_at=7.))
++                self.assertEqual(self.policy.reassess(context), Decision.switch(self.new))
++                self.assertEqual(self.policy.reassess(context), Decision.switch(self.new))
++
++    def test_cleanup_opportunistic_revisit_and_wall_always_hold(self):
++        for kind, opportunistic in (("cleanup", False), ("cleanup", True), ("revisit", False), ("wall_view", False)):
++            with self.subTest(kind=kind, opportunistic=opportunistic):
++                goal = frontier("old", kind=kind, opportunistic=opportunistic)
++                self.assert_hold(replace(self.context(), goal=goal), "not_frontier")
++
++    def test_switched_goal_and_run_limit_each_prevent_switch(self):
++        self.assert_hold(replace(self.context(), goal_from_switch=True), "goal_from_switch")
++        self.assert_hold(replace(self.context(), effective_switches=2), "switch_limit")
++
++    def test_invalid_configuration_is_rejected(self):
++        for kwargs in (dict(threshold_m2=float("nan")), dict(result_ttl_s=0.),
++                       dict(max_map_lag=-1), dict(max_switches=1.5)):
++            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
++                ProposedStrategy(**kwargs)
++
++
++class ProposedMachineTests(unittest.TestCase):
++    def navigation(self, *, max_switches=3, config=None):
++        h = Harness(strategy=ProposedStrategy(max_switches=max_switches), config=config)
++        h.navigate(frontier("initial"))
++        return h
++
++    def assessment(self, h, at=None, new_id="alternative", token=None):
++        at = h.m.goal_started_at + h.m.config.minimum_hold_s + .01 if at is None else at
++        nav_token = h.m.nav_token if token is None else token
++        result = AlternativeResult(h.m.goal.goal_id, nav_token, 21, at, .01, frontier(new_id))
++        return h.send(E.TICK, at=at, alternative=result, map_seq=22, nav_token=nav_token)
++
++    def applied_switch(self, h):
++        self.assessment(h)
++        step = h.send(E.CANCEL_ACK, h.m.cancel_token)
++        self.assertEqual(step.records[-1].reason, "strategy_switch_applied")
++        self.assertEqual(h.action(A.SEND_NAV).data["goal"].goal_id, "alternative")
++
++    def test_hold_then_cancel_barrier_and_fresh_navigation_token(self):
++        h = self.navigation()
++        old_token, start = h.m.nav_token, h.m.goal_started_at
++        with patch.object(ProposedStrategy, "reassess", wraps=h.m.strategy.reassess) as policy:
++            self.assessment(h, start+4.99)
++            policy.assert_not_called()
++            step = self.assessment(h)
++            policy.assert_called_once()
++        self.assertEqual(step.records[-1].reason, "strategy_requested_switch")
++        self.assertNotIn(A.SEND_NAV, [a.kind for a in step.actions])
++        self.assertEqual(h.m.phase, Phase.WAIT_CANCEL)
++        self.assertEqual(h.m.effective_switches, 0)
++        cancel = h.m.cancel_token
++        h.send(E.CANCEL_ACK, cancel+1)
++        self.assertEqual(h.m.nav_token, old_token)
++        self.assertEqual(h.m.effective_switches, 0)
++        step = h.send(E.CANCEL_ACK, cancel)
++        self.assertEqual(step.records[-1].reason, "strategy_switch_applied")
++        self.assertEqual(h.action(A.SEND_NAV).token, h.m.nav_token)
++        self.assertNotEqual(h.m.nav_token, old_token)
++        self.assertEqual(h.m.goal_started_at, h.at)
++        self.assertTrue(h.m.goal_from_switch)
++        h.send(E.CANCEL_ACK, cancel)
++        self.assertEqual(h.m.effective_switches, 1)
++
++    def test_confirm_sweep_recovery_and_selection_do_not_evaluate_policy(self):
++        for target in (State.CONFIRM, State.VIEWPOINT_SWEEP, State.HALT_RECOVER, Phase.SELECTING):
++            with self.subTest(target=target):
++                h = self.navigation()
++                if target == State.CONFIRM:
++                    h.confirm()
++                elif target == State.HALT_RECOVER:
++                    h.send(E.SENSOR_STALE)
++                else:
++                    h.send(E.NAV_ARRIVED, h.m.nav_token)
++                    if target == Phase.SELECTING:
++                        h.send(E.SWEEP_DONE, h.m.operation_token)
++                with patch.object(ProposedStrategy, "reassess", wraps=h.m.strategy.reassess) as policy:
++                    h.send(E.TICK, at=6.)
++                    policy.assert_not_called()
++
++    def test_cancel_failure_or_timeout_recovers_original_and_can_switch_again(self):
++        for outcome in (E.CANCEL_FAILED, E.TICK, E.SENSOR_STALE):
++            with self.subTest(outcome=outcome):
++                h = self.navigation()
++                self.assessment(h)
++                if outcome == E.TICK:
++                    h.send(outcome, at=h.m.cancel_deadline)
++                elif outcome == E.CANCEL_FAILED:
++                    h.send(outcome, h.m.cancel_token)
++                else:
++                    h.send(outcome)
++                self.assertEqual(h.m.state, State.HALT_RECOVER)
++                self.assertEqual(h.m.effective_switches, 0)
++                self.assertEqual(h.m.saved_goal.goal_id, "initial")
++                h.recovered()
++                self.assertEqual(h.action(A.VALIDATE_GOAL).data["goal"].goal_id, "initial")
++                h.resume()
++                self.assertEqual(h.m.goal.goal_id, "initial")
++                self.assertFalse(h.m.goal_from_switch)
++                self.applied_switch(h)
++                self.assertEqual(h.m.effective_switches, 1)
++
++    def test_confirmation_resumes_switched_goal_protected_from_another_switch(self):
++        h = self.navigation()
++        self.applied_switch(h)
++        switched_nav = h.m.nav_token
++        confirm = h.confirm()
++        h.send(E.CONFIRM_SUCCEEDED, confirm)
++        registration = h.action(A.SUBMIT_REGISTRATION)
++        self.assertEqual(h.action(A.VALIDATE_GOAL).data["goal"].goal_id, "alternative")
++        h.send(E.REGISTRATION_RESULT, registration.token, accepted=True)
++        h.resume()
++        self.assertNotEqual(h.m.nav_token, switched_nav)
++        self.assertTrue(h.m.goal_from_switch)
++        step = self.assessment(h, new_id="third")
++        self.assertEqual(step.records[-1].reason, "strategy_hold")
++        self.assertEqual(h.m.goal.goal_id, "alternative")
++        self.assertEqual(h.m.effective_switches, 1)
++
++    def test_sensor_recovery_after_effective_switch_validates_current_goal(self):
++        h = self.navigation()
++        self.applied_switch(h)
++        h.send(E.SENSOR_STALE)
++        h.recovered()
++        self.assertEqual(h.action(A.VALIDATE_GOAL).data["goal"].goal_id, "alternative")
++        h.send(E.GOAL_VALIDATED, h.m.validation_token, valid=True)
++        self.assertEqual(h.m.goal.goal_id, "alternative")
++        self.assertTrue(h.m.goal_from_switch)
++
++    def test_finish_or_timeout_ends_protection_and_cap_still_applies(self):
++        for outcome in (E.NAV_FAILED, E.NAV_TIMEOUT, E.NAV_ARRIVED):
++            with self.subTest(outcome=outcome):
++                h = self.navigation(max_switches=1)
++                self.applied_switch(h)
++                h.send(outcome, h.m.nav_token)
++                self.assertFalse(h.m.goal_from_switch)
++                if outcome == E.NAV_ARRIVED:
++                    h.send(E.SWEEP_DONE, h.m.operation_token)
++                elif outcome == E.NAV_TIMEOUT:
++                    h.send(E.CANCEL_ACK, h.m.cancel_token)
++                h.navigate(frontier("alternative"))
++                self.assertFalse(h.m.goal_from_switch)
++                self.assertEqual(self.assessment(h, new_id="third").records[-1].reason, "strategy_hold")
++                self.assertEqual(h.m.effective_switches, 1)
++
++    def test_stale_tick_cannot_supply_its_own_authoritative_token(self):
++        h = self.navigation()
++        self.assertEqual(self.assessment(h, token=h.m.nav_token+1).records[-1].reason, "strategy_hold")
++
++    def test_switch_does_not_refresh_stagnation_deadline(self):
++        h = self.navigation(config=Config(stagnation_timeout_s=8.))
++        last_progress = h.m.last_progress
++        self.applied_switch(h)
++        h.send(E.TICK, at=last_progress+8.)
++        self.assertEqual(h.action(A.SAVE_RESULT).data["reason"], "persistent_stagnation")
++        self.assertEqual(h.m.effective_switches, 1)
+--- a/03_src/ros/g13_mission/config/mission.yaml
++++ b/03_src/ros/g13_mission/config/mission.yaml
+@@ -2,6 +2,12 @@
+   ros__parameters:
+     use_sim_time: true
+     strategy: baseline
++    # Provisional until pilots. Used only for ordinary frontier navigation in Proposed.
++    proposed.threshold_m2: 0.25
++    proposed.result_ttl_s: 3.0
++    proposed.max_map_lag: 3
++    proposed.retry_interval_s: 5.0
++    proposed.max_switches: 3
+     scene: branch
+     association_mode: trust_id
+     association_radius_m: 0.5
+--- a/03_src/ros/g13_mission/g13_mission/node.py
++++ b/03_src/ros/g13_mission/g13_mission/node.py
+@@ -33,7 +33,7 @@
+ from tf2_ros import Buffer, TransformListener, TransformException
+ from g13_interfaces.msg import MappedObservation
+ from g13_mission_logic.state_machine import MissionMachine, Config, State, Phase, Event, EventKind as E, ActionKind as A, TERMINAL
+-from g13_mission_logic.strategies import BaselineStrategy, Goal
++from g13_mission_logic.strategies import BaselineStrategy, Goal, ProposedStrategy
+ from g13_mission_logic.sign_motion import SignAttempts, aim_yaw, compensated_turn, relative_yaw, retry_yaw
+ from g13_frontiers.frontier_selector import FrontierSelector, FrontierSettings, visible_unknown_area
+ from g13_frontiers.revisit import revisit_viewpoints
+@@ -41,6 +41,7 @@
+ from g13_target_register import TargetRegister, Confirmation
+ from .support import Association, Observation, ConfirmationEvidence, HealthMonitor, StopDetector, core_slot_busy
+ from .output import Output, plain
++from .proposed import ProposedReassessment
+ 
+ 
+ def seconds(stamp):
+@@ -65,9 +66,7 @@
+         self.run_id = param("run_id", "")
+         if not self.run_id or Path(self.run_id).name != self.run_id:
+             raise ValueError("run_id must be a nonempty new directory name")
+-        self.strategy_name = param("strategy", "baseline")
+-        if self.strategy_name != "baseline":
+-            raise ValueError("Only baseline is implemented; live Proposed is not available")
++        self.configure_strategy(param)
+         self.scene = param("scene", "branch")
+         bshare = Path(get_package_share_directory("g13_localization"))
+         inventory_path = Path(param("scenarios_file", str(bshare / "config/scenarios.yaml")))
+@@ -209,6 +208,21 @@
+         self.timer = self.create_timer(1/self.tick_hz, self.tick)
+         self.get_logger().info("Waiting for healthy inputs and Nav2; no mission budget consumed yet")
+ 
++    def configure_strategy(self, param):
++        self.strategy_name = param("strategy", "baseline")
++        if self.strategy_name == "baseline":
++            self.strategy = BaselineStrategy()
++            self.proposed = None
++        elif self.strategy_name == "proposed":
++            defaults = ProposedStrategy()
++            self.strategy = ProposedStrategy(**{f.name: param("proposed." + f.name, getattr(defaults, f.name))
++                                                for f in fields(defaults)})
++            self.proposed = ProposedReassessment(self, self.strategy, param("proposed.retry_interval_s", 5.))
++            self.switched_away = []
++            self.switched_goal_reselections = 0
++        else:
++            raise ValueError("strategy must be 'baseline' or 'proposed'")
++
+     def now(self):
+         return self.get_clock().now().nanoseconds / 1e9
+ 
+@@ -365,7 +379,7 @@
+             ready = (not health_reasons and all(s["active"] for s in self.lifecycle.values()) and
+                      all(c.server_is_ready() for c in (self.nav, self.planner, self.spin_client)))
+             if ready:
+-                self.machine = MissionMachine(self.association.required, self.config, BaselineStrategy(),
++                self.machine = MissionMachine(self.association.required, self.config, self.strategy,
+                                               start_time=now, attempts=self.attempts)
+                 self.distance = 0.
+                 self.enqueue(E.SYSTEM_READY)
+@@ -407,16 +421,22 @@
+             self.update_gain()
+             self.enqueue(E.TICK, current_gain_m2=self.current_gain, robot_pose=self.robot_pose,
+                 current_wall_length_m=self.wall_gain, wall_gain_goal_id=self.gain_key[1] if self.gain_key else None,
+-                wall_gain_nav_token=self.gain_key[2] if self.gain_key else None)
++                wall_gain_nav_token=self.gain_key[2] if self.gain_key else None,
++                **(self.proposed.tick_data(now) if self.proposed is not None else {}))
+             batch = [Event(kind, now, token, data) for kind, token, data in self.events]
+             self.events.clear()
+             for event in batch:
+                 self.output.log("events", event)
++            old_goal = self.machine.goal
+             step = self.machine.dispatch_many(batch)  # ONLY dispatch site/thread.
+             for record in step.records:
+                 self.output.log("transitions", record)
+                 if record.reason == "strategy_requested_switch":
+                     self.goal_switches += 1
++            if self.proposed is not None:
++                self.proposed.observe(step, now)
++                self.update_switch_history(step, old_goal, now)
++                self.proposed.schedule(now)
+             self.publish_state(now)
+             for action in step.actions:  # Never inside dispatch.
+                 self.execute(action)
+@@ -430,6 +450,8 @@
+         if self.pending_save is not None and self.save_future is None:
+             verified = self.all_terminal() and self.stop.stopped(now)
+             if verified or now >= self.save_deadline:
++                if self.proposed is not None and self.proposed.computing:
++                    return  # Account for the last worker result before freezing summary.
+                 if self.walls is not None:
+                     if self.wall_summary_future is None:
+                         self.wall_summary_future = self.compute.submit(self.walls.summary)
+@@ -448,6 +470,33 @@
+             except Exception as error:
+                 self.get_logger().error(f"Result save failed: {error}")
+             self.done = True
++
++    def update_switch_history(self, step, old_goal, now):
++        for record in step.records:
++            if record.reason == "strategy_requested_switch":
++                # Mark the outgoing operation before STOP can cancel it. Its
++                # result callback can precede the measured-stop acknowledgement.
++                cancel = next(a for a in record.actions if a.kind == A.CANCEL_NAV)
++                for op in reversed(self.operations):
++                    if op["kind"] == "nav" and op["token"] == cancel.data["nav_token"]:
++                        op["switch_cancel"] = True
++                        break
++            elif record.reason == "strategy_switch_applied":
++                self.submit(self.selector.defer, (old_goal.data, now), lambda _: None)
++                self.switched_away.append(old_goal)
++            elif record.reason == "goal_selected" and self.switched_away:
++                goal = next(a.data["goal"] for a in record.actions if a.kind == A.SEND_NAV)
++                if goal.data.kind != "frontier":
++                    continue
++                # A normal selection assigns a fresh goal_id even at the same
++                # position. Use the shared cooldown neighbourhood for attribution.
++                for previous in reversed(self.switched_away):
++                    separation = math.hypot(goal.data.x-previous.data.x, goal.data.y-previous.data.y)
++                    if separation < self.selector.settings.visit_radius:
++                        self.switched_goal_reselections += 1
++                        self.output.log("adapter", {"event": "switched_goal_reselected", "at": now,
++                            "goal": goal, "previous_goal": previous, "count": self.switched_goal_reselections})
++                        break
+ 
+     def poll_lifecycle(self, now):
+         if now < self.lifecycle_poll_at:
+@@ -993,8 +1042,9 @@
+                     data.update(target_id=key, fallback_id=key if self.association.mode == "trust_id" else None)
+                 self.enqueue(E.NAV_ARRIVED if success else E.NAV_FAILED, op["token"], **data)
+         elif op["kind"] == "nav":
+-            self.finish_pending.append({"op": op, "seq": self.map_seq, "deadline": self.now()+self.map_wait,
+-                                        "success": success, "travel": self.distance-op["distance"]})
++            if not op.get("switch_cancel"):
++                self.finish_pending.append({"op": op, "seq": self.map_seq, "deadline": self.now()+self.map_wait,
++                                            "success": success, "travel": self.distance-op["distance"]})
+             if not op["cancel_requested"]:
+                 self.enqueue(E.NAV_ARRIVED if success else E.NAV_FAILED, op["token"])
+         elif op["kind"] in ("turn", "arc_reset"):
+@@ -1113,6 +1163,11 @@
+             "missing_class_counts": {c: max(0, n-counts[c]) for c, n in self.association.counts.items()},
+             "recoveries": self.machine.recovery_count if self.machine else 0,
+             "confirmation_attempts": self.confirm_attempts, "goal_switches": self.goal_switches,
++            "goal_switches_definition": "goal_switches counts strategy_requested_switch requests",
++            "goal_switch_requests": self.goal_switches,
++            "effective_goal_switches": self.machine.effective_switches if self.machine else 0,
++            "switched_goal_reselections": self.switched_goal_reselections if self.proposed is not None else 0,
++            **(self.proposed.summary() if self.proposed is not None else {}),
+             "navigation_goals": self.goal_count, "sweeps_failed": self.sweep_failures, "distance_m": self.distance,
+             "known_area_m2": float(np.count_nonzero(self.grid[0] >= 0)*self.grid[1]**2) if self.grid else None,
+             "verified_stop": self.final_stop_verified, "all_actions_terminal": self.all_terminal(),
+@@ -1135,6 +1190,8 @@
+ 
+     def close_workers(self):
+         self.compute.shutdown(wait=True)
++        if self.proposed is not None:
++            self.proposed.close(self.last_now)
+         self.output.close()
+ 
+ 
+--- /dev/null
++++ b/03_src/ros/g13_mission/g13_mission/proposed.py
+@@ -0,0 +1,198 @@
++"""In-navigation Frontier calculations. All selector access runs on the compute worker."""
++from collections import Counter
++from dataclasses import dataclass
++import math
++
++from g13_frontiers.frontier_selector import visible_unknown_area
++from g13_mission_logic.state_machine import EventKind, Phase, State
++from g13_mission_logic.strategies import AlternativeResult, Goal, ReassessmentContext, valid_gain
++
++
++def _alternative(selector, grid, robot_xy, now, old, threshold):
++    """One immutable map reference for both values, including the selector's ranking."""
++    settings = selector.settings
++    xy = (old.data.x, old.data.y)
++    gain = visible_unknown_area(*grid, xy, settings.gain_radius)
++    if not valid_gain(gain):
++        return None, None, "invalid_current_gain"
++    if gain >= threshold:
++        return gain, None, "current_gain_at_or_above_threshold"
++    ranked, _ = selector.select(*grid, robot_xy, now)
++    for candidate in ranked:
++        # find_frontiers admits only reachable_geometry distances >= 0. Its
++        # travel_distance is that four-connected distance in metres. Keep the
++        # shared score order after removing opportunistic cleanup and neighbours.
++        if (candidate.kind == "frontier"
++                and math.dist(xy, (candidate.x, candidate.y)) >= settings.visit_radius
++                and valid_gain(candidate.expected_gain_m2) and candidate.expected_gain_m2 >= threshold
++                and valid_gain(candidate.travel_distance)):
++            return gain, candidate, None
++    return gain, None, "no_eligible_frontier"
++
++
++@dataclass
++class _Attempt:
++    old: Goal
++    token: int
++    map_seq: int
++    gain: float | None = None
++    result: AlternativeResult | None = None
++    used_lag: int | None = None
++
++
++class ProposedReassessment:
++    def __init__(self, node, policy, retry_interval_s):
++        if not valid_gain(retry_interval_s) or retry_interval_s == 0:
++            raise ValueError("proposed.retry_interval_s must be positive and finite")
++        self.node = node
++        self.policy = policy
++        self.retry_interval = retry_interval_s
++        self.attempt = None
++        self.retry = None
++        self.outcomes = Counter()
++        self.reasons = Counter()
++        self.throttled = Counter()
++
++    @property
++    def computing(self):
++        return self.attempt is not None and self.attempt.result is None
++
++    def _navigation_change(self, attempt):
++        machine = self.node.machine
++        if machine.goal is None or machine.goal.goal_id != attempt.old.goal_id:
++            return "goal_changed"
++        if machine.nav_token != attempt.token:
++            return "nav_token_changed"
++        if (machine.state != State.EXPLORE or machine.phase != Phase.NAVIGATING
++                or machine.cancel_token is not None):
++            return "navigation_interrupted"
++        return None
++
++    def _log(self, event, now, **extra):
++        a = self.attempt
++        candidate = a.result.replacement if a.result else None
++        self.node.output.log("adapter", dict(event=event, at=now, old_goal=a.old, nav_token=a.token,
++            map_seq=a.map_seq, latest_map_seq=self.node.map_seq, map_lag=self.node.map_seq-a.map_seq,
++            used_map_lag=a.used_lag, produced_at=a.result.produced_at if a.result else None,
++            current_gain_m2=a.gain, new_goal=candidate, reachability="safe_grid_connectivity",
++            expected_gain_m2=candidate.data.expected_gain_m2 if candidate else None,
++            score=candidate.data.score if candidate else None,
++            travel_distance_m=candidate.data.travel_distance if candidate else None, **extra))
++
++    def _finish(self, now, outcome, reason, **extra):
++        self._log("proposed_alternative_result", now, outcome=outcome, reason=reason, **extra)
++        self.outcomes[outcome] += 1
++        self.reasons[reason] += 1
++        self.attempt = None
++
++    def tick_data(self, now):
++        """Return a completed result only while the policy can use that exact snapshot."""
++        a, machine = self.attempt, self.node.machine
++        data = {"map_seq": self.node.map_seq}
++        if a is None or a.result is None or a.used_lag is not None:
++            return data
++        reason = self._navigation_change(a)
++        if reason is None:
++            data["alternative"] = a.result
++            context = ReassessmentContext(now, machine.goal, machine.goal_started_at,
++                dict(data, nav_token=machine.nav_token), machine.goal_from_switch, machine.effective_switches)
++            reason = self.policy.rejection_reason(context)
++        if reason is not None:
++            self._finish(now, "discarded", reason)
++            data.pop("alternative", None)
++        return data
++
++    def schedule(self, now):
++        """Submit work only after this tick's events and their priority have settled."""
++        n = self.node
++        machine = n.machine
++        if self.attempt is not None and self.attempt.result is not None:
++            return
++        if (machine.state != State.EXPLORE or machine.phase != Phase.NAVIGATING
++                or machine.cancel_token is not None or machine.goal is None
++                or machine.goal.data.kind != "frontier" or machine.goal_from_switch
++                or machine.effective_switches >= self.policy.max_switches
++                or now-machine.goal_started_at < machine.config.minimum_hold_s
++                or machine.nav_token is None or n.grid is None or n.robot_xy is None):
++            return
++        identity = (machine.goal.goal_id, machine.nav_token)
++        if (n.gain_key is None or n.gain_key[1:3] != identity or not valid_gain(n.current_gain)
++                or n.current_gain >= self.policy.threshold_m2):
++            return
++        if self.attempt is not None:
++            self.throttled["worker_busy"] += 1
++            return
++        if self.retry is not None and self.retry[0] == identity:
++            _, not_before, failed_map = self.retry
++            if now < not_before or n.map_seq <= failed_map:
++                self.throttled["retry_interval" if now < not_before else "map_not_advanced"] += 1
++                return
++        self._start(now)
++
++    def _start(self, now):
++        n = self.node
++        a = self.attempt = _Attempt(n.machine.goal, n.machine.nav_token, n.map_seq)
++
++        def compute(grid, robot_xy):
++            try:
++                gain, candidate, reason = _alternative(n.selector, grid, robot_xy, now,
++                                                       a.old, self.policy.threshold_m2)
++                error = None
++            except Exception as exc:
++                gain, candidate, reason, error = None, None, "worker_error", str(exc)
++            # Latest simulation-clock sample at completion. This can date the
++            # result slightly early, but a delayed pump cannot make it younger.
++            return gain, candidate, reason, error, n.last_now
++
++        def completed(reply):
++            if self.attempt is not a:  # Forced close already accounted for this job.
++                return
++            gain, candidate, reason, error, produced_at = reply
++            at = n.now()
++            a.gain = gain
++            if candidate is not None:
++                new = Goal(f"proposed_{a.token}_{a.map_seq}", candidate)
++                a.result = AlternativeResult(a.old.goal_id, a.token, a.map_seq, produced_at, gain, new)
++            changed = self._navigation_change(a)
++            if changed:
++                self._finish(at, "discarded", changed)
++            elif error is not None:
++                self._finish(at, "discarded", reason, error=error)
++                n.enqueue(EventKind.FATAL, error=error)
++            elif candidate is None:
++                self.retry = ((a.old.goal_id, a.token), at+self.retry_interval, n.map_seq)
++                self._finish(at, "not_found", reason)
++            else:
++                self.tick_data(at)  # Discard stale arrivals immediately, even between policy ticks.
++
++        n.submit(compute, (n.grid, n.robot_xy), completed)
++
++    def observe(self, step, now):
++        """Settle a result after dispatch, including failed cancellation and terminal events."""
++        a = self.attempt
++        if a is None or a.result is None:
++            return
++        for record in step.records:
++            if record.reason == "strategy_requested_switch":
++                a.used_lag = self.node.map_seq-a.map_seq
++                self._log("proposed_switch_requested", now)
++            elif record.reason == "strategy_switch_applied":
++                self._finish(now, "switched", "switch_applied")
++                return
++            elif a.used_lag is not None and (record.new_state != State.EXPLORE
++                    or record.new_phase != Phase.WAIT_CANCEL):
++                self._finish(now, "discarded", record.reason)
++                return
++        if a.used_lag is None:
++            self.tick_data(now)
++
++    def close(self, now):
++        if self.attempt is not None:
++            self._finish(now, "discarded", "node_shutdown")
++
++    def summary(self):
++        return dict(proposed_alternatives_by_outcome=dict(self.outcomes),
++                    proposed_alternatives_by_reason=dict(self.reasons),
++                    proposed_no_switch=self.outcomes["discarded"] + self.outcomes["not_found"],
++                    proposed_throttled=sum(self.throttled.values()),
++                    proposed_throttled_by_reason=dict(self.throttled))
+--- a/03_src/ros/g13_mission/scripts/run_live_test.py
++++ b/03_src/ros/g13_mission/scripts/run_live_test.py
+@@ -94,6 +94,7 @@
+     parser = argparse.ArgumentParser()
+     parser.add_argument('--test', choices=['exploration', 'mvp', 'fault', 'search'], required=True)
+     parser.add_argument('--scene', choices=['branch', 'loop'], default='branch')
++    parser.add_argument('--strategy', choices=['baseline', 'proposed'], default='baseline')
+     parser.add_argument('--association-mode', choices=['trust_id', 'class_position'])
+     parser.add_argument('--run-id', required=True)
+     parser.add_argument('--domain', type=int, default=183)
+@@ -175,7 +176,8 @@
+                   'output_root:='+str(logs/'b_telemetry'), 'simulation_dir:='+str(sim)]
+     mission_cmd = ['ros2', 'run', 'g13_mission', 'mission_node', '--ros-args',
+                    '--params-file', str(c_root/'03_src/ros/g13_mission/config/mission.yaml'),
+-                   '-p', 'run_id:='+args.run_id, '-p', 'output_root:='+str(results), '-p', 'scene:='+args.scene]
++                   '-p', 'run_id:='+args.run_id, '-p', 'output_root:='+str(results), '-p', 'scene:='+args.scene,
++                   '-p', 'strategy:='+args.strategy]
+     if association_mode is not None:
+         mission_cmd += ['-p', 'association_mode:='+association_mode]
+     if args.slam_params_file:
+--- /dev/null
++++ b/03_src/ros/g13_mission/tests/test_proposed_node.py
+@@ -0,0 +1,205 @@
++"""Deterministic scheduling of the real worker and selector, without a ROS graph."""
++from dataclasses import replace
++from types import SimpleNamespace
++import unittest
++from unittest.mock import Mock
++
++import numpy as np
++
++from g13_frontiers.frontier_core import Candidate, reachable_geometry, world_to_grid
++from g13_frontiers.frontier_selector import FrontierSelector, visible_unknown_area
++from g13_mission.proposed import ProposedReassessment
++from g13_mission_logic.state_machine import Config, Event, EventKind as E, MissionMachine, Phase, State
++from g13_mission_logic.strategies import Goal, ProposedStrategy
++
++
++class ProposedNodeTests(unittest.TestCase):
++    def setUp(self):
++        self.policy = ProposedStrategy()
++        # A known room bordered by unknown space; the old viewpoint in its
++        # middle sees no unknown. Other safe viewpoints can see its boundary.
++        grid = np.full((100, 100), -1)
++        grid[20:80, 20:80] = 0
++        self.snapshot = (grid, .1, (0., 0., 0.))
++        self.old = Goal("frontier_1", Candidate(5., 5., 0., 10, 1., 1.))
++        self.logs, self.jobs = [], []
++        self.m = MissionMachine(["exit"], Config(), self.policy)
++        self.m.dispatch(Event(E.SYSTEM_READY, 0.))
++        self.m.dispatch(Event(E.SWEEP_DONE, .1, self.m.operation_token))
++        self.m.dispatch(Event(E.GOAL_SELECTED, .2, self.m.selection_token, {"goal": self.old}))
++        self.n = SimpleNamespace(machine=self.m, grid=self.snapshot, selector=FrontierSelector(),
++            current_gain=.1, gain_key=(12, self.old.goal_id, self.m.nav_token, None),
++            robot_xy=(4., 4.), map_seq=12, last_now=5.2,
++            output=SimpleNamespace(log=lambda stream, row: self.logs.append(row)),
++            submit=lambda fn, args, done: self.jobs.append((fn, args, done)),
++            plan=Mock(side_effect=AssertionError("planner called during navigation")))
++        self.n.now = lambda: self.n.last_now
++        self.adapter = ProposedReassessment(self.n, self.policy, 5.)
++
++    def tick(self, t):
++        self.n.last_now = t
++        data = self.adapter.tick_data(t)
++        self.adapter.schedule(t)
++        return data
++
++    def complete(self):
++        fn, args, done = self.jobs.pop()
++        done(fn(*args))
++
++    def test_job_gates_identity_kind_state_hold_and_value(self):
++        self.tick(5.19)
++        for kind, opportunistic in (("wall_view", False), ("revisit", False), ("cleanup", False), ("cleanup", True)):
++            self.m.goal = Goal("frontier_1", replace(self.old.data, kind=kind, opportunistic=opportunistic))
++            self.tick(5.2)
++        self.m.goal = self.old
++        for state, phase in ((State.CONFIRM, None), (State.VIEWPOINT_SWEEP, None),
++                             (State.HALT_RECOVER, None), (State.EXPLORE, Phase.SELECTING)):
++            self.m.state, self.m.phase = state, phase
++            self.tick(5.2)
++        self.m.state, self.m.phase = State.EXPLORE, Phase.NAVIGATING
++        self.m.cancel_token = 80
++        self.tick(5.2)
++        self.m.cancel_token = None
++        for value in (None, self.policy.threshold_m2, 1., float("nan"), float("inf"), -1.):
++            self.n.current_gain = value
++            self.tick(5.2)
++        self.n.current_gain = 0.
++        self.n.gain_key = (12, "wrong", self.m.nav_token, None)
++        self.tick(5.2)
++        self.assertFalse(self.jobs)
++        self.n.gain_key = (12, self.old.goal_id, self.m.nav_token, None)
++        self.tick(5.2)
++        self.tick(5.4)
++        self.assertEqual(len(self.jobs), 1)
++        self.assertEqual(self.adapter.throttled["worker_busy"], 1)
++
++    def test_no_candidate_retries_only_after_interval_and_another_map(self):
++        self.n.selector.select = Mock(return_value=([], {}))
++        self.tick(5.2)
++        self.n.map_seq += 1
++        self.n.last_now = 6.
++        self.complete()
++        self.assertEqual(self.logs[-1]["reason"], "no_eligible_frontier")
++        self.tick(10.99)
++        self.tick(11.)
++        self.assertFalse(self.jobs)
++        self.n.map_seq += 1
++        self.tick(11.2)
++        self.assertEqual(len(self.jobs), 1)
++        summary = self.adapter.summary()
++        self.assertEqual(summary["proposed_alternatives_by_outcome"], {"not_found": 1})
++        self.assertEqual(summary["proposed_throttled_by_reason"], {"retry_interval": 1, "map_not_advanced": 1})
++        self.assertEqual((summary["proposed_no_switch"], summary["proposed_throttled"]), (1, 2))
++
++    def test_value_recomputed_before_selector_on_snapshot(self):
++        self.n.grid = (np.full((100, 100), -1), *self.snapshot[1:])
++        self.n.selector.select = Mock()
++        self.tick(5.2)  # Cached value is low, but this snapshot sees unknown.
++        self.complete()
++        self.n.selector.select.assert_not_called()
++        self.assertEqual(self.logs[-1]["reason"], "current_gain_at_or_above_threshold")
++        self.n.map_seq += 1
++        self.tick(6.)
++        self.assertFalse(self.jobs)
++
++    def test_one_grid_for_both_values_and_reachable_route_even_two_maps_later(self):
++        self.tick(5.2)
++        self.n.grid = (np.full((100, 100), -1), *self.snapshot[1:])
++        self.n.map_seq += 2
++        self.n.last_now = 6.
++        self.complete()
++        data = self.tick(6.2)
++        result = data["alternative"]
++        self.assertEqual((result.map_seq, data["map_seq"]), (12, 14))
++        self.assertEqual(result.current_gain_m2, 0.)
++        candidate = result.replacement.data
++        self.assertAlmostEqual(candidate.expected_gain_m2, visible_unknown_area(*self.snapshot,
++            (candidate.x, candidate.y), self.n.selector.settings.gain_radius))
++        _, _, distances = reachable_geometry(*self.snapshot, self.n.robot_xy, self.n.selector.settings.clearance)
++        col, row = world_to_grid(candidate.x, candidate.y, *self.snapshot[1:])
++        self.assertGreaterEqual(distances[row, col], 0)
++        self.assertAlmostEqual(candidate.travel_distance, distances[row, col]*self.snapshot[1])
++        self.n.plan.assert_not_called()
++        step = self.m.dispatch(Event(E.TICK, 6.2, data=data))
++        self.adapter.observe(step, 6.2)
++        self.assertFalse(self.adapter.throttled)
++        self.assertEqual(self.logs[-1]["event"], "proposed_switch_requested")
++        self.assertEqual(self.logs[-1]["used_map_lag"], 2)
++        self.n.map_seq = 16  # Freshness is checked on use, not again after ACK.
++        step = self.m.dispatch(Event(E.CANCEL_ACK, 7.5, self.m.cancel_token))
++        self.adapter.observe(step, 7.5)
++        row = self.logs[-1]
++        self.assertEqual((row["outcome"], row["old_goal"], row["new_goal"]), ("switched", self.old, result.replacement))
++        self.assertEqual((row["used_map_lag"], row["map_lag"], row["score"]), (2, 4, candidate.score))
++        self.assertEqual(row["reachability"], "safe_grid_connectivity")
++
++    def test_lag_and_result_age_are_independent_even_with_delayed_callback(self):
++        self.tick(5.2)
++        self.n.map_seq += 4
++        self.complete()
++        self.assertEqual((self.logs[-1]["reason"], self.logs[-1]["map_lag"]), ("map_lag", 4))
++        self.tick(6.)
++        fn, args, done = self.jobs.pop()
++        reply = fn(*args)
++        self.n.last_now = 10.
++        done(reply)
++        self.assertEqual(self.logs[-1]["reason"], "expired")
++        self.assertEqual(self.logs[-1]["produced_at"], 6.)
++
++    def test_running_job_remains_single_across_token_change_and_late_result_is_discarded(self):
++        self.tick(5.2)
++        self.m.nav_token += 1
++        self.n.gain_key = (12, self.old.goal_id, self.m.nav_token, None)
++        self.tick(5.4)
++        self.assertEqual(len(self.jobs), 1)
++        self.complete()
++        self.assertEqual(self.logs[-1]["reason"], "nav_token_changed")
++        self.assertNotIn("alternative", self.tick(6.))
++        self.assertEqual(len(self.jobs), 1)
++        self.m.goal = Goal("another_id", self.old.data)
++        self.complete()
++        self.assertEqual(self.logs[-1]["reason"], "goal_changed")
++
++    def test_cached_result_discarded_on_confirmation_or_delayed_use(self):
++        self.tick(5.2)
++        self.complete()
++        self.m.dispatch(Event(E.CANDIDATE, 5.3, data={"target_id": "exit"}))
++        self.assertNotIn("alternative", self.tick(5.4))
++        self.assertEqual(self.logs[-1]["reason"], "navigation_interrupted")
++        self.assertIsNone(self.adapter.attempt)
++
++    def test_selection_filters_cleanup_neighbours_threshold_and_retains_shared_score_order(self):
++        base = self.old.data
++        ranked = [replace(base, x=8., kind="cleanup", opportunistic=True, expected_gain_m2=2., score=10.),
++                  replace(base, x=5.2, expected_gain_m2=2., score=9.),
++                  replace(base, x=7.5, expected_gain_m2=.2, score=8.),
++                  replace(base, x=7., expected_gain_m2=.25, score=3.),
++                  replace(base, x=8., expected_gain_m2=1., score=2.)]
++        self.n.selector.select = Mock(return_value=(ranked, {}))
++        self.tick(5.2)
++        self.n.selector.select.assert_not_called()  # Only the submitted task calls select().
++        self.complete()
++        self.assertEqual(self.tick(5.4)["alternative"].replacement.data, ranked[3])
++        self.n.plan.assert_not_called()
++
++    def test_cooldown_filtered_by_shared_selector_when_choosing_an_alternative(self):
++        selector = self.n.selector
++        ranked, _ = selector.select(*self.snapshot, self.n.robot_xy, 1.)
++        selector.defer(ranked[0], 2.)
++        expected, _ = selector.select(*self.snapshot, self.n.robot_xy, 4.)
++        self.assertNotIn(ranked[0], expected)
++        self.tick(5.2)
++        self.complete()
++        self.assertEqual(self.tick(5.4)["alternative"].replacement.data, expected[0])
++        self.assertFalse(selector.visits)
++
++    def test_cancel_failure_logs_one_discard_and_no_applied_switch(self):
++        self.tick(5.2)
++        self.complete()
++        step = self.m.dispatch(Event(E.TICK, 5.4, data=self.tick(5.4)))
++        self.adapter.observe(step, 5.4)
++        step = self.m.dispatch(Event(E.CANCEL_FAILED, 5.6, self.m.cancel_token))
++        self.adapter.observe(step, 5.6)
++        self.assertEqual((self.logs[-1]["outcome"], self.logs[-1]["reason"]), ("discarded", "cancel_not_acknowledged"))
++        self.assertEqual(self.adapter.summary()["proposed_alternatives_by_outcome"], {"discarded": 1})
++        self.assertEqual(self.m.effective_switches, 0)
+--- /dev/null
++++ b/03_src/ros/g13_mission/tests/test_switch_adapter.py
+@@ -0,0 +1,156 @@
++"""Exercise the dispatch/finish and launcher entry points without starting any processes."""
++import importlib.util
++import json
++from pathlib import Path
++import sys
++import tempfile
++from types import MethodType, SimpleNamespace
++import unittest
++from unittest.mock import Mock, patch
++
++import numpy as np
++from g13_frontiers.frontier_selector import FrontierSelector
++from g13_mission.node import MissionNode
++from g13_mission_logic.state_machine import Event, EventKind as E, MissionMachine
++from g13_mission_logic.strategies import AlternativeResult, Goal
++
++
++class SwitchAdapterTests(unittest.TestCase):
++    def make_node(self, strategy):
++        grid = np.full((60, 60), -1)
++        grid[5:55, 5:35] = 0
++        n = SimpleNamespace(done=False, last_now=0., grid=(grid, .1, (0., 0., 0.)), map_seq=1,
++            robot_xy=(2., 3.), robot_pose=(2., 3., 0.), selector=FrontierSelector(), operations=[],
++            health=Mock(), health_was_stale=False, shutdown_requested=False, confirm=None,
++            current_gain=.01, gain_key=None, wall_gain=None, events=[], pending_save=None,
++            save_future=None, last_telemetry=-1., distance=0., map_wait=6., finish_pending=[],
++            goal_switches=0, output=Mock(), clock=0., submit=Mock())
++        n.now = lambda: n.clock
++        n.health.reasons.return_value = []
++        for name in ("refresh_tf", "pump_jobs", "update_plans", "update_cancel", "update_wall_coverage",
++                     "update_gain", "publish_state", "execute"):
++            setattr(n, name, Mock())
++        for name in ("enqueue", "update_switch_history", "update_finish"):
++            setattr(n, name, MethodType(getattr(MissionNode, name), n))
++        MissionNode.configure_strategy(n, lambda name, default: strategy if name == "strategy" else default)
++        n.machine = MissionMachine(["exit"], strategy=n.strategy)
++        n.machine.dispatch(Event(E.SYSTEM_READY, 0.))
++        n.machine.dispatch(Event(E.SWEEP_DONE, .1, n.machine.operation_token))
++        candidates, _ = n.selector.select(*n.grid, n.robot_xy, 0.)
++        self.old, self.new = Goal("initial", candidates[0]), Goal("replacement", candidates[-1])
++        n.machine.dispatch(Event(E.GOAL_SELECTED, .2, n.machine.selection_token, {"goal": self.old}))
++        n.gain_key = (1, self.old.goal_id, n.machine.nav_token, None)
++        self.op = dict(kind="nav", token=n.machine.nav_token, goal=self.old, before=n.selector.begin(self.old.data, *n.grid),
++            terminal=False, cancel_requested=False, timeout_reported=False, distance=0., deadline=60.)
++        n.operations.append(self.op)
++        return n
++
++    def tick(self, n, at, event=None, **data):
++        n.clock = at
++        if event:
++            kind, token = event
++            n.enqueue(kind, token, **data)
++        MissionNode.tick(n)
++
++    def request(self, n):
++        result = AlternativeResult(self.old.goal_id, n.machine.nav_token, 1, 5.2, .01, self.new)
++        n.proposed.tick_data = Mock(return_value={"map_seq": 1, "alternative": result})
++        self.tick(n, 5.3)
++        self.assertEqual(n.goal_switches, 1)
++        self.assertTrue(self.op["switch_cancel"])
++        self.assertEqual(n.machine.effective_switches, 0)
++        self.op["cancel_requested"] = True  # terminal action receipt before measured-stop ACK
++        MissionNode.motion_finished(n, self.op, 5, 0)
++        self.assertEqual(n.finish_pending, [])
++        n.submit.assert_not_called()
++
++    def test_applied_switch_only_cools_and_normal_reselection_counts_once(self):
++        n = self.make_node("proposed")
++        n.selector.finish = Mock(wraps=n.selector.finish)
++        self.request(n)
++        n.submit.side_effect = lambda fn, args, done: done(fn(*args))
++        self.tick(n, 6.4, (E.CANCEL_ACK, n.machine.cancel_token))
++        self.assertEqual(n.machine.effective_switches, 1)
++        n.submit.assert_called_once()
++        self.assertEqual(n.selector.cooldowns, [(self.old.data.x, self.old.data.y, 36.4)])
++        self.assertEqual(n.selector.visits, [])
++        n.selector.finish.assert_not_called()
++        blocked, _ = n.selector.select(*n.grid, n.robot_xy, 36.39)
++        self.assertNotIn(self.old.data, blocked)
++        eligible, _ = n.selector.select(*n.grid, n.robot_xy, 36.4)
++        self.assertEqual(eligible[0], self.old.data)  # original score and rank
++        self.tick(n, 36.4, (E.NAV_FAILED, n.machine.nav_token))
++        self.tick(n, 36.6, (E.GOAL_SELECTED, n.machine.selection_token), goal=Goal("fresh_id", eligible[0]))
++        self.assertEqual(n.switched_goal_reselections, 1)
++        logs = [row for (_, row), _ in n.output.log.call_args_list if isinstance(row, dict)
++                and row.get("event") == "switched_goal_reselected"]
++        self.assertEqual([row["previous_goal"].goal_id for row in logs], ["initial"])
++
++    def test_cancel_failure_neither_cools_nor_counts_an_effective_switch(self):
++        n = self.make_node("proposed")
++        self.request(n)
++        self.tick(n, 5.5, (E.CANCEL_FAILED, n.machine.cancel_token))
++        n.submit.assert_not_called()
++        self.assertFalse(n.selector.cooldowns)
++        self.assertFalse(n.selector.visits)
++        n.pending_save = {"reason": "test", "completed": False}
++        n.confirm_attempts = n.goal_count = n.sweep_failures = n.seed = 0
++        n.run_id = n.scene = "mock"
++        n.register = SimpleNamespace(records=[], missing_ids=["exit"])
++        n.association = SimpleNamespace(counts={"exit": 1}, mode="trust_id")
++        n.final_stop_verified = False
++        n.spawn = n.walls = n.wall_summary_future = None
++        n.final_frontier = n.wall_counts = n.wall_reasons = {}
++        n.evaluator_contract = lambda: {}
++        n.all_terminal = lambda: True
++        summary = MissionNode.summary(n, 5.5)
++        self.assertEqual((summary["goal_switches"], summary["goal_switch_requests"],
++                          summary["effective_goal_switches"], summary["switched_goal_reselections"]), (1, 1, 0, 0))
++
++    def test_sign_cancellation_records_a_failed_visit_for_both_strategies(self):
++        for strategy in ("baseline", "proposed"):
++            with self.subTest(strategy=strategy):
++                n = self.make_node(strategy)
++                self.tick(n, 5.3, (E.CANDIDATE, None), target_id="exit")
++                n.submit.assert_not_called()  # sign interrupted before the scheduler ran
++                self.op["cancel_requested"] = True
++                MissionNode.motion_finished(n, self.op, 5, 0)
++                n.map_seq += 1
++                n.submit.side_effect = lambda fn, args, done: done(fn(*args))
++                n.update_finish(6.)
++                self.assertEqual([v["succeeded"] for v in n.selector.visits], [False])
++
++    def test_baseline_low_gain_never_schedules_or_logs_alternatives(self):
++        n = self.make_node("baseline")
++        self.tick(n, 5.3)
++        self.assertIsNone(n.proposed)
++        n.submit.assert_not_called()
++        self.assertEqual(n.goal_switches, 0)
++        event = next(row for (stream, row), _ in n.output.log.call_args_list if stream == "events")
++        self.assertNotIn("alternative", event.data)
++        self.assertNotIn("map_seq", event.data)
++
++    def test_invalid_strategy_is_rejected(self):
++        with self.assertRaisesRegex(ValueError, "strategy"):
++            self.make_node("unknown")
++
++
++class LauncherTests(unittest.TestCase):
++    def test_strategy_flag_reaches_only_mission_command_and_defaults_to_baseline(self):
++        script = Path(__file__).resolve().parents[1] / "scripts/run_live_test.py"
++        spec = importlib.util.spec_from_file_location("launcher_for_test", script)
++        launcher = importlib.util.module_from_spec(spec)
++        spec.loader.exec_module(launcher)
++        class CommandCaptured(Exception):
++            pass
++        for flag, expected in (([], "baseline"), (["--strategy", "proposed"], "proposed")):
++            with self.subTest(expected=expected), tempfile.TemporaryDirectory() as directory:
++                args = [str(script), "--test", "exploration", "--run-id", "command_test", "--log-root", directory, *flag]
++                with patch.object(sys, "argv", args), patch.object(launcher, "simulation_copy", return_value=directory), \
++                        patch.object(launcher.subprocess, "Popen", side_effect=CommandCaptured), \
++                        self.assertRaises(CommandCaptured):
++                    launcher.main()
++                report = json.loads((Path(directory) / "command_test/test_context.json").read_text())
++                mission = report["mission_command"]
++                self.assertEqual(mission[mission.index("strategy:=" + expected)-1], "-p")
++                self.assertFalse(any(arg.startswith("strategy:=") for arg in report["launch_command"]))

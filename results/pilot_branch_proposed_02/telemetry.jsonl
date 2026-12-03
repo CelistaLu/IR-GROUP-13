@@ -1,0 +1,629 @@
+{"at": 3.402, "robot_xy": [-1.2207954964767485e-14, 4.697610371131397e-30], "robot_pose": [-1.2207954964767485e-14, 4.697610371131397e-30, 5.422536436646169e-16], "distance_m": 0.0, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 3.402, "at": 3.6, "receipt": 3.441, "robot_pose": [-1.220795529320451e-14, 4.697610193035143e-30, 5.422536436646169e-16], "map_seq": 3}
+{"event": "camera_view_pose", "image_stamp": 3.6, "at": 3.801, "receipt": 3.603, "robot_pose": [-4.01295127926311e-15, 3.091741919225657e-17, 0.010709999982750379], "map_seq": 3}
+{"event": "camera_view_pose", "image_stamp": 3.801, "at": 4.002, "receipt": 3.801, "robot_pose": [1.5950452110501125e-15, 5.531379064026905e-17, 0.0897479999575031], "map_seq": 4}
+{"event": "camera_view_pose", "image_stamp": 4.002, "at": 4.2, "receipt": 4.002, "robot_pose": [-1.3217189597129669e-14, -2.0597263065945355e-15, 0.1902479999573896], "map_seq": 4}
+{"event": "camera_view_pose", "image_stamp": 4.2, "at": 4.401, "receipt": 4.203, "robot_pose": [-2.9120100051800413e-14, -5.953846587406987e-15, 0.289247999957371], "map_seq": 4}
+{"event": "camera_view_pose", "image_stamp": 4.401, "at": 4.602, "receipt": 4.401, "robot_pose": [-4.505625023741175e-14, -1.1581652652812659e-14, 0.38974799995736775], "map_seq": 4}
+{"at": 4.602, "robot_xy": [-5.810097477156678e-14, -1.7596589634866305e-14], "robot_pose": [-5.810097477156678e-14, -1.7596589634866305e-14, 0.47524799995736694], "distance_m": 8.231954449389665e-14, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 4.602, "at": 4.8, "receipt": 4.602, "robot_pose": [-6.030582256976324e-14, -1.875638853238954e-14, 0.49024799995736695], "map_seq": 4}
+{"event": "camera_view_pose", "image_stamp": 4.8, "at": 5.001, "receipt": 4.8, "robot_pose": [-7.440364013052347e-14, -2.720482029316956e-14, 0.5892479999573672], "map_seq": 4}
+{"event": "camera_view_pose", "image_stamp": 5.001, "at": 5.202, "receipt": 5.004, "robot_pose": [-8.779347467457266e-14, -3.715881089140137e-14, 0.6897479999573671], "map_seq": 5}
+{"event": "camera_view_pose", "image_stamp": 5.202, "at": 5.4, "receipt": 5.202, "robot_pose": [-1.001112125787258e-13, -4.8412281515542164e-14, 0.7902479999573675], "map_seq": 5}
+{"event": "camera_view_pose", "image_stamp": 5.4, "at": 5.601, "receipt": 5.4, "robot_pose": [-1.1108947541385114e-13, -6.064371602202244e-14, 0.8892479999573671], "map_seq": 5}
+{"event": "camera_view_pose", "image_stamp": 5.601, "at": 5.802, "receipt": 5.601, "robot_pose": [-1.2093575457782785e-13, -7.412215775083693e-14, 0.9897479999573673], "map_seq": 5}
+{"at": 5.802, "robot_xy": [-1.2915643398401934e-13, -8.806609701783631e-14], "robot_pose": [-1.2915643398401934e-13, -8.806609701783631e-14, 1.0872479999573677], "distance_m": 1.839712331518963e-13, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 5.802, "at": 6.0, "receipt": 5.802, "robot_pose": [-1.2938410565828263e-13, -8.850929573238146e-14, 1.090247999957368], "map_seq": 6}
+{"event": "camera_view_pose", "image_stamp": 6.0, "at": 6.201, "receipt": 6.0, "robot_pose": [-1.3624921590305807e-13, -1.0344236263776653e-13, 1.1892479999573675], "map_seq": 6}
+{"event": "camera_view_pose", "image_stamp": 6.201, "at": 6.402, "receipt": 6.201, "robot_pose": [-1.4167698913752518e-13, -1.1921899746751496e-13, 1.289747999957368], "map_seq": 6}
+{"event": "camera_view_pose", "image_stamp": 6.402, "at": 6.6, "receipt": 6.402, "robot_pose": [-1.4549489243490825e-13, -1.3546067864854073e-13, 1.3902479999573674], "map_seq": 6}
+{"event": "camera_view_pose", "image_stamp": 6.6, "at": 6.801, "receipt": 6.6, "robot_pose": [-1.4764035241916752e-13, -1.5175550790965844e-13, 1.4892479999573673], "map_seq": 6}
+{"event": "camera_view_pose", "image_stamp": 6.801, "at": 7.002, "receipt": 6.801, "robot_pose": [-1.4816637835146946e-13, -1.6843162540340522e-13, 1.5897479999573687], "map_seq": 7}
+{"at": 7.002, "robot_xy": [-1.4718618903678268e-13, -1.8359159266651806e-13], "robot_pose": [-1.4718618903678268e-13, -1.8359159266651806e-13, 1.681247999957368], "distance_m": 2.826260106233948e-13, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 7.002, "at": 7.2, "receipt": 7.002, "robot_pose": [-1.4700806065264456e-13, -1.8507571048707383e-13, 1.6902479999573679], "map_seq": 7}
+{"event": "camera_view_pose", "image_stamp": 7.2, "at": 7.401, "receipt": 7.2, "robot_pose": [-1.4425104647298165e-13, -2.0127846080226874e-13, 1.789247999957368], "map_seq": 7}
+{"event": "camera_view_pose", "image_stamp": 7.401, "at": 7.602, "receipt": 7.401, "robot_pose": [-1.3967499277770826e-13, -2.1782518335976519e-13, 1.8897479999573652], "map_seq": 7}
+{"event": "camera_view_pose", "image_stamp": 7.602, "at": 7.8, "receipt": 7.602, "robot_pose": [-1.3330272480386616e-13, -2.343015459653685e-13, 1.9902479999573581], "map_seq": 7}
+{"event": "camera_view_pose", "image_stamp": 7.8, "at": 8.001, "receipt": 7.8, "robot_pose": [-1.2543561072157972e-13, -2.498240776756966e-13, 2.089247999957353], "map_seq": 8}
+{"event": "camera_view_pose", "image_stamp": 8.001, "at": 8.202, "receipt": 8.001, "robot_pose": [-1.1592281755486743e-13, -2.6470969047436327e-13, 2.189747999957347], "map_seq": 8}
+{"at": 8.202, "robot_xy": [-1.0669105619129499e-13, -2.765716695615555e-13], "robot_pose": [-1.0669105619129499e-13, -2.765716695615555e-13, 2.2752479999573416], "distance_m": 3.8553058639778275e-13, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 8.202, "at": 8.4, "receipt": 8.202, "robot_pose": [-1.0496473607107146e-13, -2.785661511606174e-13, 2.2902479999573404], "map_seq": 8}
+{"event": "camera_view_pose", "image_stamp": 8.4, "at": 8.601, "receipt": 8.4, "robot_pose": [-9.28618124925428e-14, -2.9107045981386556e-13, 2.389247999957335], "map_seq": 8}
+{"event": "camera_view_pose", "image_stamp": 8.600999999999999, "at": 8.802, "receipt": 8.601, "robot_pose": [-7.937677513244162e-14, -3.024825563087952e-13, 2.4897479999573284], "map_seq": 8}
+{"event": "camera_view_pose", "image_stamp": 8.802, "at": 9.0, "receipt": 8.802, "robot_pose": [-6.480971230401521e-14, -3.1247656689659524e-13, 2.590247999957322], "map_seq": 9}
+{"event": "camera_view_pose", "image_stamp": 9.0, "at": 9.201, "receipt": 9.0, "robot_pose": [-4.9556472250193916e-14, -3.2085413506242445e-13, 2.6892479999573164], "map_seq": 9}
+{"event": "camera_view_pose", "image_stamp": 9.201, "at": 9.402, "receipt": 9.201, "robot_pose": [-3.329683059055355e-14, -3.277612679718434e-13, 2.7897479999573105], "map_seq": 9}
+{"at": 9.402, "robot_xy": [-1.694115409520394e-14, -3.3288342945275494e-13], "robot_pose": [-1.694115409520394e-14, -3.3288342945275494e-13, 2.8872479999573044], "distance_m": 4.931539800030539e-13, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 9.402, "at": 9.6, "receipt": 9.402, "robot_pose": [-1.6429387095772588e-14, -3.3301157022906145e-13, 2.890247999957304], "map_seq": 9}
+{"event": "camera_view_pose", "image_stamp": 9.6, "at": 9.801, "receipt": 9.6, "robot_pose": [6.201062335449656e-16, -3.3649800851123547e-13, 2.989247999957298], "map_seq": 9}
+{"event": "camera_view_pose", "image_stamp": 9.801, "at": 10.002, "receipt": 9.801, "robot_pose": [1.8193654363561108e-14, -3.3829942693749883e-13, 3.089747999957292], "map_seq": 10}
+{"event": "camera_view_pose", "image_stamp": 10.002, "at": 10.2, "receipt": 10.002, "robot_pose": [4.258720749521148e-14, -3.383582608956367e-13, -3.11014530720046], "map_seq": 10}
+{"event": "camera_view_pose", "image_stamp": 10.2, "at": 10.401, "receipt": 10.2, "robot_pose": [5.422828980531342e-14, -3.3788840737794435e-13, -3.0956853071797803], "map_seq": 10}
+{"event": "camera_view_pose", "image_stamp": 10.401, "at": 10.602, "receipt": 10.401, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796826], "map_seq": 10}
+{"at": 10.602, "robot_xy": [5.422828980531342e-14, -3.378884073779443e-13], "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "distance_m": 5.648155080620842e-13, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 10.602, "at": 10.8, "receipt": 10.602, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 10}
+{"event": "camera_view_pose", "image_stamp": 10.8, "at": 11.001, "receipt": 10.8, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 11}
+{"event": "camera_view_pose", "image_stamp": 11.001, "at": 11.202, "receipt": 11.001, "robot_pose": [5.422828980531341e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 11}
+{"event": "camera_view_pose", "image_stamp": 11.202, "at": 11.4, "receipt": 11.223, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 11}
+{"event": "camera_view_pose", "image_stamp": 11.4, "at": 11.601, "receipt": 11.421, "robot_pose": [5.422828980531341e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 11}
+{"event": "camera_view_pose", "image_stamp": 11.600999999999999, "at": 11.802, "receipt": 11.601, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 11}
+{"at": 11.802, "robot_xy": [5.422828980531342e-14, -3.378884073779443e-13], "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "distance_m": 5.648155080620842e-13, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 11.802, "at": 12.0, "receipt": 11.802, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 12}
+{"event": "camera_view_pose", "image_stamp": 12.0, "at": 12.201, "receipt": 12.0, "robot_pose": [5.422828980531342e-14, -3.3788840737794435e-13, -3.0956853071796657], "map_seq": 12}
+{"event": "camera_view_pose", "image_stamp": 12.201, "at": 12.402, "receipt": 12.201, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 12}
+{"event": "camera_view_pose", "image_stamp": 12.402, "at": 12.6, "receipt": 12.402, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 12}
+{"event": "camera_view_pose", "image_stamp": 12.6, "at": 12.801, "receipt": 12.6, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 12}
+{"event": "camera_view_pose", "image_stamp": 12.801, "at": 13.002, "receipt": 12.801, "robot_pose": [5.422828980531341e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 13}
+{"at": 13.002, "robot_xy": [5.422828980531342e-14, -3.378884073779443e-13], "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "distance_m": 5.648155080620842e-13, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 13.002, "at": 13.2, "receipt": 13.002, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 13}
+{"event": "camera_view_pose", "image_stamp": 13.2, "at": 13.401, "receipt": 13.2, "robot_pose": [5.422828980531341e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 13}
+{"event": "camera_view_pose", "image_stamp": 13.401, "at": 13.602, "receipt": 13.401, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 13}
+{"event": "camera_view_pose", "image_stamp": 13.602, "at": 13.8, "receipt": 13.602, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 13}
+{"event": "camera_view_pose", "image_stamp": 13.8, "at": 14.001, "receipt": 13.8, "robot_pose": [5.422828980531342e-14, -3.3788840737794435e-13, -3.0956853071796657], "map_seq": 14}
+{"event": "camera_view_pose", "image_stamp": 14.001, "at": 14.202, "receipt": 14.001, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 14}
+{"at": 14.202, "robot_xy": [5.422828980531342e-14, -3.378884073779443e-13], "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "distance_m": 5.648155080620842e-13, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 14.202, "at": 14.4, "receipt": 14.202, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 14}
+{"event": "camera_view_pose", "image_stamp": 14.4, "at": 14.601, "receipt": 14.4, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 14}
+{"event": "camera_view_pose", "image_stamp": 14.600999999999999, "at": 14.802, "receipt": 14.601, "robot_pose": [5.422828980531341e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 14}
+{"event": "camera_view_pose", "image_stamp": 14.802, "at": 15.0, "receipt": 14.802, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 15}
+{"event": "camera_view_pose", "image_stamp": 15.0, "at": 15.201, "receipt": 15.0, "robot_pose": [5.422828980531341e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 15}
+{"event": "camera_view_pose", "image_stamp": 15.201, "at": 15.402, "receipt": 15.201, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 15}
+{"at": 15.402, "robot_xy": [5.422828980531342e-14, -3.378884073779443e-13], "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "distance_m": 5.648155080620842e-13, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 15.402, "at": 15.6, "receipt": 15.402, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 15}
+{"event": "camera_view_pose", "image_stamp": 15.6, "at": 15.801, "receipt": 15.6, "robot_pose": [5.422828980531342e-14, -3.3788840737794435e-13, -3.0956853071796657], "map_seq": 15}
+{"event": "camera_view_pose", "image_stamp": 15.801, "at": 16.002, "receipt": 15.801, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 16}
+{"event": "camera_view_pose", "image_stamp": 16.002, "at": 16.2, "receipt": 16.002, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 16}
+{"event": "camera_view_pose", "image_stamp": 16.2, "at": 16.401, "receipt": 16.2, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 16}
+{"event": "camera_view_pose", "image_stamp": 16.401, "at": 16.602, "receipt": 16.401, "robot_pose": [5.422828980531341e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 16}
+{"at": 16.602, "robot_xy": [5.422828980531342e-14, -3.378884073779443e-13], "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "distance_m": 5.648155080620842e-13, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 16.602, "at": 16.8, "receipt": 16.602, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 16}
+{"event": "camera_view_pose", "image_stamp": 16.8, "at": 17.001, "receipt": 16.8, "robot_pose": [5.422828980531341e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 17}
+{"event": "camera_view_pose", "image_stamp": 17.001, "at": 17.202, "receipt": 17.001, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 17}
+{"event": "camera_view_pose", "image_stamp": 17.202, "at": 17.4, "receipt": 17.202, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 17}
+{"event": "camera_view_pose", "image_stamp": 17.4, "at": 17.601, "receipt": 17.4, "robot_pose": [5.422828980531342e-14, -3.3788840737794435e-13, -3.0956853071796657], "map_seq": 17}
+{"event": "camera_view_pose", "image_stamp": 17.601, "at": 17.802, "receipt": 17.601, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 17}
+{"at": 17.802, "robot_xy": [5.422828980531342e-14, -3.378884073779443e-13], "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "distance_m": 5.648155080620842e-13, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 17.802, "at": 18.0, "receipt": 17.802, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 18}
+{"event": "camera_view_pose", "image_stamp": 18.0, "at": 18.201, "receipt": 18.0, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 18}
+{"event": "camera_view_pose", "image_stamp": 18.201, "at": 18.402, "receipt": 18.201, "robot_pose": [5.422828980531341e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 18}
+{"event": "camera_view_pose", "image_stamp": 18.402, "at": 18.6, "receipt": 18.402, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 18}
+{"event": "camera_view_pose", "image_stamp": 18.6, "at": 18.801, "receipt": 18.6, "robot_pose": [5.422828980531341e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 18}
+{"event": "camera_view_pose", "image_stamp": 18.801, "at": 19.002, "receipt": 18.801, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 19}
+{"at": 19.002, "robot_xy": [5.422828980531342e-14, -3.378884073779443e-13], "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "distance_m": 5.648155080620842e-13, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 19.002, "at": 19.2, "receipt": 19.002, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 19}
+{"event": "camera_view_pose", "image_stamp": 19.2, "at": 19.401, "receipt": 19.2, "robot_pose": [5.422828980531342e-14, -3.3788840737794435e-13, -3.0956853071796657], "map_seq": 19}
+{"event": "camera_view_pose", "image_stamp": 19.401, "at": 19.602, "receipt": 19.401, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 19}
+{"event": "camera_view_pose", "image_stamp": 19.602, "at": 19.8, "receipt": 19.602, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 19}
+{"event": "camera_view_pose", "image_stamp": 19.8, "at": 20.001, "receipt": 19.8, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 20}
+{"event": "camera_view_pose", "image_stamp": 20.001, "at": 20.202, "receipt": 20.001, "robot_pose": [5.422828980531341e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 20}
+{"at": 20.202, "robot_xy": [5.422828980531342e-14, -3.378884073779443e-13], "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "distance_m": 5.648155080620842e-13, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 20.202, "at": 20.4, "receipt": 20.202, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 20}
+{"event": "camera_view_pose", "image_stamp": 20.4, "at": 20.601, "receipt": 20.4, "robot_pose": [5.422828980531341e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 20}
+{"event": "camera_view_pose", "image_stamp": 20.601, "at": 20.802, "receipt": 20.601, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 20}
+{"event": "camera_view_pose", "image_stamp": 20.802, "at": 21.0, "receipt": 20.802, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 21}
+{"event": "camera_view_pose", "image_stamp": 21.0, "at": 21.201, "receipt": 21.0, "robot_pose": [5.422828980531342e-14, -3.3788840737794435e-13, -3.0956853071796657], "map_seq": 21}
+{"event": "camera_view_pose", "image_stamp": 21.201, "at": 21.402, "receipt": 21.201, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 21}
+{"at": 21.402, "robot_xy": [5.422828980531342e-14, -3.378884073779443e-13], "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "distance_m": 5.648155080620842e-13, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 21.402, "at": 21.6, "receipt": 21.423, "robot_pose": [5.422828980531342e-14, -3.378884073779443e-13, -3.0956853071796657], "map_seq": 21}
+{"event": "camera_view_pose", "image_stamp": 21.6, "at": 21.801, "receipt": 21.6, "robot_pose": [6.219338728947353e-14, -3.375496996039167e-13, -3.1051893071634327], "map_seq": 21}
+{"event": "camera_view_pose", "image_stamp": 21.801, "at": 22.002, "receipt": 21.801, "robot_pose": [7.987068036822732e-14, -3.3742318202645654e-13, 3.1011080481288795], "map_seq": 22}
+{"event": "camera_view_pose", "image_stamp": 22.002, "at": 22.2, "receipt": 22.002, "robot_pose": [8.160154378361283e-14, -3.373871152726386e-13, 3.0202337808687156], "map_seq": 22}
+{"event": "camera_view_pose", "image_stamp": 22.2, "at": 22.401, "receipt": 22.2, "robot_pose": [7.337876603928873e-14, -3.362983157437481e-13, 3.00538114387764], "map_seq": 22}
+{"event": "camera_view_pose", "image_stamp": 22.401, "at": 22.602, "receipt": 22.401, "robot_pose": [7.337876603928873e-14, -3.362983157437481e-13, 3.005381143877529], "map_seq": 22}
+{"at": 22.602, "robot_xy": [7.337876603928873e-14, -3.362983157437481e-13], "robot_pose": [7.337876603928873e-14, -3.362983157437481e-13, 3.0053811438775155], "distance_m": 6.066405380863068e-13, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 22.602, "at": 22.8, "receipt": 22.602, "robot_pose": [7.337876603928873e-14, -3.362983157437481e-13, 3.0053811438775155], "map_seq": 22}
+{"event": "camera_view_pose", "image_stamp": 22.8, "at": 23.001, "receipt": 22.8, "robot_pose": [7.337876603928873e-14, -3.362983157437481e-13, 3.0053811438775155], "map_seq": 23}
+{"event": "camera_view_pose", "image_stamp": 23.001, "at": 23.202, "receipt": 23.001, "robot_pose": [7.337876603928873e-14, -3.362983157437481e-13, 3.0053811438775155], "map_seq": 23}
+{"event": "camera_view_pose", "image_stamp": 23.202, "at": 23.4, "receipt": 23.226, "robot_pose": [7.337876603928873e-14, -3.362983157437481e-13, 3.0053811438775155], "map_seq": 23}
+{"event": "camera_view_pose", "image_stamp": 23.4, "at": 23.601, "receipt": 23.4, "robot_pose": [7.337876603928873e-14, -3.362983157437481e-13, 3.0053811438775155], "map_seq": 23}
+{"event": "camera_view_pose", "image_stamp": 23.601, "at": 23.802, "receipt": 23.601, "robot_pose": [7.337876603928873e-14, -3.362983157437481e-13, 3.0053811438775155], "map_seq": 23}
+{"at": 23.802, "robot_xy": [7.337876603928873e-14, -3.362983157437481e-13], "robot_pose": [7.337876603928873e-14, -3.362983157437481e-13, 3.0053811438775155], "distance_m": 6.066405380863068e-13, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 23.802, "at": 24.0, "receipt": 23.823, "robot_pose": [7.337876603928873e-14, -3.362983157437481e-13, 3.0053811438775155], "map_seq": 24}
+{"event": "camera_view_pose", "image_stamp": 24.0, "at": 24.201, "receipt": 24.0, "robot_pose": [7.337876603928873e-14, -3.362983157437481e-13, 3.0053811438775155], "map_seq": 24}
+{"event": "camera_view_pose", "image_stamp": 24.201, "at": 24.402, "receipt": 24.201, "robot_pose": [7.337876603928873e-14, -3.362983157437481e-13, 3.0053811438775155], "map_seq": 24}
+{"event": "camera_view_pose", "image_stamp": 24.402, "at": 24.6, "receipt": 24.402, "robot_pose": [7.337876603928873e-14, -3.362983157437481e-13, 3.0053811438775155], "map_seq": 24}
+{"event": "camera_view_pose", "image_stamp": 24.6, "at": 24.801, "receipt": 24.6, "robot_pose": [7.337876603928873e-14, -3.362983157437481e-13, 3.0053811438775155], "map_seq": 24}
+{"event": "camera_view_pose", "image_stamp": 24.801, "at": 25.002, "receipt": 24.801, "robot_pose": [7.337876603928873e-14, -3.362983157437481e-13, 3.0053811438775155], "map_seq": 25}
+{"at": 25.002, "robot_xy": [7.337876603928873e-14, -3.362983157437481e-13], "robot_pose": [7.337876603928873e-14, -3.362983157437481e-13, 3.0053811438775155], "distance_m": 6.066405380863068e-13, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 25.002, "at": 25.2, "receipt": 25.002, "robot_pose": [7.337876603928873e-14, -3.362983157437481e-13, 3.0053811438775155], "map_seq": 25}
+{"event": "camera_view_pose", "image_stamp": 25.2, "at": 25.401, "receipt": 25.2, "robot_pose": [6.000357510694673e-14, -3.3460434607922735e-13, 3.0370431438476917], "map_seq": 25}
+{"event": "camera_view_pose", "image_stamp": 25.401, "at": 25.602, "receipt": 25.401, "robot_pose": [6.465126547402334e-14, -3.346031669467297e-13, 3.132287143834949], "map_seq": 25}
+{"event": "camera_view_pose", "image_stamp": 25.602, "at": 25.8, "receipt": 25.602, "robot_pose": [8.062391849900973e-14, -3.3393760566960766e-13, -3.0503981633446973], "map_seq": 25}
+{"event": "camera_view_pose", "image_stamp": 25.8, "at": 26.001, "receipt": 25.8, "robot_pose": [9.747499736211777e-14, -3.3153345436250857e-13, -2.9513981633447064], "map_seq": 26}
+{"event": "camera_view_pose", "image_stamp": 26.001, "at": 26.202, "receipt": 26.001, "robot_pose": [1.1463266774508096e-13, -3.273276192190367e-13, -2.8508981633447124], "map_seq": 26}
+{"at": 26.202, "robot_xy": [1.288375464612784e-13, -3.22413009733324e-13], "robot_pose": [1.288375464612784e-13, -3.22413009733324e-13, -2.7653981633447176], "distance_m": 6.973532798233821e-13, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 26.202, "at": 26.4, "receipt": 26.202, "robot_pose": [1.312820888518329e-13, -3.214218737652212e-13, -2.7503981633447183], "map_seq": 26}
+{"event": "camera_view_pose", "image_stamp": 26.4, "at": 26.601, "receipt": 26.4, "robot_pose": [1.470206451444262e-13, -3.139964889355794e-13, -2.651398163344725], "map_seq": 26}
+{"event": "camera_view_pose", "image_stamp": 26.601, "at": 26.802, "receipt": 26.601, "robot_pose": [1.6132967987011728e-13, -3.0544479273483073e-13, -2.5508981633447245], "map_seq": 26}
+{"event": "camera_view_pose", "image_stamp": 26.802, "at": 27.0, "receipt": 26.802, "robot_pose": [1.7391342837141084e-13, -2.9605167504217136e-13, -2.4503981633447176], "map_seq": 27}
+{"event": "camera_view_pose", "image_stamp": 27.0, "at": 27.201, "receipt": 27.0, "robot_pose": [1.85333697511146e-13, -2.856179616260296e-13, -2.3513981633447116], "map_seq": 27}
+{"event": "camera_view_pose", "image_stamp": 27.201, "at": 27.402, "receipt": 27.201, "robot_pose": [1.9580510911153934e-13, -2.7391604856616157e-13, -2.250898163344705], "map_seq": 27}
+{"at": 27.402, "robot_xy": [2.0480211803174677e-13, -2.6162180593663934e-13], "robot_pose": [2.0480211803174677e-13, -2.6162180593663934e-13, -2.1533981633446992], "distance_m": 7.962131855766569e-13, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 27.402, "at": 27.6, "receipt": 27.402, "robot_pose": [2.0505659738261853e-13, -2.6122791282656993e-13, -2.150398163344699], "map_seq": 27}
+{"event": "camera_view_pose", "image_stamp": 27.6, "at": 27.801, "receipt": 27.6, "robot_pose": [2.1287609286999223e-13, -2.478811209635592e-13, -2.0513981633446927], "map_seq": 27}
+{"event": "camera_view_pose", "image_stamp": 27.801, "at": 28.002, "receipt": 27.801, "robot_pose": [2.1942794628955975e-13, -2.3361049521460015e-13, -1.9508981633446858], "map_seq": 28}
+{"event": "camera_view_pose", "image_stamp": 28.002, "at": 28.2, "receipt": 28.002, "robot_pose": [2.245153389922341e-13, -2.187544864796671e-13, -1.8503981633446795], "map_seq": 28}
+{"event": "camera_view_pose", "image_stamp": 28.2, "at": 28.401, "receipt": 28.2, "robot_pose": [2.2804132986002614e-13, -2.0369303946542122e-13, -1.7513981633446714], "map_seq": 28}
+{"event": "camera_view_pose", "image_stamp": 28.401, "at": 28.602, "receipt": 28.401, "robot_pose": [2.3008610687320477e-13, -1.8812376404712858e-13, -1.6508981633446635], "map_seq": 28}
+{"at": 28.602, "robot_xy": [2.3057910352373074e-13, -1.7383426870488192e-13], "robot_pose": [2.3057910352373074e-13, -1.7383426870488192e-13, -1.5593981633446568], "distance_m": 8.890647408439496e-13, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 28.602, "at": 28.8, "receipt": 28.602, "robot_pose": [2.3055040852586083e-13, -1.724277196311843e-13, -1.550398163344656], "map_seq": 28}
+{"event": "camera_view_pose", "image_stamp": 28.8, "at": 29.001, "receipt": 28.8, "robot_pose": [2.29476353177248e-13, -1.5699621523328843e-13, -1.4513981633446489], "map_seq": 29}
+{"event": "camera_view_pose", "image_stamp": 29.001, "at": 29.202, "receipt": 29.001, "robot_pose": [2.2681906361600064e-13, -1.4151965093906445e-13, -1.350898163344641], "map_seq": 29}
+{"event": "camera_view_pose", "image_stamp": 29.202, "at": 29.4, "receipt": 29.202, "robot_pose": [2.2263092278881325e-13, -1.263856395677239e-13, -1.2503981633446335], "map_seq": 29}
+{"event": "camera_view_pose", "image_stamp": 29.4, "at": 29.601, "receipt": 29.4, "robot_pose": [2.1703669790711785e-13, -1.1196391946627249e-13, -1.151398163344626], "map_seq": 29}
+{"event": "camera_view_pose", "image_stamp": 29.601, "at": 29.802, "receipt": 29.601, "robot_pose": [2.099308301369859e-13, -9.796091315577794e-14, -1.0508981633446188], "map_seq": 29}
+{"at": 29.802, "robot_xy": [2.028077554671766e-13, -8.665711056473107e-14], "robot_pose": [2.028077554671766e-13, -8.665711056473107e-14, -0.9653981633446127], "distance_m": 9.819162961112422e-13, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 29.802, "at": 30.0, "receipt": 29.802, "robot_pose": [2.0145609274174077e-13, -8.474117843358081e-14, -0.9503981633446112], "map_seq": 30}
+{"event": "camera_view_pose", "image_stamp": 30.0, "at": 30.201, "receipt": 30.0, "robot_pose": [1.9184984706900354e-13, -7.261682930310349e-14, -0.8513981633446046], "map_seq": 30}
+{"event": "camera_view_pose", "image_stamp": 30.201, "at": 30.402, "receipt": 30.201, "robot_pose": [1.8092506844473496e-13, -6.133708364573162e-14, -0.7508981633445977], "map_seq": 30}
+{"event": "camera_view_pose", "image_stamp": 30.402, "at": 30.6, "receipt": 30.402, "robot_pose": [1.6891854901459252e-13, -5.121656599565224e-14, -0.6503981633445908], "map_seq": 30}
+{"event": "camera_view_pose", "image_stamp": 30.6, "at": 30.801, "receipt": 30.6, "robot_pose": [1.5616299285251305e-13, -4.24655254935062e-14, -0.5513981633445839], "map_seq": 30}
+{"event": "camera_view_pose", "image_stamp": 30.801, "at": 31.002, "receipt": 30.801, "robot_pose": [1.4238798589241412e-13, -3.4926665273632886e-14, -0.4508981633445768], "map_seq": 31}
+{"at": 31.002, "robot_xy": [1.2837112756156786e-13, -2.8958227129793204e-14], "robot_pose": [1.2837112756156786e-13, -2.8958227129793204e-14, -0.3533981633445698], "distance_m": 1.0775815348714832e-12, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 31.002, "at": 31.2, "receipt": 31.002, "robot_pose": [1.2792971744793328e-13, -2.879989635653233e-14, -0.35039816334456964], "map_seq": 31}
+{"event": "camera_view_pose", "image_stamp": 31.2, "at": 31.401, "receipt": 31.2, "robot_pose": [1.1315537005814087e-13, -2.4217318270201306e-14, -0.25139816334456233], "map_seq": 31}
+{"event": "camera_view_pose", "image_stamp": 31.401, "at": 31.602, "receipt": 31.401, "robot_pose": [9.776936016031956e-14, -2.1079127402440883e-14, -0.15089816334455508], "map_seq": 31}
+{"event": "camera_view_pose", "image_stamp": 31.602, "at": 31.8, "receipt": 31.602, "robot_pose": [8.21460049709251e-14, -1.9500098374952117e-14, -0.05039816334454795], "map_seq": 31}
+{"event": "camera_view_pose", "image_stamp": 31.8, "at": 32.001, "receipt": 31.8, "robot_pose": [6.667733796747324e-14, -1.948831283260228e-14, 0.04860183665545908], "map_seq": 32}
+{"event": "camera_view_pose", "image_stamp": 32.001, "at": 32.202, "receipt": 32.001, "robot_pose": [5.105065836630461e-14, -2.1034383570535852e-14, 0.14910183665546617], "map_seq": 32}
+{"at": 32.202, "robot_xy": [3.702285730913682e-14, -2.3800883224257557e-14], "robot_pose": [3.702285730913682e-14, -2.3800883224257557e-14, 0.24060183665547286], "distance_m": 1.1704330901387759e-12, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 32.202, "at": 32.4, "receipt": 32.202, "robot_pose": [3.565961238962576e-14, -2.41483986757841e-14, 0.24960183665547345], "map_seq": 32}
+{"event": "camera_view_pose", "image_stamp": 32.4, "at": 32.601, "receipt": 32.4, "robot_pose": [2.0875706015870176e-14, -2.870043505593224e-14, 0.3486018366554806], "map_seq": 32}
+{"event": "camera_view_pose", "image_stamp": 32.601, "at": 32.802, "receipt": 32.601, "robot_pose": [6.407632298328356e-15, -3.480453802601212e-14, 0.449101836655488], "map_seq": 32}
+{"event": "camera_view_pose", "image_stamp": 32.802, "at": 33.0, "receipt": 32.802, "robot_pose": [-7.379034452527724e-15, -4.2321628133032165e-14, 0.5496018366554948], "map_seq": 33}
+{"event": "camera_view_pose", "image_stamp": 33.0, "at": 33.201, "receipt": 33.0, "robot_pose": [-2.015257279520811e-14, -5.1046195796799886e-14, 0.6486018366555015], "map_seq": 33}
+{"event": "camera_view_pose", "image_stamp": 33.201, "at": 33.402, "receipt": 33.201, "robot_pose": [-3.217489927386827e-14, -6.114774065582303e-14, 0.7491018366555088], "map_seq": 33}
+{"at": 33.402, "robot_xy": [-4.1564703161436945e-14, -7.065277767426944e-14], "robot_pose": [-4.1564703161436945e-14, -7.065277767426944e-14, 0.8346018366555147], "distance_m": 1.2632846454060686e-12, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 33.402, "at": 33.6, "receipt": 33.402, "robot_pose": [-4.312342852574322e-14, -7.240439501066883e-14, 0.8496018366555156], "map_seq": 33}
+{"event": "camera_view_pose", "image_stamp": 33.6, "at": 33.801, "receipt": 33.6, "robot_pose": [-5.2748138063414834e-14, -8.451409211993387e-14, 0.9486018366555227], "map_seq": 33}
+{"event": "camera_view_pose", "image_stamp": 33.801, "at": 34.002, "receipt": 33.801, "robot_pose": [-6.125075906126127e-14, -9.771594374200777e-14, 1.0491018366555298], "map_seq": 34}
+{"event": "camera_view_pose", "image_stamp": 34.002, "at": 34.2, "receipt": 34.002, "robot_pose": [-7.094545106576299e-14, -1.1691094309021342e-13, 1.1496018366555376], "map_seq": 34}
+{"event": "camera_view_pose", "image_stamp": 34.2, "at": 34.401, "receipt": 34.203, "robot_pose": [-7.938158753836164e-14, -1.3852627741292415e-13, 1.2486018366555447], "map_seq": 34}
+{"event": "camera_view_pose", "image_stamp": 34.401, "at": 34.602, "receipt": 34.401, "robot_pose": [-8.569957363170745e-14, -1.6121768150338987e-13, 1.349101836655553], "map_seq": 34}
+{"at": 34.602, "robot_xy": [-8.964110829065975e-14, -1.8372717039265498e-13], "robot_pose": [-8.964110829065975e-14, -1.8372717039265498e-13, 1.4466018366555597], "distance_m": 1.3879659951873385e-12, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 34.602, "at": 34.8, "receipt": 34.602, "robot_pose": [-8.972195940965774e-14, -1.8442592930777692e-13, 1.4496018366555599], "map_seq": 34}
+{"event": "camera_view_pose", "image_stamp": 34.8, "at": 35.001, "receipt": 34.8, "robot_pose": [-9.13809146166602e-14, -2.0756963112322188e-13, 1.5486018366555676], "map_seq": 35}
+{"event": "camera_view_pose", "image_stamp": 35.001, "at": 35.202, "receipt": 35.001, "robot_pose": [-9.072149371274491e-14, -2.3111458036276724e-13, 1.6491018366555752], "map_seq": 35}
+{"event": "camera_view_pose", "image_stamp": 35.202, "at": 35.4, "receipt": 35.202, "robot_pose": [-8.770360569125683e-14, -2.544748695730473e-13, 1.7496018366555826], "map_seq": 35}
+{"event": "camera_view_pose", "image_stamp": 35.4, "at": 35.601, "receipt": 35.4, "robot_pose": [-8.244905135705675e-14, -2.770750731941431e-13, 1.8486018366555903], "map_seq": 35}
+{"event": "camera_view_pose", "image_stamp": 35.601, "at": 35.802, "receipt": 35.601, "robot_pose": [-7.48649738613689e-14, -2.993751747909748e-13, 1.9491018366555966], "map_seq": 35}
+{"at": 35.802, "robot_xy": [-6.604303148477335e-14, -3.18923754255464e-13], "robot_pose": [-6.604303148477335e-14, -3.18923754255464e-13, 2.0406018366556054], "distance_m": 1.5272433280882776e-12, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 35.802, "at": 36.0, "receipt": 35.802, "robot_pose": [-6.507079268409013e-14, -3.2079670915043513e-13, 2.0496018366556044], "map_seq": 36}
+{"event": "camera_view_pose", "image_stamp": 36.0, "at": 36.201, "receipt": 36.003, "robot_pose": [-5.338290617357395e-14, -3.408412691452108e-13, 2.1486018366556103], "map_seq": 36}
+{"event": "camera_view_pose", "image_stamp": 36.201, "at": 36.402, "receipt": 36.201, "robot_pose": [-3.953544186729898e-14, -3.598955206434711e-13, 2.249101836655617], "map_seq": 36}
+{"event": "camera_view_pose", "image_stamp": 36.402, "at": 36.6, "receipt": 36.402, "robot_pose": [-2.3856151932622573e-14, -3.7747284184554425e-13, 2.349601836655623], "map_seq": 36}
+{"event": "camera_view_pose", "image_stamp": 36.6, "at": 36.801, "receipt": 36.6, "robot_pose": [-6.758290605776342e-15, -3.9315870185221927e-13, 2.4486018366556292], "map_seq": 36}
+{"event": "camera_view_pose", "image_stamp": 36.801, "at": 37.002, "receipt": 36.801, "robot_pose": [1.2095004326533373e-14, -4.0727793486313857e-13, 2.5491018366556353], "map_seq": 37}
+{"at": 37.002, "robot_xy": [2.91797656672894e-14, -4.1775494578752633e-13], "robot_pose": [2.91797656672894e-14, -4.1775494578752633e-13, 2.6346018366556407], "distance_m": 1.6665206609892166e-12, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 37.002, "at": 37.2, "receipt": 37.002, "robot_pose": [3.226969675890864e-14, -4.194349306004591e-13, 2.6496018366556418], "map_seq": 37}
+{"event": "camera_view_pose", "image_stamp": 37.2, "at": 37.401, "receipt": 37.2, "robot_pose": [5.3239327771332615e-14, -4.29367408648199e-13, 2.748601836655648], "map_seq": 37}
+{"event": "camera_view_pose", "image_stamp": 37.401, "at": 37.602, "receipt": 37.401, "robot_pose": [7.542193561101499e-14, -4.3728856210716436e-13, 2.849101836655654], "map_seq": 37}
+{"event": "camera_view_pose", "image_stamp": 37.602, "at": 37.8, "receipt": 37.602, "robot_pose": [9.829016057113572e-14, -4.4293235572672673e-13, 2.9496018366556602], "map_seq": 37}
+{"event": "camera_view_pose", "image_stamp": 37.8, "at": 38.001, "receipt": 37.8, "robot_pose": [1.2241906854859393e-13, -4.4639450822038663e-13, 3.0443538366641247], "map_seq": 38}
+{"event": "camera_view_pose", "image_stamp": 38.001, "at": 38.202, "receipt": 38.022, "robot_pose": [1.425830962331204e-13, -4.476400725475027e-13, 3.098680836691121], "map_seq": 38}
+{"at": 38.202, "robot_xy": [1.4617527307337818e-13, -4.4779115154959985e-13], "robot_pose": [1.4617527307337818e-13, -4.4779115154959985e-13, 3.100555836698253], "distance_m": 1.7885648566108143e-12, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 38.202, "at": 38.4, "receipt": 38.202, "robot_pose": [1.4617527307337818e-13, -4.477911515495999e-13, 3.100555836698253], "map_seq": 38}
+{"event": "camera_view_pose", "image_stamp": 38.4, "at": 38.601, "receipt": 38.421, "robot_pose": [1.4617527307337818e-13, -4.477911515495999e-13, 3.100555836698287], "map_seq": 38}
+{"event": "camera_view_pose", "image_stamp": 38.601, "at": 38.802, "receipt": 38.601, "robot_pose": [1.4617527307337818e-13, -4.4779115154959985e-13, 3.100555836698287], "map_seq": 38}
+{"event": "camera_view_pose", "image_stamp": 38.802, "at": 39.0, "receipt": 38.802, "robot_pose": [0.0023733121788116233, -0.0001003654662208939, 3.098036588941776], "map_seq": 39}
+{"event": "camera_view_pose", "image_stamp": 39.0, "at": 39.201, "receipt": 39.0, "robot_pose": [0.014365286004714536, -0.0007452873910280911, 3.0764823244512742], "map_seq": 39}
+{"event": "camera_view_pose", "image_stamp": 39.201, "at": 39.402, "receipt": 39.201, "robot_pose": [0.0357226095367001, -0.002618240121961051, 3.0317800845318597], "map_seq": 39}
+{"at": 39.402, "robot_xy": [0.06296045110390114, -0.006354046006080457], "robot_pose": [0.06296045110390114, -0.006354046006080457, 2.9797825640862006], "distance_m": 0.06332201160989738, "known_area_m2": 2.895000086277724, "health": []}
+{"event": "camera_view_pose", "image_stamp": 39.402, "at": 39.6, "receipt": 39.402, "robot_pose": [0.06598945706389331, -0.006904415372428904, 2.974002737323018], "map_seq": 39}
+{"event": "camera_view_pose", "image_stamp": 39.6, "at": 39.801, "receipt": 39.6, "robot_pose": [0.10081617446708752, -0.02279690682542583, 2.8749126989805793], "map_seq": 39}
+{"event": "camera_view_pose", "image_stamp": 39.801, "at": 40.002, "receipt": 39.801, "robot_pose": [0.13756744930637613, -0.03438127030569992, 2.8037792334781324], "map_seq": 40}
+{"event": "camera_view_pose", "image_stamp": 40.002, "at": 40.2, "receipt": 40.002, "robot_pose": [0.16657752930334693, -0.049775524982069864, 2.7265636899479992], "map_seq": 40}
+{"event": "camera_view_pose", "image_stamp": 40.2, "at": 40.401, "receipt": 40.2, "robot_pose": [0.20495083695249014, -0.06851459131787596, 2.6479458673565563], "map_seq": 40}
+{"event": "camera_view_pose", "image_stamp": 40.401, "at": 40.602, "receipt": 40.401, "robot_pose": [0.2507838282401303, -0.08977213944621014, 2.570035980323324], "map_seq": 40}
+{"at": 40.602, "robot_xy": [0.27637939290296293, -0.10750830808737598], "robot_pose": [0.27637939290296293, -0.10750830808737598, 2.4981799490150083], "distance_m": 0.29777784161799387, "known_area_m2": 9.002500268295409, "health": []}
+{"event": "camera_view_pose", "image_stamp": 40.602, "at": 40.8, "receipt": 40.602, "robot_pose": [0.28023630051870224, -0.11039801257844878, 2.485171628385302], "map_seq": 40}
+{"event": "camera_view_pose", "image_stamp": 40.8, "at": 41.001, "receipt": 40.8, "robot_pose": [0.30128075605260046, -0.11822327661876567, 2.397280484726095], "map_seq": 41}
+{"event": "camera_view_pose", "image_stamp": 41.001, "at": 41.202, "receipt": 41.001, "robot_pose": [0.3168966637687256, -0.13386989002829622, 2.3052164783471367], "map_seq": 41}
+{"event": "camera_view_pose", "image_stamp": 41.202, "at": 41.4, "receipt": 41.202, "robot_pose": [0.3174839508135452, -0.1463771173456681, 2.2061812707764314], "map_seq": 41}
+{"event": "camera_view_pose", "image_stamp": 41.4, "at": 41.601, "receipt": 41.4, "robot_pose": [0.3234269678934082, -0.1552522481488128, 2.106548458882428], "map_seq": 41}
+{"event": "camera_view_pose", "image_stamp": 41.601, "at": 41.802, "receipt": 41.601, "robot_pose": [0.3261312128402491, -0.16028316763083214, 1.99966537836238], "map_seq": 41}
+{"at": 41.802, "robot_xy": [0.3256609133804069, -0.1589037811590198], "robot_pose": [0.3256609133804069, -0.1589037811590198, 1.8898273490738675], "distance_m": 0.38710225620049377, "known_area_m2": 11.420000340342524, "health": []}
+{"event": "camera_view_pose", "image_stamp": 41.802, "at": 42.0, "receipt": 41.802, "robot_pose": [0.32561744972528833, -0.15876744045257538, 1.8863511082005298], "map_seq": 42}
+{"event": "camera_view_pose", "image_stamp": 42.0, "at": 42.201, "receipt": 42.0, "robot_pose": [0.32392375855857575, -0.15217286072861064, 1.769271185676688], "map_seq": 42}
+{"event": "camera_view_pose", "image_stamp": 42.201, "at": 42.402, "receipt": 42.201, "robot_pose": [0.32232244812331917, -0.14032397480572323, 1.6475088152588335], "map_seq": 42}
+{"event": "camera_view_pose", "image_stamp": 42.402, "at": 42.6, "receipt": 42.402, "robot_pose": [0.32213893169777424, -0.12558655228899726, 1.5234572040148677], "map_seq": 42}
+{"event": "camera_view_pose", "image_stamp": 42.6, "at": 42.801, "receipt": 42.6, "robot_pose": [0.32304017944394625, -0.11673375398537503, 1.3986589296064922], "map_seq": 42}
+{"event": "camera_view_pose", "image_stamp": 42.801, "at": 43.002, "receipt": 42.801, "robot_pose": [0.3244609031304563, -0.11089260583197696, 1.270861525514567], "map_seq": 43}
+{"at": 43.002, "robot_xy": [0.32640173515328963, -0.1057189255529017], "robot_pose": [0.32640173515328963, -0.1057189255529017, 1.1522071254923607], "distance_m": 0.4412195749849524, "known_area_m2": 12.092500360384586, "health": []}
+{"event": "camera_view_pose", "image_stamp": 43.002, "at": 43.2, "receipt": 43.002, "robot_pose": [0.3266443831067599, -0.10519086140840599, 1.140066465644507], "map_seq": 43}
+{"event": "camera_view_pose", "image_stamp": 43.2, "at": 43.401, "receipt": 43.2, "robot_pose": [0.33063241969186963, -0.09794739490986723, 1.0050831555694024], "map_seq": 43}
+{"event": "camera_view_pose", "image_stamp": 43.401, "at": 43.602, "receipt": 43.401, "robot_pose": [0.3394411713515777, -0.08614388205919082, 0.8659782425665371], "map_seq": 43}
+{"event": "camera_view_pose", "image_stamp": 43.602, "at": 43.8, "receipt": 43.602, "robot_pose": [0.35435612012575524, -0.06015232434638594, 0.7363146212985594], "map_seq": 43}
+{"event": "camera_view_pose", "image_stamp": 43.8, "at": 44.001, "receipt": 43.8, "robot_pose": [0.3764133976361864, -0.04276750003446081, 0.607177725307231], "map_seq": 44}
+{"event": "camera_view_pose", "image_stamp": 44.001, "at": 44.202, "receipt": 44.001, "robot_pose": [0.4203584122213504, -0.0122801632985634, 0.486643336241169], "map_seq": 44}
+{"at": 44.202, "robot_xy": [0.4595375484693445, 0.006055941580470917], "robot_pose": [0.4595375484693445, 0.006055941580470917, 0.3921050329493404], "distance_m": 0.5977748185969014, "known_area_m2": 12.862500383332375, "health": []}
+{"event": "camera_view_pose", "image_stamp": 44.202, "at": 44.4, "receipt": 44.202, "robot_pose": [0.46749775665949533, 0.009260827768485174, 0.3763280115481573], "map_seq": 44}
+{"event": "camera_view_pose", "image_stamp": 44.4, "at": 44.601, "receipt": 44.4, "robot_pose": [0.5280126410631627, 0.030155011871332713, 0.2821406574844889], "map_seq": 44}
+{"event": "camera_view_pose", "image_stamp": 44.601, "at": 44.802, "receipt": 44.601, "robot_pose": [0.6005099247378581, 0.05708992126495291, 0.18880337970901634], "map_seq": 44}
+{"event": "camera_view_pose", "image_stamp": 44.802, "at": 45.0, "receipt": 44.802, "robot_pose": [0.6699025138529281, 0.06892229940520636, 0.11015894576890412], "map_seq": 45}
+{"event": "camera_view_pose", "image_stamp": 45.0, "at": 45.201, "receipt": 45.0, "robot_pose": [0.759443438417783, 0.0755150197484979, 0.04724229720735674], "map_seq": 45}
+{"event": "camera_view_pose", "image_stamp": 45.201, "at": 45.402, "receipt": 45.201, "robot_pose": [0.8275153849122963, 0.08642101190384109, -0.013513921168929565], "map_seq": 45}
+{"at": 45.402, "robot_xy": [0.909255384756333, 0.0837095019992807], "robot_pose": [0.909255384756333, 0.0837095019992807, -0.05989448860774104], "distance_m": 1.0551305036966436, "known_area_m2": 13.862500413134697, "health": []}
+{"event": "camera_view_pose", "image_stamp": 45.402, "at": 45.6, "receipt": 45.402, "robot_pose": [0.9116906380485928, 0.0835715081578331, -0.060939072584021044], "map_seq": 45}
+{"event": "camera_view_pose", "image_stamp": 45.6, "at": 45.801, "receipt": 45.6, "robot_pose": [0.9820317081238271, 0.07821318378393628, -0.08908992670308537], "map_seq": 45}
+{"event": "camera_view_pose", "image_stamp": 45.801, "at": 46.002, "receipt": 45.801, "robot_pose": [1.0488775814355171, 0.07164738222112191, -0.10513380584909189], "map_seq": 46}
+{"event": "camera_view_pose", "image_stamp": 46.002, "at": 46.2, "receipt": 46.002, "robot_pose": [1.1093105969131192, 0.065056156660672, -0.11095368679717793], "map_seq": 46}
+{"event": "camera_view_pose", "image_stamp": 46.2, "at": 46.401, "receipt": 46.221, "robot_pose": [1.1477865837375547, 0.061121396198838024, -0.10761460335731565], "map_seq": 46}
+{"event": "camera_view_pose", "image_stamp": 46.401, "at": 46.602, "receipt": 46.401, "robot_pose": [1.1526304675902557, 0.06060207552313947, -0.09045287701121162], "map_seq": 46}
+{"at": 46.602, "robot_xy": [1.1526304675902586, 0.06060207552313909], "robot_pose": [1.1526304675902586, 0.06060207552313909, -0.013331877031886123], "distance_m": 1.2993757373412718, "known_area_m2": 14.35000042766333, "health": []}
+{"event": "camera_view_pose", "image_stamp": 46.602, "at": 46.8, "receipt": 46.602, "robot_pose": [1.1526304675902574, 0.06060207552313911, -0.004331877031902322], "map_seq": 46}
+{"event": "camera_view_pose", "image_stamp": 46.8, "at": 47.001, "receipt": 46.8, "robot_pose": [1.1526304675902428, 0.06060207552313843, 0.0946681229680119], "map_seq": 47}
+{"event": "camera_view_pose", "image_stamp": 47.001, "at": 47.202, "receipt": 47.001, "robot_pose": [1.1526304675902241, 0.0606020755231357, 0.1951681229679851], "map_seq": 47}
+{"event": "camera_view_pose", "image_stamp": 47.202, "at": 47.4, "receipt": 47.202, "robot_pose": [1.1526304675902055, 0.06060207552313092, 0.2956681229679648], "map_seq": 47}
+{"event": "camera_view_pose", "image_stamp": 47.4, "at": 47.601, "receipt": 47.4, "robot_pose": [1.1526304675901873, 0.06060207552312438, 0.3946681229679446], "map_seq": 47}
+{"event": "camera_view_pose", "image_stamp": 47.601, "at": 47.802, "receipt": 47.601, "robot_pose": [1.1526304675901695, 0.06060207552311593, 0.49516812296792456], "map_seq": 47}
+{"at": 47.802, "robot_xy": [1.1526304675901553, 0.06060207552310737], "robot_pose": [1.1526304675901553, 0.06060207552310737, 0.580668122967907], "distance_m": 1.2993757373413815, "known_area_m2": 14.412500429525975, "health": []}
+{"event": "camera_view_pose", "image_stamp": 47.802, "at": 48.0, "receipt": 47.802, "robot_pose": [1.1526304675901526, 0.06060207552310575, 0.5956681229679037], "map_seq": 48}
+{"event": "camera_view_pose", "image_stamp": 48.0, "at": 48.201, "receipt": 48.0, "robot_pose": [1.1526304675901375, 0.060602075523094115, 0.6946681229678837], "map_seq": 48}
+{"event": "camera_view_pose", "image_stamp": 48.201, "at": 48.402, "receipt": 48.201, "robot_pose": [1.1526304675901227, 0.06060207552308082, 0.7951681229678635], "map_seq": 48}
+{"event": "camera_view_pose", "image_stamp": 48.402, "at": 48.6, "receipt": 48.402, "robot_pose": [1.1526304675901096, 0.06060207552306613, 0.8956681229678436], "map_seq": 48}
+{"event": "camera_view_pose", "image_stamp": 48.6, "at": 48.801, "receipt": 48.6, "robot_pose": [1.1526304675900985, 0.06060207552305046, 0.994668122967824], "map_seq": 48}
+{"event": "camera_view_pose", "image_stamp": 48.801, "at": 49.002, "receipt": 48.801, "robot_pose": [1.1526304675900887, 0.06060207552303347, 1.0951681229678036], "map_seq": 49}
+{"at": 49.002, "robot_xy": [1.1526304675900807, 0.06060207552301615], "robot_pose": [1.1526304675900807, 0.06060207552301615, 1.1926681229677845], "distance_m": 1.2993757373415022, "known_area_m2": 14.412500429525975, "health": []}
+{"event": "camera_view_pose", "image_stamp": 49.002, "at": 49.2, "receipt": 49.002, "robot_pose": [1.1526304675900805, 0.0606020755230156, 1.1956681229677844], "map_seq": 49}
+{"event": "camera_view_pose", "image_stamp": 49.2, "at": 49.401, "receipt": 49.2, "robot_pose": [1.1526304675900743, 0.060602075522997276, 1.2946681229677643], "map_seq": 49}
+{"event": "camera_view_pose", "image_stamp": 49.401, "at": 49.602, "receipt": 49.401, "robot_pose": [1.15263046759007, 0.06060207552297813, 1.3951681229677446], "map_seq": 49}
+{"event": "camera_view_pose", "image_stamp": 49.602, "at": 49.8, "receipt": 49.602, "robot_pose": [1.1526304675900676, 0.060602075522958675, 1.4956681229677251], "map_seq": 49}
+{"event": "camera_view_pose", "image_stamp": 49.8, "at": 50.001, "receipt": 49.8, "robot_pose": [1.1526304675900672, 0.06060207552293933, 1.5946681229677064], "map_seq": 50}
+{"event": "camera_view_pose", "image_stamp": 50.001, "at": 50.202, "receipt": 50.001, "robot_pose": [1.1526304675900685, 0.060602075522919754, 1.6951681229676856], "map_seq": 50}
+{"at": 50.202, "robot_xy": [1.1526304675900716, 0.06060207552290214], "robot_pose": [1.1526304675900716, 0.06060207552290214, 1.786668122967668], "distance_m": 1.2993757373416195, "known_area_m2": 14.412500429525975, "health": []}
+{"event": "camera_view_pose", "image_stamp": 50.202, "at": 50.4, "receipt": 50.202, "robot_pose": [1.152630467590072, 0.06060207552290042, 1.7956681229676674], "map_seq": 50}
+{"event": "camera_view_pose", "image_stamp": 50.4, "at": 50.601, "receipt": 50.4, "robot_pose": [1.1526304675900771, 0.06060207552288181, 1.8946681229676463], "map_seq": 50}
+{"event": "camera_view_pose", "image_stamp": 50.601, "at": 50.802, "receipt": 50.601, "robot_pose": [1.1526304675900845, 0.060602075522863535, 1.9951681229676272], "map_seq": 50}
+{"event": "camera_view_pose", "image_stamp": 50.802, "at": 51.0, "receipt": 50.802, "robot_pose": [1.1526304675900936, 0.06060207552284608, 2.0956681229676053], "map_seq": 51}
+{"event": "camera_view_pose", "image_stamp": 51.0, "at": 51.201, "receipt": 51.0, "robot_pose": [1.1526304675901038, 0.06060207552282985, 2.194668122967585], "map_seq": 51}
+{"event": "camera_view_pose", "image_stamp": 51.201, "at": 51.402, "receipt": 51.201, "robot_pose": [1.1526304675901164, 0.060602075522814505, 2.295168122967564], "map_seq": 51}
+{"at": 51.402, "robot_xy": [1.152630467590128, 0.06060207552280247], "robot_pose": [1.152630467590128, 0.06060207552280247, 2.380668122967546], "distance_m": 1.2993757373417367, "known_area_m2": 14.412500429525975, "health": []}
+{"event": "camera_view_pose", "image_stamp": 51.402, "at": 51.6, "receipt": 51.402, "robot_pose": [1.1526304675901302, 0.060602075522800475, 2.395668122967543], "map_seq": 51}
+{"event": "camera_view_pose", "image_stamp": 51.6, "at": 51.801, "receipt": 51.6, "robot_pose": [1.152630467590145, 0.06060207552278807, 2.4946681229675223], "map_seq": 51}
+{"event": "camera_view_pose", "image_stamp": 51.801, "at": 52.002, "receipt": 51.801, "robot_pose": [1.1526304675901613, 0.06060207552277704, 2.595168122967501], "map_seq": 52}
+{"event": "camera_view_pose", "image_stamp": 52.002, "at": 52.2, "receipt": 52.002, "robot_pose": [1.1526304675901784, 0.060602075522767695, 2.69566812296748], "map_seq": 52}
+{"event": "camera_view_pose", "image_stamp": 52.2, "at": 52.401, "receipt": 52.2, "robot_pose": [1.1526304675901966, 0.060602075522760215, 2.7946681229674595], "map_seq": 52}
+{"event": "camera_view_pose", "image_stamp": 52.401, "at": 52.602, "receipt": 52.401, "robot_pose": [1.1526304675902148, 0.0606020755227545, 2.8951681229674384], "map_seq": 52}
+{"at": 52.602, "robot_xy": [1.152630467590234, 0.06060207552275075], "robot_pose": [1.152630467590234, 0.06060207552275075, 2.992668122967418], "distance_m": 1.2993757373418569, "known_area_m2": 14.412500429525975, "health": []}
+{"event": "camera_view_pose", "image_stamp": 52.602, "at": 52.8, "receipt": 52.602, "robot_pose": [1.1526304675902346, 0.06060207552275067, 2.995668122967418], "map_seq": 52}
+{"event": "camera_view_pose", "image_stamp": 52.8, "at": 53.001, "receipt": 52.8, "robot_pose": [1.1526304675902541, 0.06060207552274882, 3.094668122967397], "map_seq": 53}
+{"event": "camera_view_pose", "image_stamp": 53.001, "at": 53.202, "receipt": 53.001, "robot_pose": [1.1526304675902739, 0.06060207552274888, -3.0880171842122106], "map_seq": 53}
+{"event": "camera_view_pose", "image_stamp": 53.202, "at": 53.4, "receipt": 53.202, "robot_pose": [1.1526304675902936, 0.06060207552275089, -2.9875171842122317], "map_seq": 53}
+{"event": "camera_view_pose", "image_stamp": 53.4, "at": 53.601, "receipt": 53.4, "robot_pose": [1.1526304675903123, 0.06060207552275483, -2.8885171842122523], "map_seq": 53}
+{"event": "camera_view_pose", "image_stamp": 53.601, "at": 53.802, "receipt": 53.601, "robot_pose": [1.1526304675903314, 0.06060207552276067, -2.7880171842122734], "map_seq": 53}
+{"at": 53.802, "robot_xy": [1.1526304675903476, 0.06060207552276761], "robot_pose": [1.1526304675903476, 0.06060207552276761, -2.6965171842122926], "distance_m": 1.2993757373419732, "known_area_m2": 14.412500429525975, "health": []}
+{"event": "camera_view_pose", "image_stamp": 53.802, "at": 54.0, "receipt": 53.802, "robot_pose": [1.1526304675903492, 0.0606020755227684, -2.6875171842122945], "map_seq": 54}
+{"event": "camera_view_pose", "image_stamp": 54.0, "at": 54.201, "receipt": 54.0, "robot_pose": [1.1526304675903662, 0.0606020755227777, -2.588517184212315], "map_seq": 54}
+{"event": "camera_view_pose", "image_stamp": 54.201, "at": 54.402, "receipt": 54.201, "robot_pose": [1.1526304675903822, 0.06060207552278885, -2.4880171842123358], "map_seq": 54}
+{"event": "camera_view_pose", "image_stamp": 54.402, "at": 54.6, "receipt": 54.402, "robot_pose": [1.1526304675903973, 0.06060207552280155, -2.387517184212357], "map_seq": 54}
+{"event": "camera_view_pose", "image_stamp": 54.6, "at": 54.801, "receipt": 54.6, "robot_pose": [1.1526304675904109, 0.06060207552281546, -2.2885171842123775], "map_seq": 54}
+{"event": "camera_view_pose", "image_stamp": 54.801, "at": 55.002, "receipt": 54.801, "robot_pose": [1.1526304675904229, 0.060602075522830895, -2.1880171842123985], "map_seq": 55}
+{"at": 55.002, "robot_xy": [1.152630467590432, 0.060602075522844905], "robot_pose": [1.152630467590432, 0.060602075522844905, -2.1025171842124166], "distance_m": 1.2993757373420902, "known_area_m2": 14.412500429525975, "health": []}
+{"event": "camera_view_pose", "image_stamp": 55.002, "at": 55.2, "receipt": 55.002, "robot_pose": [1.1526304675904337, 0.06060207552284745, -2.087517184212421], "map_seq": 55}
+{"event": "camera_view_pose", "image_stamp": 55.2, "at": 55.401, "receipt": 55.2, "robot_pose": [1.1526304675904426, 0.060602075522864715, -1.9885171842124405], "map_seq": 55}
+{"event": "camera_view_pose", "image_stamp": 55.401, "at": 55.602, "receipt": 55.401, "robot_pose": [1.1526304675904495, 0.060602075522883034, -1.8880171842124607], "map_seq": 55}
+{"event": "camera_view_pose", "image_stamp": 55.602, "at": 55.8, "receipt": 55.602, "robot_pose": [1.1526304675904546, 0.06060207552290197, -1.78751718421248], "map_seq": 55}
+{"event": "camera_view_pose", "image_stamp": 55.8, "at": 56.001, "receipt": 55.8, "robot_pose": [1.1526304675904577, 0.060602075522921045, -1.6885171842124986], "map_seq": 56}
+{"event": "camera_view_pose", "image_stamp": 56.001, "at": 56.202, "receipt": 56.001, "robot_pose": [1.1526304675904588, 0.06060207552294064, -1.5880171842125184], "map_seq": 56}
+{"at": 56.202, "robot_xy": [1.1526304675904586, 0.06060207552295667], "robot_pose": [1.1526304675904586, 0.06060207552295667, -1.4905171842124851], "distance_m": 1.2993757373422081, "known_area_m2": 14.412500429525975, "health": []}
+{"event": "camera_view_pose", "image_stamp": 56.202, "at": 56.4, "receipt": 56.202, "robot_pose": [1.1526304675904586, 0.06060207552295714, -1.4875171842124837], "map_seq": 56}
+{"event": "camera_view_pose", "image_stamp": 56.4, "at": 56.601, "receipt": 56.4, "robot_pose": [1.1526304675904566, 0.060602075522972476, -1.3885171842124224], "map_seq": 56}
+{"event": "camera_view_pose", "image_stamp": 56.601, "at": 56.802, "receipt": 56.601, "robot_pose": [1.1526304675904526, 0.06060207552298776, -1.2880171842123607], "map_seq": 56}
+{"event": "camera_view_pose", "image_stamp": 56.802, "at": 57.0, "receipt": 56.802, "robot_pose": [1.1526304675904475, 0.06060207552300262, -1.1875171842122982], "map_seq": 57}
+{"event": "camera_view_pose", "image_stamp": 57.0, "at": 57.201, "receipt": 57.0, "robot_pose": [1.1526304675904413, 0.06060207552301665, -1.0885171842122374], "map_seq": 57}
+{"event": "camera_view_pose", "image_stamp": 57.201, "at": 57.402, "receipt": 57.201, "robot_pose": [1.152630467590433, 0.06060207552303019, -0.9880171842121751], "map_seq": 57}
+{"at": 57.402, "robot_xy": [1.1526304675904244, 0.06060207552304175], "robot_pose": [1.1526304675904244, 0.06060207552304175, -0.8965171842121186], "distance_m": 1.299375737342303, "known_area_m2": 14.412500429525975, "health": []}
+{"event": "camera_view_pose", "image_stamp": 57.402, "at": 57.6, "receipt": 57.402, "robot_pose": [1.1526304675904235, 0.06060207552304284, -0.8875171842121129], "map_seq": 57}
+{"event": "camera_view_pose", "image_stamp": 57.6, "at": 57.801, "receipt": 57.6, "robot_pose": [1.1526304675904133, 0.06060207552305433, -0.7885171842120517], "map_seq": 57}
+{"event": "camera_view_pose", "image_stamp": 57.801, "at": 58.002, "receipt": 57.801, "robot_pose": [1.1526304675904018, 0.0606020755230649, -0.6880171842119897], "map_seq": 58}
+{"event": "camera_view_pose", "image_stamp": 58.002, "at": 58.2, "receipt": 58.002, "robot_pose": [1.152630467590389, 0.06060207552307427, -0.5875171842119276], "map_seq": 58}
+{"event": "camera_view_pose", "image_stamp": 58.2, "at": 58.401, "receipt": 58.2, "robot_pose": [1.1526304675903758, 0.060602075523082194, -0.4885171842118664], "map_seq": 58}
+{"event": "camera_view_pose", "image_stamp": 58.401, "at": 58.602, "receipt": 58.401, "robot_pose": [1.1526304675903614, 0.06060207552308885, -0.3880171842118048], "map_seq": 58}
+{"at": 58.602, "robot_xy": [1.1526304675903487, 0.06060207552309338], "robot_pose": [1.1526304675903487, 0.06060207552309338, -0.3025171842117522], "distance_m": 1.2993757373423966, "known_area_m2": 14.412500429525975, "health": []}
+{"event": "camera_view_pose", "image_stamp": 58.602, "at": 58.8, "receipt": 58.602, "robot_pose": [1.1526304675903465, 0.06060207552309407, -0.2875171842117429], "map_seq": 58}
+{"event": "camera_view_pose", "image_stamp": 58.8, "at": 59.001, "receipt": 58.8, "robot_pose": [1.1526304675903318, 0.0606020755230977, -0.18851718421168187], "map_seq": 59}
+{"event": "camera_view_pose", "image_stamp": 59.001, "at": 59.202, "receipt": 59.001, "robot_pose": [1.1526304675903145, 0.06060207552310002, -0.0888132598586201], "map_seq": 59}
+{"event": "camera_view_pose", "image_stamp": 59.202, "at": 59.4, "receipt": 59.223, "robot_pose": [1.1526304675902954, 0.06060207552310076, -0.011561992054423292], "map_seq": 59}
+{"event": "camera_view_pose", "image_stamp": 59.4, "at": 59.601, "receipt": 59.4, "robot_pose": [1.1526304675902848, 0.060602075523100804, 0.0004399924900738508], "map_seq": 59}
+{"event": "camera_view_pose", "image_stamp": 59.601, "at": 59.802, "receipt": 59.622, "robot_pose": [1.1526304675902834, 0.060602075523100804, 0.0004399924901383929], "map_seq": 59}
+{"at": 59.802, "robot_xy": [1.1526304675902834, 0.060602075523100804], "robot_pose": [1.1526304675902834, 0.060602075523100804, 0.0004399924901383929], "distance_m": 1.2993757373424644, "known_area_m2": 14.412500429525975, "health": []}
+{"event": "camera_view_pose", "image_stamp": 59.802, "at": 60.0, "receipt": 59.805, "robot_pose": [1.1526304675902834, 0.060602075523100804, 0.0004399924901383929], "map_seq": 60}
+{"event": "camera_view_pose", "image_stamp": 60.0, "at": 60.201, "receipt": 60.0, "robot_pose": [1.1472641864590143, 0.060589911413520235, 0.00354201784463008], "map_seq": 60}
+{"event": "camera_view_pose", "image_stamp": 60.201, "at": 60.402, "receipt": 60.201, "robot_pose": [1.129652150551153, 0.060475240886382745, 0.00885215848945025], "map_seq": 60}
+{"event": "camera_view_pose", "image_stamp": 60.402, "at": 60.6, "receipt": 60.402, "robot_pose": [1.106745551472991, 0.06021797081421823, 0.01346188071808926], "map_seq": 60}
+{"event": "camera_view_pose", "image_stamp": 60.6, "at": 60.801, "receipt": 60.6, "robot_pose": [1.0797642647061514, 0.05976019754089673, 0.021446502969457777], "map_seq": 60}
+{"event": "camera_view_pose", "image_stamp": 60.801, "at": 61.002, "receipt": 60.801, "robot_pose": [1.0521751718667935, 0.05900213876433333, 0.038125958805086235], "map_seq": 61}
+{"at": 61.002, "robot_xy": [1.0285226442435635, 0.06604424065572655], "robot_pose": [1.0285226442435635, 0.06604424065572655, 0.03966271728545695], "distance_m": 1.4235720529969138, "known_area_m2": 14.452500430718068, "health": []}
+{"event": "camera_view_pose", "image_stamp": 61.002, "at": 61.2, "receipt": 61.002, "robot_pose": [1.0262558035114293, 0.06671591889029026, 0.04044150020569833], "map_seq": 61}
+{"event": "camera_view_pose", "image_stamp": 61.2, "at": 61.401, "receipt": 61.203, "robot_pose": [1.0042046790925936, 0.06544969529100016, 0.0789274717978804], "map_seq": 61}
+{"event": "camera_view_pose", "image_stamp": 61.401, "at": 61.602, "receipt": 61.401, "robot_pose": [0.9874735116572912, 0.06355674997473279, 0.1295810133739365], "map_seq": 61}
+{"event": "camera_view_pose", "image_stamp": 61.602, "at": 61.8, "receipt": 61.602, "robot_pose": [0.9766211903731005, 0.06181501987820408, 0.19551925778471033], "map_seq": 61}
+{"event": "camera_view_pose", "image_stamp": 61.8, "at": 62.001, "receipt": 61.8, "robot_pose": [0.971067941475892, 0.06053348751431133, 0.26899297768540054], "map_seq": 62}
+{"event": "camera_view_pose", "image_stamp": 62.001, "at": 62.202, "receipt": 62.001, "robot_pose": [0.9680983789284799, 0.05961173126945502, 0.3502086937241659], "map_seq": 62}
+{"at": 62.202, "robot_xy": [0.9685300031879611, 0.059800210591808206], "robot_pose": [0.9685300031879611, 0.059800210591808206, 0.42781586700858487], "distance_m": 1.4852668229521986, "known_area_m2": 14.455000430792573, "health": []}
+{"event": "camera_view_pose", "image_stamp": 62.202, "at": 62.4, "receipt": 62.202, "robot_pose": [0.9688023860146232, 0.05992732165601479, 0.44249672450031186], "map_seq": 62}
+{"event": "camera_view_pose", "image_stamp": 62.4, "at": 62.601, "receipt": 62.4, "robot_pose": [0.9713983587481982, 0.061330194094701376, 0.5426444338100008], "map_seq": 62}
+{"event": "camera_view_pose", "image_stamp": 62.601, "at": 62.802, "receipt": 62.601, "robot_pose": [0.9748146268332886, 0.06365064093135958, 0.6491427157110095], "map_seq": 62}
+{"event": "camera_view_pose", "image_stamp": 62.802, "at": 63.0, "receipt": 62.802, "robot_pose": [0.9790629242188468, 0.06729269853579962, 0.7623227197196101], "map_seq": 63}
+{"event": "camera_view_pose", "image_stamp": 63.0, "at": 63.201, "receipt": 63.003, "robot_pose": [0.984423144981927, 0.0730319377318811, 0.8757178557746602], "map_seq": 63}
+{"event": "camera_view_pose", "image_stamp": 63.201, "at": 63.402, "receipt": 63.201, "robot_pose": [0.9899231069647567, 0.08048661270103623, 0.9880993896788318], "map_seq": 63}
+{"at": 63.402, "robot_xy": [0.9950365650809029, 0.08920266804890159], "robot_pose": [0.9950365650809029, 0.08920266804890159, 1.090812799324921], "distance_m": 1.5254861878064188, "known_area_m2": 14.455000430792573, "health": []}
+{"event": "camera_view_pose", "image_stamp": 63.402, "at": 63.6, "receipt": 63.402, "robot_pose": [0.9951753653176634, 0.08947524106173944, 1.0938079275392851], "map_seq": 63}
+{"event": "camera_view_pose", "image_stamp": 63.6, "at": 63.801, "receipt": 63.6, "robot_pose": [0.9997522320928505, 0.09954839856585129, 1.1888753277874884], "map_seq": 63}
+{"event": "camera_view_pose", "image_stamp": 63.801, "at": 64.002, "receipt": 63.801, "robot_pose": [1.004692272230674, 0.11397389385589918, 1.2793404517670663], "map_seq": 64}
+{"event": "camera_view_pose", "image_stamp": 64.002, "at": 64.2, "receipt": 64.002, "robot_pose": [1.0012766609509065, 0.12882513893977193, 1.3613734670078097], "map_seq": 64}
+{"event": "camera_view_pose", "image_stamp": 64.2, "at": 64.401, "receipt": 64.2, "robot_pose": [1.0070778037503563, 0.16247293982484817, 1.4347670005262403], "map_seq": 64}
+{"event": "camera_view_pose", "image_stamp": 64.401, "at": 64.602, "receipt": 64.401, "robot_pose": [1.0211900029004688, 0.2064382802496485, 1.5024019401409139], "map_seq": 64}
+{"at": 64.602, "robot_xy": [1.0233008520157212, 0.25589258902279577], "robot_pose": [1.0233008520157212, 0.25589258902279577, 1.5508202967009106], "distance_m": 1.705654308851711, "known_area_m2": 14.472500431314113, "health": []}
+{"event": "camera_view_pose", "image_stamp": 64.602, "at": 64.8, "receipt": 64.602, "robot_pose": [1.0233368142489325, 0.2612284909189715, 1.5549307988522676], "map_seq": 64}
+{"event": "camera_view_pose", "image_stamp": 64.8, "at": 65.001, "receipt": 64.803, "robot_pose": [1.0136235173608212, 0.32602599797492554, 1.5895898972230318], "map_seq": 65}
+{"event": "camera_view_pose", "image_stamp": 65.001, "at": 65.202, "receipt": 65.001, "robot_pose": [1.0205491362330066, 0.40207257889303344, 1.617659370367759], "map_seq": 65}
+{"event": "camera_view_pose", "image_stamp": 65.202, "at": 65.4, "receipt": 65.202, "robot_pose": [1.0161181394478949, 0.4840172152038515, 1.6306286604198472], "map_seq": 65}
+{"event": "camera_view_pose", "image_stamp": 65.4, "at": 65.601, "receipt": 65.4, "robot_pose": [1.0107805176764078, 0.5690355209280847, 1.6350618100698084], "map_seq": 65}
+{"event": "camera_view_pose", "image_stamp": 65.601, "at": 65.802, "receipt": 65.601, "robot_pose": [1.0056417243209483, 0.6583620825406523, 1.628904621776698], "map_seq": 65}
+{"at": 65.802, "robot_xy": [1.001322996396338, 0.7359905213362545], "robot_pose": [1.001322996396338, 0.7359905213362545, 1.6234006647216221], "distance_m": 2.1863720761600867, "known_area_m2": 14.562500433996323, "health": []}
+{"event": "camera_view_pose", "image_stamp": 65.802, "at": 66.0, "receipt": 65.802, "robot_pose": [1.000608392422134, 0.7497629215832698, 1.6220139064187096], "map_seq": 66}
+{"event": "camera_view_pose", "image_stamp": 66.0, "at": 66.201, "receipt": 66.0, "robot_pose": [0.9958685042030833, 0.8405683302308327, 1.6156934502989466], "map_seq": 66}
+{"event": "camera_view_pose", "image_stamp": 66.201, "at": 66.402, "receipt": 66.201, "robot_pose": [0.9922154896944602, 0.9329555261904088, 1.604557172919994], "map_seq": 66}
+{"event": "camera_view_pose", "image_stamp": 66.402, "at": 66.6, "receipt": 66.402, "robot_pose": [0.9896982809400907, 1.0254302469058703, 1.5911584711780633], "map_seq": 66}
+{"event": "camera_view_pose", "image_stamp": 66.6, "at": 66.801, "receipt": 66.6, "robot_pose": [0.9884285751382543, 1.1263514880289995, 1.5783492256548526], "map_seq": 66}
+{"event": "camera_view_pose", "image_stamp": 66.801, "at": 67.002, "receipt": 66.801, "robot_pose": [0.9877115358592833, 1.218907190903419, 1.5712757357725975], "map_seq": 67}
+{"at": 67.002, "robot_xy": [0.9875409454425219, 1.3086065443667476], "robot_pose": [0.9875409454425219, 1.3086065443667476, 1.5661681555591773], "distance_m": 2.7492527325204543, "known_area_m2": 15.045000448375944, "health": []}
+{"event": "camera_view_pose", "image_stamp": 67.002, "at": 67.2, "receipt": 67.002, "robot_pose": [0.9875407856705403, 1.3113663691947095, 1.5660457236752754], "map_seq": 67}
+{"event": "camera_view_pose", "image_stamp": 67.2, "at": 67.401, "receipt": 67.2, "robot_pose": [0.9877847016018557, 1.4024456619407686, 1.5619799996254253], "map_seq": 67}
+{"event": "camera_view_pose", "image_stamp": 67.401, "at": 67.602, "receipt": 67.401, "robot_pose": [0.990002152594263, 1.4948829337352185, 1.5485966212224413], "map_seq": 67}
+{"event": "camera_view_pose", "image_stamp": 67.602, "at": 67.8, "receipt": 67.602, "robot_pose": [0.991734611378303, 1.587376450178961, 1.5479198722729817], "map_seq": 67}
+{"event": "camera_view_pose", "image_stamp": 67.8, "at": 68.001, "receipt": 67.8, "robot_pose": [0.9937974538951034, 1.6878727469444623, 1.5485401835742942], "map_seq": 68}
+{"event": "camera_view_pose", "image_stamp": 68.001, "at": 68.202, "receipt": 68.001, "robot_pose": [0.9962042282471506, 1.7771208749680993, 1.5480883363484859], "map_seq": 68}
+{"at": 68.202, "robot_xy": [0.9977819611295898, 1.8552134241978953], "robot_pose": [0.9977819611295898, 1.8552134241978953, 1.5534756312352378], "distance_m": 3.28597107208229, "known_area_m2": 15.395000458806756, "health": []}
+{"event": "camera_view_pose", "image_stamp": 68.202, "at": 68.4, "receipt": 68.202, "robot_pose": [0.99790506203692, 1.862693944296189, 1.5540947702619747], "map_seq": 68}
+{"event": "camera_view_pose", "image_stamp": 68.4, "at": 68.601, "receipt": 68.4, "robot_pose": [0.9979990687170714, 1.9421507335260395, 1.5669372352266298], "map_seq": 68}
+{"event": "camera_view_pose", "image_stamp": 68.601, "at": 68.802, "receipt": 68.601, "robot_pose": [0.9981556396762123, 2.0258674855868426, 1.569424665442919], "map_seq": 68}
+{"event": "camera_view_pose", "image_stamp": 68.802, "at": 69.0, "receipt": 68.802, "robot_pose": [0.9988215761341841, 2.0837786149570316, 1.5570061948810132], "map_seq": 69}
+{"event": "camera_view_pose", "image_stamp": 69.0, "at": 69.201, "receipt": 69.0, "robot_pose": [1.0009562051886427, 2.1474084706323957, 1.5120544139008332], "map_seq": 69}
+{"event": "camera_view_pose", "image_stamp": 69.201, "at": 69.402, "receipt": 69.201, "robot_pose": [1.0063006989226093, 2.2086318609859585, 1.440189455015435], "map_seq": 69}
+{"at": 69.402, "robot_xy": [1.0154882792362943, 2.258093317672718], "robot_pose": [1.0154882792362943, 2.258093317672718, 1.3516346148886558], "distance_m": 3.689983517966875, "known_area_m2": 15.747500469312076, "health": []}
+{"event": "camera_view_pose", "image_stamp": 69.402, "at": 69.6, "receipt": 69.402, "robot_pose": [1.0175558731906684, 2.2664418042478864, 1.3347007862884472], "map_seq": 69}
+{"event": "camera_view_pose", "image_stamp": 69.6, "at": 69.801, "receipt": 69.6, "robot_pose": [1.0328200523572098, 2.318672194362136, 1.2241408224308157], "map_seq": 69}
+{"event": "camera_view_pose", "image_stamp": 69.801, "at": 70.002, "receipt": 69.801, "robot_pose": [1.0432006330637769, 2.3750032073943803, 1.0967885355353633], "map_seq": 70}
+{"event": "camera_view_pose", "image_stamp": 70.002, "at": 70.2, "receipt": 70.002, "robot_pose": [1.0655521242225727, 2.4133111641557354, 0.9718196437801916], "map_seq": 70}
+{"event": "camera_view_pose", "image_stamp": 70.2, "at": 70.401, "receipt": 70.2, "robot_pose": [1.0878561696516067, 2.442048156596019, 0.8437424246219909], "map_seq": 70}
+{"event": "camera_view_pose", "image_stamp": 70.401, "at": 70.602, "receipt": 70.401, "robot_pose": [1.1089005339448275, 2.462463185486648, 0.7101123692329341], "map_seq": 70}
+{"at": 70.602, "robot_xy": [1.12644767095964, 2.4758420903350404], "robot_pose": [1.12644767095964, 2.4758420903350404, 0.5878303776317632], "distance_m": 3.9358773922749504, "known_area_m2": 15.757500469610099, "health": []}
+{"event": "camera_view_pose", "image_stamp": 70.602, "at": 70.8, "receipt": 70.602, "robot_pose": [1.1269466422188428, 2.4762193706477933, 0.5842098335426481], "map_seq": 70}
+{"event": "camera_view_pose", "image_stamp": 70.8, "at": 71.001, "receipt": 70.8, "robot_pose": [1.1417371999092127, 2.4953420468589376, 0.473879612510941], "map_seq": 71}
+{"event": "camera_view_pose", "image_stamp": 71.001, "at": 71.202, "receipt": 71.001, "robot_pose": [1.1520247261126457, 2.500078954600394, 0.36324543844843216], "map_seq": 71}
+{"event": "camera_view_pose", "image_stamp": 71.202, "at": 71.4, "receipt": 71.202, "robot_pose": [1.1585236466688849, 2.5022064372498845, 0.26171136104853293], "map_seq": 71}
+{"event": "camera_view_pose", "image_stamp": 71.4, "at": 71.601, "receipt": 71.4, "robot_pose": [1.1614494078660742, 2.5028667699992693, 0.17265840229049118], "map_seq": 71}
+{"event": "camera_view_pose", "image_stamp": 71.601, "at": 71.802, "receipt": 71.622, "robot_pose": [1.1622799762178326, 2.502990319890118, 0.09651586874908161], "map_seq": 71}
+{"at": 71.802, "robot_xy": [1.1622799762178455, 2.5029903198901193], "robot_pose": [1.1622799762178455, 2.5029903198901193, 0.08013368120343381], "distance_m": 3.975931459881591, "known_area_m2": 15.760000469684604, "health": []}
+{"event": "camera_view_pose", "image_stamp": 71.802, "at": 72.0, "receipt": 71.802, "robot_pose": [1.162279976217847, 2.5029903198901193, 0.08247405619893769], "map_seq": 72}
+{"event": "camera_view_pose", "image_stamp": 72.0, "at": 72.201, "receipt": 72.0, "robot_pose": [1.1622799762178597, 2.5029903198901207, 0.1469299311523493], "map_seq": 72}
+{"event": "camera_view_pose", "image_stamp": 72.201, "at": 72.402, "receipt": 72.201, "robot_pose": [1.1622799762178466, 2.5029903198901184, 0.24742993115217474], "map_seq": 72}
+{"event": "camera_view_pose", "image_stamp": 72.402, "at": 72.6, "receipt": 72.402, "robot_pose": [1.1622799762178222, 2.5029903198901104, 0.3479299311520868], "map_seq": 72}
+{"event": "camera_view_pose", "image_stamp": 72.6, "at": 72.801, "receipt": 72.6, "robot_pose": [1.1622799762177973, 2.5029903198901, 0.4469299311520128], "map_seq": 72}
+{"event": "camera_view_pose", "image_stamp": 72.801, "at": 73.002, "receipt": 72.801, "robot_pose": [1.1622799762177733, 2.502990319890086, 0.5474299311519378], "map_seq": 73}
+{"at": 73.002, "robot_xy": [1.1622799762177538, 2.502990319890073], "robot_pose": [1.1622799762177538, 2.502990319890073, 0.6329299311518742], "distance_m": 3.9759314598817226, "known_area_m2": 15.760000469684604, "health": []}
+{"event": "camera_view_pose", "image_stamp": 73.002, "at": 73.2, "receipt": 73.002, "robot_pose": [1.1622799762177505, 2.502990319890071, 0.647929931151863], "map_seq": 73}
+{"event": "camera_view_pose", "image_stamp": 73.2, "at": 73.401, "receipt": 73.2, "robot_pose": [1.1622799762177298, 2.502990319890054, 0.7469299311517894], "map_seq": 73}
+{"event": "camera_view_pose", "image_stamp": 73.401, "at": 73.602, "receipt": 73.401, "robot_pose": [1.1622799762177105, 2.502990319890034, 0.8474299311517145], "map_seq": 73}
+{"event": "camera_view_pose", "image_stamp": 73.602, "at": 73.8, "receipt": 73.602, "robot_pose": [1.1622799762176934, 2.502990319890013, 0.9479299311516391], "map_seq": 73}
+{"event": "camera_view_pose", "image_stamp": 73.8, "at": 74.001, "receipt": 73.8, "robot_pose": [1.162279976217679, 2.5029903198899905, 1.0469299311515652], "map_seq": 74}
+{"event": "camera_view_pose", "image_stamp": 74.001, "at": 74.202, "receipt": 74.001, "robot_pose": [1.1622799762176663, 2.5029903198899657, 1.1474299311514895], "map_seq": 74}
+{"at": 74.202, "robot_xy": [1.1622799762176568, 2.5029903198899417], "robot_pose": [1.1622799762176568, 2.5029903198899417, 1.244929931151416], "distance_m": 3.975931459881889, "known_area_m2": 15.760000469684604, "health": []}
+{"event": "camera_view_pose", "image_stamp": 74.202, "at": 74.4, "receipt": 74.202, "robot_pose": [1.1622799762176563, 2.502990319889941, 1.2479299311514138], "map_seq": 74}
+{"event": "camera_view_pose", "image_stamp": 74.4, "at": 74.601, "receipt": 74.4, "robot_pose": [1.162279976217649, 2.502990319889914, 1.3469299311513399], "map_seq": 74}
+{"event": "camera_view_pose", "image_stamp": 74.601, "at": 74.802, "receipt": 74.601, "robot_pose": [1.1622799762176443, 2.5029903198898866, 1.447429931151264], "map_seq": 74}
+{"event": "camera_view_pose", "image_stamp": 74.802, "at": 75.0, "receipt": 74.802, "robot_pose": [1.1622799762176421, 2.5029903198898595, 1.5479299311511885], "map_seq": 75}
+{"event": "camera_view_pose", "image_stamp": 75.0, "at": 75.201, "receipt": 75.0, "robot_pose": [1.162279976217643, 2.502990319889833, 1.6469299311511152], "map_seq": 75}
+{"event": "camera_view_pose", "image_stamp": 75.201, "at": 75.402, "receipt": 75.201, "robot_pose": [1.1622799762176463, 2.5029903198898054, 1.7474299311510397], "map_seq": 75}
+{"at": 75.402, "robot_xy": [1.1622799762176517, 2.50299031988978], "robot_pose": [1.1622799762176517, 2.50299031988978, 1.83892993115097], "distance_m": 3.9759314598820508, "known_area_m2": 15.760000469684604, "health": []}
+{"event": "camera_view_pose", "image_stamp": 75.402, "at": 75.6, "receipt": 75.402, "robot_pose": [1.1622799762176523, 2.5029903198897774, 1.8479299311509634], "map_seq": 75}
+{"event": "camera_view_pose", "image_stamp": 75.6, "at": 75.801, "receipt": 75.6, "robot_pose": [1.162279976217661, 2.5029903198897525, 1.946929931150889], "map_seq": 75}
+{"event": "camera_view_pose", "image_stamp": 75.801, "at": 76.002, "receipt": 75.801, "robot_pose": [1.1622799762176723, 2.502990319889727, 2.047429931150813], "map_seq": 76}
+{"event": "camera_view_pose", "image_stamp": 76.002, "at": 76.2, "receipt": 76.002, "robot_pose": [1.1622799762176863, 2.5029903198897037, 2.1479299311507383], "map_seq": 76}
+{"event": "camera_view_pose", "image_stamp": 76.2, "at": 76.401, "receipt": 76.2, "robot_pose": [1.1622799762177023, 2.5029903198896815, 2.2469299311506634], "map_seq": 76}
+{"event": "camera_view_pose", "image_stamp": 76.401, "at": 76.602, "receipt": 76.401, "robot_pose": [1.1622799762177205, 2.502990319889661, 2.3474299311505877], "map_seq": 76}
+{"at": 76.602, "robot_xy": [1.1622799762177376, 2.502990319889645], "robot_pose": [1.1622799762177376, 2.502990319889645, 2.4329299311505235], "distance_m": 3.9759314598822124, "known_area_m2": 15.760000469684604, "health": []}
+{"event": "camera_view_pose", "image_stamp": 76.602, "at": 76.8, "receipt": 76.602, "robot_pose": [1.162279976217741, 2.5029903198896424, 2.4479299311505125], "map_seq": 76}
+{"event": "camera_view_pose", "image_stamp": 76.8, "at": 77.001, "receipt": 76.8, "robot_pose": [1.1622799762177622, 2.5029903198896264, 2.546929931150438], "map_seq": 77}
+{"event": "camera_view_pose", "image_stamp": 77.001, "at": 77.202, "receipt": 77.001, "robot_pose": [1.162279976217786, 2.5029903198896117, 2.6474299311503624], "map_seq": 77}
+{"event": "camera_view_pose", "image_stamp": 77.202, "at": 77.4, "receipt": 77.202, "robot_pose": [1.162279976217811, 2.5029903198896, 2.7479299311502867], "map_seq": 77}
+{"event": "camera_view_pose", "image_stamp": 77.4, "at": 77.601, "receipt": 77.4, "robot_pose": [1.1622799762178362, 2.502990319889591, 2.8469299311502123], "map_seq": 77}
+{"event": "camera_view_pose", "image_stamp": 77.601, "at": 77.802, "receipt": 77.601, "robot_pose": [1.1622799762178635, 2.5029903198895846, 2.947429931150137], "map_seq": 77}
+{"at": 77.802, "robot_xy": [1.1622799762178895, 2.50299031988958], "robot_pose": [1.1622799762178895, 2.50299031988958, 3.0449299311500635], "distance_m": 3.9759314598823785, "known_area_m2": 15.760000469684604, "health": []}
+{"event": "camera_view_pose", "image_stamp": 77.802, "at": 78.0, "receipt": 77.805, "robot_pose": [1.1622799762178904, 2.50299031988958, 3.0479299311500614], "map_seq": 78}
+{"event": "camera_view_pose", "image_stamp": 78.0, "at": 78.201, "receipt": 78.0, "robot_pose": [1.1622799762179172, 2.502990319889579, -3.1362553760295997], "map_seq": 78}
+{"event": "camera_view_pose", "image_stamp": 78.201, "at": 78.402, "receipt": 78.201, "robot_pose": [1.162279976217945, 2.50299031988958, -3.035755376029675], "map_seq": 78}
+{"event": "camera_view_pose", "image_stamp": 78.402, "at": 78.6, "receipt": 78.402, "robot_pose": [1.162279976217972, 2.5029903198895846, -2.9352553760297506], "map_seq": 78}
+{"event": "camera_view_pose", "image_stamp": 78.6, "at": 78.801, "receipt": 78.6, "robot_pose": [1.1622799762179985, 2.5029903198895913, -2.836255376029825], "map_seq": 78}
+{"event": "camera_view_pose", "image_stamp": 78.801, "at": 79.002, "receipt": 78.801, "robot_pose": [1.162279976218024, 2.5029903198896006, -2.7357553760299007], "map_seq": 79}
+{"at": 79.002, "robot_xy": [1.1622799762180467, 2.5029903198896117], "robot_pose": [1.1622799762180467, 2.5029903198896117, -2.6442553760299696], "distance_m": 3.9759314598825397, "known_area_m2": 15.760000469684604, "health": []}
+{"event": "camera_view_pose", "image_stamp": 79.002, "at": 79.2, "receipt": 79.002, "robot_pose": [1.1622799762180487, 2.5029903198896126, -2.6352553760299764], "map_seq": 79}
+{"event": "camera_view_pose", "image_stamp": 79.2, "at": 79.401, "receipt": 79.203, "robot_pose": [1.1622799762180718, 2.502990319889627, -2.536255376030051], "map_seq": 79}
+{"event": "camera_view_pose", "image_stamp": 79.401, "at": 79.602, "receipt": 79.401, "robot_pose": [1.1622799762180935, 2.5029903198896433, -2.435755376030126], "map_seq": 79}
+{"event": "camera_view_pose", "image_stamp": 79.602, "at": 79.8, "receipt": 79.602, "robot_pose": [1.1622799762181135, 2.5029903198896633, -2.3352553760302013], "map_seq": 79}
+{"event": "camera_view_pose", "image_stamp": 79.8, "at": 80.001, "receipt": 79.8, "robot_pose": [1.1622799762181313, 2.5029903198896832, -2.236255376030276], "map_seq": 80}
+{"event": "camera_view_pose", "image_stamp": 80.001, "at": 80.202, "receipt": 80.001, "robot_pose": [1.1622799762181473, 2.502990319889705, -2.135755376030352], "map_seq": 80}
+{"at": 80.202, "robot_xy": [1.162279976218159, 2.502990319889726], "robot_pose": [1.162279976218159, 2.502990319889726, -2.0502553760304156], "distance_m": 3.975931459882701, "known_area_m2": 15.760000469684604, "health": []}
+{"event": "camera_view_pose", "image_stamp": 80.202, "at": 80.4, "receipt": 80.202, "robot_pose": [1.1622799762181608, 2.5029903198897294, -2.0352553760304266], "map_seq": 80}
+{"event": "camera_view_pose", "image_stamp": 80.4, "at": 80.601, "receipt": 80.4, "robot_pose": [1.1622799762181715, 2.502990319889754, -1.9362553760305015], "map_seq": 80}
+{"event": "camera_view_pose", "image_stamp": 80.601, "at": 80.802, "receipt": 80.601, "robot_pose": [1.1622799762181801, 2.502990319889781, -1.8357553760305776], "map_seq": 80}
+{"event": "camera_view_pose", "image_stamp": 80.802, "at": 81.0, "receipt": 80.802, "robot_pose": [1.1622799762181861, 2.5029903198898076, -1.7352553760306526], "map_seq": 81}
+{"event": "camera_view_pose", "image_stamp": 81.0, "at": 81.201, "receipt": 81.0, "robot_pose": [1.1622799762181895, 2.5029903198898347, -1.636255376030727], "map_seq": 81}
+{"event": "camera_view_pose", "image_stamp": 81.201, "at": 81.402, "receipt": 81.201, "robot_pose": [1.16227997621819, 2.5029903198898618, -1.5357553760308025], "map_seq": 81}
+{"at": 81.402, "robot_xy": [1.1622799762181877, 2.5029903198898884], "robot_pose": [1.1622799762181877, 2.5029903198898884, -1.4382553760308765], "distance_m": 3.975931459882868, "known_area_m2": 15.760000469684604, "health": []}
+{"event": "camera_view_pose", "image_stamp": 81.402, "at": 81.6, "receipt": 81.402, "robot_pose": [1.1622799762181877, 2.5029903198898893, -1.4352553760308788], "map_seq": 81}
+{"event": "camera_view_pose", "image_stamp": 81.6, "at": 81.801, "receipt": 81.6, "robot_pose": [1.1622799762181826, 2.5029903198899164, -1.3362553760309528], "map_seq": 81}
+{"event": "camera_view_pose", "image_stamp": 81.801, "at": 82.002, "receipt": 81.801, "robot_pose": [1.1622799762181748, 2.502990319889942, -1.235755376031028], "map_seq": 82}
+{"event": "camera_view_pose", "image_stamp": 82.002, "at": 82.2, "receipt": 82.002, "robot_pose": [1.1622799762181646, 2.502990319889968, -1.135255376031104], "map_seq": 82}
+{"event": "camera_view_pose", "image_stamp": 82.2, "at": 82.401, "receipt": 82.2, "robot_pose": [1.1622799762181522, 2.502990319889992, -1.036255376031178], "map_seq": 82}
+{"event": "camera_view_pose", "image_stamp": 82.401, "at": 82.602, "receipt": 82.401, "robot_pose": [1.1622799762181368, 2.502990319890015, -0.9357553760312529], "map_seq": 82}
+{"at": 82.602, "robot_xy": [1.1622799762181213, 2.502990319890034], "robot_pose": [1.1622799762181213, 2.502990319890034, -0.8442553760313213], "distance_m": 3.9759314598830295, "known_area_m2": 15.760000469684604, "health": []}
+{"event": "camera_view_pose", "image_stamp": 82.602, "at": 82.8, "receipt": 82.602, "robot_pose": [1.1622799762181195, 2.502990319890036, -0.8352553760313278], "map_seq": 82}
+{"event": "camera_view_pose", "image_stamp": 82.8, "at": 83.001, "receipt": 82.803, "robot_pose": [1.1622799762181004, 2.502990319890055, -0.7362553760314018], "map_seq": 83}
+{"event": "camera_view_pose", "image_stamp": 83.001, "at": 83.202, "receipt": 83.001, "robot_pose": [1.162279976218079, 2.5029903198900723, -0.6357553760314766], "map_seq": 83}
+{"event": "camera_view_pose", "image_stamp": 83.202, "at": 83.4, "receipt": 83.202, "robot_pose": [1.1622799762180565, 2.5029903198900874, -0.5352553760315515], "map_seq": 83}
+{"event": "camera_view_pose", "image_stamp": 83.4, "at": 83.601, "receipt": 83.4, "robot_pose": [1.1622799762180325, 2.5029903198901, -0.43625537603162495], "map_seq": 83}
+{"event": "camera_view_pose", "image_stamp": 83.601, "at": 83.802, "receipt": 83.601, "robot_pose": [1.162279976218007, 2.50299031989011, -0.33575537603169997], "map_seq": 83}
+{"at": 83.802, "robot_xy": [1.1622799762179843, 2.502990319890117], "robot_pose": [1.1622799762179843, 2.502990319890117, -0.25025537603176373], "distance_m": 3.9759314598831907, "known_area_m2": 15.760000469684604, "health": []}
+{"event": "camera_view_pose", "image_stamp": 83.802, "at": 84.0, "receipt": 83.802, "robot_pose": [1.1622799762179803, 2.5029903198901184, -0.2352553760317749], "map_seq": 84}
+{"event": "camera_view_pose", "image_stamp": 84.0, "at": 84.201, "receipt": 84.0, "robot_pose": [1.1622799762179539, 2.5029903198901233, -0.1362553760318487], "map_seq": 84}
+{"event": "camera_view_pose", "image_stamp": 84.201, "at": 84.402, "receipt": 84.201, "robot_pose": [1.1622799762179266, 2.502990319890125, -0.03575537603192371], "map_seq": 84}
+{"event": "camera_view_pose", "image_stamp": 84.402, "at": 84.6, "receipt": 84.402, "robot_pose": [1.1622799762178992, 2.5029903198901255, 0.06474462396800135], "map_seq": 84}
+{"event": "camera_view_pose", "image_stamp": 84.6, "at": 84.801, "receipt": 84.621, "robot_pose": [1.162279976217871, 2.502990319890122, 0.1556866239809789], "map_seq": 84}
+{"event": "camera_view_pose", "image_stamp": 84.801, "at": 85.002, "receipt": 84.801, "robot_pose": [1.1622799762178542, 2.5029903198901193, 0.1850986240103905], "map_seq": 85}
+{"at": 85.002, "robot_xy": [1.16227997621785, 2.502990319890118], "robot_pose": [1.16227997621785, 2.502990319890118, 0.18509862401053873], "distance_m": 3.9759314598833315, "known_area_m2": 15.760000469684604, "health": []}
+{"event": "camera_view_pose", "image_stamp": 85.002, "at": 85.2, "receipt": 85.023, "robot_pose": [1.1622799762178497, 2.5029903198901184, 0.18509862401053873], "map_seq": 85}
+{"event": "camera_view_pose", "image_stamp": 85.2, "at": 85.401, "receipt": 85.2, "robot_pose": [1.1622799762178482, 2.502990319890118, 0.18509862401054977], "map_seq": 85}
+{"event": "camera_view_pose", "image_stamp": 85.401, "at": 85.602, "receipt": 85.401, "robot_pose": [1.1586564214708126, 2.5023170878669774, 0.18238460616104693], "map_seq": 85}
+{"event": "camera_view_pose", "image_stamp": 85.602, "at": 85.8, "receipt": 85.602, "robot_pose": [1.144109035912928, 2.499721849151772, 0.17096560025688792], "map_seq": 85}
+{"event": "camera_view_pose", "image_stamp": 85.8, "at": 86.001, "receipt": 85.8, "robot_pose": [1.119672003151026, 2.4957452226512595, 0.15143723863828215], "map_seq": 86}
+{"event": "camera_view_pose", "image_stamp": 86.001, "at": 86.202, "receipt": 86.001, "robot_pose": [1.0930894173548624, 2.4920591956451785, 0.12169987012529022], "map_seq": 86}
+{"at": 86.202, "robot_xy": [1.0712419503617283, 2.4897838378915376], "robot_pose": [1.0712419503617283, 2.4897838378915376, 0.0835580975403392], "distance_m": 4.067957929913136, "known_area_m2": 15.760000469684604, "health": []}
+{"event": "camera_view_pose", "image_stamp": 86.202, "at": 86.4, "receipt": 86.226, "robot_pose": [1.0692003669092307, 2.489666870081812, 0.07921474375458874], "map_seq": 86}
+{"event": "camera_view_pose", "image_stamp": 86.4, "at": 86.601, "receipt": 86.403, "robot_pose": [1.0506825036893626, 2.4973653490222034, 0.007023754823586638], "map_seq": 86}
+{"event": "camera_view_pose", "image_stamp": 86.601, "at": 86.802, "receipt": 86.601, "robot_pose": [1.0501127258813636, 2.49744414678446, 0.0014590182543728837], "map_seq": 86}
+{"event": "camera_view_pose", "image_stamp": 86.802, "at": 87.0, "receipt": 86.802, "robot_pose": [1.0501127258813647, 2.4974441467844604, 0.0014590182543635023], "map_seq": 87}
+{"event": "camera_view_pose", "image_stamp": 87.0, "at": 87.201, "receipt": 87.0, "robot_pose": [1.0501127258813645, 2.49744414678446, 0.001459018254363308], "map_seq": 87}
+{"event": "camera_view_pose", "image_stamp": 87.201, "at": 87.402, "receipt": 87.201, "robot_pose": [1.0501127258813645, 2.49744414678446, 0.001459018254363308], "map_seq": 87}
+{"at": 87.402, "robot_xy": [1.0501127258813645, 2.49744414678446], "robot_pose": [1.0501127258813645, 2.49744414678446, 0.001459018254363308], "distance_m": 4.089210376411396, "known_area_m2": 15.760000469684604, "health": []}
+{"event": "camera_view_pose", "image_stamp": 87.402, "at": 87.6, "receipt": 87.402, "robot_pose": [1.0501127258813645, 2.49744414678446, 0.001459018254363308], "map_seq": 87}
+{"event": "camera_view_pose", "image_stamp": 87.6, "at": 87.801, "receipt": 87.621, "robot_pose": [1.0501127258813645, 2.49744414678446, 0.001459018254363308], "map_seq": 87}
+{"event": "camera_view_pose", "image_stamp": 87.801, "at": 88.002, "receipt": 87.822, "robot_pose": [1.0501127258813645, 2.49744414678446, 0.001459018254363308], "map_seq": 88}
+{"event": "camera_view_pose", "image_stamp": 88.002, "at": 88.2, "receipt": 88.002, "robot_pose": [1.0501127258813645, 2.49744414678446, 0.001459018254363308], "map_seq": 88}
+{"event": "camera_view_pose", "image_stamp": 88.2, "at": 88.401, "receipt": 88.2, "robot_pose": [1.0501127258813645, 2.49744414678446, 0.001459018254363308], "map_seq": 88}
+{"event": "camera_view_pose", "image_stamp": 88.401, "at": 88.602, "receipt": 88.425, "robot_pose": [1.0501127258813645, 2.49744414678446, 0.001459018254363308], "map_seq": 88}
+{"at": 88.602, "robot_xy": [1.0501127258813645, 2.49744414678446], "robot_pose": [1.0501127258813645, 2.49744414678446, 0.001459018254363308], "distance_m": 4.089210376411396, "known_area_m2": 15.760000469684604, "health": []}
+{"event": "camera_view_pose", "image_stamp": 88.602, "at": 88.8, "receipt": 88.605, "robot_pose": [1.0501127258813647, 2.4974441467844604, 0.001459018254363308], "map_seq": 88}
+{"event": "camera_view_pose", "image_stamp": 88.8, "at": 89.001, "receipt": 88.821, "robot_pose": [1.0501127258813645, 2.49744414678446, 0.001459018254363308], "map_seq": 89}
+{"event": "camera_view_pose", "image_stamp": 89.001, "at": 89.202, "receipt": 89.001, "robot_pose": [1.0501127258813645, 2.49744414678446, 0.001459018254363308], "map_seq": 89}
+{"event": "camera_view_pose", "image_stamp": 89.202, "at": 89.4, "receipt": 89.202, "robot_pose": [1.0501127258813645, 2.49744414678446, 0.001459018254363308], "map_seq": 89}
+{"event": "camera_view_pose", "image_stamp": 89.4, "at": 89.601, "receipt": 89.4, "robot_pose": [1.0501127258813645, 2.49744414678446, 0.001459018254363308], "map_seq": 89}
+{"event": "camera_view_pose", "image_stamp": 89.601, "at": 89.802, "receipt": 89.601, "robot_pose": [1.0501127258813645, 2.49744414678446, 0.001459018254363308], "map_seq": 89}
+{"at": 89.802, "robot_xy": [1.047279493989812, 2.497444830057441], "robot_pose": [1.047279493989812, 2.497444830057441, -0.0019476118212312947], "distance_m": 4.0920436095114185, "known_area_m2": 15.760000469684604, "health": []}
+{"event": "camera_view_pose", "image_stamp": 89.802, "at": 90.0, "receipt": 89.802, "robot_pose": [1.046556136341374, 2.497446960008906, -0.002944525870451314], "map_seq": 90}
+{"event": "camera_view_pose", "image_stamp": 90.0, "at": 90.201, "receipt": 90.0, "robot_pose": [1.0362047539909436, 2.4975664066092076, -0.021099648765500356], "map_seq": 90}
+{"event": "camera_view_pose", "image_stamp": 90.201, "at": 90.402, "receipt": 90.201, "robot_pose": [1.0223222662353915, 2.4980862766868066, -0.056032546778501516], "map_seq": 90}
+{"event": "camera_view_pose", "image_stamp": 90.402, "at": 90.6, "receipt": 90.402, "robot_pose": [1.0096073528070175, 2.4992691849852076, -0.10289996738747677], "map_seq": 90}
+{"event": "camera_view_pose", "image_stamp": 90.6, "at": 90.801, "receipt": 90.6, "robot_pose": [0.9994419396200881, 2.500616004259783, -0.16487183294036628], "map_seq": 90}
+{"event": "camera_view_pose", "image_stamp": 90.801, "at": 91.002, "receipt": 90.801, "robot_pose": [0.9915865463149925, 2.5021946996579607, -0.2364674190750405], "map_seq": 91}
+{"at": 91.002, "robot_xy": [0.9866424188493986, 2.5035477531640233], "robot_pose": [0.9866424188493986, 2.5035477531640233, -0.30386470162554835], "distance_m": 4.153173834967218, "known_area_m2": 15.762500469759111, "health": []}
+{"event": "camera_view_pose", "image_stamp": 91.002, "at": 91.2, "receipt": 91.002, "robot_pose": [0.9860100344840074, 2.503751229777523, -0.3162560876265359], "map_seq": 91}
+{"event": "camera_view_pose", "image_stamp": 91.2, "at": 91.401, "receipt": 91.2, "robot_pose": [0.9841226087558396, 2.5044174391325735, -0.40135159845044344], "map_seq": 91}
+{"event": "camera_view_pose", "image_stamp": 91.401, "at": 91.602, "receipt": 91.401, "robot_pose": [0.9854206793101626, 2.5037817279269747, -0.4953485056922766], "map_seq": 91}
+{"event": "camera_view_pose", "image_stamp": 91.602, "at": 91.8, "receipt": 91.602, "robot_pose": [0.9875457189653011, 2.502485546165282, -0.5929606048494277], "map_seq": 91}
+{"event": "camera_view_pose", "image_stamp": 91.8, "at": 92.001, "receipt": 91.803, "robot_pose": [0.991015680503123, 2.499861846457096, -0.6953434227913552], "map_seq": 92}
+{"event": "camera_view_pose", "image_stamp": 92.001, "at": 92.202, "receipt": 92.004, "robot_pose": [0.9957831166762224, 2.4953875328830364, -0.8043422936336562], "map_seq": 92}
+{"at": 92.202, "robot_xy": [1.0009165313355837, 2.489429852157079], "robot_pose": [1.0009165313355837, 2.489429852157079, -0.9120166500266873], "distance_m": 4.178612089271188, "known_area_m2": 15.762500469759111, "health": []}
+{"event": "camera_view_pose", "image_stamp": 92.202, "at": 92.4, "receipt": 92.205, "robot_pose": [1.0010863842640607, 2.489205837882497, -0.9153620341476332], "map_seq": 92}
+{"event": "camera_view_pose", "image_stamp": 92.4, "at": 92.601, "receipt": 92.4, "robot_pose": [1.0065536164856013, 2.4811971207086274, -1.0241869950150158], "map_seq": 92}
+{"event": "camera_view_pose", "image_stamp": 92.601, "at": 92.802, "receipt": 92.601, "robot_pose": [1.0122559648490193, 2.4705125765467053, -1.1313468319245552], "map_seq": 92}
+{"event": "camera_view_pose", "image_stamp": 92.802, "at": 93.0, "receipt": 92.802, "robot_pose": [1.0183627398187054, 2.4554491937594256, -1.2344304902623415], "map_seq": 93}
+{"event": "camera_view_pose", "image_stamp": 93.0, "at": 93.201, "receipt": 93.0, "robot_pose": [1.0246335430391535, 2.4341141480786135, -1.3299743472840284], "map_seq": 93}
+{"event": "camera_view_pose", "image_stamp": 93.201, "at": 93.402, "receipt": 93.201, "robot_pose": [1.0404607619080999, 2.3960796348007745, -1.4151868977112931], "map_seq": 93}
+{"at": 93.402, "robot_xy": [1.0446272552719602, 2.360715529035695], "robot_pose": [1.0446272552719602, 2.360715529035695, -1.4871129991964986], "distance_m": 4.303489033854388, "known_area_m2": 15.762500469759111, "health": []}
+{"event": "camera_view_pose", "image_stamp": 93.402, "at": 93.6, "receipt": 93.405, "robot_pose": [1.0449931374384238, 2.3566100737955797, -1.4937019124714137], "map_seq": 93}
+{"event": "camera_view_pose", "image_stamp": 93.6, "at": 93.801, "receipt": 93.603, "robot_pose": [1.0566434208503923, 2.304782554217653, -1.5624505137549045], "map_seq": 93}
+{"event": "camera_view_pose", "image_stamp": 93.801, "at": 94.002, "receipt": 93.801, "robot_pose": [1.0459586097469296, 2.242213020483037, -1.6118271877668802], "map_seq": 94}
+{"event": "camera_view_pose", "image_stamp": 94.002, "at": 94.2, "receipt": 94.005, "robot_pose": [1.051516658550517, 2.1712793613458463, -1.6506416462718323], "map_seq": 94}
+{"event": "camera_view_pose", "image_stamp": 94.2, "at": 94.401, "receipt": 94.2, "robot_pose": [1.044209414606409, 2.093904714594496, -1.6765497504491642], "map_seq": 94}
+{"event": "camera_view_pose", "image_stamp": 94.401, "at": 94.602, "receipt": 94.401, "robot_pose": [1.0346305422077193, 2.0098299059111495, -1.6901800204545527], "map_seq": 94}
+{"at": 94.602, "robot_xy": [1.0256625142406819, 1.9360731727304856], "robot_pose": [1.0256625142406819, 1.9360731727304856, -1.692272271719634], "distance_m": 4.72976867306169, "known_area_m2": 15.767500469908121, "health": []}
+{"event": "camera_view_pose", "image_stamp": 94.602, "at": 94.8, "receipt": 94.602, "robot_pose": [1.0240371597895463, 1.9227237450314338, -1.6918662051464775], "map_seq": 94}
+{"event": "camera_view_pose", "image_stamp": 94.8, "at": 95.001, "receipt": 94.8, "robot_pose": [1.013999476003733, 1.8335308831789126, -1.6809445528423814], "map_seq": 95}
+{"event": "camera_view_pose", "image_stamp": 95.001, "at": 95.202, "receipt": 95.001, "robot_pose": [1.004460216405321, 1.7415755262981079, -1.6666010457809255], "map_seq": 95}
+{"event": "camera_view_pose", "image_stamp": 95.202, "at": 95.4, "receipt": 95.202, "robot_pose": [0.9959066499836057, 1.6495147712288798, -1.6514670704634278], "map_seq": 95}
+{"event": "camera_view_pose", "image_stamp": 95.4, "at": 95.601, "receipt": 95.4, "robot_pose": [0.9895185757603568, 1.5586608704230658, -1.630294707669923], "map_seq": 95}
+{"event": "camera_view_pose", "image_stamp": 95.601, "at": 95.802, "receipt": 95.601, "robot_pose": [0.9856078743351916, 1.4662827017940963, -1.6039854181799131], "map_seq": 95}
+{"at": 95.802, "robot_xy": [0.9825126435902645, 1.3766403414724369], "robot_pose": [0.9825126435902645, 1.3766403414724369, -1.590682436669747], "distance_m": 5.291120868791196, "known_area_m2": 15.777500470206144, "health": []}
+{"event": "camera_view_pose", "image_stamp": 95.802, "at": 96.0, "receipt": 95.802, "robot_pose": [0.9824346909498841, 1.3738808806097, -1.5902916644550587], "map_seq": 96}
+{"event": "camera_view_pose", "image_stamp": 96.0, "at": 96.201, "receipt": 96.0, "robot_pose": [0.981458890747725, 1.282807266005729, -1.5734296095779385], "map_seq": 96}
+{"event": "camera_view_pose", "image_stamp": 96.201, "at": 96.402, "receipt": 96.201, "robot_pose": [0.9824434114589334, 1.1905976769477444, -1.5553127760435337], "map_seq": 96}
+{"event": "camera_view_pose", "image_stamp": 96.402, "at": 96.6, "receipt": 96.402, "robot_pose": [0.983828153260046, 1.0998778879482098, -1.547742041061678], "map_seq": 96}
+{"event": "camera_view_pose", "image_stamp": 96.6, "at": 96.801, "receipt": 96.6, "robot_pose": [0.9862567397142, 1.0122183278791983, -1.5391919784379826], "map_seq": 96}
+{"event": "camera_view_pose", "image_stamp": 96.801, "at": 97.002, "receipt": 96.801, "robot_pose": [0.9897330924004812, 0.9267203762233875, -1.5300859946418999], "map_seq": 97}
+{"at": 97.002, "robot_xy": [0.9928647974973384, 0.8421738150661214], "robot_pose": [0.9928647974973384, 0.8421738150661214, -1.5298999222727998], "distance_m": 5.81662385827957, "known_area_m2": 15.732500468865041, "health": []}
+{"event": "camera_view_pose", "image_stamp": 97.002, "at": 97.2, "receipt": 97.002, "robot_pose": [0.9931325089479859, 0.8341144438658179, -1.530360897233016], "map_seq": 97}
+{"event": "camera_view_pose", "image_stamp": 97.2, "at": 97.401, "receipt": 97.2, "robot_pose": [0.9909095907926609, 0.7581187385436535, -1.5403390230102825], "map_seq": 97}
+{"event": "camera_view_pose", "image_stamp": 97.401, "at": 97.602, "receipt": 97.401, "robot_pose": [0.9930127610372042, 0.6865357671859804, -1.548814275005607], "map_seq": 97}
+{"event": "camera_view_pose", "image_stamp": 97.602, "at": 97.8, "receipt": 97.602, "robot_pose": [0.9939603751842971, 0.6145422296667875, -1.5562115269184755], "map_seq": 97}
+{"event": "camera_view_pose", "image_stamp": 97.8, "at": 98.001, "receipt": 97.8, "robot_pose": [0.9946705033691967, 0.5517178876164898, -1.5625346936457336], "map_seq": 98}
+{"event": "camera_view_pose", "image_stamp": 98.001, "at": 98.202, "receipt": 98.001, "robot_pose": [0.9941966716022389, 0.4941891695722233, -1.565855266657236], "map_seq": 98}
+{"at": 98.202, "robot_xy": [0.9944799492998863, 0.44538327012666734], "robot_pose": [0.9944799492998863, 0.44538327012666734, -1.5631148536837334], "distance_m": 6.21373925494839, "known_area_m2": 15.745000469237569, "health": []}
+{"event": "camera_view_pose", "image_stamp": 98.202, "at": 98.4, "receipt": 98.202, "robot_pose": [0.9943088220121082, 0.43796781106698807, -1.56368016960308], "map_seq": 98}
+{"event": "camera_view_pose", "image_stamp": 98.4, "at": 98.601, "receipt": 98.4, "robot_pose": [0.9949608825436772, 0.38641677886756337, -1.5513688715389122], "map_seq": 98}
+{"event": "camera_view_pose", "image_stamp": 98.601, "at": 98.802, "receipt": 98.601, "robot_pose": [0.996805222178237, 0.32907724614646877, -1.5308089069948043], "map_seq": 98}
+{"event": "camera_view_pose", "image_stamp": 98.802, "at": 99.0, "receipt": 98.802, "robot_pose": [0.9991944384163239, 0.2846851400221271, -1.5018009820548273], "map_seq": 99}
+{"event": "camera_view_pose", "image_stamp": 99.0, "at": 99.201, "receipt": 99.003, "robot_pose": [1.0025393328747494, 0.24599397658674862, -1.4609584707752772], "map_seq": 99}
+{"event": "camera_view_pose", "image_stamp": 99.201, "at": 99.402, "receipt": 99.201, "robot_pose": [1.004174371002013, 0.22221185986154363, -1.3930525694063054], "map_seq": 99}
+{"at": 99.402, "robot_xy": [1.008307039565448, 0.20300811486097398], "robot_pose": [1.008307039565448, 0.20300811486097398, -1.3166815524851763], "distance_m": 6.454225726802048, "known_area_m2": 15.755000469535593, "health": []}
+{"event": "camera_view_pose", "image_stamp": 99.402, "at": 99.6, "receipt": 99.402, "robot_pose": [1.0084312668784399, 0.20254421311041323, -1.3141701542293487], "map_seq": 99}
+{"event": "camera_view_pose", "image_stamp": 99.6, "at": 99.801, "receipt": 99.6, "robot_pose": [1.0124046423464885, 0.18959014359304988, -1.2261012427219424], "map_seq": 99}
+{"event": "camera_view_pose", "image_stamp": 99.801, "at": 100.002, "receipt": 99.801, "robot_pose": [1.0172045677555113, 0.17458115177020112, -1.1271478227116734], "map_seq": 100}
+{"event": "camera_view_pose", "image_stamp": 100.002, "at": 100.2, "receipt": 100.002, "robot_pose": [1.023821456278185, 0.16241356107791022, -1.0204681696709756], "map_seq": 100}
+{"event": "camera_view_pose", "image_stamp": 100.2, "at": 100.401, "receipt": 100.2, "robot_pose": [1.0332023724024832, 0.1489176374176105, -0.9093517782267198], "map_seq": 100}
+{"event": "camera_view_pose", "image_stamp": 100.401, "at": 100.602, "receipt": 100.401, "robot_pose": [1.0460885032181044, 0.13886687770595818, -0.79622979797484], "map_seq": 100}
+{"at": 100.602, "robot_xy": [1.0616869375174245, 0.12458758073896511], "robot_pose": [1.0616869375174245, 0.12458758073896511, -0.6899554527488608], "distance_m": 6.5519070769656125, "known_area_m2": 15.755000469535593, "health": []}
+{"event": "camera_view_pose", "image_stamp": 100.602, "at": 100.8, "receipt": 100.602, "robot_pose": [1.063490853583455, 0.12312994447055116, -0.6796241670828052], "map_seq": 100}
+{"event": "camera_view_pose", "image_stamp": 100.8, "at": 101.001, "receipt": 100.803, "robot_pose": [1.0868101174688385, 0.10642106398565451, -0.5674652064239359], "map_seq": 101}
+{"event": "camera_view_pose", "image_stamp": 101.001, "at": 101.202, "receipt": 101.001, "robot_pose": [1.1072063146812583, 0.0850614657333126, -0.4610475506767714], "map_seq": 101}
+{"event": "camera_view_pose", "image_stamp": 101.202, "at": 101.4, "receipt": 101.202, "robot_pose": [1.1466525511050032, 0.06797566049728881, -0.3603522233635405], "map_seq": 101}
+{"event": "camera_view_pose", "image_stamp": 101.4, "at": 101.601, "receipt": 101.4, "robot_pose": [1.1932582470466295, 0.05290628690860244, -0.2701081071781649], "map_seq": 101}
+{"event": "camera_view_pose", "image_stamp": 101.601, "at": 101.802, "receipt": 101.601, "robot_pose": [1.252499876707182, 0.04029385946824013, -0.19364222091844527], "map_seq": 101}
+{"at": 101.802, "robot_xy": [1.3042494706276333, 0.022370886432620612], "robot_pose": [1.3042494706276333, 0.022370886432620612, -0.13816698791381926], "distance_m": 6.826099104699256, "known_area_m2": 15.755000469535593, "health": []}
+{"event": "camera_view_pose", "image_stamp": 101.802, "at": 102.0, "receipt": 101.802, "robot_pose": [1.3141099578255437, 0.01949696025675192, -0.12966807155469925], "map_seq": 102}
+{"event": "camera_view_pose", "image_stamp": 102.0, "at": 102.201, "receipt": 102.0, "robot_pose": [1.3884554071206403, 0.011740928677663187, -0.08064030011913212], "map_seq": 102}
+{"event": "camera_view_pose", "image_stamp": 102.201, "at": 102.402, "receipt": 102.201, "robot_pose": [1.4690537453793084, 0.0025439721376268043, -0.042756707747931985], "map_seq": 102}
+{"event": "camera_view_pose", "image_stamp": 102.402, "at": 102.6, "receipt": 102.402, "robot_pose": [1.550177307972377, -0.0005193183097435272, -0.020013358618705936], "map_seq": 102}
+{"event": "camera_view_pose", "image_stamp": 102.6, "at": 102.801, "receipt": 102.6, "robot_pose": [1.6489724666159253, -0.0009393488185250182, 0.0009198182102555799], "map_seq": 102}
+{"event": "camera_view_pose", "image_stamp": 102.801, "at": 103.002, "receipt": 102.801, "robot_pose": [1.735652205528638, -0.00038707461800317755, 0.010861156143255264], "map_seq": 103}
+{"at": 103.002, "robot_xy": [1.825366695975651, -0.0035732089554549873], "robot_pose": [1.825366695975651, -0.0035732089554549873, 0.014813335138811546], "distance_m": 7.350122989734824, "known_area_m2": 15.747500469312076, "health": []}
+{"event": "camera_view_pose", "image_stamp": 103.002, "at": 103.2, "receipt": 103.002, "robot_pose": [1.8281268776126416, -0.003642963996846188, 0.014819889843307501], "map_seq": 103}
+{"event": "camera_view_pose", "image_stamp": 103.2, "at": 103.401, "receipt": 103.2, "robot_pose": [1.9191995946840024, -0.0025033236935887576, 0.009052481846627743], "map_seq": 103}
+{"event": "camera_view_pose", "image_stamp": 103.401, "at": 103.602, "receipt": 103.401, "robot_pose": [2.011665495373562, -0.0029666061916198694, -0.004355687571526838], "map_seq": 103}
+{"event": "camera_view_pose", "image_stamp": 103.602, "at": 103.8, "receipt": 103.602, "robot_pose": [2.104120839218138, -0.003851039801161818, -0.014562104585066054], "map_seq": 103}
+{"event": "camera_view_pose", "image_stamp": 103.8, "at": 104.001, "receipt": 103.8, "robot_pose": [2.1951895818299447, -0.005254458984657678, -0.02006317662979965], "map_seq": 104}
+{"event": "camera_view_pose", "image_stamp": 104.001, "at": 104.202, "receipt": 104.001, "robot_pose": [2.287616659233444, -0.0077324722562854276, -0.029317443653106814], "map_seq": 104}
+{"at": 104.202, "robot_xy": [2.3717541432603784, -0.010405548592696545], "robot_pose": [2.3717541432603784, -0.010405548592696545, -0.03350288465361694], "distance_m": 7.896602943382798, "known_area_m2": 15.800000470876697, "health": []}
+{"event": "camera_view_pose", "image_stamp": 104.202, "at": 104.4, "receipt": 104.202, "robot_pose": [2.3800294228193812, -0.010685095748416862, -0.03376815138261098], "map_seq": 104}
+{"event": "camera_view_pose", "image_stamp": 104.4, "at": 104.601, "receipt": 104.4, "robot_pose": [2.471053043165604, -0.013888416079918225, -0.036636347711075774], "map_seq": 104}
+{"event": "camera_view_pose", "image_stamp": 104.601, "at": 104.802, "receipt": 104.601, "robot_pose": [2.563444105067011, -0.017456465994864737, -0.040656473949713175], "map_seq": 104}
+{"event": "camera_view_pose", "image_stamp": 104.802, "at": 105.0, "receipt": 104.802, "robot_pose": [2.6558183469081857, -0.021435846454358393, -0.04497781412099597], "map_seq": 104}
+{"event": "camera_view_pose", "image_stamp": 105.0, "at": 105.201, "receipt": 105.0, "robot_pose": [2.7468026481488947, -0.0256097692852965, -0.046570336596814414], "map_seq": 105}
+{"event": "camera_view_pose", "image_stamp": 105.201, "at": 105.402, "receipt": 105.201, "robot_pose": [2.8392089896655945, -0.029981302267502147, -0.04794087804010606], "map_seq": 105}
+{"at": 105.402, "robot_xy": [2.9262832791980204, -0.03380853916334162], "robot_pose": [2.9262832791980204, -0.03380853916334162, -0.04957144020447206], "distance_m": 8.443082936821451, "known_area_m2": 16.03000047773123, "health": []}
+{"event": "camera_view_pose", "image_stamp": 105.402, "at": 105.6, "receipt": 105.402, "robot_pose": [2.9415089622838666, -0.03449537740344448, -0.04993813745973032], "map_seq": 105}
+{"event": "camera_view_pose", "image_stamp": 105.6, "at": 105.801, "receipt": 105.6, "robot_pose": [3.032471220643738, -0.03912472548378644, -0.051903341251191615], "map_seq": 105}
+{"event": "camera_view_pose", "image_stamp": 105.801, "at": 106.002, "receipt": 105.801, "robot_pose": [3.114800171279919, -0.04404694616080937, -0.054377795386389025], "map_seq": 106}
+{"event": "camera_view_pose", "image_stamp": 106.002, "at": 106.2, "receipt": 106.002, "robot_pose": [3.20714015731932, -0.049659884767299795, -0.05830306076196099], "map_seq": 106}
+{"event": "camera_view_pose", "image_stamp": 106.2, "at": 106.401, "receipt": 106.2, "robot_pose": [3.307877142462941, -0.05446927435041657, -0.055912514044353906], "map_seq": 106}
+{"event": "camera_view_pose", "image_stamp": 106.401, "at": 106.602, "receipt": 106.401, "robot_pose": [3.3885693705217306, -0.059511648557367486, -0.05474033949399922], "map_seq": 106}
+{"at": 106.602, "robot_xy": [3.4810552353208997, -0.06333942936608941], "robot_pose": [3.4810552353208997, -0.06333942936608941, -0.04509534940181579], "distance_m": 8.997450421399943, "known_area_m2": 18.107500539645557, "health": []}
+{"event": "camera_view_pose", "image_stamp": 106.602, "at": 106.8, "receipt": 106.602, "robot_pose": [3.4837652180357574, -0.06343534221425598, -0.044714409347539785], "map_seq": 106}
+{"event": "camera_view_pose", "image_stamp": 106.8, "at": 107.001, "receipt": 106.8, "robot_pose": [3.564185759812706, -0.06660288353699594, -0.0334438726793981], "map_seq": 106}
+{"event": "camera_view_pose", "image_stamp": 107.001, "at": 107.202, "receipt": 107.001, "robot_pose": [3.6439735198181173, -0.06877527224214629, -0.020943967131129664], "map_seq": 107}
+{"event": "camera_view_pose", "image_stamp": 107.202, "at": 107.4, "receipt": 107.202, "robot_pose": [3.7194976442052115, -0.07039013956698577, -0.012251045723594069], "map_seq": 107}
+{"event": "camera_view_pose", "image_stamp": 107.4, "at": 107.601, "receipt": 107.4, "robot_pose": [3.7874048576814396, -0.07033192856354926, 0.0045212293394896385], "map_seq": 107}
+{"event": "camera_view_pose", "image_stamp": 107.601, "at": 107.802, "receipt": 107.601, "robot_pose": [3.8500094597716314, -0.06957246295821069, 0.020917147222872877], "map_seq": 107}
+{"at": 107.802, "robot_xy": [3.9040733320064125, -0.06790000351432746], "robot_pose": [3.9040733320064125, -0.06790000351432746, 0.04147927811923587], "distance_m": 9.420363689842109, "known_area_m2": 19.75750058881939, "health": []}
+{"event": "camera_view_pose", "image_stamp": 107.802, "at": 108.0, "receipt": 107.802, "robot_pose": [3.9094974543093124, -0.06766376030009628, 0.043715805058412834], "map_seq": 107}
+{"event": "camera_view_pose", "image_stamp": 108.0, "at": 108.201, "receipt": 108.0, "robot_pose": [3.9713091831197564, -0.06457141802995353, 0.06783453654389046], "map_seq": 108}
+{"event": "camera_view_pose", "image_stamp": 108.201, "at": 108.402, "receipt": 108.201, "robot_pose": [4.038273203251834, -0.0584407962691654, 0.10444675532260707], "map_seq": 108}
+{"event": "camera_view_pose", "image_stamp": 108.402, "at": 108.6, "receipt": 108.426, "robot_pose": [4.107411566283526, -0.0499973562853734, 0.1391528779285833], "map_seq": 108}
+{"event": "camera_view_pose", "image_stamp": 108.6, "at": 108.801, "receipt": 108.6, "robot_pose": [4.1729409273142375, -0.03966660096857273, 0.17154884572405915], "map_seq": 108}
+{"event": "camera_view_pose", "image_stamp": 108.801, "at": 109.002, "receipt": 108.801, "robot_pose": [4.20942685745308, -0.04330299329743849, 0.17289891759244122], "map_seq": 109}
+{"at": 109.002, "robot_xy": [4.212993013635103, -0.04268019031856535], "robot_pose": [4.212993013635103, -0.04268019031856535, 0.17289891759226803], "distance_m": 9.731583424024693, "known_area_m2": 20.915000623315578, "health": []}
+{"event": "camera_view_pose", "image_stamp": 109.002, "at": 109.2, "receipt": 109.002, "robot_pose": [4.212993013635103, -0.042680190318565334, 0.17289891759226803], "map_seq": 109}
+{"event": "camera_view_pose", "image_stamp": 109.2, "at": 109.401, "receipt": 109.2, "robot_pose": [4.212993013635103, -0.04268019031856535, 0.17289891759226803], "map_seq": 109}
+{"event": "camera_view_pose", "image_stamp": 109.401, "at": 109.602, "receipt": 109.401, "robot_pose": [4.212993013635103, -0.042680190318565334, 0.17289891759226803], "map_seq": 109}
+{"event": "camera_view_pose", "image_stamp": 109.602, "at": 109.8, "receipt": 109.602, "robot_pose": [4.212993013635103, -0.042680190318565334, 0.17289891759226803], "map_seq": 109}
+{"event": "camera_view_pose", "image_stamp": 109.8, "at": 110.001, "receipt": 109.803, "robot_pose": [4.212993013635103, -0.04268019031856535, 0.17289891759226803], "map_seq": 109}
+{"event": "camera_view_pose", "image_stamp": 110.001, "at": 110.202, "receipt": 110.025, "robot_pose": [4.212993013635103, -0.042680190318565334, 0.17289891759226803], "map_seq": 110}
+{"at": 110.202, "robot_xy": [4.212993013635103, -0.04268019031856535], "robot_pose": [4.212993013635103, -0.04268019031856535, 0.17289891759226803], "distance_m": 9.731583424024693, "known_area_m2": 20.915000623315578, "health": []}
+{"event": "camera_view_pose", "image_stamp": 110.202, "at": 110.4, "receipt": 110.223, "robot_pose": [4.212993013635103, -0.042680190318565334, 0.17289891759226803], "map_seq": 110}
+{"event": "camera_view_pose", "image_stamp": 110.4, "at": 110.601, "receipt": 110.4, "robot_pose": [4.212993013635103, -0.04268019031856535, 0.17289891759226803], "map_seq": 110}
+{"event": "camera_view_pose", "image_stamp": 110.601, "at": 110.802, "receipt": 110.601, "robot_pose": [4.212993013635103, -0.042680190318565334, 0.17289891759226803], "map_seq": 110}
+{"event": "camera_view_pose", "image_stamp": 110.802, "at": 111.0, "receipt": 110.826, "robot_pose": [4.212993013635103, -0.042680190318565334, 0.17289891759226803], "map_seq": 110}
+{"at": 111.402, "robot_xy": [4.212993013635103, -0.04268019031856535], "robot_pose": [4.212993013635103, -0.04268019031856535, 0.17289891759226803], "distance_m": 9.731583424024693, "known_area_m2": 20.915000623315578, "health": []}

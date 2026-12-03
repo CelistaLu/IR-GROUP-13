@@ -1,0 +1,45 @@
+{
+  "run_id": "pilot_branch_baseline_01",
+  "status": "closed",
+  "context": {
+    "scenario": "branch",
+    "spawn_world_xyz_yaw": [
+      -2.0,
+      0.0,
+      0.01,
+      0.0
+    ],
+    "world_file": "config/underground_branch_signs.sdf.xacro",
+    "world_sha256": "eed682e9a18660ad1f2ac38bfec614c10e309e1525ec5fcd42b1d1185ddf2335",
+    "robot_sha256": "396cda4fc4a18dda3ffec81a4e37d83e69339df822891b45002c22d60b962052",
+    "navigation_params_sha256": "9b82784e6fe9dc6c3fbc500eba243e21296e203e12e55266c7c935bae5a1a79d",
+    "slam_params_sha256": "82a98a92d71f0b91265bfcef85ce75e9384e2bda36c9005257d8f49fc3908027",
+    "localization_params_sha256": "69fc3a7326a7f98d68f0af70e4a597e1de31a029b88397ba3a788d9f6b0a9d60",
+    "scenarios_sha256": "d3a9a76d59322d8e6318f095c612c4a92cdbdc1f10c320737986a2e15495f831",
+    "required_ids": [
+      "sign_electric",
+      "sign_valve",
+      "sign_exit"
+    ],
+    "required_classes": [
+      "ELECTRIC",
+      "VALVE",
+      "EXIT"
+    ],
+    "allow_class_only_detections": true,
+    "clock": "ROS simulation time",
+    "navigation": true,
+    "pose_tf_wait": 0.4,
+    "pose_queue_size": 500
+  },
+  "note": "B telemetry; not mission success or truth coverage",
+  "stop_reason": "recorder_shutdown",
+  "start_sim_stamp": 1.086,
+  "end_sim_stamp": 606.441,
+  "counts": {
+    "pose_map_valid": 16807,
+    "pose_map_invalid": 7,
+    "maps": 605,
+    "observations_valid": 118
+  }
+}

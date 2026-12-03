@@ -1,0 +1,160 @@
+{
+  "test": "search",
+  "run_id": "pilot_smoke_branch_baseline_01",
+  "status": "passed",
+  "domain": 161,
+  "partition": "c_mission_pilot_smoke_branch_baseline_01",
+  "runtime_truth": false,
+  "simulation_dir": "/workspace/IR_project/IR-GROUP-13/features/C_mission_planning/05_validation/results/pilot_20261130/runs/pilot_smoke_branch_baseline_01/simulation",
+  "test_spin_max_rad_s": 0.5,
+  "wall_view_requested": true,
+  "scene": "branch",
+  "association_mode": "class_position",
+  "inventory_path": "/workspace/IR_project/IR-GROUP-13/features/C_mission_planning/06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/g13_localization/share/g13_localization/config/scenarios.yaml",
+  "required_class_counts": {
+    "ELECTRIC": 1,
+    "VALVE": 1,
+    "EXIT": 1
+  },
+  "expected_registered_ids": [
+    "C_ELECTRIC_1",
+    "C_EXIT_1",
+    "C_VALVE_1"
+  ],
+  "detector_mode": "continuous",
+  "detector_revision": "ea4a210",
+  "b_local_changes": {
+    "base_revision": "f688e69",
+    "document": "/workspace/IR_project/IR-GROUP-13/B_local_changes_20261130.md"
+  },
+  "allow_class_only_detections": true,
+  "detector_id_semantics": "target_id is empty. C assigns identities from class and mapped position.",
+  "detector_commands": {
+    "detector_continuous": [
+      "/usr/bin/python3",
+      "/workspace/IR_project/IR-GROUP-13/features/C_mission_planning/06_experiments/mission_integration_20261124/a_live_continuous/members/sheng_lin/simulation/vision/sign_detection_node.py",
+      "--ros-args",
+      "-p",
+      "use_sim_time:=true",
+      "-p",
+      "evidence_dir:=/workspace/IR_project/IR-GROUP-13/features/C_mission_planning/05_validation/results/pilot_20261130/runs/pilot_smoke_branch_baseline_01/images"
+    ]
+  },
+  "mission_ros_command_without_trace": [
+    "ros2",
+    "run",
+    "g13_mission",
+    "mission_node",
+    "--ros-args",
+    "--params-file",
+    "/workspace/IR_project/IR-GROUP-13/features/C_mission_planning/03_src/ros/g13_mission/config/mission.yaml",
+    "-p",
+    "run_id:=pilot_smoke_branch_baseline_01",
+    "-p",
+    "output_root:=/workspace/IR_project/IR-GROUP-13/features/C_mission_planning/results",
+    "-p",
+    "scene:=branch",
+    "-p",
+    "strategy:=baseline",
+    "-p",
+    "association_mode:=class_position"
+  ],
+  "association_trace_method": "Read-only sys.setprofile on installed Association return events; no runtime logic changes.",
+  "elapsed_wall_s": 131.533734718,
+  "mission_exit_before_cleanup": 0,
+  "summary": {
+    "run_id": "pilot_smoke_branch_baseline_01",
+    "strategy": "baseline",
+    "scene": "branch",
+    "association_mode": "class_position",
+    "b_evaluator_compatible": true,
+    "b_evaluator_matching": "class_position",
+    "b_evaluator_min_revision": "7ca8486 (feature/b-runtime-id-evaluation)",
+    "spawn_pose": [
+      -2.0,
+      0.0,
+      0.01,
+      0.0
+    ],
+    "seed": null,
+    "requested_seed_metadata": 0,
+    "seed_controlled": false,
+    "start_sim_time": 2.802,
+    "end_sim_time": 124.002,
+    "termination_reason": "all_required_ids_registered",
+    "core_termination_reason": "all_required_ids_registered",
+    "core_completed": true,
+    "completed": true,
+    "registered_ids": [
+      "C_ELECTRIC_1",
+      "C_EXIT_1",
+      "C_VALVE_1"
+    ],
+    "missing_ids": [],
+    "required_class_counts": {
+      "ELECTRIC": 1,
+      "VALVE": 1,
+      "EXIT": 1
+    },
+    "registered_class_counts": {
+      "ELECTRIC": 1,
+      "EXIT": 1,
+      "VALVE": 1
+    },
+    "missing_class_counts": {
+      "ELECTRIC": 0,
+      "VALVE": 0,
+      "EXIT": 0
+    },
+    "recoveries": 0,
+    "confirmation_attempts": 4,
+    "goal_switches": 0,
+    "goal_switches_definition": "goal_switches counts strategy_requested_switch requests",
+    "goal_switch_requests": 0,
+    "effective_goal_switches": 0,
+    "switched_goal_reselections": 0,
+    "navigation_goals": 3,
+    "sweeps_failed": 0,
+    "distance_m": 9.074150023038941,
+    "known_area_m2": 20.842500621154908,
+    "verified_stop": true,
+    "all_actions_terminal": true,
+    "final_frontier_diagnostics": {
+      "raw_frontier_cells": 47,
+      "clusters": 2,
+      "reachable_candidates": 4,
+      "robot_in_safe_free_space": true,
+      "safe_frontier_cells": 22,
+      "cooldown_filtered": 0,
+      "low_gain_filtered": 0,
+      "history_filtered": 0,
+      "eligible_candidates": 4,
+      "cleanup_attempts": 0,
+      "cleanup_opportunistic_attempts": 0,
+      "cleanup_wall_travel_m": 0.0,
+      "cleanup_unknown_edge_cells": 26,
+      "cleanup_viewpoints": 8,
+      "cleanup_cost_filtered": 7,
+      "cleanup_open_unknown_candidates": 0,
+      "cleanup_on_route_candidates": 0
+    },
+    "wall_view_enabled": true,
+    "wall_view_counts": {
+      "issued": 0,
+      "arrived": 0,
+      "rejected": 0
+    },
+    "wall_view_rejection_reasons": {},
+    "wall_total_m": 26.752972700202157,
+    "wall_seen_m": 3.450000051409006,
+    "wall_abandoned_m": 0.0,
+    "wall_unseen_m": 23.30297264879315,
+    "wall_remaining_m": 23.30297264879315,
+    "wall_viewpoint_attempts": 0,
+    "elapsed_sim_s": 121.19999999999999,
+    "identity_rule_open": "Group decision pending; B's offline class/position matching exists on an unmerged branch",
+    "output_errors": []
+  },
+  "inventory_complete": true,
+  "harness_criterion": "Normal or budget termination and verified stop. Motion and coverage are evaluated separately."
+}

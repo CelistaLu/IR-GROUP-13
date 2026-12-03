@@ -1,0 +1,18 @@
+A's MAX_RMS_PX = 2.0; fx = 277.2 px
+outcome per 300 trials: accepted (exactly one IPPE solution) / ambiguous (two qualify) / none
+
+-- extra corner jitter sigma 0.0 px
+  depth 1.0 m:    0deg 100/  0/  0%     3deg 100/  0/  0%     6deg 100/  0/  0%     8deg 100/  0/  0%   9.5deg 100/  0/  0%    12deg 100/  0/  0%    15deg 100/  0/  0%    20deg 100/  0/  0%
+  depth 1.4 m:    0deg   1/ 98/  0%     3deg   4/ 96/  0%     6deg   6/ 93/  0%     8deg  10/ 89/  0%   9.5deg   7/ 92/  0%    12deg  14/ 86/  0%    15deg  21/ 79/  0%    20deg  45/ 54/  0%
+  depth 2.0 m:    0deg   0/ 96/  4%     3deg   0/100/  0%     6deg   0/100/  0%     8deg   0/100/  0%   9.5deg   0/100/  0%    12deg   0/100/  0%    15deg   0/100/  0%    20deg   0/100/  0%
+
+-- extra corner jitter sigma 0.7 px
+  depth 1.0 m:    0deg  99/  0/  0%     3deg  98/  0/  1%     6deg  98/  0/  1%     8deg  98/  0/  1%   9.5deg  99/  0/  0%    12deg  98/  0/  1%    15deg  99/  0/  0%    20deg  99/  0/  0%
+  depth 1.4 m:    0deg  33/ 66/  0%     3deg  38/ 62/  0%     6deg  47/ 52/  0%     8deg  41/ 58/  0%   9.5deg  46/ 53/  0%    12deg  43/ 56/  0%    15deg  47/ 53/  0%    20deg  58/ 41/  0%
+  depth 2.0 m:    0deg   0/ 99/  0%     3deg   0/ 99/  0%     6deg   0/100/  0%     8deg   0/100/  0%   9.5deg   0/ 99/  0%    12deg   0/100/  0%    15deg   0/100/  0%    20deg   0/ 99/  0%
+
+-- board turned by incidence angle (camera centred on it), no extra jitter: accepted %
+  depth 1.4 m:  0deg   2%  10deg 100%  20deg 100%  30deg 100%  40deg 100%  50deg 100%
+  depth 1.8 m:  0deg   0%  10deg   0%  20deg 100%  30deg 100%  40deg 100%  50deg 100%
+  depth 2.0 m:  0deg   0%  10deg   0%  20deg  28%  30deg 100%  40deg 100%  50deg 100%
+  depth 2.5 m:  0deg   0%  10deg   0%  20deg   0%  30deg   5%  40deg 100%  50deg 100%

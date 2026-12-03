@@ -1,0 +1,17 @@
+{
+  "run_id": "pilot_smoke_branch_baseline_01",
+  "passed": true,
+  "checks": {
+    "at_least_two_detector_classes": true,
+    "empty_target_id": true,
+    "B_start_log_true": true,
+    "B_context_bool_true": true,
+    "valid_mapped_observations": true,
+    "unexpected_target_or_class_zero": true,
+    "C_confirmation_started": true,
+    "C_registered": true,
+    "normal_termination": true,
+    "verified_stop": true,
+    "no_backward_clock_steps": true
+  }
+}

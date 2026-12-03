@@ -1,0 +1,114 @@
+{
+  "run_id": "slamctl_loop_s0_proposed_cap_02",
+  "strategy": "proposed",
+  "scene": "loop",
+  "association_mode": "class_position",
+  "b_evaluator_compatible": true,
+  "b_evaluator_matching": "class_position",
+  "b_evaluator_min_revision": "7ca8486 (feature/b-runtime-id-evaluation)",
+  "spawn_pose": [
+    -4.5,
+    0.0,
+    0.01,
+    0.0
+  ],
+  "seed": null,
+  "requested_seed_metadata": 0,
+  "seed_controlled": false,
+  "start_sim_time": 2.802,
+  "end_sim_time": 419.601,
+  "termination_reason": "all_required_ids_registered",
+  "core_termination_reason": "all_required_ids_registered",
+  "core_completed": true,
+  "completed": true,
+  "registered_ids": [
+    "C_ELECTRIC_1",
+    "C_ELECTRIC_2",
+    "C_EXIT_1",
+    "C_EXIT_2",
+    "C_VALVE_1",
+    "C_VALVE_2"
+  ],
+  "missing_ids": [],
+  "localization_jump_count": 0,
+  "localization_suspect": false,
+  "localization_jumps": [],
+  "registrations_crossing_jumps": [],
+  "required_class_counts": {
+    "EXIT": 2,
+    "VALVE": 2,
+    "ELECTRIC": 2
+  },
+  "registered_class_counts": {
+    "ELECTRIC": 2,
+    "EXIT": 2,
+    "VALVE": 2
+  },
+  "missing_class_counts": {
+    "EXIT": 0,
+    "VALVE": 0,
+    "ELECTRIC": 0
+  },
+  "recoveries": 0,
+  "confirmation_attempts": 11,
+  "goal_switches": 1,
+  "goal_switches_definition": "goal_switches counts strategy_requested_switch requests",
+  "goal_switch_requests": 1,
+  "effective_goal_switches": 1,
+  "switched_goal_reselections": 0,
+  "proposed_alternatives_by_outcome": {
+    "switched": 1,
+    "not_found": 6
+  },
+  "proposed_alternatives_by_reason": {
+    "switch_applied": 1,
+    "no_eligible_frontier": 6
+  },
+  "proposed_no_switch": 6,
+  "proposed_throttled": 143,
+  "proposed_throttled_by_reason": {
+    "retry_interval": 131,
+    "worker_busy": 12
+  },
+  "navigation_goals": 13,
+  "sweeps_failed": 1,
+  "distance_m": 54.2027851816172,
+  "known_area_m2": 72.07250214792789,
+  "verified_stop": true,
+  "all_actions_terminal": true,
+  "final_frontier_diagnostics": {
+    "raw_frontier_cells": 156,
+    "clusters": 0,
+    "reachable_candidates": 0,
+    "robot_in_safe_free_space": true,
+    "safe_frontier_cells": 0,
+    "cooldown_filtered": 0,
+    "low_gain_filtered": 0,
+    "history_filtered": 0,
+    "eligible_candidates": 0,
+    "cleanup_attempts": 3,
+    "cleanup_opportunistic_attempts": 2,
+    "cleanup_wall_travel_m": 3.0370584962048115,
+    "cleanup_unknown_edge_cells": 162,
+    "cleanup_viewpoints": 6,
+    "cleanup_cost_filtered": 3,
+    "cleanup_open_unknown_candidates": 0,
+    "cleanup_stop_reason": "cleanup_cost_limit"
+  },
+  "wall_view_enabled": true,
+  "wall_view_counts": {
+    "issued": 0,
+    "arrived": 0,
+    "rejected": 0
+  },
+  "wall_view_rejection_reasons": {},
+  "wall_total_m": 71.4027485611113,
+  "wall_seen_m": 14.203516863631881,
+  "wall_abandoned_m": 0.0,
+  "wall_unseen_m": 57.19923169747941,
+  "wall_remaining_m": 57.19923169747941,
+  "wall_viewpoint_attempts": 0,
+  "elapsed_sim_s": 416.799,
+  "identity_rule_open": "Group decision pending; B's offline class/position matching exists on an unmerged branch",
+  "output_errors": []
+}

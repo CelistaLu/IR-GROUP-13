@@ -1,0 +1,26 @@
+{
+  "timesyncd": "inactive",
+  "time_daemons": [],
+  "ros_gazebo_processes": [],
+  "closed_batch_cli_daemons": [],
+  "free_bytes": 9262854144,
+  "command": [
+    "bash",
+    "/workspace/IR_project/IR-GROUP-13/features/C_mission_planning/03_src/ros/g13_mission/scripts/live.sh",
+    "--test",
+    "search",
+    "--motion-validation",
+    "--scene",
+    "loop",
+    "--strategy",
+    "proposed",
+    "--detector",
+    "continuous",
+    "--run-id",
+    "pilot_loop_proposed_02",
+    "--domain",
+    "169",
+    "--log-root",
+    "/workspace/IR_project/IR-GROUP-13/features/C_mission_planning/05_validation/results/pilot_20261130/runs"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "original_manifests": {
+    "source_versions.json": "835a6e25d7f130c0c7b29872ebdabd5071a7b49f8a8ee29ad7d8440270517877",
+    "teammate_sources_sha256.json": "2ad381f63b56cbf2b4cc30cf7ed69b8e97b08045f7e120d291d52fa7c5eeb759"
+  },
+  "local_B_hashes": {
+    "src/g13_localization/g13_localization/core.py": "bdf33d5e694566b5e4c80cacbee0aadb88fae72aad3ded25256f77233cb7b6d7",
+    "src/g13_localization/g13_localization/target_mapper.py": "836438ec63608d5e589ed1b1f7053ace4f483c046f361ac3ec75bbae66561ca3",
+    "src/g13_localization/launch/with_a_simulation.launch.py": "5a6fefa3bf9a1ad47b0f2fa747deb145b46a2799b5c91fa9071cdfc7b2e2e8ab",
+    "tests/test_core.py": "a7217340033a90037a2bd4a988a13d43735e85e6c4453ea164fdca904d9e3279",
+    "build/g13_localization/build/lib/g13_localization/core.py": "bdf33d5e694566b5e4c80cacbee0aadb88fae72aad3ded25256f77233cb7b6d7",
+    "build/g13_localization/build/lib/g13_localization/target_mapper.py": "836438ec63608d5e589ed1b1f7053ace4f483c046f361ac3ec75bbae66561ca3",
+    "install/g13_localization/lib/python3.12/site-packages/g13_localization/core.py": "bdf33d5e694566b5e4c80cacbee0aadb88fae72aad3ded25256f77233cb7b6d7",
+    "install/g13_localization/lib/python3.12/site-packages/g13_localization/target_mapper.py": "836438ec63608d5e589ed1b1f7053ace4f483c046f361ac3ec75bbae66561ca3",
+    "install/g13_localization/share/g13_localization/launch/with_a_simulation.launch.py": "5a6fefa3bf9a1ad47b0f2fa747deb145b46a2799b5c91fa9071cdfc7b2e2e8ab"
+  }
+}

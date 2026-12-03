@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "required_ids": [
+    "C_ELECTRIC_1",
+    "C_ELECTRIC_2",
+    "C_EXIT_1",
+    "C_EXIT_2",
+    "C_VALVE_1",
+    "C_VALVE_2"
+  ],
+  "min_valid_detections": 3,
+  "runtime_complete": false,
+  "missing_ids": [
+    "C_ELECTRIC_1",
+    "C_ELECTRIC_2",
+    "C_VALVE_2"
+  ],
+  "records": [
+    {
+      "target_id": "C_EXIT_1",
+      "x": -1.4034325944130945,
+      "y": -0.0074050928299853255,
+      "frame_id": "map",
+      "first_confirmed_at": 23.022,
+      "valid_detection_count": 3,
+      "class_label": "EXIT",
+      "z": 0.32615837596356795,
+      "image_ref": "23_001000000.png",
+      "image_refs": [
+        "22_602000000.png",
+        "22_800000000.png",
+        "23_001000000.png"
+      ],
+      "localization_epoch": 0,
+      "jumps_since_registration": 0
+    },
+    {
+      "target_id": "C_EXIT_2",
+      "x": 0.5361271059717196,
+      "y": -3.432085094570326,
+      "frame_id": "map",
+      "first_confirmed_at": 315.24,
+      "valid_detection_count": 3,
+      "class_label": "EXIT",
+      "z": 0.32835402079084847,
+      "image_ref": "315_201000000.png",
+      "image_refs": [
+        "314_802000000.png",
+        "315_000000000.png",
+        "315_201000000.png"
+      ],
+      "localization_epoch": 0,
+      "jumps_since_registration": 0
+    },
+    {
+      "target_id": "C_VALVE_1",
+      "x": 4.124247901347076,
+      "y": 1.619102978145764,
+      "frame_id": "map",
+      "first_confirmed_at": 129.222,
+      "valid_detection_count": 3,
+      "class_label": "VALVE",
+      "z": 0.3272752345561804,
+      "image_ref": "129_201000000.png",
+      "image_refs": [
+        "128_802000000.png",
+        "129_000000000.png",
+        "129_201000000.png"
+      ],
+      "localization_epoch": 0,
+      "jumps_since_registration": 0
+    }
+  ]
+}

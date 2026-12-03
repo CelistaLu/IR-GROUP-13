@@ -1,0 +1,10 @@
+{
+  "run_id": "pilot_branch_baseline_02",
+  "runner_exit": 0,
+  "stop_reason": null,
+  "clock_steps": 0,
+  "clock_backward_steps": 0,
+  "images": 131,
+  "image_bytes": 396866,
+  "free_bytes": 9411469312
+}

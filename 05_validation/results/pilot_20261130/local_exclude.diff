@@ -1,0 +1,7 @@
+--- a/info/exclude
++++ b/info/exclude
+@@ -8,3 +8,4 @@
+ # Local integration workspace (pinned A/B sources and colcon build output); never commit.
+ /06_experiments/mission_integration_20261124/members/
+ /06_experiments/mission_integration_20261124/a_live/
++/06_experiments/mission_integration_20261124/a_live_continuous/

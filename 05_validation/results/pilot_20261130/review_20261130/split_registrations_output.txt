@@ -1,0 +1,31 @@
+run pilot_loop_proposed_01; jump at mission 261.2 s; map->odom before jump = (-0.13, +0.10, -6.8 deg)
+
+C_EXIT_1 (EXIT) registered at mission 21.4 s, logged (-1.40, -0.01)
+  img   21.0 s | logged (-1.40,-0.01) err vs loop_sign_exit_00 0.01 m | map->odom (+0.00,+0.00,+0.0deg) | pre-jump frame (-1.53,+0.26) err 0.29 m | camera->sign 1.23 m, off-axis +22.2 deg, incidence 7.7 deg
+  img   21.2 s | logged (-1.40,-0.01) err vs loop_sign_exit_00 0.01 m | map->odom (+0.00,+0.00,+0.0deg) | pre-jump frame (-1.53,+0.26) err 0.29 m | camera->sign 1.23 m, off-axis +22.2 deg, incidence 7.7 deg
+  img   21.4 s | logged (-1.40,-0.01) err vs loop_sign_exit_00 0.01 m | map->odom (+0.00,+0.00,+0.0deg) | pre-jump frame (-1.53,+0.26) err 0.29 m | camera->sign 1.23 m, off-axis +22.2 deg, incidence 7.7 deg
+
+C_VALVE_1 (VALVE) registered at mission 120.4 s, logged (4.12, 1.57)
+  img  120.0 s | logged (+4.12,+1.57) err vs loop_sign_valve_03 0.04 m | map->odom (-0.12,+0.11,-6.0deg) | pre-jump frame (+4.13,+1.51) err 0.10 m | camera->sign 1.41 m, off-axis +1.8 deg, incidence 18.0 deg
+  img  120.2 s | logged (+4.12,+1.57) err vs loop_sign_valve_03 0.04 m | map->odom (-0.12,+0.11,-6.0deg) | pre-jump frame (+4.13,+1.51) err 0.10 m | camera->sign 1.41 m, off-axis +1.8 deg, incidence 18.0 deg
+  img  120.4 s | logged (+4.12,+1.57) err vs loop_sign_valve_03 0.04 m | map->odom (-0.12,+0.11,-6.0deg) | pre-jump frame (+4.13,+1.51) err 0.10 m | camera->sign 1.41 m, off-axis +1.8 deg, incidence 18.0 deg
+
+C_ELECTRIC_1 (ELECTRIC) registered at mission 204.8 s, logged (10.45, -0.03)
+  img  204.4 s | logged (+10.45,-0.03) err vs loop_sign_electric_05 0.06 m | map->odom (-0.13,+0.20,-7.2deg) | pre-jump frame (+10.46,-0.05) err 0.07 m | camera->sign 1.80 m, off-axis -0.1 deg, incidence 26.3 deg
+  img  204.6 s | logged (+10.45,-0.03) err vs loop_sign_electric_05 0.06 m | map->odom (-0.13,+0.20,-7.2deg) | pre-jump frame (+10.46,-0.05) err 0.07 m | camera->sign 1.80 m, off-axis -0.1 deg, incidence 26.3 deg
+  img  204.8 s | logged (+10.45,-0.03) err vs loop_sign_electric_05 0.06 m | map->odom (-0.13,+0.20,-7.2deg) | pre-jump frame (+10.46,-0.05) err 0.07 m | camera->sign 1.80 m, off-axis -0.1 deg, incidence 26.3 deg
+
+C_EXIT_2 (EXIT) registered at mission 280.2 s, logged (0.43, -1.05)
+  img  279.8 s | logged (+0.43,-1.05) err vs loop_sign_exit_01 2.35 m | map->odom (-0.05,+2.72,-9.9deg) | pre-jump frame (+0.54,-3.63) err 0.23 m | camera->sign 1.00 m, off-axis +10.5 deg, incidence 26.9 deg
+  img  280.0 s | logged (+0.43,-1.05) err vs loop_sign_exit_01 2.35 m | map->odom (-0.05,+2.72,-9.9deg) | pre-jump frame (+0.54,-3.63) err 0.23 m | camera->sign 1.00 m, off-axis +10.5 deg, incidence 26.9 deg
+  img  280.2 s | logged (+0.43,-1.05) err vs loop_sign_exit_01 2.35 m | map->odom (-0.05,+2.72,-9.9deg) | pre-jump frame (+0.54,-3.63) err 0.23 m | camera->sign 1.00 m, off-axis +10.5 deg, incidence 26.9 deg
+
+C_ELECTRIC_2 (ELECTRIC) registered at mission 381.4 s, logged (6.78, -3.30)
+  img  381.0 s | logged (+6.78,-3.30) err vs loop_sign_electric_04 1.61 m | map->odom (+0.22,+2.55,-14.2deg) | pre-jump frame (+7.12,-4.86) err 0.13 m | camera->sign 1.28 m, off-axis -6.5 deg, incidence 1.2 deg
+  img  381.2 s | logged (+6.78,-3.30) err vs loop_sign_electric_04 1.61 m | map->odom (+0.22,+2.55,-14.2deg) | pre-jump frame (+7.12,-4.86) err 0.13 m | camera->sign 1.28 m, off-axis -6.5 deg, incidence 1.2 deg
+  img  381.4 s | logged (+6.78,-3.30) err vs loop_sign_electric_04 1.61 m | map->odom (+0.22,+2.55,-14.2deg) | pre-jump frame (+7.12,-4.86) err 0.13 m | camera->sign 1.28 m, off-axis -6.5 deg, incidence 1.2 deg
+
+C_VALVE_2 (VALVE) registered at mission 527.6 s, logged (4.14, 2.13)
+  img  527.2 s | logged (+4.14,+2.13) err vs loop_sign_valve_03 0.53 m | map->odom (+0.08,+0.97,-7.6deg) | pre-jump frame (+3.91,+1.32) err 0.34 m | camera->sign 1.08 m, off-axis +8.6 deg, incidence 32.2 deg
+  img  527.4 s | logged (+4.14,+2.13) err vs loop_sign_valve_03 0.53 m | map->odom (+0.08,+0.97,-7.6deg) | pre-jump frame (+3.91,+1.32) err 0.34 m | camera->sign 1.08 m, off-axis +8.6 deg, incidence 32.2 deg
+  img  527.6 s | logged (+4.14,+2.13) err vs loop_sign_valve_03 0.53 m | map->odom (+0.08,+0.97,-7.6deg) | pre-jump frame (+3.91,+1.32) err 0.34 m | camera->sign 1.08 m, off-axis +8.6 deg, incidence 32.2 deg

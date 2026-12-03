@@ -1,0 +1,10 @@
+{
+  "run_id": "pilot_loop_proposed_01",
+  "runner_exit": 0,
+  "stop_reason": null,
+  "clock_steps": 0,
+  "clock_backward_steps": 0,
+  "images": 249,
+  "image_bytes": 668356,
+  "free_bytes": 9276526592
+}

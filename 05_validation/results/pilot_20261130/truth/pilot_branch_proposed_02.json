@@ -1,0 +1,44 @@
+{
+  "run": "pilot_branch_proposed_02",
+  "registered_vs_truth": [
+    {
+      "target_id": "C_ELECTRIC_1",
+      "class": "ELECTRIC",
+      "nearest_same_class_board": "sign_electric",
+      "horizontal_error_m": 0.030807448361093812
+    },
+    {
+      "target_id": "C_EXIT_1",
+      "class": "EXIT",
+      "nearest_same_class_board": "sign_exit",
+      "horizontal_error_m": 0.009100214413482476
+    },
+    {
+      "target_id": "C_VALVE_1",
+      "class": "VALVE",
+      "nearest_same_class_board": "sign_valve",
+      "horizontal_error_m": 0.022955817970352264
+    }
+  ],
+  "signs_with_good_view": {
+    "count": 3,
+    "of": 3,
+    "first_seen_mission_s": {
+      "sign_exit": 5.999999999999999,
+      "sign_valve": 86.79899999999999,
+      "sign_electric": 104.598
+    }
+  },
+  "world_source": "05_validation/results/pilot_20261130/runs/pilot_branch_proposed_02/simulation/config/underground_branch_signs.sdf.xacro",
+  "world_from_map_spawn_xyz_yaw": [
+    -2.0,
+    0.0,
+    0.01,
+    0.0
+  ],
+  "truth_board_count": 3,
+  "horizontal_error_median_m": 0.022955817970352264,
+  "horizontal_error_max_m": 0.030807448361093812,
+  "duplicate_nearest_board_ids": [],
+  "camera_frames_evaluated": 538
+}

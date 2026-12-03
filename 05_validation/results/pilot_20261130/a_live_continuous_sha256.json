@@ -1,0 +1,16 @@
+{
+  "commit": "ea4a210d1a1e2c88aa603d8e402f8e90d78812e9",
+  "files": {
+    "members/sheng_lin/simulation/vision/.gitignore": "6feaded4e28ea86e001a6751b4e3d960e8b7c31b9616ff9936b79297086e809b",
+    "members/sheng_lin/simulation/vision/assets/ELECTRIC.png": "390c5af8f24586fd4cdea88c701fcd62280b55d7b264615b93abe7e84e2581d9",
+    "members/sheng_lin/simulation/vision/assets/EXIT.png": "b2d0b794e43f1a13c3c20fea9fdf24822a09e8ecbea7880c07c9a1a683f9a0e7",
+    "members/sheng_lin/simulation/vision/assets/VALVE.png": "2d559e014dcb72147f841862465f29da4475d522b1e44cee520aad57f3c7886e",
+    "members/sheng_lin/simulation/vision/assets/manifest.json": "ecdbf95594332ef028fa980a4b3cf8845eedf2454cd808f1f67b3d5e33c26f38",
+    "members/sheng_lin/simulation/vision/bake_artwork.py": "6db4027b85b82543bad29bd3e57c2858625066ed1b3364074c8196f9a0442366",
+    "members/sheng_lin/simulation/vision/evaluate_development.py": "3dee498f6463a10e85409a23247217f3a150da37f2c64ea5640f4a7cc32018b8",
+    "members/sheng_lin/simulation/vision/pnp_probe.py": "4357c61b42e44b594cca91f4996497a00e364cc622b9f25d385a3bbe8d584646",
+    "members/sheng_lin/simulation/vision/sign_detection_node.py": "dbdcb4583f3da9dfc82f33fd11ce27f88762f7752800ee2dba69cfe6e3a0777e",
+    "members/sheng_lin/simulation/vision/sign_detector.py": "1b8f0d341d02279260ed4a31aacca8005643596cefa449a5dfed185f5853549b",
+    "members/sheng_lin/simulation/vision/test_sign_detector.py": "f6650387a328c45062f8e9d2e0c91afd4947d87bfadd042ff362f6f71b686d5a"
+  }
+}

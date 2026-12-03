@@ -10,3 +10,5 @@ results/** -text -whitespace
 05_validation/results/motion_review_fix_20261129/** -text
 05_validation/results/motion_review_fix2_20261129/** -text
 results/motionfix*/** -text
+05_validation/results/proposed_20261130/** -text
+05_validation/results/pilot_20261130/** -text

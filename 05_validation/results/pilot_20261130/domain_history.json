@@ -1,0 +1,91 @@
+{
+  "archived_domains_and_runs": {
+    "183": [
+      "c_branch_b_default_01"
+    ],
+    "184": [
+      "c_branch_b_default_02"
+    ],
+    "185": [
+      "c_branch_b_default_03"
+    ],
+    "186": [
+      "c_branch_b_default_04"
+    ],
+    "187": [
+      "c_branch_b_default_05"
+    ],
+    "188": [
+      "c_branch_b_default_06"
+    ],
+    "189": [
+      "c_single_exit_mvp_01"
+    ],
+    "190": [
+      "c_camera_dropout_01"
+    ],
+    "201": [
+      "tf_default_01"
+    ],
+    "202": [
+      "tf_restamp_01"
+    ],
+    "203": [
+      "tf_default_02"
+    ],
+    "204": [
+      "tf_restamp_02"
+    ],
+    "205": [
+      "tf_default_03"
+    ],
+    "206": [
+      "tf_restamp_03"
+    ],
+    "207": [
+      "tf_default_bprobe_01",
+      "tf_default_diag_01"
+    ],
+    "208": [
+      "tf_restamp_diag_01"
+    ],
+    "214": [
+      "motionfix2_branch_02"
+    ],
+    "215": [
+      "motionfix2_loop_01"
+    ],
+    "216": [
+      "motionfix2_loop_02"
+    ],
+    "231": [
+      "motionfix_branch_01"
+    ],
+    "232": [
+      "motionfix_loop_01"
+    ],
+    "241": [
+      "motionfix2_branch_01"
+    ]
+  },
+  "source": "W/05_validation/results/**/{test_context,test_result}.json; also searched existing W/05_validation/results and W/results text for domain fields, launcher arguments and ROS_DOMAIN_ID",
+  "additional_exclusions": "User-supplied ranges 183\u2013190, 201\u2013208, 211\u2013217, 231\u2013232. Excluded 241 (invalid), 108 (earlier blocked validation), 157\u2013158 (B synthetic tests).",
+  "suggested_domains": {
+    "smoke": 161,
+    "branch_baseline_1": 162,
+    "branch_proposed_1": 163,
+    "branch_baseline_2": 164,
+    "branch_proposed_2": 165,
+    "loop_baseline_1": 166,
+    "loop_proposed_1": 167,
+    "loop_baseline_2": 168,
+    "loop_proposed_2": 169
+  },
+  "suggested_retry_reserve": [
+    170,
+    171,
+    172,
+    173
+  ],
+  "scope": "Historical evidence only; the live process check and clock gates still apply per run."
+}

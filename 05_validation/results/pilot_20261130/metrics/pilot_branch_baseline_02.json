@@ -1,0 +1,250 @@
+{
+  "run_id": "pilot_branch_baseline_02",
+  "summary_saved": true,
+  "harness_status": "passed",
+  "mission": {
+    "scene": "branch",
+    "strategy": "baseline",
+    "termination_reason": "time_budget",
+    "completed": false,
+    "verified_stop": true,
+    "elapsed_sim_s": 601.8,
+    "distance_m": 52.23906299953217,
+    "registered_ids": [
+      "C_ELECTRIC_1",
+      "C_VALVE_1"
+    ],
+    "required_class_counts": {
+      "ELECTRIC": 1,
+      "VALVE": 1,
+      "EXIT": 1
+    },
+    "registered_class_counts": {
+      "ELECTRIC": 1,
+      "VALVE": 1
+    },
+    "recoveries": 0,
+    "sweeps_failed": 0,
+    "nav_102": 0,
+    "tf_extrapolation_log_lines": 0,
+    "clock_steps": 0,
+    "clock_backward_steps": 0,
+    "monitor_report_saved": true,
+    "monitor_stop_reason": null,
+    "clock_step_lines": []
+  },
+  "perception": {
+    "publisher_log_files": [
+      "detector_continuous.log"
+    ],
+    "published": 131,
+    "published_by_class": {
+      "EXIT": 13,
+      "VALVE": 49,
+      "ELECTRIC": 69
+    },
+    "source_frames": 131,
+    "multi_sign_frames": 0,
+    "publications_per_frame_histogram": {
+      "1": 131
+    },
+    "images_files": 131,
+    "images_bytes": 396866,
+    "mapped_csv_present": true,
+    "mapped_valid": 131,
+    "mapped_invalid": 0,
+    "invalid_by_reason": {},
+    "mapped_by_class": {
+      "EXIT": 13,
+      "VALVE": 49,
+      "ELECTRIC": 69
+    },
+    "mapped_id_counts": {
+      "empty": 131
+    },
+    "publications_also_in_mapped_csv": 131,
+    "published_without_mapped_record": 0,
+    "mapped_without_published_log": 0,
+    "b_run_context_class_only": true,
+    "b_start_logged_true": true
+  },
+  "confirmation": {
+    "triggered": 4,
+    "triggers_by_reason": {
+      "candidate_waiting_for_cancel": 3,
+      "revisit_waiting_for_stop": 1
+    },
+    "started": 6,
+    "succeeded": 2,
+    "confirmed_by_attempt_entry": {
+      "1": {
+        "class_label": "EXIT",
+        "registered": false,
+        "attempts": [
+          {
+            "at": 11.202,
+            "slot": "C_EXIT_1",
+            "position": [
+              -1.399614541882279,
+              -0.0012777403041005636,
+              0.32532457242234475
+            ],
+            "attempt": 1,
+            "mode": "align"
+          },
+          {
+            "at": 23.202,
+            "slot": "C_EXIT_1",
+            "position": [
+              -1.399614541882279,
+              -0.0012777403041005636,
+              0.32532457242234475
+            ],
+            "attempt": 2,
+            "mode": "retry"
+          },
+          {
+            "at": 292.2,
+            "slot": "C_EXIT_1",
+            "position": [
+              -1.399614541882279,
+              -0.0012777403041005636,
+              0.32532457242234475
+            ],
+            "attempt": 3,
+            "mode": "align"
+          },
+          {
+            "at": 304.002,
+            "slot": "C_EXIT_1",
+            "position": [
+              -1.399614541882279,
+              -0.0012777403041005636,
+              0.32532457242234475
+            ],
+            "attempt": 4,
+            "mode": "retry"
+          }
+        ],
+        "count": 4,
+        "at_limit": true
+      },
+      "2": {
+        "class_label": "VALVE",
+        "registered": true,
+        "attempts": [
+          {
+            "at": 87.402,
+            "slot": "C_VALVE_1",
+            "position": [
+              2.099991529238084,
+              2.3215348828102687,
+              0.3268312318026187
+            ],
+            "attempt": 1,
+            "mode": "align"
+          }
+        ],
+        "count": 1,
+        "at_limit": false
+      },
+      "3": {
+        "class_label": "ELECTRIC",
+        "registered": true,
+        "attempts": [
+          {
+            "at": 130.401,
+            "slot": "C_ELECTRIC_1",
+            "position": [
+              5.42761022512672,
+              0.004274555846446648,
+              0.32403495904507634
+            ],
+            "attempt": 1,
+            "mode": "align"
+          }
+        ],
+        "count": 1,
+        "at_limit": false
+      }
+    }
+  },
+  "distance_to_frontier_m": {
+    "threshold_m2": 0.25,
+    "guard_m": 2.0,
+    "minimum_hold_s": 5.0,
+    "otherwise_eligible_low_near_ticks": 120,
+    "strategy_hold_calls_inside_guard": 31,
+    "low_gain_strategy_hold_calls_inside_guard": 19,
+    "low_ticks_without_valid_pose": 0,
+    "ordinary_navigation_segments": 5,
+    "all_low_ticks": {
+      "count": 137,
+      "min": 0.0051,
+      "q1": 0.3713,
+      "median": 0.6919,
+      "q3": 1.2199,
+      "max": 1.25,
+      "below_guard": 137,
+      "at_or_beyond_guard": 0
+    },
+    "after_hold_low_ticks": {
+      "count": 120,
+      "min": 0.0051,
+      "q1": 0.2939,
+      "median": 0.7793,
+      "q3": 1.2212,
+      "max": 1.25,
+      "below_guard": 120,
+      "at_or_beyond_guard": 0
+    },
+    "first_low_after_hold_per_segment": {
+      "count": 5,
+      "min": 0.0051,
+      "q1": 0.1004,
+      "median": 0.571,
+      "q3": 0.9274,
+      "max": 1.25,
+      "below_guard": 5,
+      "at_or_beyond_guard": 0
+    }
+  },
+  "walls": {
+    "wall_view_counts": {
+      "issued": 16,
+      "arrived": 15,
+      "rejected": 0
+    },
+    "wall_view_rejection_reasons": {},
+    "wall_total_m": 33.47455141553645,
+    "wall_seen_m": 25.144933898533154,
+    "wall_abandoned_m": 2.402401967540243,
+    "wall_remaining_m": 5.927215549463057,
+    "selection_timings_s": {
+      "compute_wall_s": {
+        "count": 16,
+        "min": 0.0949,
+        "q1": 0.126,
+        "median": 0.1639,
+        "q3": 0.2587,
+        "max": 0.3503
+      },
+      "latency_wall_s": {
+        "count": 16,
+        "min": 0.1986,
+        "q1": 0.2005,
+        "median": 0.201,
+        "q3": 0.3995,
+        "max": 0.4018
+      },
+      "latency_sim_s": {
+        "count": 16,
+        "min": 0.198,
+        "q1": 0.201,
+        "median": 0.201,
+        "q3": 0.399,
+        "max": 0.402
+      }
+    }
+  }
+}

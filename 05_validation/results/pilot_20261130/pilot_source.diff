@@ -1,0 +1,219 @@
+--- a/03_src/ros/g13_mission/scripts/run_live_test.py
++++ b/03_src/ros/g13_mission/scripts/run_live_test.py
+@@ -95,6 +95,7 @@
+     parser.add_argument('--test', choices=['exploration', 'mvp', 'fault', 'search'], required=True)
+     parser.add_argument('--scene', choices=['branch', 'loop'], default='branch')
+     parser.add_argument('--strategy', choices=['baseline', 'proposed'], default='baseline')
++    parser.add_argument('--detector', choices=['legacy', 'continuous'], default='legacy')
+     parser.add_argument('--association-mode', choices=['trust_id', 'class_position'])
+     parser.add_argument('--run-id', required=True)
+     parser.add_argument('--domain', type=int, default=183)
+@@ -106,6 +107,8 @@
+                         help='Disable the camera wall-view phase (wall.enabled:=false); other motion changes stay on')
+     parser.add_argument('--wall-limit', type=float, default=1200.)
+     args = parser.parse_args()
++    if args.detector == 'continuous' and args.test != 'search':
++        parser.error('--detector continuous requires --test search with class_position')
+     if args.test == 'search' and args.association_mode == 'trust_id':
+         parser.error('--test search requires class_position (the default for search)')
+     if args.motion_validation and args.test != 'search':
+@@ -115,7 +118,8 @@
+     integration = c_root/'06_experiments/mission_integration_20261124'
+     workspace = integration/'members/yuxuan_lu/localization'
+     sim = integration/'members/sheng_lin/simulation'
+-    a_sim = integration/'a_live/members/sheng_lin/simulation'
++    a_tree = 'a_live_continuous' if args.detector == 'continuous' else 'a_live'
++    a_sim = integration/a_tree/'members/sheng_lin/simulation'
+     logs = (args.log_root or c_root/'05_validation/results/mission_node_20261124')/args.run_id
+     logs.mkdir(parents=True, exist_ok=False)
+     results = c_root/'results'
+@@ -140,18 +144,28 @@
+         report.update(scene=args.scene, association_mode=association_mode,
+                       inventory_path=str(inventory_path), required_class_counts=dict(counts),
+                       expected_registered_ids=sorted(f'C_{label}_{i}' for label, count in counts.items()
+-                                                     for i in range(1, count+1)),
+-                      detector_id_semantics='Manual inventory placeholders, not visually recognized identities; C class_position ignores them.')
+-        placeholders = {'branch': {'EXIT': 'sign_exit', 'VALVE': 'sign_valve', 'ELECTRIC': 'sign_electric'},
+-                        'loop': {'EXIT': 'loop_sign_exit_00', 'VALVE': 'loop_sign_valve_02', 'ELECTRIC': 'loop_sign_electric_04'}}
+-        report['detector_placeholder_ids'] = placeholders[args.scene]
+-        for label, placeholder in placeholders[args.scene].items():
+-            assert inventory[placeholder] == label
+-            detector_commands.append(('detector_'+label.lower(),
++                                                     for i in range(1, count+1)))
++        if args.detector == 'continuous':
++            report.update(detector_mode='continuous', detector_revision='ea4a210',
++                          b_local_changes={'base_revision': 'f688e69',
++                                           'document': str(c_root.parents[1]/'B_local_changes_20261130.md')},
++                          allow_class_only_detections=True,
++                          detector_id_semantics='target_id is empty. C assigns identities from class and mapped position.')
++            detector_commands.append(('detector_continuous',
+                 [sys.executable, str(a_sim/'vision/sign_detection_node.py'), '--ros-args',
+-                 '-r', '__node:=sign_detector_'+label.lower(),
+-                 '-p', 'use_sim_time:=true', '-p', 'target_id:='+placeholder, '-p', 'expected_class:='+label,
+-                 '-p', 'evidence_dir:='+str(logs/'images'/label.lower())]))
++                 '-p', 'use_sim_time:=true', '-p', 'evidence_dir:='+str(logs/'images')]))
++        else:
++            report['detector_id_semantics'] = 'Manual inventory placeholders, not visually recognized identities; C class_position ignores them.'
++            placeholders = {'branch': {'EXIT': 'sign_exit', 'VALVE': 'sign_valve', 'ELECTRIC': 'sign_electric'},
++                            'loop': {'EXIT': 'loop_sign_exit_00', 'VALVE': 'loop_sign_valve_02', 'ELECTRIC': 'loop_sign_electric_04'}}
++            report['detector_placeholder_ids'] = placeholders[args.scene]
++            for label, placeholder in placeholders[args.scene].items():
++                assert inventory[placeholder] == label
++                detector_commands.append(('detector_'+label.lower(),
++                    [sys.executable, str(a_sim/'vision/sign_detection_node.py'), '--ros-args',
++                     '-r', '__node:=sign_detector_'+label.lower(),
++                     '-p', 'use_sim_time:=true', '-p', 'target_id:='+placeholder, '-p', 'expected_class:='+label,
++                     '-p', 'evidence_dir:='+str(logs/'images'/label.lower())]))
+         report['detector_commands'] = dict(detector_commands)
+     if args.test == 'mvp':
+         world = sim/'config/underground_branch_signs.sdf.xacro'
+@@ -174,6 +188,8 @@
+     launch_cmd = ['bash', '-c', launch_text, str(b_launcher), 'scenario:='+args.scene, 'navigation:=true',
+                   'record:=true', 'rviz:=false', 'run_id:='+args.run_id,
+                   'output_root:='+str(logs/'b_telemetry'), 'simulation_dir:='+str(sim)]
++    if args.detector == 'continuous':
++        launch_cmd.append('allow_class_only_detections:=true')
+     mission_cmd = ['ros2', 'run', 'g13_mission', 'mission_node', '--ros-args',
+                    '--params-file', str(c_root/'03_src/ros/g13_mission/config/mission.yaml'),
+                    '-p', 'run_id:='+args.run_id, '-p', 'output_root:='+str(results), '-p', 'scene:='+args.scene,
+--- /dev/null
++++ b/03_src/ros/g13_mission/tests/test_continuous_detector.py
+@@ -0,0 +1,138 @@
++"""Command construction and continuous empty-ID observations without a running simulator."""
++from contextlib import redirect_stderr, redirect_stdout
++from importlib.util import module_from_spec, spec_from_file_location
++import io
++import json
++from pathlib import Path
++import sys
++import tempfile
++from types import SimpleNamespace
++import unittest
++from unittest.mock import Mock, patch
++
++from g13_interfaces.msg import MappedObservation
++from g13_mission.node import MissionNode
++from g13_mission.support import Association
++from g13_mission_logic.state_machine import ActionKind as A, Event, EventKind as E, MissionMachine, State
++from g13_mission_logic.strategies import Goal
++
++
++SCRIPT = Path(__file__).resolve().parents[1]/'scripts/run_live_test.py'
++SPEC = spec_from_file_location('continuous_test_launcher', SCRIPT)
++launcher = module_from_spec(SPEC)
++SPEC.loader.exec_module(launcher)
++ROOT = SCRIPT.parents[4]
++INTEGRATION = ROOT/'06_experiments/mission_integration_20261124'
++B = INTEGRATION/'members/yuxuan_lu/localization'
++
++
++class DetectorCommandTests(unittest.TestCase):
++    def search_commands(self, directory, scene, flags):
++        run_id = 'command_only_regression'
++        logs = Path(directory)/run_id
++        argv = [str(SCRIPT), '--run-id', run_id, '--scene', scene, '--test', 'search',
++                '--log-root', directory, *flags]
++        with patch.object(sys, 'argv', argv), redirect_stdout(io.StringIO()), \
++                patch.object(launcher, 'simulation_copy', side_effect=lambda source, dest: dest), \
++                patch('ament_index_python.packages.get_package_share_directory', return_value=str(B/'src/g13_localization')), \
++                patch.object(launcher, 'stop'), patch.object(launcher.subprocess, 'Popen') as spawn:
++            spawn.return_value.poll.return_value = 0
++            launcher.main()
++        context = json.loads((logs/'test_context.json').read_text())
++        result = json.loads((logs/'test_result.json').read_text())
++        self.assertEqual(context, {k: result[k] for k in context})
++        self.assertEqual([call.args[0] for call in spawn.call_args_list],
++                         [context['launch_command'], context['mission_command'], *context['detector_commands'].values()])
++        return context, logs
++
++    def test_legacy_search_retains_placeholder_commands_and_metadata(self):
++        for scene, flags, ids in (('branch', [], ('sign_exit', 'sign_valve', 'sign_electric')),
++                                  ('loop', ['--detector', 'legacy'], ('loop_sign_exit_00', 'loop_sign_valve_02', 'loop_sign_electric_04'))):
++            with self.subTest(scene=scene), tempfile.TemporaryDirectory() as temp:
++                report, logs = self.search_commands(temp, scene, flags)
++                expected = {}
++                placeholders = dict(zip(('EXIT', 'VALVE', 'ELECTRIC'), ids))
++                for label, target in placeholders.items():
++                    expected['detector_'+label.lower()] = [sys.executable,
++                        str(INTEGRATION/'a_live/members/sheng_lin/simulation/vision/sign_detection_node.py'), '--ros-args',
++                        '-r', '__node:=sign_detector_'+label.lower(), '-p', 'use_sim_time:=true',
++                        '-p', 'target_id:='+target, '-p', 'expected_class:='+label,
++                        '-p', 'evidence_dir:='+str(logs/'images'/label.lower())]
++                self.assertEqual(report['detector_commands'], expected)
++                self.assertEqual(report['detector_placeholder_ids'], placeholders)
++                self.assertEqual(report['detector_id_semantics'],
++                    'Manual inventory placeholders, not visually recognized identities; C class_position ignores them.')
++                script = B/'scripts/start_with_a.sh'
++                self.assertEqual(report['launch_command'], ['bash', '-c', script.read_text(), str(script), 'scenario:='+scene,
++                    'navigation:=true', 'record:=true', 'rviz:=false', 'run_id:='+logs.name,
++                    'output_root:='+str(logs/'b_telemetry'), 'simulation_dir:='+str(logs/'simulation')])
++                self.assertNotIn('allow_class_only_detections', report)
++                self.assertNotIn('detector_mode', report)
++
++    def test_continuous_search_uses_one_unfiltered_detector_and_class_only_mapper(self):
++        with tempfile.TemporaryDirectory() as temp:
++            report, logs = self.search_commands(temp, 'branch', ['--detector', 'continuous'])
++        self.assertEqual(report['detector_commands'], {'detector_continuous': [sys.executable,
++            str(INTEGRATION/'a_live_continuous/members/sheng_lin/simulation/vision/sign_detection_node.py'), '--ros-args',
++            '-p', 'use_sim_time:=true', '-p', 'evidence_dir:='+str(logs/'images')]})
++        self.assertIn('allow_class_only_detections:=true', report['launch_command'])
++        self.assertNotIn('allow_class_only_detections:=true', report['mission_command'])
++        self.assertEqual(report['detector_revision'], 'ea4a210')
++        self.assertEqual(report['b_local_changes']['base_revision'], 'f688e69')
++        self.assertEqual(Path(report['b_local_changes']['document']).name, 'B_local_changes_20261130.md')
++        self.assertIs(report['allow_class_only_detections'], True)
++        self.assertNotIn('detector_placeholder_ids', report)
++
++    def test_continuous_requires_search_and_class_position(self):
++        for extra in (['--test', 'exploration'], ['--test', 'mvp'], ['--test', 'fault'],
++                      ['--test', 'search', '--association-mode', 'trust_id']):
++            with self.subTest(extra=extra), redirect_stderr(io.StringIO()), \
++                    patch.object(sys, 'argv', [str(SCRIPT), '--run-id', 'invalid', '--detector', 'continuous', *extra]), \
++                    self.assertRaises(SystemExit) as error:
++                launcher.main()
++            self.assertEqual(error.exception.code, 2)
++
++
++class EmptyIdObservationTests(unittest.TestCase):
++    def test_empty_id_associates_triggers_and_supplies_distinct_confirmation_frames(self):
++        association = Association({'inventory_exit': 'EXIT'}, 'class_position')
++        machine = MissionMachine(association.required)
++        node = SimpleNamespace(machine=machine, attempts=machine.attempts, association=association, output=Mock(),
++            events=[], robot_pose=(0., 0., 0.), confirm=None, confirm_attempts=0,
++            log_confirm_heading=Mock(), minimum=3, spread=.3)
++        node.now = lambda: node.clock
++        node.enqueue = lambda kind, token=None, **data: node.events.append(Event(kind, node.clock, token, data))
++        def see(stamp):
++            node.clock = stamp
++            msg = MappedObservation()
++            msg.target_id, msg.class_label, msg.valid = '', 'EXIT', True
++            msg.header.frame_id = 'map'
++            msg.observation_header.frame_id = 'inspection_camera_optical_frame'
++            msg.header.stamp.sec = stamp
++            msg.observation_header.stamp = msg.header.stamp
++            msg.map_pose.position.x, msg.map_pose.position.z = 1., .5
++            msg.image_ref = f'{stamp}_000000000.png'
++            MissionNode.on_observation(node, msg)
++
++        machine.dispatch(Event(E.SYSTEM_READY, .1))
++        machine.dispatch(Event(E.SWEEP_DONE, .2, machine.operation_token))
++        machine.dispatch(Event(E.GOAL_SELECTED, .3, machine.selection_token, {'goal': Goal('frontier')}))
++        see(1)
++        trigger, = node.events
++        node.events.clear()
++        self.assertEqual((trigger.kind, trigger.data['target_id'], trigger.data['fallback_id']),
++                         (E.CANDIDATE, 'C_EXIT_1', None))
++        machine.dispatch(trigger)
++        machine.dispatch(Event(E.CANCEL_ACK, 1.1, machine.cancel_token))
++        node.clock = 1.2
++        step = machine.dispatch(Event(E.TURN_SKIPPED, node.clock, machine.operation_token))
++        self.assertEqual(machine.state, State.CONFIRM)
++        MissionNode.execute(node, next(a for a in step.actions if a.kind == A.START_CONFIRM))
++        for stamp in (2, 3, 4):
++            see(stamp)
++        confirmed, = node.events
++        self.assertEqual(confirmed.kind, E.CONFIRM_SUCCEEDED)
++        evidence = confirmed.data['evidence']
++        self.assertEqual((evidence['target_id'], evidence['count'], evidence['position']), ('C_EXIT_1', 3, (1., 0., .5)))
++        self.assertEqual(evidence['image_stamps_ns'], (2000000000, 3000000000, 4000000000))
++        self.assertIn(A.SUBMIT_REGISTRATION, [a.kind for a in machine.dispatch(confirmed).actions])

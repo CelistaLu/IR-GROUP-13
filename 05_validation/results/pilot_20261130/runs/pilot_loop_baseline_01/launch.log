@@ -1,0 +1,1641 @@
+[INFO] [launch]: All log files can be found below /home/user/.ros/log/2026-11-30-04-14-12-831172-DESKTOP-POC5UNJ-3855
+[INFO] [launch]: Default logging verbosity is set to INFO
+[WARN] [1796012053.760363178] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1796012053.760728511] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[INFO] [gz-1]: process started with pid [3931]
+[INFO] [create-2]: process started with pid [3932]
+[INFO] [parameter_bridge-3]: process started with pid [3933]
+[INFO] [robot_state_publisher-4]: process started with pid [3934]
+[INFO] [wheel_odometry-5]: process started with pid [3964]
+[INFO] [target_mapper-6]: process started with pid [3972]
+[INFO] [async_slam_toolbox_node-7]: process started with pid [3976]
+[INFO] [controller_server-8]: process started with pid [3977]
+[INFO] [smoother_server-9]: process started with pid [3978]
+[INFO] [planner_server-10]: process started with pid [3979]
+[INFO] [route_server-11]: process started with pid [3980]
+[INFO] [behavior_server-12]: process started with pid [3981]
+[INFO] [bt_navigator-13]: process started with pid [3982]
+[INFO] [waypoint_follower-14]: process started with pid [3985]
+[INFO] [velocity_smoother-15]: process started with pid [3986]
+[INFO] [collision_monitor-16]: process started with pid [3988]
+[INFO] [opennav_docking-17]: process started with pid [3989]
+[INFO] [lifecycle_manager-18]: process started with pid [3990]
+[INFO] [observation_markers-19]: process started with pid [3991]
+[INFO] [trace_recorder-20]: process started with pid [3992]
+[create-2] [WARN] [1796012054.139282141] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[create-2] [WARN] [1796012054.139294672] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[parameter_bridge-3] [WARN] [1796012054.151748910] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[parameter_bridge-3] [WARN] [1796012054.151756981] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[robot_state_publisher-4] [WARN] [1796012054.131892588] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[robot_state_publisher-4] [WARN] [1796012054.131902968] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[velocity_smoother-15] [WARN] [1796012054.212655110] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[velocity_smoother-15] [WARN] [1796012054.212673760] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[waypoint_follower-14] [WARN] [1796012054.213701545] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[waypoint_follower-14] [WARN] [1796012054.213734216] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[lifecycle_manager-18] [WARN] [1796012054.219479887] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[lifecycle_manager-18] [WARN] [1796012054.219513418] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[smoother_server-9] [WARN] [1796012054.221890197] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[smoother_server-9] [WARN] [1796012054.221922428] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[planner_server-10] [WARN] [1796012054.224313243] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[planner_server-10] [WARN] [1796012054.224343754] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[behavior_server-12] [WARN] [1796012054.228007230] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[behavior_server-12] [WARN] [1796012054.228286476] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[controller_server-8] [WARN] [1796012054.229302472] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[controller_server-8] [WARN] [1796012054.229336843] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[bt_navigator-13] [WARN] [1796012054.232208533] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[bt_navigator-13] [WARN] [1796012054.232241424] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[route_server-11] [WARN] [1796012054.233150877] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[route_server-11] [WARN] [1796012054.233163118] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[collision_monitor-16] [WARN] [1796012054.234057436] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[collision_monitor-16] [WARN] [1796012054.234067537] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[opennav_docking-17] [WARN] [1796012054.234118003] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[opennav_docking-17] [WARN] [1796012054.234129403] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[async_slam_toolbox_node-7] [WARN] [1796012054.238473910] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[async_slam_toolbox_node-7] [WARN] [1796012054.238486220] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[robot_state_publisher-4] [INFO] [1796012054.250970767] [robot_state_publisher]: Robot initialized
+[lifecycle_manager-18] [INFO] [1796012054.252722429] [lifecycle_manager_navigation]: Creating
+[velocity_smoother-15] [INFO] [1796012054.257981163] [velocity_smoother]: 
+[velocity_smoother-15] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-15] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-18] [INFO] [1796012054.258532074] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[waypoint_follower-14] [INFO] [1796012054.265066749] [waypoint_follower]: 
+[waypoint_follower-14] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-14] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[collision_monitor-16] [INFO] [1796012054.282828993] [collision_monitor]: 
+[collision_monitor-16] 	collision_monitor lifecycle node launched. 
+[collision_monitor-16] 	Waiting on external lifecycle transitions to activate
+[collision_monitor-16] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-10] [INFO] [1796012054.285934136] [planner_server]: 
+[planner_server-10] 	planner_server lifecycle node launched. 
+[planner_server-10] 	Waiting on external lifecycle transitions to activate
+[planner_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-8] [INFO] [1796012054.287296568] [controller_server]: 
+[controller_server-8] 	controller_server lifecycle node launched. 
+[controller_server-8] 	Waiting on external lifecycle transitions to activate
+[controller_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[route_server-11] [INFO] [1796012054.289483349] [route_server]: 
+[route_server-11] 	route_server lifecycle node launched. 
+[route_server-11] 	Waiting on external lifecycle transitions to activate
+[route_server-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-14] [INFO] [1796012054.290921123] [waypoint_follower]: Creating
+[behavior_server-12] [INFO] [1796012054.294130595] [behavior_server]: 
+[behavior_server-12] 	behavior_server lifecycle node launched. 
+[behavior_server-12] 	Waiting on external lifecycle transitions to activate
+[behavior_server-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-9] [INFO] [1796012054.294711289] [smoother_server]: 
+[smoother_server-9] 	smoother_server lifecycle node launched. 
+[smoother_server-9] 	Waiting on external lifecycle transitions to activate
+[smoother_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-13] [INFO] [1796012054.296268638] [bt_navigator]: 
+[bt_navigator-13] 	bt_navigator lifecycle node launched. 
+[bt_navigator-13] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[opennav_docking-17] [INFO] [1796012054.297907328] [docking_server]: 
+[opennav_docking-17] 	docking_server lifecycle node launched. 
+[opennav_docking-17] 	Waiting on external lifecycle transitions to activate
+[opennav_docking-17] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[opennav_docking-17] [INFO] [1796012054.297961990] [docking_server]: Creating docking_server
+[planner_server-10] [INFO] [1796012054.383100252] [planner_server]: Creating
+[smoother_server-9] [INFO] [1796012054.389081924] [smoother_server]: Creating smoother server
+[bt_navigator-13] [INFO] [1796012054.389165364] [bt_navigator]: Creating
+[lifecycle_manager-18] [INFO] [1796012054.411574829] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-18] [INFO] [1796012054.411652780] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[planner_server-10] [INFO] [1796012054.416054633] [global_costmap.global_costmap]: 
+[planner_server-10] 	global_costmap lifecycle node launched. 
+[planner_server-10] 	Waiting on external lifecycle transitions to activate
+[planner_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[async_slam_toolbox_node-7] [INFO] [1796012054.418094671] [slam_toolbox]: Configuring
+[async_slam_toolbox_node-7] [INFO] [1796012054.442624176] [slam_toolbox]: Using solver plugin solver_plugins::CeresSolver
+[planner_server-10] [INFO] [1796012054.444143601] [global_costmap.global_costmap]: Creating Costmap
+[INFO] [launch.user]: [LifecycleLaunch] Slamtoolbox node is activating.
+[async_slam_toolbox_node-7] [INFO] [1796012054.486148714] [slam_toolbox]: Activating
+[controller_server-8] [INFO] [1796012054.581854766] [controller_server]: Creating controller server
+[controller_server-8] [INFO] [1796012054.624740572] [local_costmap.local_costmap]: 
+[controller_server-8] 	local_costmap lifecycle node launched. 
+[controller_server-8] 	Waiting on external lifecycle transitions to activate
+[controller_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-8] [INFO] [1796012054.645390554] [local_costmap.local_costmap]: Creating Costmap
+[controller_server-8] [INFO] [1796012054.653630862] [controller_server]: Configuring controller interface
+[controller_server-8] [INFO] [1796012054.653665913] [controller_server]: getting progress checker plugins..
+[controller_server-8] [INFO] [1796012054.654016771] [controller_server]: getting goal checker plugins..
+[controller_server-8] [INFO] [1796012054.654358299] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-8] [INFO] [1796012054.654391970] [local_costmap.local_costmap]: Configuring
+[controller_server-8] [INFO] [1796012054.669171920] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[controller_server-8] [INFO] [1796012054.681080144] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-8] [INFO] [1796012054.698320323] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-8] [INFO] [1796012054.698351514] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-8] [INFO] [1796012054.699014329] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-8] [INFO] [1796012054.736575483] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-8] [INFO] [1796012054.737291820] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-8] [INFO] [1796012054.745824817] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-8] [INFO] [1796012054.747237460] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-8] [INFO] [1796012054.756082985] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[controller_server-8] [INFO] [1796012054.764167632] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-8] [INFO] [1796012054.790458638] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-8] [INFO] [1796012054.790503729] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-8] [INFO] [1796012054.793993241] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on circular cost.
+[controller_server-8] [INFO] [1796012054.794029582] [controller_server]: Critic loaded : mppi::critics::CostCritic
+[controller_server-8] [INFO] [1796012054.795436295] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-8] [INFO] [1796012054.795475046] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-8] [INFO] [1796012054.797197476] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[controller_server-8] [INFO] [1796012054.797239347] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-8] [INFO] [1796012054.799492663] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[controller_server-8] [INFO] [1796012054.799512793] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-8] [INFO] [1796012054.799719068] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-8] [INFO] [1796012054.801910519] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[controller_server-8] [INFO] [1796012054.801949490] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-8] [INFO] [1796012054.803429425] [controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-8] [INFO] [1796012054.803460596] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[controller_server-8] [INFO] [1796012054.807357142] [controller_server]: Optimizer reset
+[controller_server-8] [INFO] [1796012054.814788021] [MPPIController]: Configured MPPI Controller: FollowPath
+[controller_server-8] [INFO] [1796012054.814838102] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-18] [INFO] [1796012054.830228713] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-9] [INFO] [1796012054.830476195] [smoother_server]: Configuring smoother server
+[smoother_server-9] [INFO] [1796012054.855903414] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-9] [INFO] [1796012054.857925721] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[create-2] [INFO] [1796012054.859026907] [spawn_robot]: Entity creation successful.
+[observation_markers-19] [WARN] [1796012054.885864132] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[observation_markers-19] [WARN] [1796012054.885889682] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[wheel_odometry-5] [WARN] [1796012054.997182721] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[wheel_odometry-5] [WARN] [1796012054.997209762] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[target_mapper-6] [WARN] [1796012055.016525632] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[target_mapper-6] [WARN] [1796012055.016550883] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[trace_recorder-20] [WARN] [1796012055.065598479] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[trace_recorder-20] [WARN] [1796012055.065623380] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+[lifecycle_manager-18] [INFO] [1796012055.203596842] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-10] [INFO] [1796012055.203987924] [planner_server]: Configuring
+[planner_server-10] [INFO] [1796012055.204025895] [global_costmap.global_costmap]: Configuring
+[parameter_bridge-3] [INFO] [1796012055.208771831] [g13_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1796012055.211730412] [g13_bridge]: Creating GZ->ROS Bridge: [/joint_states (gz.msgs.Model) -> /joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[planner_server-10] [INFO] [1796012055.216041247] [global_costmap.global_costmap]: Using plugin "static_layer"
+[parameter_bridge-3] [INFO] [1796012055.217597952] [g13_bridge]: Creating GZ->ROS Bridge: [/scan (gz.msgs.LaserScan) -> /scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1796012055.220548362] [g13_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/Twist) -> /cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1796012055.223316717] [g13_bridge]: Creating GZ->ROS Bridge: [/inspection_camera/image (gz.msgs.Image) -> /inspection_camera/image (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1796012055.226784598] [g13_bridge]: Creating GZ->ROS Bridge: [/inspection_camera/camera_info (gz.msgs.CameraInfo) -> /inspection_camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[planner_server-10] [INFO] [1796012055.227594624] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-10] [INFO] [1796012055.231802822] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-10] [INFO] [1796012055.231843243] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-10] [INFO] [1796012055.232382836] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-10] [INFO] [1796012055.240653703] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-10] [INFO] [1796012055.240686664] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-10] [INFO] [1796012055.241081693] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[target_mapper-6] [INFO] [1796012055.267333815] [target_mapper]: allow_class_only_detections=True
+[planner_server-10] [INFO] [1796012055.286779244] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-10] [INFO] [1796012055.286817115] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-10] [INFO] [1796012055.288164266] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-18] [INFO] [1796012055.308443111] [lifecycle_manager_navigation]: [34m[1mConfiguring route_server[0m[0m
+[route_server-11] [INFO] [1796012055.308714717] [route_server]: Configuring
+[INFO] [create-2]: process has finished cleanly [pid 3932]
+[route_server-11] [INFO] [1796012055.369477780] [route_server]: Created GraphFileLoader GeoJsonGraphFileLoader of type nav2_route::GeoJsonGraphFileLoader
+[route_server-11] [INFO] [1796012055.369515841] [route_server]: Configuring geojson graph file loader
+[route_server-11] [INFO] [1796012055.369521951] [route_server]: No graph file provided to load yet.
+[route_server-11] [INFO] [1796012055.397800793] [route_server]: Created edge cost function plugin DistanceScorer of type nav2_route::DistanceScorer
+[route_server-11] [INFO] [1796012055.397837334] [route_server]: Configuring distance scorer.
+[route_server-11] [INFO] [1796012055.398501769] [route_server]: Created edge cost function plugin CostmapScorer of type nav2_route::CostmapScorer
+[route_server-11] [INFO] [1796012055.398519220] [route_server]: Configuring costmap scorer.
+[route_server-11] [INFO] [1796012055.426675519] [route_server]: Created route operation AdjustSpeedLimit of type nav2_route::AdjustSpeedLimit
+[route_server-11] [INFO] [1796012055.426710550] [route_server]: Configuring Adjust speed limit operation.
+[route_server-11] [INFO] [1796012055.428769268] [route_server]: Created route operation ReroutingService of type nav2_route::ReroutingService
+[route_server-11] [INFO] [1796012055.428800069] [route_server]: Configuring Rerouting service operation.
+[route_server-11] [INFO] [1796012055.433576631] [route_server]: Created route operation CollisionMonitor of type nav2_route::CollisionMonitor
+[route_server-11] [INFO] [1796012055.433817276] [route_server]: Using costmap topic: local_costmap/costmap_raw instead of server costmap topic: global_costmap/costmap_raw for CollisionMonitor.
+[lifecycle_manager-18] [INFO] [1796012055.594482548] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-12] [INFO] [1796012055.595192472] [behavior_server]: Configuring
+[behavior_server-12] [INFO] [1796012055.601053095] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[behavior_server-12] [INFO] [1796012055.610105115] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[behavior_server-12] [INFO] [1796012055.617975806] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[behavior_server-12] [INFO] [1796012055.625591797] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors::AssistedTeleop
+[behavior_server-12] [INFO] [1796012055.633712937] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-12] [INFO] [1796012055.649284332] [behavior_server]: Configuring spin
+[behavior_server-12] [INFO] [1796012055.663110443] [behavior_server]: Configuring backup
+[behavior_server-12] [INFO] [1796012055.673695290] [behavior_server]: Configuring drive_on_heading
+[behavior_server-12] [INFO] [1796012055.684120118] [behavior_server]: Configuring assisted_teleop
+[behavior_server-12] [INFO] [1796012055.698550045] [behavior_server]: Configuring wait
+[lifecycle_manager-18] [INFO] [1796012055.708641856] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-15] [INFO] [1796012055.713578812] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-18] [INFO] [1796012055.720885868] [lifecycle_manager_navigation]: [34m[1mConfiguring collision_monitor[0m[0m
+[collision_monitor-16] [INFO] [1796012055.721131553] [collision_monitor]: Configuring
+[collision_monitor-16] [INFO] [1796012055.732847939] [collision_monitor]: [scan]: Creating Scan
+[collision_monitor-16] [INFO] [1796012055.736726350] [collision_monitor]: [FootprintApproach]: Creating Polygon
+[collision_monitor-16] [INFO] [1796012055.737093548] [collision_monitor]: [FootprintApproach]: Polygon points are not defined. Using dynamic subscription instead.
+[collision_monitor-16] [INFO] [1796012055.740074668] [collision_monitor]: [FootprintApproach]: Making footprint subscriber on /local_costmap/published_footprint topic
+[lifecycle_manager-18] [INFO] [1796012055.755402358] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-13] [INFO] [1796012055.755641803] [bt_navigator]: Configuring
+[bt_navigator-13] [INFO] [1796012055.766355434] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-13] [INFO] [1796012055.871855573] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[lifecycle_manager-18] [INFO] [1796012055.934717917] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-14] [INFO] [1796012055.934994539] [waypoint_follower]: Configuring
+[waypoint_follower-14] [INFO] [1796012055.980729513] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-18] [INFO] [1796012055.981694067] [lifecycle_manager_navigation]: [34m[1mConfiguring docking_server[0m[0m
+[opennav_docking-17] [INFO] [1796012055.981970428] [docking_server]: Configuring docking_server
+[opennav_docking-17] [INFO] [1796012055.981999899] [docking_server]: Controller frequency set to 50.0000Hz
+[opennav_docking-17] [INFO] [1796012056.048174032] [docking_server]: Created charging dock plugin simple_charging_dock of type opennav_docking::SimpleChargingDock
+[opennav_docking-17] [WARN] [1796012056.057249100] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[opennav_docking-17] [INFO] [1796012056.057267971] [docking_server]: Docking Server has 1 dock types and 0 dock instances available.
+[lifecycle_manager-18] [INFO] [1796012056.059489928] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-8] [INFO] [1796012056.059729854] [controller_server]: Activating
+[controller_server-8] [INFO] [1796012056.059755634] [local_costmap.local_costmap]: Activating
+[controller_server-8] [INFO] [1796012056.059761044] [local_costmap.local_costmap]: Checking transform
+[controller_server-8] [INFO] [1796012056.059785685] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gz-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="turtlebot3_waffle"]/link[@name="imu_link"]/sensor[@name="tb3_imu"]/gz_frame_id:/tmp/g13_b_4ywz8n76/robot.sdf:L49]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gz-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="turtlebot3_waffle"]/link[@name="base_scan"]/sensor[@name="hls_lfcd_lds"]/gz_frame_id:/tmp/g13_b_4ywz8n76/robot.sdf:L134]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gz-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="turtlebot3_waffle"]/link[@name="camera_link"]/sensor[@name="inspection_rgb"]/gz_frame_id:/tmp/g13_b_4ywz8n76/robot.sdf:L376]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[controller_server-8] [INFO] [1796012056.559871255] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[async_slam_toolbox_node-7] Registering sensor: [Custom Described Lidar]
+[controller_server-8] [INFO] [1796012057.059964796] [local_costmap.local_costmap]: start
+[controller_server-8] [WARN] [1796012057.261617675] [controller_server]: Parameter controller_server.verbose not found
+[controller_server-8] [INFO] [1796012057.262855644] [controller_server]: Optimizer reset
+[controller_server-8] [INFO] [1796012057.263160701] [MPPIController]: Activated MPPI Controller: FollowPath
+[controller_server-8] [INFO] [1796012057.263180191] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-18] [INFO] [1796012057.371888590] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-18] [INFO] [1796012057.371933071] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-9] [INFO] [1796012057.372159961] [smoother_server]: Activating
+[smoother_server-9] [INFO] [1796012057.372185301] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-18] [INFO] [1796012057.478477596] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-18] [INFO] [1796012057.478503497] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-10] [INFO] [1796012057.478709922] [planner_server]: Activating
+[planner_server-10] [INFO] [1796012057.478736412] [global_costmap.global_costmap]: Activating
+[planner_server-10] [INFO] [1796012057.478741282] [global_costmap.global_costmap]: Checking transform
+[planner_server-10] [INFO] [1796012057.478844715] [global_costmap.global_costmap]: start
+[planner_server-10] [INFO] [1796012057.504218616] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 82 X 142 at 0.050000 m/pix
+[planner_server-10] [INFO] [1796012058.480571967] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-10] [INFO] [1796012058.482962393] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-18] [INFO] [1796012058.591295409] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-18] [INFO] [1796012058.591342460] [lifecycle_manager_navigation]: [34m[1mActivating route_server[0m[0m
+[route_server-11] [INFO] [1796012058.591544444] [route_server]: Activating
+[route_server-11] [INFO] [1796012058.591667617] [route_server]: Creating bond (route_server) to lifecycle manager.
+[lifecycle_manager-18] [INFO] [1796012058.700694667] [lifecycle_manager_navigation]: Server route_server connected with bond.
+[lifecycle_manager-18] [INFO] [1796012058.700747118] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-12] [INFO] [1796012058.701102126] [behavior_server]: Activating
+[behavior_server-12] [INFO] [1796012058.701127736] [behavior_server]: Activating spin
+[behavior_server-12] [INFO] [1796012058.701143007] [behavior_server]: Activating backup
+[behavior_server-12] [INFO] [1796012058.701148467] [behavior_server]: Activating drive_on_heading
+[behavior_server-12] [INFO] [1796012058.701153857] [behavior_server]: Activating assisted_teleop
+[behavior_server-12] [INFO] [1796012058.701159137] [behavior_server]: Activating wait
+[behavior_server-12] [INFO] [1796012058.701167047] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-18] [INFO] [1796012058.807081097] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-18] [INFO] [1796012058.807137438] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-15] [INFO] [1796012058.807472036] [velocity_smoother]: Activating
+[velocity_smoother-15] [INFO] [1796012058.807535258] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-18] [INFO] [1796012058.916996789] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-18] [INFO] [1796012058.917051950] [lifecycle_manager_navigation]: [34m[1mActivating collision_monitor[0m[0m
+[collision_monitor-16] [INFO] [1796012058.917384881] [collision_monitor]: Activating
+[collision_monitor-16] [INFO] [1796012058.917414132] [collision_monitor]: Creating bond (collision_monitor) to lifecycle manager.
+[lifecycle_manager-18] [INFO] [1796012059.029480112] [lifecycle_manager_navigation]: Server collision_monitor connected with bond.
+[lifecycle_manager-18] [INFO] [1796012059.029540623] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-13] [INFO] [1796012059.029959713] [bt_navigator]: Activating
+[bt_navigator-13] [INFO] [1796012059.149661870] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-18] [INFO] [1796012059.260506372] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-18] [INFO] [1796012059.260559953] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-14] [INFO] [1796012059.260923460] [waypoint_follower]: Activating
+[waypoint_follower-14] [INFO] [1796012059.260957290] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[behavior_server-12] [INFO] [1796012059.343555292] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012059.343705726] [behavior_server]: Turning 6.28 for spin behavior.
+[lifecycle_manager-18] [INFO] [1796012059.372176050] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-18] [INFO] [1796012059.372226841] [lifecycle_manager_navigation]: [34m[1mActivating docking_server[0m[0m
+[opennav_docking-17] [INFO] [1796012059.372569424] [docking_server]: Activating docking_server
+[opennav_docking-17] [INFO] [1796012059.384769406] [docking_server]: Creating bond (docking_server) to lifecycle manager.
+[parameter_bridge-3] [INFO] [1796012059.388591015] [g13_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[lifecycle_manager-18] [INFO] [1796012059.495320768] [lifecycle_manager_navigation]: Server docking_server connected with bond.
+[lifecycle_manager-18] [INFO] [1796012059.495364580] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-18] [INFO] [1796012059.495371590] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[async_slam_toolbox_node-7] [WARN] [1796012061.106148161] [rclcpp]: Failed to get parameters: parameter 'stack_size_to_use' is not initialized
+[behavior_server-12] [INFO] [1796012065.743823391] [behavior_server]: Canceling spin
+[behavior_server-12] [INFO] [1796012065.743936423] [behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-12] [INFO] [1796012077.324326790] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012077.324410352] [behavior_server]: Turning -0.08 for spin behavior.
+[behavior_server-12] [INFO] [1796012077.724655275] [behavior_server]: spin completed successfully
+[behavior_server-12] [INFO] [1796012080.904107346] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012080.904176638] [behavior_server]: Turning 6.28 for spin behavior.
+[behavior_server-12] [INFO] [1796012093.704415953] [behavior_server]: spin completed successfully
+[bt_navigator-13] [INFO] [1796012094.503779288] [bt_navigator]: Begin navigating from current location (0.00, -0.00) to (-0.07, 1.29)
+[controller_server-8] [INFO] [1796012094.524744226] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [WARN] [1796012094.524809748] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-8] [WARN] [1796012094.524821708] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[controller_server-8] [INFO] [1796012095.574936104] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796012096.479018184] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 82 X 142 at 0.050000 m/pix
+[controller_server-8] [INFO] [1796012096.624921971] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796012097.479018981] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 82 X 142 at 0.050000 m/pix
+[controller_server-8] [INFO] [1796012097.624933545] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796012098.479018299] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 83 X 142 at 0.050000 m/pix
+[controller_server-8] [INFO] [1796012098.674931856] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796012099.479017696] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 88 X 145 at 0.050000 m/pix
+[controller_server-8] [INFO] [1796012099.674935369] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796012100.479015622] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 142 X 151 at 0.050000 m/pix
+[controller_server-8] [INFO] [1796012100.674906036] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796012101.479014656] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 157 X 151 at 0.050000 m/pix
+[controller_server-8] [INFO] [1796012101.724886743] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012102.274937386] [controller_server]: Reached the goal!
+[controller_server-8] [INFO] [1796012102.275572111] [controller_server]: Optimizer reset
+[bt_navigator-13] [INFO] [1796012102.304377167] [bt_navigator]: Goal succeeded
+[planner_server-10] [INFO] [1796012102.479061026] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 219 X 154 at 0.050000 m/pix
+[behavior_server-12] [INFO] [1796012102.525999562] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012102.526062584] [behavior_server]: Turning 6.28 for spin behavior.
+[planner_server-10] [INFO] [1796012104.479026499] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 221 X 154 at 0.050000 m/pix
+[behavior_server-12] [INFO] [1796012115.326491227] [behavior_server]: spin completed successfully
+[bt_navigator-13] [INFO] [1796012116.502691245] [bt_navigator]: Begin navigating from current location (-0.06, 1.29) to (1.37, 2.04)
+[controller_server-8] [INFO] [1796012116.513522051] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796012117.563693504] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012118.563703724] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796012119.479017068] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 225 X 154 at 0.050000 m/pix
+[controller_server-8] [INFO] [1796012119.613691451] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796012120.479027445] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 229 X 154 at 0.050000 m/pix
+[controller_server-8] [INFO] [1796012120.613689703] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796012121.479014438] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 238 X 154 at 0.050000 m/pix
+[controller_server-8] [INFO] [1796012121.663696087] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012122.663669481] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012123.713689304] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012124.713685072] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012125.713695499] [controller_server]: Reached the goal!
+[controller_server-8] [INFO] [1796012125.713938925] [controller_server]: Optimizer reset
+[controller_server-8] [INFO] [1796012125.723418210] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796012125.723541403] [controller_server]: Reached the goal!
+[controller_server-8] [INFO] [1796012125.724067595] [controller_server]: Optimizer reset
+[bt_navigator-13] [INFO] [1796012125.753572756] [bt_navigator]: Goal succeeded
+[behavior_server-12] [INFO] [1796012125.928214548] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012125.928297019] [behavior_server]: Turning 6.28 for spin behavior.
+[planner_server-10] [INFO] [1796012126.479032669] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 239 X 154 at 0.050000 m/pix
+[behavior_server-12] [INFO] [1796012138.728562737] [behavior_server]: spin completed successfully
+[bt_navigator-13] [INFO] [1796012139.902900251] [bt_navigator]: Begin navigating from current location (1.37, 2.04) to (2.17, 2.04)
+[controller_server-8] [INFO] [1796012139.913656978] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796012140.963818942] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012141.963819286] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796012142.479020484] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 239 X 154 at 0.050000 m/pix
+[controller_server-8] [INFO] [1796012143.013821159] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012144.013818272] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012145.063821124] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012146.063821766] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796012146.479009483] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 241 X 154 at 0.050000 m/pix
+[controller_server-8] [INFO] [1796012147.113813798] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012148.013840303] [controller_server]: Reached the goal!
+[controller_server-8] [INFO] [1796012148.014063679] [controller_server]: Optimizer reset
+[bt_navigator-13] [INFO] [1796012148.043457049] [bt_navigator]: Goal succeeded
+[behavior_server-12] [INFO] [1796012148.125621837] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012148.125691059] [behavior_server]: Turning 6.28 for spin behavior.
+[behavior_server-12] [INFO] [1796012160.825928555] [behavior_server]: spin completed successfully
+[bt_navigator-13] [INFO] [1796012161.502545945] [bt_navigator]: Begin navigating from current location (2.09, 2.25) to (4.72, 3.08)
+[controller_server-8] [INFO] [1796012161.523322371] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796012162.573491061] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012163.573493487] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012164.623509872] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012165.623495875] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796012166.479023098] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 241 X 157 at 0.050000 m/pix
+[controller_server-8] [INFO] [1796012166.673507007] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796012167.479075270] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 241 X 175 at 0.050000 m/pix
+[controller_server-8] [INFO] [1796012167.673492045] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796012168.479019815] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 243 X 175 at 0.050000 m/pix
+[controller_server-8] [INFO] [1796012168.673469929] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796012169.479008837] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 243 X 175 at 0.050000 m/pix
+[controller_server-8] [INFO] [1796012169.723484326] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796012170.479032859] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 244 X 175 at 0.050000 m/pix
+[controller_server-8] [INFO] [1796012170.773498720] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796012171.479038943] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 244 X 176 at 0.050000 m/pix
+[controller_server-8] [INFO] [1796012171.673518814] [controller_server]: Reached the goal!
+[controller_server-8] [INFO] [1796012171.673731759] [controller_server]: Optimizer reset
+[bt_navigator-13] [INFO] [1796012171.703080034] [bt_navigator]: Goal succeeded
+[behavior_server-12] [INFO] [1796012171.923950310] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012171.924036872] [behavior_server]: Turning 6.28 for spin behavior.
+[behavior_server-12] [INFO] [1796012176.724142424] [behavior_server]: Canceling spin
+[behavior_server-12] [INFO] [1796012176.724261067] [behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-12] [INFO] [1796012180.102606509] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012180.102680041] [behavior_server]: Turning 6.28 for spin behavior.
+[behavior_server-12] [INFO] [1796012192.902929177] [behavior_server]: spin completed successfully
+[bt_navigator-13] [INFO] [1796012193.704149846] [bt_navigator]: Begin navigating from current location (4.61, 3.10) to (7.85, 1.68)
+[controller_server-8] [INFO] [1796012193.724880387] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796012194.775040978] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012195.775047020] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012196.825050762] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012197.825050605] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012198.875050233] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012199.875043228] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012200.875061982] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012201.925048950] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796012202.479012510] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 244 X 176 at 0.050000 m/pix
+[controller_server-8] [INFO] [1796012202.925047103] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796012203.479015878] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 244 X 177 at 0.050000 m/pix
+[controller_server-8] [INFO] [1796012203.975069784] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796012204.479016481] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 244 X 194 at 0.050000 m/pix
+[controller_server-8] [INFO] [1796012204.975050196] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796012205.479020740] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 244 X 205 at 0.050000 m/pix
+[controller_server-8] [INFO] [1796012205.975053295] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796012206.479019036] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 244 X 207 at 0.050000 m/pix
+[controller_server-8] [INFO] [1796012207.025048229] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012208.025051009] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012209.075028106] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012209.325059420] [controller_server]: Reached the goal!
+[controller_server-8] [INFO] [1796012209.325452689] [controller_server]: Optimizer reset
+[bt_navigator-13] [INFO] [1796012209.354640682] [bt_navigator]: Goal succeeded
+[behavior_server-12] [INFO] [1796012209.522894040] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012209.522990982] [behavior_server]: Turning 6.28 for spin behavior.
+[behavior_server-12] [INFO] [1796012222.323249312] [behavior_server]: spin completed successfully
+[bt_navigator-13] [INFO] [1796012223.104561337] [bt_navigator]: Begin navigating from current location (7.85, 1.67) to (7.44, -4.13)
+[controller_server-8] [INFO] [1796012223.125312616] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796012224.175481630] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012225.225488007] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796012225.479009145] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 244 X 208 at 0.050000 m/pix
+[controller_server-8] [INFO] [1796012226.225464510] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012227.225488041] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012228.275480572] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012229.275483702] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012230.325480217] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012231.325494237] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012232.375506995] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012233.375486417] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012234.375490644] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012235.425477565] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012236.475486401] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012237.475494279] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012238.525497452] [controller_server]: Passing new path to controller.
+[bt_navigator-13] [ERROR] [1796012238.555322281] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-13] [INFO] [1796012238.555463914] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-13] [INFO] [1796012238.555566436] [bt_navigator]: Goal canceled
+[controller_server-8] [INFO] [1796012238.575476002] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-8] [INFO] [1796012238.575510412] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-8] [INFO] [1796012238.575812439] [controller_server]: Optimizer reset
+[planner_server-10] [ERROR] [1796012241.503960975] [planner_server]: worldToMap failed: mx,my: 244,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504033346] [planner_server]: worldToMap failed: mx,my: 245,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504040327] [planner_server]: worldToMap failed: mx,my: 244,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504044247] [planner_server]: worldToMap failed: mx,my: 245,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504048197] [planner_server]: worldToMap failed: mx,my: 244,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504052007] [planner_server]: worldToMap failed: mx,my: 245,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504054707] [planner_server]: worldToMap failed: mx,my: 244,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504056817] [planner_server]: worldToMap failed: mx,my: 245,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504059397] [planner_server]: worldToMap failed: mx,my: 244,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504062707] [planner_server]: worldToMap failed: mx,my: 245,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504065287] [planner_server]: worldToMap failed: mx,my: 244,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504067607] [planner_server]: worldToMap failed: mx,my: 245,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504070947] [planner_server]: worldToMap failed: mx,my: 244,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504073127] [planner_server]: worldToMap failed: mx,my: 245,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504075888] [planner_server]: worldToMap failed: mx,my: 244,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504078428] [planner_server]: worldToMap failed: mx,my: 245,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504081028] [planner_server]: worldToMap failed: mx,my: 244,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504083248] [planner_server]: worldToMap failed: mx,my: 245,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504086238] [planner_server]: worldToMap failed: mx,my: 244,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504088598] [planner_server]: worldToMap failed: mx,my: 245,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504091578] [planner_server]: worldToMap failed: mx,my: 244,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504094118] [planner_server]: worldToMap failed: mx,my: 245,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504096838] [planner_server]: worldToMap failed: mx,my: 244,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504099218] [planner_server]: worldToMap failed: mx,my: 245,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504108068] [planner_server]: worldToMap failed: mx,my: 244,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504110228] [planner_server]: worldToMap failed: mx,my: 245,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504113028] [planner_server]: worldToMap failed: mx,my: 244,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504114928] [planner_server]: worldToMap failed: mx,my: 245,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504117008] [planner_server]: worldToMap failed: mx,my: 244,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504118909] [planner_server]: worldToMap failed: mx,my: 245,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504121079] [planner_server]: worldToMap failed: mx,my: 244,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504122939] [planner_server]: worldToMap failed: mx,my: 245,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504124999] [planner_server]: worldToMap failed: mx,my: 244,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504126919] [planner_server]: worldToMap failed: mx,my: 245,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504129089] [planner_server]: worldToMap failed: mx,my: 244,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504130969] [planner_server]: worldToMap failed: mx,my: 245,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504133519] [planner_server]: worldToMap failed: mx,my: 244,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504135359] [planner_server]: worldToMap failed: mx,my: 245,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504137649] [planner_server]: worldToMap failed: mx,my: 244,88, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012241.504139539] [planner_server]: worldToMap failed: mx,my: 245,88, size_x,size_y: 244,208
+[bt_navigator-13] [INFO] [1796012242.304756297] [bt_navigator]: Begin navigating from current location (7.80, -3.39) to (10.19, -1.18)
+[planner_server-10] [ERROR] [1796012242.306324090] [planner_server]: worldToMap failed: mx,my: 244,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306387831] [planner_server]: worldToMap failed: mx,my: 245,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306393181] [planner_server]: worldToMap failed: mx,my: 244,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306395741] [planner_server]: worldToMap failed: mx,my: 245,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306398241] [planner_server]: worldToMap failed: mx,my: 244,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306400371] [planner_server]: worldToMap failed: mx,my: 245,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306403022] [planner_server]: worldToMap failed: mx,my: 244,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306404952] [planner_server]: worldToMap failed: mx,my: 245,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306407162] [planner_server]: worldToMap failed: mx,my: 244,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306409382] [planner_server]: worldToMap failed: mx,my: 245,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306411692] [planner_server]: worldToMap failed: mx,my: 244,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306413602] [planner_server]: worldToMap failed: mx,my: 245,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306415862] [planner_server]: worldToMap failed: mx,my: 244,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306418242] [planner_server]: worldToMap failed: mx,my: 245,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306420552] [planner_server]: worldToMap failed: mx,my: 244,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306422472] [planner_server]: worldToMap failed: mx,my: 245,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306424592] [planner_server]: worldToMap failed: mx,my: 244,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306426372] [planner_server]: worldToMap failed: mx,my: 245,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306428542] [planner_server]: worldToMap failed: mx,my: 244,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306430392] [planner_server]: worldToMap failed: mx,my: 245,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306432942] [planner_server]: worldToMap failed: mx,my: 244,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306434722] [planner_server]: worldToMap failed: mx,my: 245,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306436832] [planner_server]: worldToMap failed: mx,my: 244,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306446733] [planner_server]: worldToMap failed: mx,my: 245,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306448853] [planner_server]: worldToMap failed: mx,my: 244,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306450653] [planner_server]: worldToMap failed: mx,my: 245,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306452683] [planner_server]: worldToMap failed: mx,my: 244,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306454533] [planner_server]: worldToMap failed: mx,my: 245,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306456643] [planner_server]: worldToMap failed: mx,my: 244,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306458483] [planner_server]: worldToMap failed: mx,my: 245,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306461043] [planner_server]: worldToMap failed: mx,my: 244,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306462813] [planner_server]: worldToMap failed: mx,my: 245,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306464963] [planner_server]: worldToMap failed: mx,my: 244,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306466813] [planner_server]: worldToMap failed: mx,my: 245,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306468873] [planner_server]: worldToMap failed: mx,my: 244,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306470673] [planner_server]: worldToMap failed: mx,my: 245,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306472793] [planner_server]: worldToMap failed: mx,my: 244,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306474573] [planner_server]: worldToMap failed: mx,my: 245,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306476813] [planner_server]: worldToMap failed: mx,my: 244,88, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012242.306479283] [planner_server]: worldToMap failed: mx,my: 245,88, size_x,size_y: 244,208
+[controller_server-8] [INFO] [1796012242.325609801] [controller_server]: Received a goal, begin computing control effort.
+[planner_server-10] [ERROR] [1796012243.336156088] [planner_server]: worldToMap failed: mx,my: 244,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336223440] [planner_server]: worldToMap failed: mx,my: 245,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336229200] [planner_server]: worldToMap failed: mx,my: 244,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336232080] [planner_server]: worldToMap failed: mx,my: 245,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336234620] [planner_server]: worldToMap failed: mx,my: 244,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336236520] [planner_server]: worldToMap failed: mx,my: 245,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336239100] [planner_server]: worldToMap failed: mx,my: 244,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336240950] [planner_server]: worldToMap failed: mx,my: 245,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336243540] [planner_server]: worldToMap failed: mx,my: 244,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336245400] [planner_server]: worldToMap failed: mx,my: 245,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336247570] [planner_server]: worldToMap failed: mx,my: 244,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336249460] [planner_server]: worldToMap failed: mx,my: 245,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336251580] [planner_server]: worldToMap failed: mx,my: 244,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336253410] [planner_server]: worldToMap failed: mx,my: 245,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336255570] [planner_server]: worldToMap failed: mx,my: 244,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336257380] [planner_server]: worldToMap failed: mx,my: 245,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336259591] [planner_server]: worldToMap failed: mx,my: 244,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336261341] [planner_server]: worldToMap failed: mx,my: 245,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336263431] [planner_server]: worldToMap failed: mx,my: 244,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336265241] [planner_server]: worldToMap failed: mx,my: 245,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336267331] [planner_server]: worldToMap failed: mx,my: 244,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336278191] [planner_server]: worldToMap failed: mx,my: 245,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336283211] [planner_server]: worldToMap failed: mx,my: 244,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336285361] [planner_server]: worldToMap failed: mx,my: 245,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336287501] [planner_server]: worldToMap failed: mx,my: 244,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336289281] [planner_server]: worldToMap failed: mx,my: 245,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336291401] [planner_server]: worldToMap failed: mx,my: 244,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336293411] [planner_server]: worldToMap failed: mx,my: 245,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336295631] [planner_server]: worldToMap failed: mx,my: 244,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336297421] [planner_server]: worldToMap failed: mx,my: 245,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336299601] [planner_server]: worldToMap failed: mx,my: 244,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336301852] [planner_server]: worldToMap failed: mx,my: 245,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336304002] [planner_server]: worldToMap failed: mx,my: 244,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336305802] [planner_server]: worldToMap failed: mx,my: 245,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336307972] [planner_server]: worldToMap failed: mx,my: 244,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336309832] [planner_server]: worldToMap failed: mx,my: 245,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336311992] [planner_server]: worldToMap failed: mx,my: 244,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336313792] [planner_server]: worldToMap failed: mx,my: 245,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336315942] [planner_server]: worldToMap failed: mx,my: 244,88, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012243.336317842] [planner_server]: worldToMap failed: mx,my: 245,88, size_x,size_y: 244,208
+[controller_server-8] [INFO] [1796012243.375770618] [controller_server]: Passing new path to controller.
+[planner_server-10] [ERROR] [1796012244.366169052] [planner_server]: worldToMap failed: mx,my: 244,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366240643] [planner_server]: worldToMap failed: mx,my: 245,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366247774] [planner_server]: worldToMap failed: mx,my: 244,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366254394] [planner_server]: worldToMap failed: mx,my: 245,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366258974] [planner_server]: worldToMap failed: mx,my: 244,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366268944] [planner_server]: worldToMap failed: mx,my: 245,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366277074] [planner_server]: worldToMap failed: mx,my: 244,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366283544] [planner_server]: worldToMap failed: mx,my: 245,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366295215] [planner_server]: worldToMap failed: mx,my: 244,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366298625] [planner_server]: worldToMap failed: mx,my: 245,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366302085] [planner_server]: worldToMap failed: mx,my: 244,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366305005] [planner_server]: worldToMap failed: mx,my: 245,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366308155] [planner_server]: worldToMap failed: mx,my: 244,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366311315] [planner_server]: worldToMap failed: mx,my: 245,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366314675] [planner_server]: worldToMap failed: mx,my: 244,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366317455] [planner_server]: worldToMap failed: mx,my: 245,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366320795] [planner_server]: worldToMap failed: mx,my: 244,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366324305] [planner_server]: worldToMap failed: mx,my: 245,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366327686] [planner_server]: worldToMap failed: mx,my: 244,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366330826] [planner_server]: worldToMap failed: mx,my: 245,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366346996] [planner_server]: worldToMap failed: mx,my: 244,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366359546] [planner_server]: worldToMap failed: mx,my: 245,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366362636] [planner_server]: worldToMap failed: mx,my: 244,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366364826] [planner_server]: worldToMap failed: mx,my: 245,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366367916] [planner_server]: worldToMap failed: mx,my: 244,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366370497] [planner_server]: worldToMap failed: mx,my: 245,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366384557] [planner_server]: worldToMap failed: mx,my: 244,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366391577] [planner_server]: worldToMap failed: mx,my: 245,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366395017] [planner_server]: worldToMap failed: mx,my: 244,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366397867] [planner_server]: worldToMap failed: mx,my: 245,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366401317] [planner_server]: worldToMap failed: mx,my: 244,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366404027] [planner_server]: worldToMap failed: mx,my: 245,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366407267] [planner_server]: worldToMap failed: mx,my: 244,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366410117] [planner_server]: worldToMap failed: mx,my: 245,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366413318] [planner_server]: worldToMap failed: mx,my: 244,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366416438] [planner_server]: worldToMap failed: mx,my: 245,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366419638] [planner_server]: worldToMap failed: mx,my: 244,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366422288] [planner_server]: worldToMap failed: mx,my: 245,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366425548] [planner_server]: worldToMap failed: mx,my: 244,88, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012244.366428378] [planner_server]: worldToMap failed: mx,my: 245,88, size_x,size_y: 244,208
+[controller_server-8] [INFO] [1796012244.425757257] [controller_server]: Passing new path to controller.
+[planner_server-10] [ERROR] [1796012245.386341382] [planner_server]: worldToMap failed: mx,my: 244,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386410254] [planner_server]: worldToMap failed: mx,my: 245,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386417684] [planner_server]: worldToMap failed: mx,my: 244,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386425524] [planner_server]: worldToMap failed: mx,my: 245,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386436365] [planner_server]: worldToMap failed: mx,my: 244,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386440025] [planner_server]: worldToMap failed: mx,my: 245,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386443335] [planner_server]: worldToMap failed: mx,my: 244,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386446665] [planner_server]: worldToMap failed: mx,my: 245,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386450055] [planner_server]: worldToMap failed: mx,my: 244,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386452885] [planner_server]: worldToMap failed: mx,my: 245,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386456165] [planner_server]: worldToMap failed: mx,my: 244,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386462275] [planner_server]: worldToMap failed: mx,my: 245,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386466095] [planner_server]: worldToMap failed: mx,my: 244,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386478886] [planner_server]: worldToMap failed: mx,my: 245,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386484176] [planner_server]: worldToMap failed: mx,my: 244,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386487086] [planner_server]: worldToMap failed: mx,my: 245,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386490506] [planner_server]: worldToMap failed: mx,my: 244,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386493386] [planner_server]: worldToMap failed: mx,my: 245,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386496526] [planner_server]: worldToMap failed: mx,my: 244,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386518536] [planner_server]: worldToMap failed: mx,my: 245,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386525357] [planner_server]: worldToMap failed: mx,my: 244,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386528287] [planner_server]: worldToMap failed: mx,my: 245,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386531507] [planner_server]: worldToMap failed: mx,my: 244,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386534207] [planner_server]: worldToMap failed: mx,my: 245,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386537447] [planner_server]: worldToMap failed: mx,my: 244,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386540277] [planner_server]: worldToMap failed: mx,my: 245,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386543787] [planner_server]: worldToMap failed: mx,my: 244,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386546447] [planner_server]: worldToMap failed: mx,my: 245,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386549547] [planner_server]: worldToMap failed: mx,my: 244,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386552487] [planner_server]: worldToMap failed: mx,my: 245,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386555947] [planner_server]: worldToMap failed: mx,my: 244,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386558657] [planner_server]: worldToMap failed: mx,my: 245,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386561737] [planner_server]: worldToMap failed: mx,my: 244,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386564348] [planner_server]: worldToMap failed: mx,my: 245,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386567468] [planner_server]: worldToMap failed: mx,my: 244,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386570148] [planner_server]: worldToMap failed: mx,my: 245,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386573288] [planner_server]: worldToMap failed: mx,my: 244,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386575988] [planner_server]: worldToMap failed: mx,my: 245,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386581708] [planner_server]: worldToMap failed: mx,my: 244,88, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012245.386584428] [planner_server]: worldToMap failed: mx,my: 245,88, size_x,size_y: 244,208
+[controller_server-8] [INFO] [1796012245.425788769] [controller_server]: Passing new path to controller.
+[planner_server-10] [ERROR] [1796012246.416165621] [planner_server]: worldToMap failed: mx,my: 244,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416237053] [planner_server]: worldToMap failed: mx,my: 245,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416242483] [planner_server]: worldToMap failed: mx,my: 244,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416244913] [planner_server]: worldToMap failed: mx,my: 245,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416248063] [planner_server]: worldToMap failed: mx,my: 244,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416250943] [planner_server]: worldToMap failed: mx,my: 245,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416253273] [planner_server]: worldToMap failed: mx,my: 244,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416255323] [planner_server]: worldToMap failed: mx,my: 245,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416257483] [planner_server]: worldToMap failed: mx,my: 244,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416259333] [planner_server]: worldToMap failed: mx,my: 245,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416261403] [planner_server]: worldToMap failed: mx,my: 244,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416263224] [planner_server]: worldToMap failed: mx,my: 245,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416265394] [planner_server]: worldToMap failed: mx,my: 244,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416267234] [planner_server]: worldToMap failed: mx,my: 245,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416269374] [planner_server]: worldToMap failed: mx,my: 244,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416271154] [planner_server]: worldToMap failed: mx,my: 245,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416273284] [planner_server]: worldToMap failed: mx,my: 244,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416283114] [planner_server]: worldToMap failed: mx,my: 245,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416285724] [planner_server]: worldToMap failed: mx,my: 244,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416287554] [planner_server]: worldToMap failed: mx,my: 245,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416289804] [planner_server]: worldToMap failed: mx,my: 244,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416291654] [planner_server]: worldToMap failed: mx,my: 245,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416293804] [planner_server]: worldToMap failed: mx,my: 244,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416295604] [planner_server]: worldToMap failed: mx,my: 245,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416297694] [planner_server]: worldToMap failed: mx,my: 244,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416299544] [planner_server]: worldToMap failed: mx,my: 245,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416301664] [planner_server]: worldToMap failed: mx,my: 244,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416303474] [planner_server]: worldToMap failed: mx,my: 245,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416307955] [planner_server]: worldToMap failed: mx,my: 244,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416309785] [planner_server]: worldToMap failed: mx,my: 245,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416311865] [planner_server]: worldToMap failed: mx,my: 244,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416313625] [planner_server]: worldToMap failed: mx,my: 245,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416315685] [planner_server]: worldToMap failed: mx,my: 244,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416317445] [planner_server]: worldToMap failed: mx,my: 245,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416319515] [planner_server]: worldToMap failed: mx,my: 244,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416321495] [planner_server]: worldToMap failed: mx,my: 245,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416323605] [planner_server]: worldToMap failed: mx,my: 244,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416325505] [planner_server]: worldToMap failed: mx,my: 245,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416327575] [planner_server]: worldToMap failed: mx,my: 244,88, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012246.416329395] [planner_server]: worldToMap failed: mx,my: 245,88, size_x,size_y: 244,208
+[controller_server-8] [INFO] [1796012246.475769330] [controller_server]: Passing new path to controller.
+[planner_server-10] [ERROR] [1796012247.436158256] [planner_server]: worldToMap failed: mx,my: 244,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436228538] [planner_server]: worldToMap failed: mx,my: 245,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436234198] [planner_server]: worldToMap failed: mx,my: 244,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436236898] [planner_server]: worldToMap failed: mx,my: 245,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436239808] [planner_server]: worldToMap failed: mx,my: 244,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436242218] [planner_server]: worldToMap failed: mx,my: 245,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436244418] [planner_server]: worldToMap failed: mx,my: 244,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436246838] [planner_server]: worldToMap failed: mx,my: 245,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436248988] [planner_server]: worldToMap failed: mx,my: 244,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436250858] [planner_server]: worldToMap failed: mx,my: 245,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436252978] [planner_server]: worldToMap failed: mx,my: 244,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436254858] [planner_server]: worldToMap failed: mx,my: 245,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436256978] [planner_server]: worldToMap failed: mx,my: 244,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436258878] [planner_server]: worldToMap failed: mx,my: 245,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436260958] [planner_server]: worldToMap failed: mx,my: 244,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436262748] [planner_server]: worldToMap failed: mx,my: 245,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436272529] [planner_server]: worldToMap failed: mx,my: 244,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436274469] [planner_server]: worldToMap failed: mx,my: 245,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436276579] [planner_server]: worldToMap failed: mx,my: 244,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436278339] [planner_server]: worldToMap failed: mx,my: 245,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436280429] [planner_server]: worldToMap failed: mx,my: 244,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436285129] [planner_server]: worldToMap failed: mx,my: 245,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436287439] [planner_server]: worldToMap failed: mx,my: 244,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436289339] [planner_server]: worldToMap failed: mx,my: 245,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436291459] [planner_server]: worldToMap failed: mx,my: 244,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436293759] [planner_server]: worldToMap failed: mx,my: 245,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436296009] [planner_server]: worldToMap failed: mx,my: 244,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436297889] [planner_server]: worldToMap failed: mx,my: 245,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436300019] [planner_server]: worldToMap failed: mx,my: 244,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436301849] [planner_server]: worldToMap failed: mx,my: 245,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436304069] [planner_server]: worldToMap failed: mx,my: 244,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436305839] [planner_server]: worldToMap failed: mx,my: 245,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436307869] [planner_server]: worldToMap failed: mx,my: 244,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436309659] [planner_server]: worldToMap failed: mx,my: 245,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436311690] [planner_server]: worldToMap failed: mx,my: 244,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436313430] [planner_server]: worldToMap failed: mx,my: 245,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436315460] [planner_server]: worldToMap failed: mx,my: 244,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436317250] [planner_server]: worldToMap failed: mx,my: 245,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436319300] [planner_server]: worldToMap failed: mx,my: 244,88, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012247.436321020] [planner_server]: worldToMap failed: mx,my: 245,88, size_x,size_y: 244,208
+[controller_server-8] [INFO] [1796012247.475769138] [controller_server]: Passing new path to controller.
+[planner_server-10] [ERROR] [1796012248.466069036] [planner_server]: worldToMap failed: mx,my: 244,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466136787] [planner_server]: worldToMap failed: mx,my: 245,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466142598] [planner_server]: worldToMap failed: mx,my: 244,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466145828] [planner_server]: worldToMap failed: mx,my: 245,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466148778] [planner_server]: worldToMap failed: mx,my: 244,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466150868] [planner_server]: worldToMap failed: mx,my: 245,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466153108] [planner_server]: worldToMap failed: mx,my: 244,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466155038] [planner_server]: worldToMap failed: mx,my: 245,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466157508] [planner_server]: worldToMap failed: mx,my: 244,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466159438] [planner_server]: worldToMap failed: mx,my: 245,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466161598] [planner_server]: worldToMap failed: mx,my: 244,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466163568] [planner_server]: worldToMap failed: mx,my: 245,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466166098] [planner_server]: worldToMap failed: mx,my: 244,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466167958] [planner_server]: worldToMap failed: mx,my: 245,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466170198] [planner_server]: worldToMap failed: mx,my: 244,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466179948] [planner_server]: worldToMap failed: mx,my: 245,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466183119] [planner_server]: worldToMap failed: mx,my: 244,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466189789] [planner_server]: worldToMap failed: mx,my: 245,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466192839] [planner_server]: worldToMap failed: mx,my: 244,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466195619] [planner_server]: worldToMap failed: mx,my: 245,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466198689] [planner_server]: worldToMap failed: mx,my: 244,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466201229] [planner_server]: worldToMap failed: mx,my: 245,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466203379] [planner_server]: worldToMap failed: mx,my: 244,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466205139] [planner_server]: worldToMap failed: mx,my: 245,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466207969] [planner_server]: worldToMap failed: mx,my: 244,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466209909] [planner_server]: worldToMap failed: mx,my: 245,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466211989] [planner_server]: worldToMap failed: mx,my: 244,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466213789] [planner_server]: worldToMap failed: mx,my: 245,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466215819] [planner_server]: worldToMap failed: mx,my: 244,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466217659] [planner_server]: worldToMap failed: mx,my: 245,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466219689] [planner_server]: worldToMap failed: mx,my: 244,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466221429] [planner_server]: worldToMap failed: mx,my: 245,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466223549] [planner_server]: worldToMap failed: mx,my: 244,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466225330] [planner_server]: worldToMap failed: mx,my: 245,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466227390] [planner_server]: worldToMap failed: mx,my: 244,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466229210] [planner_server]: worldToMap failed: mx,my: 245,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466231670] [planner_server]: worldToMap failed: mx,my: 244,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466233540] [planner_server]: worldToMap failed: mx,my: 245,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466236020] [planner_server]: worldToMap failed: mx,my: 244,88, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012248.466237810] [planner_server]: worldToMap failed: mx,my: 245,88, size_x,size_y: 244,208
+[controller_server-8] [INFO] [1796012248.525766104] [controller_server]: Passing new path to controller.
+[planner_server-10] [ERROR] [1796012249.486209182] [planner_server]: worldToMap failed: mx,my: 244,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486280294] [planner_server]: worldToMap failed: mx,my: 245,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486285954] [planner_server]: worldToMap failed: mx,my: 244,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486288454] [planner_server]: worldToMap failed: mx,my: 245,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486291264] [planner_server]: worldToMap failed: mx,my: 244,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486293614] [planner_server]: worldToMap failed: mx,my: 245,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486295814] [planner_server]: worldToMap failed: mx,my: 244,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486297704] [planner_server]: worldToMap failed: mx,my: 245,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486299924] [planner_server]: worldToMap failed: mx,my: 244,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486302294] [planner_server]: worldToMap failed: mx,my: 245,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486304414] [planner_server]: worldToMap failed: mx,my: 244,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486306314] [planner_server]: worldToMap failed: mx,my: 245,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486308414] [planner_server]: worldToMap failed: mx,my: 244,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486318114] [planner_server]: worldToMap failed: mx,my: 245,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486320284] [planner_server]: worldToMap failed: mx,my: 244,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486322085] [planner_server]: worldToMap failed: mx,my: 245,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486324235] [planner_server]: worldToMap failed: mx,my: 244,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486328805] [planner_server]: worldToMap failed: mx,my: 245,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486331185] [planner_server]: worldToMap failed: mx,my: 244,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486333035] [planner_server]: worldToMap failed: mx,my: 245,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486335165] [planner_server]: worldToMap failed: mx,my: 244,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486337375] [planner_server]: worldToMap failed: mx,my: 245,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486339435] [planner_server]: worldToMap failed: mx,my: 244,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486341205] [planner_server]: worldToMap failed: mx,my: 245,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486343295] [planner_server]: worldToMap failed: mx,my: 244,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486345085] [planner_server]: worldToMap failed: mx,my: 245,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486347165] [planner_server]: worldToMap failed: mx,my: 244,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486348955] [planner_server]: worldToMap failed: mx,my: 245,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486351055] [planner_server]: worldToMap failed: mx,my: 244,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486352875] [planner_server]: worldToMap failed: mx,my: 245,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486354975] [planner_server]: worldToMap failed: mx,my: 244,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486356705] [planner_server]: worldToMap failed: mx,my: 245,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486358815] [planner_server]: worldToMap failed: mx,my: 244,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486360595] [planner_server]: worldToMap failed: mx,my: 245,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486362665] [planner_server]: worldToMap failed: mx,my: 244,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486364466] [planner_server]: worldToMap failed: mx,my: 245,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486366506] [planner_server]: worldToMap failed: mx,my: 244,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486368296] [planner_server]: worldToMap failed: mx,my: 245,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486370356] [planner_server]: worldToMap failed: mx,my: 244,88, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012249.486372356] [planner_server]: worldToMap failed: mx,my: 245,88, size_x,size_y: 244,208
+[controller_server-8] [INFO] [1796012249.525759411] [controller_server]: Passing new path to controller.
+[planner_server-10] [ERROR] [1796012250.506149503] [planner_server]: worldToMap failed: mx,my: 244,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506219855] [planner_server]: worldToMap failed: mx,my: 245,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506225705] [planner_server]: worldToMap failed: mx,my: 244,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506228725] [planner_server]: worldToMap failed: mx,my: 245,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506231155] [planner_server]: worldToMap failed: mx,my: 244,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506233165] [planner_server]: worldToMap failed: mx,my: 245,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506235405] [planner_server]: worldToMap failed: mx,my: 244,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506237205] [planner_server]: worldToMap failed: mx,my: 245,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506239465] [planner_server]: worldToMap failed: mx,my: 244,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506241395] [planner_server]: worldToMap failed: mx,my: 245,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506243885] [planner_server]: worldToMap failed: mx,my: 244,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506245805] [planner_server]: worldToMap failed: mx,my: 245,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506255436] [planner_server]: worldToMap failed: mx,my: 244,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506257416] [planner_server]: worldToMap failed: mx,my: 245,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506259616] [planner_server]: worldToMap failed: mx,my: 244,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506261436] [planner_server]: worldToMap failed: mx,my: 245,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506263616] [planner_server]: worldToMap failed: mx,my: 244,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506265566] [planner_server]: worldToMap failed: mx,my: 245,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506268376] [planner_server]: worldToMap failed: mx,my: 244,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506270386] [planner_server]: worldToMap failed: mx,my: 245,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506272796] [planner_server]: worldToMap failed: mx,my: 244,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506276896] [planner_server]: worldToMap failed: mx,my: 245,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506279146] [planner_server]: worldToMap failed: mx,my: 244,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506280996] [planner_server]: worldToMap failed: mx,my: 245,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506283506] [planner_server]: worldToMap failed: mx,my: 244,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506285376] [planner_server]: worldToMap failed: mx,my: 245,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506287956] [planner_server]: worldToMap failed: mx,my: 244,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506289717] [planner_server]: worldToMap failed: mx,my: 245,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506291827] [planner_server]: worldToMap failed: mx,my: 244,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506293687] [planner_server]: worldToMap failed: mx,my: 245,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506295817] [planner_server]: worldToMap failed: mx,my: 244,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506297557] [planner_server]: worldToMap failed: mx,my: 245,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506299587] [planner_server]: worldToMap failed: mx,my: 244,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506301407] [planner_server]: worldToMap failed: mx,my: 245,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506303537] [planner_server]: worldToMap failed: mx,my: 244,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506305317] [planner_server]: worldToMap failed: mx,my: 245,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506307367] [planner_server]: worldToMap failed: mx,my: 244,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506309157] [planner_server]: worldToMap failed: mx,my: 245,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506311207] [planner_server]: worldToMap failed: mx,my: 244,88, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012250.506312937] [planner_server]: worldToMap failed: mx,my: 245,88, size_x,size_y: 244,208
+[controller_server-8] [INFO] [1796012250.525775589] [controller_server]: Passing new path to controller.
+[planner_server-10] [ERROR] [1796012251.536047931] [planner_server]: worldToMap failed: mx,my: 244,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536111303] [planner_server]: worldToMap failed: mx,my: 245,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536116673] [planner_server]: worldToMap failed: mx,my: 244,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536119493] [planner_server]: worldToMap failed: mx,my: 245,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536121813] [planner_server]: worldToMap failed: mx,my: 244,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536123813] [planner_server]: worldToMap failed: mx,my: 245,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536125933] [planner_server]: worldToMap failed: mx,my: 244,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536127633] [planner_server]: worldToMap failed: mx,my: 245,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536129793] [planner_server]: worldToMap failed: mx,my: 244,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536131593] [planner_server]: worldToMap failed: mx,my: 245,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536133623] [planner_server]: worldToMap failed: mx,my: 244,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536143033] [planner_server]: worldToMap failed: mx,my: 245,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536145133] [planner_server]: worldToMap failed: mx,my: 244,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536146914] [planner_server]: worldToMap failed: mx,my: 245,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536149084] [planner_server]: worldToMap failed: mx,my: 244,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536150854] [planner_server]: worldToMap failed: mx,my: 245,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536153074] [planner_server]: worldToMap failed: mx,my: 244,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536154944] [planner_server]: worldToMap failed: mx,my: 245,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536157524] [planner_server]: worldToMap failed: mx,my: 244,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536159504] [planner_server]: worldToMap failed: mx,my: 245,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536161794] [planner_server]: worldToMap failed: mx,my: 244,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536163694] [planner_server]: worldToMap failed: mx,my: 245,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536166284] [planner_server]: worldToMap failed: mx,my: 244,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536168164] [planner_server]: worldToMap failed: mx,my: 245,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536170494] [planner_server]: worldToMap failed: mx,my: 244,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536172464] [planner_server]: worldToMap failed: mx,my: 245,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536174594] [planner_server]: worldToMap failed: mx,my: 244,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536176724] [planner_server]: worldToMap failed: mx,my: 245,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536178794] [planner_server]: worldToMap failed: mx,my: 244,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536180744] [planner_server]: worldToMap failed: mx,my: 245,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536182914] [planner_server]: worldToMap failed: mx,my: 244,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536184634] [planner_server]: worldToMap failed: mx,my: 245,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536186814] [planner_server]: worldToMap failed: mx,my: 244,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536188644] [planner_server]: worldToMap failed: mx,my: 245,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536190815] [planner_server]: worldToMap failed: mx,my: 244,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536192625] [planner_server]: worldToMap failed: mx,my: 245,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536194795] [planner_server]: worldToMap failed: mx,my: 244,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536196685] [planner_server]: worldToMap failed: mx,my: 245,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536198785] [planner_server]: worldToMap failed: mx,my: 244,88, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012251.536200595] [planner_server]: worldToMap failed: mx,my: 245,88, size_x,size_y: 244,208
+[controller_server-8] [INFO] [1796012251.575768761] [controller_server]: Passing new path to controller.
+[planner_server-10] [ERROR] [1796012252.566118877] [planner_server]: worldToMap failed: mx,my: 244,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566199728] [planner_server]: worldToMap failed: mx,my: 245,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566214159] [planner_server]: worldToMap failed: mx,my: 244,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566227429] [planner_server]: worldToMap failed: mx,my: 245,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566231969] [planner_server]: worldToMap failed: mx,my: 244,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566234939] [planner_server]: worldToMap failed: mx,my: 245,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566238519] [planner_server]: worldToMap failed: mx,my: 244,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566242529] [planner_server]: worldToMap failed: mx,my: 245,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566255760] [planner_server]: worldToMap failed: mx,my: 244,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566270730] [planner_server]: worldToMap failed: mx,my: 245,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566284460] [planner_server]: worldToMap failed: mx,my: 244,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566287950] [planner_server]: worldToMap failed: mx,my: 245,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566291681] [planner_server]: worldToMap failed: mx,my: 244,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566294431] [planner_server]: worldToMap failed: mx,my: 245,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566298171] [planner_server]: worldToMap failed: mx,my: 244,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566300721] [planner_server]: worldToMap failed: mx,my: 245,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566303711] [planner_server]: worldToMap failed: mx,my: 244,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566306701] [planner_server]: worldToMap failed: mx,my: 245,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566309981] [planner_server]: worldToMap failed: mx,my: 244,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566312761] [planner_server]: worldToMap failed: mx,my: 245,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566315991] [planner_server]: worldToMap failed: mx,my: 244,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566318751] [planner_server]: worldToMap failed: mx,my: 245,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566322571] [planner_server]: worldToMap failed: mx,my: 244,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566325341] [planner_server]: worldToMap failed: mx,my: 245,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566328891] [planner_server]: worldToMap failed: mx,my: 244,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566331732] [planner_server]: worldToMap failed: mx,my: 245,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566345992] [planner_server]: worldToMap failed: mx,my: 244,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566349772] [planner_server]: worldToMap failed: mx,my: 245,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566352532] [planner_server]: worldToMap failed: mx,my: 244,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566354532] [planner_server]: worldToMap failed: mx,my: 245,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566357142] [planner_server]: worldToMap failed: mx,my: 244,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566358992] [planner_server]: worldToMap failed: mx,my: 245,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566361162] [planner_server]: worldToMap failed: mx,my: 244,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566363042] [planner_server]: worldToMap failed: mx,my: 245,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566365222] [planner_server]: worldToMap failed: mx,my: 244,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566367022] [planner_server]: worldToMap failed: mx,my: 245,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566369142] [planner_server]: worldToMap failed: mx,my: 244,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566371042] [planner_server]: worldToMap failed: mx,my: 245,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566373152] [planner_server]: worldToMap failed: mx,my: 244,88, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012252.566374923] [planner_server]: worldToMap failed: mx,my: 245,88, size_x,size_y: 244,208
+[controller_server-8] [INFO] [1796012252.625769812] [controller_server]: Passing new path to controller.
+[planner_server-10] [ERROR] [1796012253.586149899] [planner_server]: worldToMap failed: mx,my: 244,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586220160] [planner_server]: worldToMap failed: mx,my: 245,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586225990] [planner_server]: worldToMap failed: mx,my: 244,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586228520] [planner_server]: worldToMap failed: mx,my: 245,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586231080] [planner_server]: worldToMap failed: mx,my: 244,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586233951] [planner_server]: worldToMap failed: mx,my: 245,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586236151] [planner_server]: worldToMap failed: mx,my: 244,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586237921] [planner_server]: worldToMap failed: mx,my: 245,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586247851] [planner_server]: worldToMap failed: mx,my: 244,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586249721] [planner_server]: worldToMap failed: mx,my: 245,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586252021] [planner_server]: worldToMap failed: mx,my: 244,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586253871] [planner_server]: worldToMap failed: mx,my: 245,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586256011] [planner_server]: worldToMap failed: mx,my: 244,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586257951] [planner_server]: worldToMap failed: mx,my: 245,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586260281] [planner_server]: worldToMap failed: mx,my: 244,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586262211] [planner_server]: worldToMap failed: mx,my: 245,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586264301] [planner_server]: worldToMap failed: mx,my: 244,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586266051] [planner_server]: worldToMap failed: mx,my: 245,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586268421] [planner_server]: worldToMap failed: mx,my: 244,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586270171] [planner_server]: worldToMap failed: mx,my: 245,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586272261] [planner_server]: worldToMap failed: mx,my: 244,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586274041] [planner_server]: worldToMap failed: mx,my: 245,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586283812] [planner_server]: worldToMap failed: mx,my: 244,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586295592] [planner_server]: worldToMap failed: mx,my: 245,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586298502] [planner_server]: worldToMap failed: mx,my: 244,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586300402] [planner_server]: worldToMap failed: mx,my: 245,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586302492] [planner_server]: worldToMap failed: mx,my: 244,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586304252] [planner_server]: worldToMap failed: mx,my: 245,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586306282] [planner_server]: worldToMap failed: mx,my: 244,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586308132] [planner_server]: worldToMap failed: mx,my: 245,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586310202] [planner_server]: worldToMap failed: mx,my: 244,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586311982] [planner_server]: worldToMap failed: mx,my: 245,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586314032] [planner_server]: worldToMap failed: mx,my: 244,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586315782] [planner_server]: worldToMap failed: mx,my: 245,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586317863] [planner_server]: worldToMap failed: mx,my: 244,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586319593] [planner_server]: worldToMap failed: mx,my: 245,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586321673] [planner_server]: worldToMap failed: mx,my: 244,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586323423] [planner_server]: worldToMap failed: mx,my: 245,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586325503] [planner_server]: worldToMap failed: mx,my: 244,88, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012253.586327203] [planner_server]: worldToMap failed: mx,my: 245,88, size_x,size_y: 244,208
+[controller_server-8] [INFO] [1796012253.625759631] [controller_server]: Passing new path to controller.
+[planner_server-10] [ERROR] [1796012254.616089478] [planner_server]: worldToMap failed: mx,my: 244,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616179860] [planner_server]: worldToMap failed: mx,my: 245,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616191421] [planner_server]: worldToMap failed: mx,my: 244,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616194601] [planner_server]: worldToMap failed: mx,my: 245,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616197891] [planner_server]: worldToMap failed: mx,my: 244,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616200421] [planner_server]: worldToMap failed: mx,my: 245,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616202731] [planner_server]: worldToMap failed: mx,my: 244,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616212191] [planner_server]: worldToMap failed: mx,my: 245,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616214551] [planner_server]: worldToMap failed: mx,my: 244,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616216831] [planner_server]: worldToMap failed: mx,my: 245,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616219111] [planner_server]: worldToMap failed: mx,my: 244,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616221091] [planner_server]: worldToMap failed: mx,my: 245,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616223341] [planner_server]: worldToMap failed: mx,my: 244,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616225241] [planner_server]: worldToMap failed: mx,my: 245,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616227762] [planner_server]: worldToMap failed: mx,my: 244,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616229542] [planner_server]: worldToMap failed: mx,my: 245,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616232102] [planner_server]: worldToMap failed: mx,my: 244,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616233982] [planner_server]: worldToMap failed: mx,my: 245,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616236572] [planner_server]: worldToMap failed: mx,my: 244,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616238462] [planner_server]: worldToMap failed: mx,my: 245,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616240832] [planner_server]: worldToMap failed: mx,my: 244,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616257292] [planner_server]: worldToMap failed: mx,my: 245,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616280033] [planner_server]: worldToMap failed: mx,my: 244,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616283483] [planner_server]: worldToMap failed: mx,my: 245,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616285853] [planner_server]: worldToMap failed: mx,my: 244,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616288053] [planner_server]: worldToMap failed: mx,my: 245,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616290323] [planner_server]: worldToMap failed: mx,my: 244,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616292143] [planner_server]: worldToMap failed: mx,my: 245,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616294273] [planner_server]: worldToMap failed: mx,my: 244,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616296133] [planner_server]: worldToMap failed: mx,my: 245,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616298663] [planner_server]: worldToMap failed: mx,my: 244,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616300513] [planner_server]: worldToMap failed: mx,my: 245,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616302783] [planner_server]: worldToMap failed: mx,my: 244,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616304613] [planner_server]: worldToMap failed: mx,my: 245,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616306693] [planner_server]: worldToMap failed: mx,my: 244,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616308503] [planner_server]: worldToMap failed: mx,my: 245,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616310653] [planner_server]: worldToMap failed: mx,my: 244,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616312464] [planner_server]: worldToMap failed: mx,my: 245,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616314534] [planner_server]: worldToMap failed: mx,my: 244,88, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012254.616316404] [planner_server]: worldToMap failed: mx,my: 245,88, size_x,size_y: 244,208
+[controller_server-8] [INFO] [1796012254.675763670] [controller_server]: Passing new path to controller.
+[planner_server-10] [ERROR] [1796012255.636343042] [planner_server]: worldToMap failed: mx,my: 244,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636413774] [planner_server]: worldToMap failed: mx,my: 245,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636419144] [planner_server]: worldToMap failed: mx,my: 244,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636421764] [planner_server]: worldToMap failed: mx,my: 245,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636424524] [planner_server]: worldToMap failed: mx,my: 244,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636434215] [planner_server]: worldToMap failed: mx,my: 245,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636436455] [planner_server]: worldToMap failed: mx,my: 244,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636438315] [planner_server]: worldToMap failed: mx,my: 245,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636441005] [planner_server]: worldToMap failed: mx,my: 244,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636443055] [planner_server]: worldToMap failed: mx,my: 245,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636445285] [planner_server]: worldToMap failed: mx,my: 244,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636447645] [planner_server]: worldToMap failed: mx,my: 245,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636449745] [planner_server]: worldToMap failed: mx,my: 244,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636451615] [planner_server]: worldToMap failed: mx,my: 245,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636453755] [planner_server]: worldToMap failed: mx,my: 244,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636455555] [planner_server]: worldToMap failed: mx,my: 245,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636457765] [planner_server]: worldToMap failed: mx,my: 244,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636460065] [planner_server]: worldToMap failed: mx,my: 245,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636462215] [planner_server]: worldToMap failed: mx,my: 244,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636464075] [planner_server]: worldToMap failed: mx,my: 245,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636466265] [planner_server]: worldToMap failed: mx,my: 244,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636468075] [planner_server]: worldToMap failed: mx,my: 245,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636470225] [planner_server]: worldToMap failed: mx,my: 244,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636472035] [planner_server]: worldToMap failed: mx,my: 245,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636474256] [planner_server]: worldToMap failed: mx,my: 244,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636476296] [planner_server]: worldToMap failed: mx,my: 245,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636478426] [planner_server]: worldToMap failed: mx,my: 244,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636480276] [planner_server]: worldToMap failed: mx,my: 245,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636482716] [planner_server]: worldToMap failed: mx,my: 244,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636484576] [planner_server]: worldToMap failed: mx,my: 245,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636486786] [planner_server]: worldToMap failed: mx,my: 244,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636488576] [planner_server]: worldToMap failed: mx,my: 245,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636490696] [planner_server]: worldToMap failed: mx,my: 244,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636492486] [planner_server]: worldToMap failed: mx,my: 245,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636494536] [planner_server]: worldToMap failed: mx,my: 244,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636496286] [planner_server]: worldToMap failed: mx,my: 245,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636498576] [planner_server]: worldToMap failed: mx,my: 244,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636500426] [planner_server]: worldToMap failed: mx,my: 245,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636502496] [planner_server]: worldToMap failed: mx,my: 244,88, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012255.636504296] [planner_server]: worldToMap failed: mx,my: 245,88, size_x,size_y: 244,208
+[controller_server-8] [INFO] [1796012255.675765787] [controller_server]: Passing new path to controller.
+[planner_server-10] [ERROR] [1796012256.656093404] [planner_server]: worldToMap failed: mx,my: 244,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656158056] [planner_server]: worldToMap failed: mx,my: 245,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656163446] [planner_server]: worldToMap failed: mx,my: 244,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656166366] [planner_server]: worldToMap failed: mx,my: 245,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656186186] [planner_server]: worldToMap failed: mx,my: 244,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656197087] [planner_server]: worldToMap failed: mx,my: 245,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656200207] [planner_server]: worldToMap failed: mx,my: 244,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656202157] [planner_server]: worldToMap failed: mx,my: 245,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656204647] [planner_server]: worldToMap failed: mx,my: 244,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656206847] [planner_server]: worldToMap failed: mx,my: 245,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656208977] [planner_server]: worldToMap failed: mx,my: 244,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656210807] [planner_server]: worldToMap failed: mx,my: 245,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656212937] [planner_server]: worldToMap failed: mx,my: 244,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656214797] [planner_server]: worldToMap failed: mx,my: 245,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656216957] [planner_server]: worldToMap failed: mx,my: 244,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656218737] [planner_server]: worldToMap failed: mx,my: 245,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656220827] [planner_server]: worldToMap failed: mx,my: 244,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656222717] [planner_server]: worldToMap failed: mx,my: 245,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656224857] [planner_server]: worldToMap failed: mx,my: 244,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656226687] [planner_server]: worldToMap failed: mx,my: 245,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656228827] [planner_server]: worldToMap failed: mx,my: 244,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656230627] [planner_server]: worldToMap failed: mx,my: 245,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656232697] [planner_server]: worldToMap failed: mx,my: 244,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656234537] [planner_server]: worldToMap failed: mx,my: 245,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656236628] [planner_server]: worldToMap failed: mx,my: 244,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656238548] [planner_server]: worldToMap failed: mx,my: 245,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656241058] [planner_server]: worldToMap failed: mx,my: 244,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656242818] [planner_server]: worldToMap failed: mx,my: 245,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656245048] [planner_server]: worldToMap failed: mx,my: 244,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656246898] [planner_server]: worldToMap failed: mx,my: 245,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656248978] [planner_server]: worldToMap failed: mx,my: 244,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656250788] [planner_server]: worldToMap failed: mx,my: 245,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656252918] [planner_server]: worldToMap failed: mx,my: 244,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656254828] [planner_server]: worldToMap failed: mx,my: 245,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656256988] [planner_server]: worldToMap failed: mx,my: 244,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656258798] [planner_server]: worldToMap failed: mx,my: 245,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656260868] [planner_server]: worldToMap failed: mx,my: 244,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656262748] [planner_server]: worldToMap failed: mx,my: 245,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656265268] [planner_server]: worldToMap failed: mx,my: 244,88, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012256.656267058] [planner_server]: worldToMap failed: mx,my: 245,88, size_x,size_y: 244,208
+[controller_server-8] [INFO] [1796012256.675765481] [controller_server]: Passing new path to controller.
+[planner_server-10] [ERROR] [1796012257.676062545] [planner_server]: worldToMap failed: mx,my: 244,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676131416] [planner_server]: worldToMap failed: mx,my: 245,69, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676144977] [planner_server]: worldToMap failed: mx,my: 244,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676147777] [planner_server]: worldToMap failed: mx,my: 245,70, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676150217] [planner_server]: worldToMap failed: mx,my: 244,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676152327] [planner_server]: worldToMap failed: mx,my: 245,71, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676154857] [planner_server]: worldToMap failed: mx,my: 244,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676156667] [planner_server]: worldToMap failed: mx,my: 245,72, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676158987] [planner_server]: worldToMap failed: mx,my: 244,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676160797] [planner_server]: worldToMap failed: mx,my: 245,73, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676163027] [planner_server]: worldToMap failed: mx,my: 244,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676164937] [planner_server]: worldToMap failed: mx,my: 245,74, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676167077] [planner_server]: worldToMap failed: mx,my: 244,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676169407] [planner_server]: worldToMap failed: mx,my: 245,75, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676171517] [planner_server]: worldToMap failed: mx,my: 244,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676173387] [planner_server]: worldToMap failed: mx,my: 245,76, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676175607] [planner_server]: worldToMap failed: mx,my: 244,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676177937] [planner_server]: worldToMap failed: mx,my: 245,77, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676180157] [planner_server]: worldToMap failed: mx,my: 244,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676182068] [planner_server]: worldToMap failed: mx,my: 245,78, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676184228] [planner_server]: worldToMap failed: mx,my: 244,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676186128] [planner_server]: worldToMap failed: mx,my: 245,79, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676188228] [planner_server]: worldToMap failed: mx,my: 244,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676190108] [planner_server]: worldToMap failed: mx,my: 245,80, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676192238] [planner_server]: worldToMap failed: mx,my: 244,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676194008] [planner_server]: worldToMap failed: mx,my: 245,81, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676196238] [planner_server]: worldToMap failed: mx,my: 244,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676198088] [planner_server]: worldToMap failed: mx,my: 245,82, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676200168] [planner_server]: worldToMap failed: mx,my: 244,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676201998] [planner_server]: worldToMap failed: mx,my: 245,83, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676204468] [planner_server]: worldToMap failed: mx,my: 244,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676206198] [planner_server]: worldToMap failed: mx,my: 245,84, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676208508] [planner_server]: worldToMap failed: mx,my: 244,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676210378] [planner_server]: worldToMap failed: mx,my: 245,85, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676212538] [planner_server]: worldToMap failed: mx,my: 244,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676214318] [planner_server]: worldToMap failed: mx,my: 245,86, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676216338] [planner_server]: worldToMap failed: mx,my: 244,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676218118] [planner_server]: worldToMap failed: mx,my: 245,87, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676220248] [planner_server]: worldToMap failed: mx,my: 244,88, size_x,size_y: 244,208
+[planner_server-10] [ERROR] [1796012257.676221988] [planner_server]: worldToMap failed: mx,my: 245,88, size_x,size_y: 244,208
+[controller_server-8] [INFO] [1796012257.725769491] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012257.925765734] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-8] [INFO] [1796012257.925805095] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-13] [INFO] [1796012257.925979967] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-13] [INFO] [1796012257.926331705] [bt_navigator]: Goal canceled
+[controller_server-8] [INFO] [1796012257.926071341] [controller_server]: Optimizer reset
+[behavior_server-12] [INFO] [1796012269.925143238] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012269.925227580] [behavior_server]: Turning -0.14 for spin behavior.
+[behavior_server-12] [INFO] [1796012270.425476367] [behavior_server]: spin completed successfully
+[bt_navigator-13] [INFO] [1796012283.302583715] [bt_navigator]: Begin navigating from current location (9.94, -1.59) to (3.84, 4.12)
+[controller_server-8] [INFO] [1796012283.323461074] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796012284.373656711] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012285.423653607] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012286.423643381] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012287.473665226] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012288.473653488] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012289.523664934] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012290.523664976] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012291.573660353] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012292.573681561] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012293.623776552] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012294.623654867] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012295.673652081] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012296.673658432] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012297.673666591] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012298.723633674] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012299.723656971] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012300.773655888] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012301.773655671] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012302.823653735] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012303.823676616] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012304.873654885] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012305.873651506] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012306.923634479] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012307.423684871] [controller_server]: Reached the goal!
+[controller_server-8] [INFO] [1796012307.423863935] [controller_server]: Optimizer reset
+[bt_navigator-13] [INFO] [1796012307.453061711] [bt_navigator]: Goal succeeded
+[behavior_server-12] [INFO] [1796012307.522089557] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012307.522171989] [behavior_server]: Turning 6.28 for spin behavior.
+[behavior_server-12] [INFO] [1796012313.722273533] [behavior_server]: Canceling spin
+[behavior_server-12] [INFO] [1796012313.722382425] [behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[behavior_server-12] [INFO] [1796012317.103086477] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012317.103163569] [behavior_server]: Turning 6.28 for spin behavior.
+[behavior_server-12] [INFO] [1796012329.903565926] [behavior_server]: spin completed successfully
+[bt_navigator-13] [INFO] [1796012330.724546921] [bt_navigator]: Begin navigating from current location (3.83, 4.10) to (9.80, -2.01)
+[controller_server-8] [INFO] [1796012330.745320614] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796012331.795508677] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012332.845503682] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012333.845496015] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012334.895504821] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012335.895497915] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012336.895524908] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012337.945493686] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012338.945488754] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012339.995489248] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012340.995495536] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012341.995501332] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012343.045527521] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012344.045498451] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012345.095550824] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012346.095507408] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012346.145489461] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-8] [INFO] [1796012346.145530212] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-13] [INFO] [1796012346.145714777] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-13] [INFO] [1796012346.146056345] [bt_navigator]: Goal canceled
+[controller_server-8] [INFO] [1796012346.145815119] [controller_server]: Optimizer reset
+[behavior_server-12] [INFO] [1796012347.767061988] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012347.767151740] [behavior_server]: Turning 0.36 for spin behavior.
+[behavior_server-12] [INFO] [1796012348.767423900] [behavior_server]: spin completed successfully
+[bt_navigator-13] [INFO] [1796012351.903321412] [bt_navigator]: Begin navigating from current location (8.46, 1.41) to (9.80, -2.01)
+[controller_server-8] [INFO] [1796012351.914084387] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796012352.964236987] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012354.014233315] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012355.014239142] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012356.014256629] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012357.064235056] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012358.064228112] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012359.114236035] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012360.114227594] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012361.164235027] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012362.164238897] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012363.164229261] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012364.214228447] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012365.264236083] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012366.264237668] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012367.214244574] [controller_server]: Reached the goal!
+[controller_server-8] [INFO] [1796012367.214448638] [controller_server]: Optimizer reset
+[bt_navigator-13] [INFO] [1796012367.243998692] [bt_navigator]: Goal succeeded
+[bt_navigator-13] [INFO] [1796012370.923612737] [bt_navigator]: Begin navigating from current location (9.79, -2.01) to (9.49, -2.09)
+[controller_server-8] [INFO] [1796012370.944324395] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796012371.994471533] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012372.994527538] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012374.044485723] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012375.044471786] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012375.044635389] [controller_server]: Reached the goal!
+[controller_server-8] [INFO] [1796012375.044794163] [controller_server]: Optimizer reset
+[bt_navigator-13] [INFO] [1796012375.084065615] [bt_navigator]: Goal succeeded
+[behavior_server-12] [INFO] [1796012375.122834412] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012375.122927724] [behavior_server]: Turning -0.14 for spin behavior.
+[behavior_server-12] [INFO] [1796012375.523177044] [behavior_server]: spin completed successfully
+[behavior_server-12] [INFO] [1796012376.923725471] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012376.923807853] [behavior_server]: Turning 0.70 for spin behavior.
+[behavior_server-12] [INFO] [1796012378.524079959] [behavior_server]: spin completed successfully
+[bt_navigator-13] [INFO] [1796012382.321577107] [bt_navigator]: Begin navigating from current location (9.49, -2.09) to (8.93, -0.23)
+[controller_server-8] [INFO] [1796012382.342288002] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796012383.392465534] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012384.442472542] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012385.442442540] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012386.492440697] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012387.492439373] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012388.492417483] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012389.542479188] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012390.542445428] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012391.592439886] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012392.592442803] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012393.592509731] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012394.642438764] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012395.642436015] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012396.692441337] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012397.692440052] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012398.742434187] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012399.742429425] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012400.442457109] [controller_server]: Reached the goal!
+[controller_server-8] [INFO] [1796012400.442652554] [controller_server]: Optimizer reset
+[bt_navigator-13] [INFO] [1796012400.472091615] [bt_navigator]: Goal succeeded
+[behavior_server-12] [INFO] [1796012400.524825265] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012400.524907677] [behavior_server]: Turning -0.13 for spin behavior.
+[behavior_server-12] [INFO] [1796012400.925149666] [behavior_server]: spin completed successfully
+[behavior_server-12] [INFO] [1796012402.324712731] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012402.324783582] [behavior_server]: Turning 0.70 for spin behavior.
+[behavior_server-12] [INFO] [1796012404.025022580] [behavior_server]: spin completed successfully
+[bt_navigator-13] [INFO] [1796012407.521761007] [bt_navigator]: Begin navigating from current location (8.81, -0.03) to (9.15, 0.30)
+[controller_server-8] [INFO] [1796012407.532450882] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796012408.582587336] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012409.582585539] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012410.632575431] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012411.232602201] [controller_server]: Reached the goal!
+[controller_server-8] [INFO] [1796012411.232833196] [controller_server]: Optimizer reset
+[bt_navigator-13] [INFO] [1796012411.262299995] [bt_navigator]: Goal succeeded
+[behavior_server-12] [INFO] [1796012411.322968635] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012411.323041877] [behavior_server]: Turning 0.12 for spin behavior.
+[behavior_server-12] [INFO] [1796012411.723291183] [behavior_server]: spin completed successfully
+[behavior_server-12] [INFO] [1796012413.125225367] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012413.125296248] [behavior_server]: Turning 0.70 for spin behavior.
+[behavior_server-12] [INFO] [1796012414.825543105] [behavior_server]: spin completed successfully
+[bt_navigator-13] [INFO] [1796012418.323907847] [bt_navigator]: Begin navigating from current location (9.13, 0.30) to (9.26, 1.83)
+[controller_server-8] [INFO] [1796012418.334598367] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796012419.384749628] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012420.384744302] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012421.434751703] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012422.434782044] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012423.434748714] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012424.484750255] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012425.484747076] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012426.534740463] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012427.534763038] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012428.584783955] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012429.584748700] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012430.634750571] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012431.634745395] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012432.684749153] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012433.684749964] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012434.734781022] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012435.734753503] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012436.784748523] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012437.784748701] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012438.834751039] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012439.834756196] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012440.884747919] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012441.884749363] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796012442.034800331] [controller_server]: Failed to make progress
+[controller_server-8] [INFO] [1796012442.035042266] [controller_server]: Optimizer reset
+[controller_server-8] [WARN] [1796012442.035059097] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-8] [INFO] [1796012442.054564962] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-8] [INFO] [1796012442.055428392] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796012442.905562930] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012443.905590129] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012444.955543715] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012446.005536895] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012447.005563310] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012448.055559503] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012449.055562130] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012450.055556593] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012451.105578274] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012452.105563748] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796012452.105756773] [controller_server]: Failed to make progress
+[controller_server-8] [INFO] [1796012452.105936957] [controller_server]: Optimizer reset
+[controller_server-8] [WARN] [1796012452.105951787] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-8] [INFO] [1796012452.134445270] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-10] [INFO] [1796012452.134998785] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-10] [WARN] [1796012452.485990734] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 2.8490 Hz
+[controller_server-8] [INFO] [1796012452.504663943] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796012453.554814751] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012454.604812393] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012455.604817750] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012456.654826908] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012457.654833166] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012458.704819689] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012459.704821825] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012460.754813800] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012461.754818757] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796012462.554848585] [controller_server]: Failed to make progress
+[controller_server-8] [INFO] [1796012462.555236514] [controller_server]: Optimizer reset
+[controller_server-8] [WARN] [1796012462.555288245] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-8] [INFO] [1796012462.574535126] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-8] [INFO] [1796012462.575111279] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [WARN] [1796012462.667841936] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.7527 Hz.
+[controller_server-8] [INFO] [1796012462.767961170] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012463.817972440] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012464.817983209] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012465.867968802] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012466.867966056] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012467.917974881] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012468.967963517] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012469.967963731] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012471.017960341] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012472.017972936] [controller_server]: Passing new path to controller.
+[controller_server-8] [ERROR] [1796012472.667998696] [controller_server]: Failed to make progress
+[controller_server-8] [INFO] [1796012472.668289153] [controller_server]: Optimizer reset
+[controller_server-8] [WARN] [1796012472.668307694] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-12] [INFO] [1796012472.684671507] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012472.684769879] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-12] [INFO] [1796012476.085018344] [behavior_server]: spin completed successfully
+[controller_server-8] [INFO] [1796012476.114629184] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796012477.164785305] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012478.164789527] [controller_server]: Passing new path to controller.
+[bt_navigator-13] [ERROR] [1796012478.344569178] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-13] [INFO] [1796012478.344687461] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-13] [INFO] [1796012478.345083960] [bt_navigator]: Goal canceled
+[controller_server-8] [INFO] [1796012478.364789782] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-8] [INFO] [1796012478.364833063] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-8] [INFO] [1796012478.365109699] [controller_server]: Optimizer reset
+[bt_navigator-13] [INFO] [1796012483.325330270] [bt_navigator]: Begin navigating from current location (9.23, 1.84) to (8.64, 2.33)
+[controller_server-8] [INFO] [1796012483.326743520] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796012484.376917658] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012485.426917090] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012486.426916367] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012487.426939919] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012488.476910777] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012489.476904981] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012490.126924616] [controller_server]: Reached the goal!
+[controller_server-8] [INFO] [1796012490.127137531] [controller_server]: Optimizer reset
+[bt_navigator-13] [INFO] [1796012490.155818512] [bt_navigator]: Goal succeeded
+[behavior_server-12] [INFO] [1796012490.324320259] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012490.324408271] [behavior_server]: Turning -0.10 for spin behavior.
+[behavior_server-12] [INFO] [1796012490.824656484] [behavior_server]: spin completed successfully
+[behavior_server-12] [INFO] [1796012492.324858496] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012492.324926097] [behavior_server]: Turning 0.70 for spin behavior.
+[behavior_server-12] [INFO] [1796012494.025164402] [behavior_server]: spin completed successfully
+[bt_navigator-13] [INFO] [1796012497.523751491] [bt_navigator]: Begin navigating from current location (8.68, 2.39) to (8.14, 2.19)
+[controller_server-8] [INFO] [1796012497.534540201] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796012498.584684577] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012499.634679169] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012500.634708773] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012501.684686253] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012501.834697426] [controller_server]: Reached the goal!
+[controller_server-8] [INFO] [1796012501.835037554] [controller_server]: Optimizer reset
+[bt_navigator-13] [INFO] [1796012501.864312870] [bt_navigator]: Goal succeeded
+[behavior_server-12] [INFO] [1796012502.127566901] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012502.127657083] [behavior_server]: Turning 0.70 for spin behavior.
+[behavior_server-12] [INFO] [1796012503.827894582] [behavior_server]: spin completed successfully
+[bt_navigator-13] [INFO] [1796012507.325374247] [bt_navigator]: Begin navigating from current location (8.29, 2.35) to (3.34, 2.71)
+[controller_server-8] [INFO] [1796012507.346122340] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796012508.396320602] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012509.446318169] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012510.446309709] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012511.496318555] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012512.496318491] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012513.496321168] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012514.546338690] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012515.546342132] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012516.596341530] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012517.596320475] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012518.596313211] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012519.646330367] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012520.646342742] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012521.696316964] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012522.696309448] [controller_server]: Passing new path to controller.
+[planner_server-10] [INFO] [1796012523.479014869] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 245 X 208 at 0.050000 m/pix
+[controller_server-8] [INFO] [1796012523.696312884] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012524.746330093] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012525.746321605] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012526.496337379] [controller_server]: Reached the goal!
+[controller_server-8] [INFO] [1796012526.496593475] [controller_server]: Optimizer reset
+[bt_navigator-13] [INFO] [1796012526.525793399] [bt_navigator]: Goal succeeded
+[behavior_server-12] [INFO] [1796012526.726135980] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012526.726218432] [behavior_server]: Turning 0.10 for spin behavior.
+[behavior_server-12] [INFO] [1796012527.226460795] [behavior_server]: spin completed successfully
+[behavior_server-12] [INFO] [1796012528.525453173] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012528.525521374] [behavior_server]: Turning 0.70 for spin behavior.
+[behavior_server-12] [INFO] [1796012530.125786565] [behavior_server]: spin completed successfully
+[bt_navigator-13] [INFO] [1796012531.504719433] [bt_navigator]: Begin navigating from current location (3.35, 2.55) to (0.04, 2.92)
+[controller_server-8] [INFO] [1796012531.506255094] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796012532.556411889] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012533.606421926] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012534.606407381] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012535.656406776] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012536.656431935] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012537.656411948] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012538.706405023] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012539.706406204] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012540.756410861] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012541.756417200] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012542.806444702] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012543.806411631] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012544.856411890] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012545.856412005] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012546.906404611] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012547.906389837] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012548.906407566] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012549.956410349] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012551.006399374] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012552.006400795] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012552.956420071] [controller_server]: Reached the goal!
+[controller_server-8] [INFO] [1796012552.956808001] [controller_server]: Optimizer reset
+[bt_navigator-13] [INFO] [1796012552.985231116] [bt_navigator]: Goal succeeded
+[behavior_server-12] [INFO] [1796012553.124341593] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012553.124438156] [behavior_server]: Turning 6.28 for spin behavior.
+[behavior_server-12] [INFO] [1796012565.924706999] [behavior_server]: spin completed successfully
+[bt_navigator-13] [INFO] [1796012567.303283597] [bt_navigator]: Begin navigating from current location (0.03, 2.90) to (-0.96, 2.12)
+[controller_server-8] [INFO] [1796012567.314075440] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796012568.364241442] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012569.364227347] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012570.414244616] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012571.414236661] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012572.464242170] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012573.464231126] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012574.514244298] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012575.514238740] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012576.514239912] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012577.564235340] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012577.864255006] [controller_server]: Reached the goal!
+[controller_server-8] [INFO] [1796012577.864417030] [controller_server]: Optimizer reset
+[bt_navigator-13] [INFO] [1796012577.893765748] [bt_navigator]: Goal succeeded
+[behavior_server-12] [INFO] [1796012577.921517303] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012577.921649696] [behavior_server]: Turning 6.28 for spin behavior.
+[behavior_server-12] [INFO] [1796012590.521933156] [behavior_server]: spin completed successfully
+[bt_navigator-13] [INFO] [1796012593.723448710] [bt_navigator]: Begin navigating from current location (-0.93, 2.13) to (0.15, -0.18)
+[controller_server-8] [INFO] [1796012593.724956395] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796012594.775144023] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012595.775139802] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012596.825150269] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012597.825146118] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012598.875140655] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012599.875143132] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012600.875142729] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012601.925147319] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012601.975161315] [controller_server]: Reached the goal!
+[controller_server-8] [INFO] [1796012601.975386371] [controller_server]: Optimizer reset
+[bt_navigator-13] [INFO] [1796012602.003953324] [bt_navigator]: Goal succeeded
+[behavior_server-12] [INFO] [1796012602.124933598] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012602.125014890] [behavior_server]: Turning 0.12 for spin behavior.
+[behavior_server-12] [INFO] [1796012602.625236113] [behavior_server]: spin completed successfully
+[behavior_server-12] [INFO] [1796012603.923470054] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012603.923553796] [behavior_server]: Turning 0.70 for spin behavior.
+[behavior_server-12] [INFO] [1796012605.623827270] [behavior_server]: spin completed successfully
+[bt_navigator-13] [INFO] [1796012608.725317249] [bt_navigator]: Begin navigating from current location (0.01, -0.12) to (0.04, -2.09)
+[controller_server-8] [INFO] [1796012608.746036062] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-8] [INFO] [1796012609.796220215] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012610.796216559] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012611.846226154] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012612.846219286] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012613.846222905] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012614.896245438] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012615.896229308] [controller_server]: Passing new path to controller.
+[controller_server-8] [INFO] [1796012616.296235984] [controller_server]: Reached the goal!
+[controller_server-8] [INFO] [1796012616.296422419] [controller_server]: Optimizer reset
+[bt_navigator-13] [INFO] [1796012616.325779723] [bt_navigator]: Goal succeeded
+[behavior_server-12] [INFO] [1796012616.524594712] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012616.524677264] [behavior_server]: Turning 0.14 for spin behavior.
+[behavior_server-12] [INFO] [1796012617.024940329] [behavior_server]: spin completed successfully
+[behavior_server-12] [INFO] [1796012618.524427393] [behavior_server]: Running spin
+[behavior_server-12] [INFO] [1796012618.524494165] [behavior_server]: Turning 0.70 for spin behavior.
+[behavior_server-12] [INFO] [1796012619.524588459] [behavior_server]: Canceling spin
+[behavior_server-12] [INFO] [1796012619.524693211] [behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [trace_recorder-20]: sending signal 'SIGINT' to process[trace_recorder-20]
+[INFO] [parameter_bridge-3]: process has finished cleanly [pid 3933]
+[INFO] [robot_state_publisher-4]: process has finished cleanly [pid 3934]
+[INFO] [velocity_smoother-15]: process has finished cleanly [pid 3986]
+[INFO] [collision_monitor-16]: process has finished cleanly [pid 3988]
+[INFO] [smoother_server-9]: process has finished cleanly [pid 3978]
+[INFO] [route_server-11]: process has finished cleanly [pid 3980]
+[INFO] [async_slam_toolbox_node-7]: process has finished cleanly [pid 3976]
+[INFO] [waypoint_follower-14]: process has finished cleanly [pid 3985]
+[INFO] [opennav_docking-17]: process has finished cleanly [pid 3989]
+[INFO] [observation_markers-19]: process has finished cleanly [pid 3991]
+[INFO] [wheel_odometry-5]: process has finished cleanly [pid 3964]
+[INFO] [behavior_server-12]: process has finished cleanly [pid 3981]
+[INFO] [target_mapper-6]: process has finished cleanly [pid 3972]
+[INFO] [trace_recorder-20]: process has finished cleanly [pid 3992]
+[INFO] [bt_navigator-13]: process has finished cleanly [pid 3982]
+[INFO] [lifecycle_manager-18]: process has finished cleanly [pid 3990]
+[INFO] [controller_server-8]: process has finished cleanly [pid 3977]
+[INFO] [planner_server-10]: process has finished cleanly [pid 3979]
+[INFO] [gz-1]: sending signal 'SIGINT' to process[gz-1]
+[opennav_docking-17] [INFO] [1796012623.752612828] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[opennav_docking-17] [INFO] [1796012623.752731681] [docking_server]: Running Nav2 LifecycleNode rcl preshutdown (docking_server)
+[opennav_docking-17] [INFO] [1796012623.752781012] [docking_server]: Deactivating docking_server
+[lifecycle_manager-18] [INFO] [1796012623.752622168] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-18] [INFO] [1796012623.752680249] [lifecycle_manager_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_navigation)
+[lifecycle_manager-18] [INFO] [1796012623.752709370] [lifecycle_manager_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[controller_server-8] [INFO] [1796012623.752620878] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-8] [INFO] [1796012623.752673779] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-8] [INFO] [1796012623.752833113] [controller_server]: Deactivating
+[controller_server-8] [INFO] [1796012623.752867424] [MPPIController]: Deactivated MPPI Controller: FollowPath
+[controller_server-8] [INFO] [1796012623.752880574] [local_costmap.local_costmap]: Deactivating
+[smoother_server-9] [INFO] [1796012623.752638783] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[smoother_server-9] [INFO] [1796012623.752706745] [smoother_server]: Running Nav2 LifecycleNode rcl preshutdown (smoother_server)
+[smoother_server-9] [INFO] [1796012623.752826278] [smoother_server]: Deactivating
+[smoother_server-9] [INFO] [1796012623.752848498] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[route_server-11] [INFO] [1796012623.752684630] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[route_server-11] [INFO] [1796012623.752738861] [route_server]: Running Nav2 LifecycleNode rcl preshutdown (route_server)
+[route_server-11] [INFO] [1796012623.752792382] [route_server]: Deactivating
+[route_server-11] [INFO] [1796012623.752816403] [route_server]: Destroying bond (route_server) to lifecycle manager.
+[waypoint_follower-14] [INFO] [1796012623.752682390] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[waypoint_follower-14] [INFO] [1796012623.752748051] [waypoint_follower]: Running Nav2 LifecycleNode rcl preshutdown (waypoint_follower)
+[waypoint_follower-14] [INFO] [1796012623.752843063] [waypoint_follower]: Deactivating
+[waypoint_follower-14] [INFO] [1796012623.752867324] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[planner_server-10] [INFO] [1796012623.752684040] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-10] [INFO] [1796012623.752728611] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-10] [INFO] [1796012623.752833733] [planner_server]: Deactivating
+[planner_server-10] [INFO] [1796012623.752868894] [global_costmap.global_costmap]: Deactivating
+[async_slam_toolbox_node-7] [INFO] [1796012623.752659806] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[collision_monitor-16] [INFO] [1796012623.752676554] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[collision_monitor-16] [INFO] [1796012623.752788117] [collision_monitor]: Running Nav2 LifecycleNode rcl preshutdown (collision_monitor)
+[collision_monitor-16] [INFO] [1796012623.752889509] [collision_monitor]: Deactivating
+[collision_monitor-16] [INFO] [1796012623.752913010] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[parameter_bridge-3] [INFO] [1796012623.752708987] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-15] [INFO] [1796012623.752785174] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[velocity_smoother-15] [INFO] [1796012623.752879846] [velocity_smoother]: Running Nav2 LifecycleNode rcl preshutdown (velocity_smoother)
+[velocity_smoother-15] [INFO] [1796012623.752916327] [velocity_smoother]: Deactivating
+[velocity_smoother-15] [INFO] [1796012623.752930207] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[velocity_smoother-15] [INFO] [1796012623.763229816] [velocity_smoother]: Cleaning up
+[velocity_smoother-15] [INFO] [1796012623.763380350] [velocity_smoother]: Destroying bond (velocity_smoother) to lifecycle manager.
+[velocity_smoother-15] [INFO] [1796012623.774744313] [velocity_smoother]: Destroying
+[robot_state_publisher-4] [INFO] [1796012623.752911624] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-12] [INFO] [1796012623.752962371] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-12] [INFO] [1796012623.752996492] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-12] [INFO] [1796012623.753029782] [behavior_server]: Deactivating
+[behavior_server-12] [INFO] [1796012623.753054583] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[behavior_server-12] [INFO] [1796012623.763815820] [behavior_server]: Cleaning up
+[behavior_server-12] [INFO] [1796012623.770934499] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[behavior_server-12] [INFO] [1796012623.820776903] [behavior_server]: Destroying
+[bt_navigator-13] [INFO] [1796012623.754386416] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-13] [INFO] [1796012623.755479655] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-13] [INFO] [1796012623.755517216] [bt_navigator]: Deactivating
+[bt_navigator-13] [INFO] [1796012623.755568817] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-13] [INFO] [1796012623.767280591] [bt_navigator]: Cleaning up
+[bt_navigator-13] [INFO] [1796012623.864604750] [bt_navigator]: Completed Cleaning up
+[bt_navigator-13] [INFO] [1796012623.864642240] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-13] [INFO] [1796012623.879647389] [bt_navigator]: Destroying
+[async_slam_toolbox_node-7] Unregistering sensor: Custom Described Lidar
+[smoother_server-9] [INFO] [1796012623.763071153] [smoother_server]: Cleaning up
+[smoother_server-9] [INFO] [1796012623.780902055] [smoother_server]: Destroying bond (smoother_server) to lifecycle manager.
+[smoother_server-9] [INFO] [1796012623.787738190] [smoother_server]: Destroying
+[waypoint_follower-14] [INFO] [1796012623.763219588] [waypoint_follower]: Cleaning up
+[waypoint_follower-14] [INFO] [1796012623.807713958] [waypoint_follower]: Destroying bond (waypoint_follower) to lifecycle manager.
+[waypoint_follower-14] [INFO] [1796012623.808938403] [waypoint_follower]: Destroying
+[collision_monitor-16] [INFO] [1796012623.763482827] [collision_monitor]: Cleaning up
+[collision_monitor-16] [INFO] [1796012623.763583246] [collision_monitor]: [FootprintApproach]: Destroying Polygon
+[collision_monitor-16] [INFO] [1796012623.763617477] [collision_monitor]: [scan]: Destroying Scan
+[collision_monitor-16] [INFO] [1796012623.769979356] [collision_monitor]: Destroying bond (collision_monitor) to lifecycle manager.
+[collision_monitor-16] [INFO] [1796012623.780217621] [collision_monitor]: Destroying
+[route_server-11] [INFO] [1796012623.763486162] [route_server]: Cleaning up
+[route_server-11] [INFO] [1796012623.781532542] [route_server]: Destroying bond (route_server) to lifecycle manager.
+[route_server-11] [INFO] [1796012623.794220494] [route_server]: Destroying
+[opennav_docking-17] [INFO] [1796012623.767712841] [docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[opennav_docking-17] [INFO] [1796012623.780914890] [docking_server]: Cleaning up docking_server
+[opennav_docking-17] [INFO] [1796012623.797427397] [docking_server]: Destroying bond (docking_server) to lifecycle manager.
+[opennav_docking-17] [INFO] [1796012623.808461772] [docking_server]: Destroying
+[controller_server-8] [INFO] [1796012623.860192371] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-8] [INFO] [1796012623.870336664] [controller_server]: Cleaning up
+[controller_server-8] [INFO] [1796012623.871890100] [MPPIController]: Cleaned up MPPI Controller: FollowPath
+[controller_server-8] [INFO] [1796012623.872021853] [local_costmap.local_costmap]: Cleaning up
+[controller_server-8] [INFO] [1796012623.893871285] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-8] [INFO] [1796012623.899486537] [local_costmap.local_costmap]: Destroying
+[controller_server-8] [INFO] [1796012623.907530862] [controller_server]: Destroying
+[lifecycle_manager-18] [INFO] [1796012623.894763886] [lifecycle_manager_navigation]: Destroying lifecycle_manager_navigation
+[planner_server-10] [INFO] [1796012624.479154138] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-10] [INFO] [1796012624.479225630] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-10] [INFO] [1796012624.489381411] [planner_server]: Cleaning up
+[planner_server-10] [INFO] [1796012624.494497691] [global_costmap.global_costmap]: Cleaning up
+[planner_server-10] [INFO] [1796012624.497741841] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-10] [INFO] [1796012624.497863384] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[planner_server-10] [INFO] [1796012624.506198969] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-10] [INFO] [1796012624.508767095] [global_costmap.global_costmap]: Destroying
+[planner_server-10] [INFO] [1796012624.515763838] [planner_server]: Destroying
+[ERROR] [gz-1]: process has died [pid 3931, exit code -11, cmd 'gz sim -r -s /tmp/g13_b_4ywz8n76/world.sdf'].

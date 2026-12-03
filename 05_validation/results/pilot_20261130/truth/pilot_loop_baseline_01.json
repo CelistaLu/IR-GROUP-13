@@ -1,0 +1,63 @@
+{
+  "run": "pilot_loop_baseline_01",
+  "registered_vs_truth": [
+    {
+      "target_id": "C_ELECTRIC_1",
+      "class": "ELECTRIC",
+      "nearest_same_class_board": "loop_sign_electric_04",
+      "horizontal_error_m": 0.04969600569681081
+    },
+    {
+      "target_id": "C_ELECTRIC_2",
+      "class": "ELECTRIC",
+      "nearest_same_class_board": "loop_sign_electric_05",
+      "horizontal_error_m": 0.07618608488890434
+    },
+    {
+      "target_id": "C_EXIT_1",
+      "class": "EXIT",
+      "nearest_same_class_board": "loop_sign_exit_00",
+      "horizontal_error_m": 0.014525732997581668
+    },
+    {
+      "target_id": "C_EXIT_2",
+      "class": "EXIT",
+      "nearest_same_class_board": "loop_sign_exit_01",
+      "horizontal_error_m": 0.0210543207320521
+    },
+    {
+      "target_id": "C_VALVE_1",
+      "class": "VALVE",
+      "nearest_same_class_board": "loop_sign_valve_03",
+      "horizontal_error_m": 0.023320884226411705
+    },
+    {
+      "target_id": "C_VALVE_2",
+      "class": "VALVE",
+      "nearest_same_class_board": "loop_sign_valve_02",
+      "horizontal_error_m": 0.06070476490555992
+    }
+  ],
+  "signs_with_good_view": {
+    "count": 4,
+    "of": 6,
+    "first_seen_mission_s": {
+      "loop_sign_valve_02": 254.19899999999998,
+      "loop_sign_electric_05": 297.0,
+      "loop_sign_valve_03": 471.0,
+      "loop_sign_exit_01": 560.199
+    }
+  },
+  "world_source": "05_validation/results/pilot_20261130/runs/pilot_loop_baseline_01/simulation/config/underground_loop_obstacles_signs.sdf.xacro",
+  "world_from_map_spawn_xyz_yaw": [
+    -4.5,
+    0.0,
+    0.01,
+    0.0
+  ],
+  "truth_board_count": 6,
+  "horizontal_error_median_m": 0.03650844496161126,
+  "horizontal_error_max_m": 0.07618608488890434,
+  "duplicate_nearest_board_ids": [],
+  "camera_frames_evaluated": 2813
+}
