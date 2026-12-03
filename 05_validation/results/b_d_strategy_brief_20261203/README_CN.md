@@ -46,6 +46,7 @@ bash 03_src/ros/g13_mission/scripts/live.sh --test search --motion-validation \
 - 一次只跑一局。开跑前确认没有残留的 Gazebo/ROS 进程。
 - C 跑批次时会先确认 `systemd-timesyncd` 没有运行，并在旁边监测系统时钟。出现回跳就中止这一局，并保留记录。
 - 失败的局也要保留，不要用重跑来替换。
+- **每局跑完后，用 C 的冻结核对脚本检查一遍。** 确认这一局用的是冻结的代码、参数和运行选项，见 [c_freeze_20261203](../c_freeze_20261203/README_CN.md)。结果为 `FAIL` 的局不要并进正式结果。
 - **建议（C 的建议，不是已定的规则）：** 同一场景按 Baseline、Proposed、Baseline、Proposed 交替跑，避免一种策略的局集中在同一时段。
 
 **`test_result.json` 的 `status`：**
@@ -268,6 +269,7 @@ bash 03_src/ros/g13_mission/scripts/live.sh --test search --motion-validation \
 | blocked 分母 | 6 块；另外单独统计可观测的 5 块 |
 
 - 对齐文件由评估方制作和校验。
+- C 这边冻结的代码、任务参数和运行选项，以及逐局核对脚本，见 [c_freeze_20261203](../c_freeze_20261203/README_CN.md)。
 - 建议（C 的建议）：冻结时记下对齐文件和换算后真值文件的 SHA256，每局评分结果都引用这两个哈希。
 - 正式实验期间如果必须修改代码，修改前后分批记录，不混在一起统计。
 
