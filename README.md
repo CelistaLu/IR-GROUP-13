@@ -7,9 +7,6 @@
 > seeds were not controlled, most configurations have only one or two runs, and the
 > Proposed-strategy parameters are **not frozen yet**. Failed runs are kept, not replaced.
 
-Older Chinese documents: [README_CN.md](README_CN.md) (original workspace guide) and
-[README_OVERVIEW.md](README_OVERVIEW.md) (overview as of 24 November).
-
 ## Contents
 
 1. [What part C is responsible for](#1-what-part-c-is-responsible-for)
