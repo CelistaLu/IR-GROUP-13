@@ -1,0 +1,26 @@
+--- pinned_C/run_live_test.py
++++ isolated/run_continuous_test.py
+@@ -140,17 +140,12 @@
+                       inventory_path=str(inventory_path), required_class_counts=dict(counts),
+                       expected_registered_ids=sorted(f'C_{label}_{i}' for label, count in counts.items()
+                                                      for i in range(1, count+1)),
+-                      detector_id_semantics='Manual inventory placeholders, not visually recognized identities; C class_position ignores them.')
+-        placeholders = {'branch': {'EXIT': 'sign_exit', 'VALVE': 'sign_valve', 'ELECTRIC': 'sign_electric'},
+-                        'loop': {'EXIT': 'loop_sign_exit_00', 'VALVE': 'loop_sign_valve_02', 'ELECTRIC': 'loop_sign_electric_04'}}
+-        report['detector_placeholder_ids'] = placeholders[args.scene]
+-        for label, placeholder in placeholders[args.scene].items():
+-            assert inventory[placeholder] == label
+-            detector_commands.append(('detector_'+label.lower(),
+-                [sys.executable, str(a_sim/'vision/sign_detection_node.py'), '--ros-args',
+-                 '-r', '__node:=sign_detector_'+label.lower(),
+-                 '-p', 'use_sim_time:=true', '-p', 'target_id:='+placeholder, '-p', 'expected_class:='+label,
+-                 '-p', 'evidence_dir:='+str(logs/'images'/label.lower())]))
++                      detector_id_semantics='Anonymous A observations; only C assigns instance IDs after mapping.')
++        detector_commands.append(('detector_continuous',
++            [sys.executable, str(a_sim/'vision/sign_detection_node.py'), '--ros-args',
++             '-r', '__node:=sign_detector_continuous',
++             '-p', 'use_sim_time:=true',
++             '-p', 'evidence_dir:='+str(logs/'images')]))
+         report['detector_commands'] = dict(detector_commands)
+     if args.test == 'mvp':
+         world = sim/'config/underground_branch_signs.sdf.xacro'
