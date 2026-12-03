@@ -1,0 +1,91 @@
+{
+  "schema_version": 2,
+  "required_ids": [
+    "C_ELECTRIC_1",
+    "C_ELECTRIC_2",
+    "C_EXIT_1",
+    "C_EXIT_2",
+    "C_VALVE_1",
+    "C_VALVE_2"
+  ],
+  "min_valid_detections": 3,
+  "runtime_complete": false,
+  "missing_ids": [
+    "C_ELECTRIC_2",
+    "C_VALVE_2"
+  ],
+  "records": [
+    {
+      "target_id": "C_ELECTRIC_1",
+      "x": 10.54899654783184,
+      "y": 0.13841193119310513,
+      "frame_id": "map",
+      "first_confirmed_at": 231.642,
+      "valid_detection_count": 3,
+      "class_label": "ELECTRIC",
+      "z": 0.32913370719458673,
+      "image_ref": "231_600000000.png",
+      "image_refs": [
+        "231_201000000.png",
+        "231_402000000.png",
+        "231_600000000.png"
+      ],
+      "localization_epoch": 0,
+      "jumps_since_registration": 0
+    },
+    {
+      "target_id": "C_EXIT_1",
+      "x": -1.403430309730813,
+      "y": -0.007826122268767076,
+      "frame_id": "map",
+      "first_confirmed_at": 23.022,
+      "valid_detection_count": 3,
+      "class_label": "EXIT",
+      "z": 0.32615837596356795,
+      "image_ref": "23_001000000.png",
+      "image_refs": [
+        "22_602000000.png",
+        "22_800000000.png",
+        "23_001000000.png"
+      ],
+      "localization_epoch": 0,
+      "jumps_since_registration": 0
+    },
+    {
+      "target_id": "C_EXIT_2",
+      "x": 0.5626509084306359,
+      "y": -3.4145468588785786,
+      "frame_id": "map",
+      "first_confirmed_at": 109.242,
+      "valid_detection_count": 3,
+      "class_label": "EXIT",
+      "z": 0.3263523462000597,
+      "image_ref": "109_200000000.png",
+      "image_refs": [
+        "108_801000000.png",
+        "109_002000000.png",
+        "109_200000000.png"
+      ],
+      "localization_epoch": 0,
+      "jumps_since_registration": 0
+    },
+    {
+      "target_id": "C_VALVE_1",
+      "x": 4.14444256902111,
+      "y": 1.6328189542104132,
+      "frame_id": "map",
+      "first_confirmed_at": 161.622,
+      "valid_detection_count": 3,
+      "class_label": "VALVE",
+      "z": 0.3254680717731104,
+      "image_ref": "161_601000000.png",
+      "image_refs": [
+        "161_202000000.png",
+        "161_400000000.png",
+        "161_601000000.png"
+      ],
+      "localization_epoch": 0,
+      "jumps_since_registration": 0
+    }
+  ]
+}

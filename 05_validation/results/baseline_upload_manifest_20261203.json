@@ -1,0 +1,83 @@
+{
+  "publication_date": "2026-12-03",
+  "content": "Mission outputs of the Baseline runs that pair with the Proposed runs uploaded in 6275902 (pilot incl. its smoke run, slamctl, slams1 batches). Gazebo simulation only.",
+  "runs": [
+    "pilot_smoke_branch_baseline_01",
+    "pilot_branch_baseline_01",
+    "pilot_branch_baseline_02",
+    "pilot_loop_baseline_01",
+    "pilot_loop_baseline_02",
+    "slamctl_loop_s0_baseline_01",
+    "slamctl_loop_s0_baseline_02",
+    "slamctl_loop_s1_baseline_01",
+    "slamctl_loop_s1_baseline_02",
+    "slams1_blocked_baseline_01",
+    "slams1_branch_baseline_01"
+  ],
+  "supersedes": "The 'Baseline run outputs in results/' line of proposed_upload_manifest_20261203.json not_included is covered by this upload.",
+  "sanitization": "Only local user-directory prefixes replaced in text files (/workspace/IR_project, C:\\workspace\\IR_project, /home/user). Metrics and timestamps unchanged; originals kept locally.",
+  "excluded_counts": {
+    "python_cache": 0
+  },
+  "not_included": [
+    "results/dryrun_branch_baseline_01 (dry run of the unfinished D retest handoff)",
+    "slam_param_control_20261130, slam_s1_regression_20261201, b_pin_60116ee_20261202 reports"
+  ],
+  "sanitized_files": [
+    {
+      "path": "results/pilot_smoke_branch_baseline_01/run_context.json",
+      "sha256_original": "d7d0dc931e1f1d62b6466a9104c797b6689667e30ed93f5ed74f7199cade17a2",
+      "sha256_published": "5aabd6083aa6cb6288a0c07fb66ddc50d7c004b99b52db15d54a120c5226624e"
+    },
+    {
+      "path": "results/pilot_branch_baseline_01/run_context.json",
+      "sha256_original": "92f70560ad3125fc840421977e69e5a8a2a1fd9c1e8512b02b1127867d70ae2e",
+      "sha256_published": "a91a88c7284906d5cd3942d4abbabf2a3e1720dac060689319dfd26d4e28f59b"
+    },
+    {
+      "path": "results/pilot_branch_baseline_02/run_context.json",
+      "sha256_original": "b5ffc0dd5755e1a42daa4532fa2a0b0bae302ece94036de8e9cefd7496c29b5e",
+      "sha256_published": "9bd36853227af32cd9036eed7520562a2d067c0a4a8c8e12114b153885f49c8d"
+    },
+    {
+      "path": "results/pilot_loop_baseline_01/run_context.json",
+      "sha256_original": "907016ef060d0b4faf6bd919282a786f372e70f822dce100b3cc0e974b0ff80d",
+      "sha256_published": "441eebe0d2cc2ece34fa64924f525549551700ae34b01e3535ec976f12303e4b"
+    },
+    {
+      "path": "results/pilot_loop_baseline_02/run_context.json",
+      "sha256_original": "87a45a770ef533479a51f3a88502b9b96916702c2735659bd290444af1f50647",
+      "sha256_published": "4bc1a3c28005da476e672d3ee7d5bf5c5e324859830014073b0e39c2a6eaae38"
+    },
+    {
+      "path": "results/slamctl_loop_s0_baseline_01/run_context.json",
+      "sha256_original": "faaa76bc2193d27206d37094bc6ca5dbe99a9e430d72207f8a959cbb46dd2d39",
+      "sha256_published": "e7364313656f3397a444a3f06af39297e185e3955bfbba5d169849c2493636f7"
+    },
+    {
+      "path": "results/slamctl_loop_s0_baseline_02/run_context.json",
+      "sha256_original": "8652cb82652cc0ae409dc61a602d8553e6fcf8204ffdb46f5c0c7b332552a617",
+      "sha256_published": "c17b8e5f084b979c303fafb9b8766480d2e594fb0268f8a6fea590506d6b30c9"
+    },
+    {
+      "path": "results/slamctl_loop_s1_baseline_01/run_context.json",
+      "sha256_original": "400285a813da7e907ef45ee214f8a13496fe4ba8c7686e0469d07eb53429da2f",
+      "sha256_published": "ae3e5555d5a109b1a22048f2a1cae6b759682773fedc671c9235c0133935e458"
+    },
+    {
+      "path": "results/slamctl_loop_s1_baseline_02/run_context.json",
+      "sha256_original": "cc5b922f0a9692ec4bb17eedb369a20690bf20aef522163f2b0c7bf8c0cb97bb",
+      "sha256_published": "077b3111dc8f2e3749dfe9f0dc08799fc48780bf5cea263c76bf83d90e1dd5dd"
+    },
+    {
+      "path": "results/slams1_blocked_baseline_01/run_context.json",
+      "sha256_original": "12c34219b49cab5a8306c07748d1a53ddfe91b363aef71c653228313015f6c8d",
+      "sha256_published": "e490c33a5bf1f220ef9cc293126a0e6904bee2d0b0cafd7bd6a22e65d71013b7"
+    },
+    {
+      "path": "results/slams1_branch_baseline_01/run_context.json",
+      "sha256_original": "0d5fc34c14a30548ff75883a9adf80a1e7ca5470fee5c032b7defe623e935cad",
+      "sha256_published": "ae60c1621a80bf55cdbeb80e400553e367e4c70f060d9e2028437cf6e32dd02b"
+    }
+  ]
+}

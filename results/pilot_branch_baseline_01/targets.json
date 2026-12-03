@@ -1,0 +1,47 @@
+{
+  "schema_version": 2,
+  "required_ids": [
+    "C_ELECTRIC_1",
+    "C_EXIT_1",
+    "C_VALVE_1"
+  ],
+  "min_valid_detections": 3,
+  "runtime_complete": false,
+  "missing_ids": [
+    "C_EXIT_1"
+  ],
+  "records": [
+    {
+      "target_id": "C_ELECTRIC_1",
+      "x": 5.419743341211283,
+      "y": -0.0401847844833193,
+      "frame_id": "map",
+      "first_confirmed_at": 132.822,
+      "valid_detection_count": 3,
+      "class_label": "ELECTRIC",
+      "z": 0.3256906688035338,
+      "image_ref": "132_801000000.png",
+      "image_refs": [
+        "132_402000000.png",
+        "132_600000000.png",
+        "132_801000000.png"
+      ]
+    },
+    {
+      "target_id": "C_VALVE_1",
+      "x": 2.1056636735296097,
+      "y": 2.3103362268393695,
+      "frame_id": "map",
+      "first_confirmed_at": 91.242,
+      "valid_detection_count": 3,
+      "class_label": "VALVE",
+      "z": 0.3271088946067886,
+      "image_ref": "91_200000000.png",
+      "image_refs": [
+        "90_801000000.png",
+        "91_002000000.png",
+        "91_200000000.png"
+      ]
+    }
+  ]
+}
