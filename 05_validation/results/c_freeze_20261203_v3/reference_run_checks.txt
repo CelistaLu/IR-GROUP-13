@@ -1,0 +1,46 @@
+run v3f_branch_baseline_01 (baseline, branch) against C freeze 25c3d6f
+RESULT PASS
+exit code 0
+
+run v3f_branch_proposed_01 (proposed, branch) against C freeze 25c3d6f
+RESULT PASS
+exit code 0
+
+run v3f_loop_baseline_01 (baseline, loop) against C freeze 25c3d6f
+RESULT PASS
+exit code 0
+
+run v3f_loop_proposed_01 (proposed, loop) against C freeze 25c3d6f
+RESULT PASS
+exit code 0
+
+run v3f_blocked_baseline_01 (baseline, blocked) against C freeze 25c3d6f
+RESULT PASS
+exit code 0
+
+run v3f_blocked_proposed_01 (proposed, blocked) against C freeze 25c3d6f
+RESULT PASS
+exit code 0
+
+# Negative checks (expected FAIL)
+
+# second-version run (df89566)
+run final_branch_baseline_01 (baseline, branch) against C freeze 25c3d6f
+FAIL C source sha256: 03_src/frontiers/revisit.py = 'bf3d173e5cc062166a303e080bd787fc864d4e5f63590aedb65db4ba82161cdc', frozen '91899ada45ed808539d6236b56bb9e6cd2f273dfd24fb75b4c3286bbbc2ced80'
+FAIL C source sha256: 03_src/frontiers/test_revisit.py = '742b803bccd5eb49ca21221a270dd4235638f7f4a255e35b24de9ab34c5e96aa', frozen '6855e2356b5aa3f3b24263144578e233313515416ee5502af56fbe2dd2991fe1'
+FAIL C source sha256: 03_src/mission_control/sign_motion.py = '1794c8ff3c892cdf22385ffc4d4a316514b8e6fba6cf4b0f5ac628d98c3bebb0', frozen '03a414aa6b266b266cf3a3c4a5ace60f50a9b80cd46b16d26283253236497f11'
+FAIL C source sha256: 03_src/mission_control/state_machine.py = '71fbc7089e23744940abaed003492a391ffe822859d9421c5cd798ddd448742d', frozen 'a64dad8ef8e49f9f56b9648b3a5bb656ed54af71d94c1decc58a03e7d729727d'
+FAIL C source sha256: 03_src/mission_control/test_sign_motion.py = 'afed140797ad82837a1c8742e55d96e24b4726c916a5bfd9080971ca28b00e9e', frozen '0bbf26748c9c61be51e07aba62d58a297fe8cf450b47cfd946ce30cfb179efef'
+FAIL C source sha256: 03_src/mission_control/test_state_machine.py = '4e89b210ce162e04ddf9add0b30734e354cf64fa0c5562916bc2d2686842f606', frozen 'f3b1c1eaebf66c75777299cf9bf05bea74ab5bf20d7a4c57bd3d5cd851fe1ad4'
+FAIL C source sha256: 03_src/ros/g13_mission/g13_mission/node.py = '3ad779db6408af95ff660e7bc7ec1c87b34b4ba90adbe94013f350763cd819b7', frozen 'ebd8949dba1de6a6908ec748740f5c5ac3c604966f6ed1c6f3740ee44daa25ab'
+FAIL mission parameter: sign.max_far_attempts missing
+RESULT FAIL (8)
+exit code 1
+
+# third version before the stagnation change
+run v3r_blocked_baseline_01 (baseline, blocked) against C freeze 25c3d6f
+FAIL C source sha256: 03_src/mission_control/state_machine.py = 'b1820631a32374031eb24a475b5bf9d875941fa52af78e76d7af80146f727b05', frozen 'a64dad8ef8e49f9f56b9648b3a5bb656ed54af71d94c1decc58a03e7d729727d'
+FAIL C source sha256: 03_src/mission_control/test_state_machine.py = '91c9ead74825e895ad8d154383df98e31c181e3d38df76ab9e6417dd791f8c82', frozen 'f3b1c1eaebf66c75777299cf9bf05bea74ab5bf20d7a4c57bd3d5cd851fe1ad4'
+FAIL C source sha256: 03_src/ros/g13_mission/g13_mission/node.py = '7ce088d795d3804ebdcf1567dc788b4c8f273f7eaad2947d2bde17b84ceaeff5', frozen 'ebd8949dba1de6a6908ec748740f5c5ac3c604966f6ed1c6f3740ee44daa25ab'
+RESULT FAIL (3)
+exit code 1
