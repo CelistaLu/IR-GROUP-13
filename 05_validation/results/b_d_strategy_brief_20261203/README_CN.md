@@ -107,7 +107,7 @@ bash 03_src/ros/g13_mission/scripts/live.sh --test search --motion-validation \
 | `all_required_ids_registered` | 场景清单中各类别的牌子都已登记 | true | passed |
 | `time_budget` | 用满 600 仿真秒 | false | passed |
 | `exploration_exhausted_incomplete` | 选点器答复“没有目标”，之后每 2 s 复查一次，连续 3 次仍没有 | false | passed |
-| `persistent_stagnation` | 连续 120 s 没有进展。进展指：到达导航目标、旋转扫描完成、登记被接受 | false | failed |
+| `persistent_stagnation` | 连续 120 s 没有进展。进展指：到达导航目标、旋转扫描完成、登记被接受。12-03 起（第三版），为牌子停车的时间（等待停稳、转向、确认）不计入这 120 s，`summary.json` 用 `sign_stop_s` 记录这段时间 | false | failed |
 | `recovery_limit` | 第 4 次进入故障恢复（每局最多 3 次） | false | failed |
 | `recovery_timeout` | 一次恢复超过 20 s 仍未完成 | false | failed |
 | `unrecoverable_cancel_failure` | 恢复过程中取消失败或超时 | false | failed |
@@ -178,15 +178,16 @@ bash 03_src/ros/g13_mission/scripts/live.sh --test search --motion-validation \
 
 ### 5.4 牌子确认与重试
 
-1. **看到候选牌子：** 已登记、正在等回执、处于冷却中的牌子不会触发。12-03 起，离机器人超过 2.5 m 的候选也不触发（`sign.max_confirm_range_m`），不停车、不占确认次数，走近后再触发；相机偏离牌面法线超过 60° 的候选同样不触发（`sign.max_confirm_incidence_deg`），而是记为待重访，之后去牌子正前方确认。原因见分支 README §4.2。
+1. **看到候选牌子：** 已登记、正在等回执、处于冷却中的牌子不会触发。12-03 起，离机器人超过 2.5 m 才开始的确认算远处确认（`sign.max_confirm_range_m`），每块牌单独有 4 次（`sign.max_far_attempts`，第三版新增），不占近处的 4 次；远处次数用完后，远处候选不停车、走近后再触发；近处 4 次用完则放弃这块牌。相机偏离牌面法线超过 60° 的候选不触发、不占次数（`sign.max_confirm_incidence_deg`），而是记为待重访，之后去牌子正前方确认。原因见分支 README §4.2。
 2. **停稳后转向：** 把相机转向牌子；偏差小于 8° 就不转。转向时补偿 5° 的 Spin 过冲。
 3. **确认：** 10 s 窗口内，需要至少 3 张时间戳不同的图像，两两之间三维位置差都小于 0.3 m，然后提交登记（回执时限 5 s）。
 4. **失败后：**
    - 同一停靠点偏转 8° 再试 1 次；
    - 之后继续探索。同一块牌子再次触发，需要距上次失败至少 2 s，并且机器人至少移动了 0.2 m；
-   - 每块牌子每局最多 4 次确认机会。用完后这块牌子本局放弃，`summary.json` 里会出现在 `missing_ids` / `missing_class_counts` 中；
+   - 为牌子停车的时间不计入 120 s 停滞计时（第三版）。原因：一块难确认的牌子最多要停 8 次（近处 4 次、远处 4 次），每次约 10 s；12-03 重跑的一局 blocked 里，一块 ELECTRIC 连续失败 6 次，占了 120 s 中的 69 s，任务在 283 s 被判为停滞结束；
+   - 每块牌子每局最多 4 次确认机会（远处另有 4 次，见第 1 条）。近处次数用完后这块牌子本局放弃，`summary.json` 里会出现在 `missing_ids` / `missing_class_counts` 中；
    - 每块确认失败的牌子有 1 次换位置重访机会。选点顺序是：普通前沿和激光补扫优先，然后是重访，最后是墙面补看。
-   - 12-03 起，重访先去牌子正前方（偏离牌面法线 0°、±20°、±40°，离牌子约 1.3 m 或 1.6 m），找不到单一墙面时才沿原视线挪动。原因见分支 README §4.1。
+   - 12-03 起，重访先去牌子正前方（偏离牌面法线 0°、±20°、±40°，离牌子约 1.3 m 或 1.6 m），找不到单一墙面或到不了时才沿原视线挪动。沿视线的点先放在 2.5 m 以内（离牌子最多 2.25 m，留出 Nav2 的到达误差），都到不了才用更远的点（第三版）。原因见分支 README §4.1。
 
 > 注意：分支 README §4.2 里“确认失败冷却 10 s，第 3 次起 60 s；必须找的牌子永远不会放弃”这句是 11-15 的旧规则，已经不适用。以本节为准。
 

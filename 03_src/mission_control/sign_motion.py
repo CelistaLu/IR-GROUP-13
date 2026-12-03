@@ -94,27 +94,38 @@ class SignAttempt:
     failed_at: float | None = None
     revisited: bool = False
     deferred: bool = False  # Seen only from too steep an angle; wants a revisit.
+    far_attempts: int = 0  # Confirmations started beyond max_range_m (own budget).
+    last_far: bool = False  # Which budget the latest start used, for undo_start.
 
 
 class SignAttempts:
     """One entry per spatially associated sign, independent of transient class slots.
 
-    `max_range_m` gates new confirmations by the robot's distance to the mapped
-    sign. Branch runs 12-03: an ELECTRIC board seen head-on down a corridor
-    used all 4 attempts from 4.1-5.4 m in the first 131 s (no detection at
-    all while stopped there), so hundreds of later detections from 0.9-2.5 m
-    were refused by the attempt limit. Over the local runs to 12-03,
-    confirmations started 2.5 m or more away succeeded in 7 of 34.
+    Confirmations started with the robot more than `max_range_m` from the
+    mapped sign are "far" and have their own budget, `max_far_attempts`; they
+    never use the `max_attempts` near attempts. Once the near attempts are
+    used up the sign is given up. Without far attempts (the default) a far
+    candidate only waits until the robot is nearer.
+
+    Branch runs 12-03: an ELECTRIC board seen head-on down a corridor used all
+    4 attempts from 4.1-5.4 m in the first 131 s (no detection at all while
+    stopped there), so hundreds of later detections from 0.9-2.5 m were
+    refused by the attempt limit. Refusing far confirmations altogether was
+    worse in D's six blocked runs of 12-03: one ELECTRIC board could only be
+    seen from 3.9-4.8 m in four of them, and 10 of the 23 confirmations
+    started beyond 2.5 m succeeded there.
     """
-    def __init__(self, radius=.5, cooldown_s=2., movement_m=.2, max_attempts=4, max_range_m=math.inf):
+    def __init__(self, radius=.5, cooldown_s=2., movement_m=.2, max_attempts=4, max_range_m=math.inf,
+                 max_far_attempts=0):
         if (not all(math.isfinite(n) for n in (radius, cooldown_s, movement_m))
                 or radius <= 0 or cooldown_s < 0 or movement_m <= 0
                 or type(max_attempts) is not int or max_attempts < 1
+                or type(max_far_attempts) is not int or max_far_attempts < 0
                 or math.isnan(max_range_m) or max_range_m <= 0):
             raise ValueError("invalid sign retry limits")
         self.radius, self.cooldown_s = radius, cooldown_s
         self.movement_m, self.max_attempts = movement_m, max_attempts
-        self.max_range_m = max_range_m
+        self.max_range_m, self.max_far_attempts = max_range_m, max_far_attempts
         self.entries = {}
         self._next_key = 1
 
@@ -135,15 +146,26 @@ class SignAttempts:
                     return entry
         return None
 
-    def can_attempt(self, entry):
-        return entry is None or (entry.key in self.entries and entry.attempts < self.max_attempts)
+    def is_far(self, position, robot_pose):
+        return (position is not None and robot_pose is not None
+                and math.dist(robot_pose[:2], position[:2]) > self.max_range_m + 1.e-9)
+
+    def can_attempt(self, entry, robot_pose=None, position=None):
+        """Near attempts left (the sign is not given up). Given the robot pose, a
+        confirmation from beyond `max_range_m` also needs a far attempt left."""
+        if entry is not None and (entry.key not in self.entries or entry.attempts >= self.max_attempts):
+            return False
+        if position is None and entry is not None:
+            position = entry.position
+        if not self.is_far(position, robot_pose):
+            return True
+        return (entry.far_attempts if entry is not None else 0) < self.max_far_attempts
 
     def trigger_reason(self, entry, robot_pose, now, position=None):
         if not self.can_attempt(entry):
             return "sign_attempt_limit"
-        # Too far: wait until the robot is nearer. No attempt is used.
-        if (position is not None and robot_pose is not None
-                and math.dist(robot_pose[:2], position[:2]) > self.max_range_m + 1.e-9):
+        # Too far and no far attempt left: wait until the robot is nearer.
+        if not self.can_attempt(entry, robot_pose, position):
             return "sign_too_far"
         if entry is None or entry.failed_at is None:
             return None
@@ -167,7 +189,14 @@ class SignAttempts:
             raise ValueError("sign attempt limit reached")
         if position is not None:
             entry.position = tuple(position)
-        entry.attempts += 1
+        # The distance can cross the range while the robot stops; a far start
+        # without far attempts left then counts as a near one.
+        entry.last_far = (self.is_far(entry.position, robot_pose)
+                          and entry.far_attempts < self.max_far_attempts)
+        if entry.last_far:
+            entry.far_attempts += 1
+        else:
+            entry.attempts += 1
         entry.start_pose = tuple(robot_pose) if robot_pose is not None else None
         return entry
 
@@ -177,7 +206,10 @@ class SignAttempts:
             self.entries.pop(entry.key)
         else:
             entry.position, entry.start_pose = previous
-            entry.attempts -= 1
+            if entry.last_far:
+                entry.far_attempts -= 1
+            else:
+                entry.attempts -= 1
 
     def reframe(self, transform):
         """Move the spatial ledger into the new map frame without replacing entries."""

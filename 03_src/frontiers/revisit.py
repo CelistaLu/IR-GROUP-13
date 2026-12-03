@@ -69,7 +69,8 @@ def view_incidence_deg(data, resolution, origin, camera_xy, sign_xy):
 
 def revisit_viewpoints(data, resolution, origin, robot_xy, entry, *, clearance=.23,
                       shift_m=.2, arrival_tolerance_m=.25, min_range_m=1., cam_x=.064, cam_y=-.047,
-                      frontal_angles_deg=(0., 20., -20., 40., -40.), frontal_extra_m=(0., .3)):
+                      frontal_angles_deg=(0., 20., -20., 40., -40.), frontal_extra_m=(0., .3),
+                      max_range_m=math.inf):
     """Grid-safe candidates in preference order; the node checks each with Nav2.
 
     Square-on views first. Loop runs 11-29 to 12-01: the confirmations of
@@ -90,6 +91,12 @@ def revisit_viewpoints(data, resolution, origin, robot_xy, entry, *, clearance=.
     shift of only `shift_m` can therefore end where the robot already was.
     Every displaced pose is planned for the worst arrival point instead: at
     least `shift_m` from the failed pose and `min_range_m` from the sign.
+
+    Near views before far ones: the sightline poses are first kept within
+    `max_range_m` of the sign for every arrival point. 12-03 runs: after a
+    failure from 3.7 m or 4.7 m the sightline revisit stopped 3.2 m and
+    4.4 m away. The far shift and a far original pose come last, for signs
+    that can only be reached from far.
     """
     if entry.failed_pose is None or entry.position is None:
         return []
@@ -137,8 +144,16 @@ def revisit_viewpoints(data, resolution, origin, robot_xy, entry, *, clearance=.
     shifted = distance - move
     if shifted < min_distance + arrival_tolerance_m:
         shifted = max(distance + move, min_distance + arrival_tolerance_m)
-    choices = [(tx + dx / distance * shifted, ty + dy / distance * shifted)]
-    if distance + 1.e-9 >= min_distance:
+    near_limit = max_range_m - arrival_tolerance_m
+    near_shift = min(shifted, near_limit) if near_limit + 1.e-9 >= min_distance + arrival_tolerance_m else None
+    original_near = min_distance <= distance + 1.e-9 and distance <= max_range_m + 1.e-9
+    along = [near_shift] if near_shift is not None else []
+    choices = [(tx + dx / distance * r, ty + dy / distance * r) for r in along]
+    if original_near:
+        choices.append((x, y))
+    if near_shift is None or shifted > near_shift + 1.e-9:
+        choices.append((tx + dx / distance * shifted, ty + dy / distance * shifted))
+    if distance + 1.e-9 >= min_distance and not original_near:
         choices.append((x, y))
     for vx, vy in choices:
         cell, travel = reachable(vx, vy)

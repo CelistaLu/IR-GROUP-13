@@ -97,6 +97,8 @@ class Config:
     selection_timeout_s: float = 10.
     no_goal_rechecks: int = 3  # Extra checks after the first NO_GOAL.
     no_goal_recheck_interval_s: float = 2.
+    # Time without progress (arrival, finished sweep, accepted registration).
+    # Time stopped for a sign (stop, turn, confirm) is not counted: see _stalled.
     stagnation_timeout_s: float = 120.
     minimum_hold_s: float = 5.
     reassess_interval_s: float = 1.
@@ -172,6 +174,8 @@ class MissionMachine:
         self.state = State.INIT
         self.phase = None
         self.now = self.start_time = self.last_progress = float(start_time)
+        self.sign_stop_s = 0.  # Total time stopped for signs, left out of stagnation.
+        self._sign_since = None  # Start of the current sign stop, if any.
         self.history = []
         self.goal = self.saved_goal = None
         self._switched_goal = None
@@ -294,6 +298,7 @@ class MissionMachine:
                                 self.phase, tuple(self._actions), reason)
             records.append(record)
             actions.extend(self._actions)
+            self._track_sign_stop()
             # A jump invalidates obsolete sign tokens itself. Keep concurrent
             # cancellation receipts and independent health/navigation events.
             if e.kind != EventKind.LOCALIZATION_JUMP and (
@@ -302,6 +307,33 @@ class MissionMachine:
                 barrier = rank if barrier is None else min(barrier, rank)
         self.history.extend(records)
         return Step(self.state, self.phase, tuple(actions), tuple(records))
+
+    def _in_sign_stop(self):
+        """Stopping for, turning to or confirming a sign (a wall-arc start turn is not one)."""
+        return (self.cancel_purpose in ("align", "confirm") or self.state == State.CONFIRM
+                or (self.state == State.TURNING and self.turn_mode != "wall_start"))
+
+    def _track_sign_stop(self):
+        """Leave time stopped for a sign out of the stagnation clock.
+
+        Stagnation means no exploration progress; a stubborn sign alone can take
+        8 confirmation stops (4 near, 4 far) of about 10 s each. Each stop is
+        still bounded by the attempt budgets and the run by the mission budget.
+        """
+        stopped = self.state not in TERMINAL and self._in_sign_stop()
+        if stopped and self._sign_since is None:
+            self._sign_since = self.now
+        elif not stopped and self._sign_since is not None:
+            self.sign_stop_s += self.now - self._sign_since
+            # Progress during the stop restarts the clock from that moment.
+            self.last_progress += self.now - max(self._sign_since, self.last_progress)
+            self._sign_since = None
+
+    def _stalled(self):
+        idle = self.now - self.last_progress
+        if self._sign_since is not None:
+            idle -= self.now - max(self._sign_since, self.last_progress)
+        return idle >= self.config.stagnation_timeout_s
 
     def _end(self, success, reason):
         if self.nav_token is not None or self.cancel_token is not None:
@@ -454,7 +486,8 @@ class MissionMachine:
                                                self.robot_pose, self.now, fallback_id=self.sign_fallback)
         self._emit(ActionKind.START_CONFIRM, self.operation_token,
                    target_id=self.candidate, position=self.sign_position, class_label=self.sign_label,
-                   mode=self.turn_mode, attempt=self.sign_record.attempts, deadline=self.operation_deadline)
+                   mode=self.turn_mode, attempt=self.sign_record.attempts, far=self.sign_record.last_far,
+                   deadline=self.operation_deadline)
 
     def _resume(self):
         if self.sweep_interrupted:
@@ -488,7 +521,7 @@ class MissionMachine:
         else:
             self.attempts.fail(self.sign_record, self.robot_pose, self.now)
             if (self.sign_position is not None and self.stop_retries < self.config.confirmation_retries
-                    and self.attempts.can_attempt(self.sign_record)):
+                    and self.attempts.can_attempt(self.sign_record, self.robot_pose)):
                 self.stop_retries += 1
                 self._turn("retry")
                 return "confirmation_failed_try_offset"
@@ -498,8 +531,7 @@ class MissionMachine:
 
     def _localization_jump(self):
         self.localization_unstable = True
-        if not (self.cancel_purpose in ("align", "confirm") or self.state == State.CONFIRM
-                or (self.state == State.TURNING and self.turn_mode != "wall_start")):
+        if not self._in_sign_stop():
             return "localization_jump"
         if self.state == State.CONFIRM:
             self.attempts.undo_start(self.sign_record, self._previous_attempt)
@@ -636,7 +668,7 @@ class MissionMachine:
             if self.phase == Phase.SELECTING and e.token is not None and e.token == self.selection_token:
                 if k == EventKind.SELECT_MORE:
                     # A planner receipt can suppress TICK in this same batch.
-                    if self.now - self.last_progress >= self.config.stagnation_timeout_s:
+                    if self._stalled():
                         return self._end(False, "persistent_stagnation")
                     self._select()
                     return "remaining_candidates"
@@ -761,7 +793,7 @@ class MissionMachine:
             if self.now >= deadline:
                 # Uncertain registration must not be re-submitted automatically.
                 return self._end(False, "registration_ack_timeout")
-        if self.now - self.last_progress >= c.stagnation_timeout_s:
+        if self._stalled():
             return self._end(False, "persistent_stagnation")
         if self.state == State.HALT_RECOVER:
             if self.now >= self.recovery_deadline:

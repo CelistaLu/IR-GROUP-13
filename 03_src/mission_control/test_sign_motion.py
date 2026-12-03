@@ -96,6 +96,57 @@ class PhysicalSignTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 SignAttempts(max_range_m=bad)
 
+    def test_far_attempts_have_their_own_budget(self):
+        # D's runs 12-03: far confirmations used up a branch board's attempts,
+        # yet a blocked board could only be confirmed from 3.9-4.8 m.
+        ledger = SignAttempts(max_range_m=2.5, max_far_attempts=2)
+        sign, far, near = (5., 1., .4), (0., 1., 0.), (3.5, 1., 0.)
+        self.assertIsNone(ledger.trigger_reason(None, far, 1., sign))
+        entry = ledger.start("ELECTRIC", sign, far, 1.)
+        self.assertEqual((entry.far_attempts, entry.attempts, entry.last_far), (1, 0, True))
+        self.assertTrue(ledger.can_attempt(entry, far))  # The 8 deg retry at this stop.
+        ledger.fail(entry, far, 2.)
+        ledger.start("ELECTRIC", sign, far, 3.)
+        ledger.fail(entry, far, 4.)
+        self.assertFalse(ledger.can_attempt(entry, far))
+        self.assertTrue(ledger.can_attempt(entry))
+        moved_far = (.3, 1., 0.)
+        self.assertEqual(ledger.trigger_reason(entry, moved_far, 10., sign), "sign_too_far")
+        # Nearer, the full near budget is still there.
+        self.assertIsNone(ledger.trigger_reason(entry, near, 10., sign))
+        for k in range(4):
+            ledger.start("ELECTRIC", sign, near, 11. + k)
+            self.assertFalse(entry.last_far)
+            ledger.fail(entry, near, 11.5 + k)
+        self.assertEqual((entry.far_attempts, entry.attempts), (2, 4))
+        # Near attempts used up: the sign is given up, far or near.
+        self.assertEqual(ledger.trigger_reason(entry, near, 30., sign), "sign_attempt_limit")
+        self.assertEqual(ledger.trigger_reason(entry, moved_far, 30., sign), "sign_attempt_limit")
+        self.assertIsNone(ledger.pending_revisit())
+
+    def test_undo_and_range_crossing_use_the_right_budget(self):
+        ledger = SignAttempts(max_range_m=2.5, max_far_attempts=1)
+        sign, far, near = (5., 1., .4), (0., 1., 0.), (3.5, 1., 0.)
+        entry = ledger.start("VALVE", sign, near, 1.)
+        ledger.fail(entry, near, 2.)
+        previous = (entry.position, entry.start_pose)
+        ledger.start("VALVE", sign, far, 3.)
+        self.assertEqual((entry.far_attempts, entry.attempts), (1, 1))
+        ledger.undo_start(entry, previous)
+        self.assertEqual((entry.far_attempts, entry.attempts), (0, 1))
+        ledger.start("VALVE", sign, far, 4.)
+        ledger.fail(entry, far, 5.)
+        # Triggered near, stopped just beyond the range, no far attempt left:
+        # counted as a near attempt instead of failing.
+        beyond = (2.4, 1., 0.)
+        ledger.start("VALVE", sign, beyond, 6.)
+        self.assertEqual((entry.far_attempts, entry.attempts, entry.last_far), (1, 2, False))
+        ledger.undo_start(entry, previous)
+        self.assertEqual((entry.far_attempts, entry.attempts), (1, 1))
+        for bad in (-1, 1.5, True):
+            with self.assertRaises(ValueError):
+                SignAttempts(max_far_attempts=bad)
+
     def test_steep_sighting_wants_a_revisit_without_an_attempt(self):
         seen_from = (1.4, 2.5, 0.)
         entry = self.ledger.defer("ELECTRIC", self.sign, seen_from)

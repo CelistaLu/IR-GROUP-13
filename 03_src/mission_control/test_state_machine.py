@@ -435,6 +435,80 @@ class MissionTests(unittest.TestCase):
         h.send(E.TURN_SKIPPED, h.m.operation_token)
         self.assertEqual(h.action(A.START_CONFIRM).data["attempt"], 1)
 
+    def test_far_confirmation_has_its_own_budget_and_retry(self):
+        h = Harness(attempts=SignAttempts(max_range_m=2.5, max_far_attempts=2))
+        h.navigate()
+        sign = dict(target_id="A", class_label="ELECTRIC", position=(5., 0., .34))
+        self.assertAction(h.send(E.CANDIDATE, **sign, robot_pose=(0., 0., 0.)), A.CANCEL_NAV)
+        h.send(E.CANCEL_ACK, h.m.cancel_token)
+        h.send(E.TURN_SKIPPED, h.m.operation_token)
+        start = h.action(A.START_CONFIRM).data
+        self.assertEqual((start["attempt"], start["far"]), (0, True))
+        entry = h.m.sign_record
+        # A far failure still gets the 8 deg retry at the same stop.
+        self.assertEqual(h.send(E.CONFIRM_FAILED, h.m.operation_token).records[-1].reason,
+                         "confirmation_failed_try_offset")
+        h.send(E.TURN_DONE, h.m.operation_token)
+        h.send(E.CANCEL_ACK, h.m.cancel_token)
+        self.assertEqual(h.m.state, State.CONFIRM)
+        h.send(E.CONFIRM_FAILED, h.m.operation_token)
+        self.assertEqual((entry.far_attempts, entry.attempts), (2, 0))
+        # Far attempts used up: keep exploring; nearer, the near budget is intact.
+        failed_at = h.at
+        h.resume()
+        result = h.send(E.CANDIDATE, at=failed_at + 3., **sign, robot_pose=(.5, 0., 0.))
+        self.assertEqual(result.records[-1].reason, "sign_too_far")
+        self.assertFalse(result.actions)
+        self.assertAction(h.send(E.CANDIDATE, **sign, robot_pose=(3., 0., 0.)), A.CANCEL_NAV)
+        h.send(E.CANCEL_ACK, h.m.cancel_token)
+        h.send(E.TURN_SKIPPED, h.m.operation_token)
+        start = h.action(A.START_CONFIRM).data
+        self.assertEqual((start["attempt"], start["far"]), (1, False))
+
+    def test_time_stopped_for_a_sign_is_not_stagnation(self):
+        h = Harness(config=replace(Config(), stagnation_timeout_s=30))
+        h.navigate()
+        progress = h.m.last_progress
+        h.send(E.CANDIDATE, at=10., **self.sign)
+        h.send(E.CANCEL_ACK, h.m.cancel_token, at=11.)
+        h.send(E.TURN_SKIPPED, h.m.operation_token, at=12.)
+        h.send(E.CONFIRM_FAILED, h.m.operation_token, at=21.)  # Offset retry at the same stop.
+        h.send(E.TURN_DONE, h.m.operation_token, at=22.)
+        h.send(E.CANCEL_ACK, h.m.cancel_token, at=23.)
+        # Past the old limit while confirming: not stagnation.
+        self.assertEqual(h.send(E.TICK, at=progress + 31.).records[-1].reason, "confirming")
+        h.send(E.CONFIRM_FAILED, h.m.operation_token, at=progress + 32.)
+        self.assertEqual(h.m.state, State.RESUME)
+        stopped = progress + 32. - 10.
+        self.assertAlmostEqual(h.m.sign_stop_s, stopped)
+        self.assertAlmostEqual(h.m.last_progress, progress + stopped)
+        h.send(E.GOAL_VALIDATED, h.m.validation_token, at=progress + 32.2, valid=True)
+        # The 10 s before the stop and the time after it still count.
+        self.assertEqual(h.send(E.TICK, at=progress + stopped + 29.).state, State.EXPLORE)
+        self.assertTerminal(h.send(E.TICK, at=progress + stopped + 30.), "persistent_stagnation")
+
+    def test_progress_during_a_sign_stop_restarts_the_clock(self):
+        h = Harness(config=replace(Config(), stagnation_timeout_s=30, confirmation_retries=0))
+        h.navigate()
+        h.send(E.CANDIDATE, at=10., **self.sign)
+        h.send(E.CANCEL_ACK, h.m.cancel_token, at=11.)
+        h.send(E.TURN_SKIPPED, h.m.operation_token, at=12.)
+        h.send(E.CONFIRM_SUCCEEDED, h.m.operation_token, at=14.)
+        token = h.action(A.SUBMIT_REGISTRATION).token
+        h.send(E.GOAL_VALIDATED, h.m.validation_token, at=14.2, valid=True)
+        h.send(E.CANDIDATE, at=14.5, target_id="B", class_label="EXIT", position=(3., 1., .5),
+               robot_pose=(0., 0., 0.))
+        # A's registration is accepted while the robot is stopped for B.
+        h.send(E.REGISTRATION_RESULT, token, at=15., accepted=True)
+        self.assertEqual(h.m.last_progress, 15.)
+        h.send(E.CANCEL_ACK, h.m.cancel_token, at=16.)
+        h.send(E.TURN_SKIPPED, h.m.operation_token, at=16.5)
+        h.send(E.CONFIRM_FAILED, h.m.operation_token, at=25.)
+        self.assertEqual(h.m.state, State.RESUME)
+        self.assertEqual(h.m.last_progress, 25.)
+        self.assertAlmostEqual(h.m.sign_stop_s, 4. + 10.5)
+        self.assertIsNone(h.m._sign_since)
+
     def test_interrupted_sweep_is_repeated_without_goal_validation(self):
         h = Harness()
         h.send(E.NAV_ARRIVED, h.navigate())

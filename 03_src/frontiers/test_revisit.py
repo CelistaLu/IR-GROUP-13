@@ -121,6 +121,28 @@ class RevisitViewpointTests(unittest.TestCase):
         self.grid[:, 20:24] = -1
         self.assertEqual(self.candidates(), [])
 
+    def test_far_failure_is_revisited_within_the_confirmation_range_first(self):
+        # 12-03 v3 runs: after far failures the sightline revisit stopped 3.2 m
+        # and 4.4 m from the board, so the revisit was another far view.
+        self.entry.position = (5.85, 2.05, .4)  # Failed 3.8 m away; no wall line here.
+        choices = revisit_viewpoints(self.grid, .1, (0., 0., 0.), (1.05, 2.05), self.entry, max_range_m=2.5)
+        ranges = [round(self.entry.position[0] - c.x, 6) for c in choices]
+        self.assertEqual(ranges, [2.25, 3.35, 3.8])  # Near shift, far shift, original pose.
+        self.assertLessEqual(ranges[0] + .25, 2.5 + 1.e-9)  # Every Nav2 arrival point is near.
+        # Without a range the original policy is unchanged.
+        plain = revisit_viewpoints(self.grid, .1, (0., 0., 0.), (1.05, 2.05), self.entry)
+        self.assertEqual([round(self.entry.position[0] - c.x, 6) for c in plain], [3.35, 3.8])
+        # A near failure keeps its order: displaced pose, then the original pose.
+        self.entry.position = (3.85, 2.05, .4)
+        near = revisit_viewpoints(self.grid, .1, (0., 0., 0.), (1.05, 2.05), self.entry, max_range_m=2.5)
+        self.assertEqual([round(self.entry.position[0] - c.x, 6) for c in near], [1.35, 1.8])
+
+    def test_unreachable_near_view_falls_back_to_the_far_one(self):
+        self.entry.position = (5.85, 2.05, .4)
+        self.grid[14:27, 33:40] = 100  # Blocks the near sightline pose (3.6, 2.05).
+        choices = revisit_viewpoints(self.grid, .1, (0., 0., 0.), (1.05, 2.05), self.entry, max_range_m=2.5)
+        self.assertEqual([round(self.entry.position[0] - c.x, 6) for c in choices], [3.35, 3.8])
+
     def test_worst_nav2_arrival_still_moves_and_keeps_range(self):
         # Branch run 11-29: a 0.2 m goal inside the 0.25 m Nav2 tolerance
         # ended 8 mm from the failed pose. Plan for every arrival point instead.

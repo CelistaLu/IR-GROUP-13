@@ -99,7 +99,8 @@ class MissionNode(Node):
         self.attempts = SignAttempts(radius=self.association.radius,
             cooldown_s=param("sign.cooldown_s", 2.), movement_m=param("sign.movement_m", .2),
             max_attempts=param("sign.max_attempts", 4),
-            max_range_m=param("sign.max_confirm_range_m", 2.5))
+            max_range_m=param("sign.max_confirm_range_m", 2.5),
+            max_far_attempts=param("sign.max_far_attempts", 4))
         # Steeper candidates wait for a square-on revisit instead (no attempt used).
         self.max_incidence = param("sign.max_confirm_incidence_deg", 60.)
         self.turn_threshold = math.radians(param("sign.turn_threshold_deg", 8.))
@@ -697,6 +698,7 @@ class MissionNode(Node):
         self.output.log("nav_goals", {"at": self.now(), "event": "confirmation_started",
             "token": token, "target_id": data["target_id"], "class_label": data["class_label"],
             "attempt": entry.attempts if entry else None, "mode": data["mode"],
+            "far": data.get("far"), "far_attempts": entry.far_attempts if entry else None,
             "position": position, "robot_pose": pose, "deadline": data["deadline"],
             "alignment_error_deg": None if bearing is None else math.degrees(relative_yaw(bearing, pose[2])),
             "preceding_turn": self.last_sign_turn})
@@ -803,7 +805,8 @@ class MissionNode(Node):
                 self.next_candidate(request)
             generate = partial(revisit_viewpoints, clearance=self.selector.settings.clearance,
                 shift_m=self.revisit_shift, arrival_tolerance_m=self.revisit_arrival_tolerance,
-                min_range_m=self.revisit_min_range, cam_x=self.camera_x, cam_y=self.camera_y)
+                min_range_m=self.revisit_min_range, cam_x=self.camera_x, cam_y=self.camera_y,
+                max_range_m=self.attempts.max_range_m)
             # A settlement can reframe the live entry while this job is running.
             self.submit(generate, (*self.grid, self.robot_xy, replace(entry)), candidates_ready)
         else:
@@ -1225,7 +1228,9 @@ class MissionNode(Node):
             "required_class_counts": dict(self.association.counts), "registered_class_counts": dict(counts),
             "missing_class_counts": {c: max(0, n-counts[c]) for c, n in self.association.counts.items()},
             "recoveries": self.machine.recovery_count if self.machine else 0,
-            "confirmation_attempts": self.confirm_attempts, "goal_switches": self.goal_switches,
+            "confirmation_attempts": self.confirm_attempts,
+            "sign_stop_s": round(self.machine.sign_stop_s, 3) if self.machine else 0.,
+            "goal_switches": self.goal_switches,
             "goal_switches_definition": "goal_switches counts strategy_requested_switch requests",
             "goal_switch_requests": self.goal_switches,
             "effective_goal_switches": self.machine.effective_switches if self.machine else 0,
