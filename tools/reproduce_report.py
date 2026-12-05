@@ -30,6 +30,8 @@ def main():
                      e05_final_error_cm=sign['final_error_cm'] if sign else ''))
     check(len(table)==5 and not followup,'unmatched switch records')
     write(out/'table2.csv',table)
+    from report_checks import check_report
+    check_report(out, args.archive or ROOT/"evidence/formal.zip")
     run('plot_boards.py',str(out))
     print('Wrote table1.csv, table2.csv and figure3.png in',out)
 if __name__=='__main__':main()

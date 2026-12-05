@@ -2,7 +2,7 @@
 
 Group 13's simulated TurtleBot3 starts with an empty map and a required count for each sign class. It explores an underground passage, confirms EXIT, VALVE and ELECTRIC signs with a camera, and returns their 3-D map positions and evidence images. We compare keeping a frontier goal with replacing it when the laser has already mapped much of the destination.
 
-Read the [four-page report for group review](report/Group13_Report_Refined.pdf). The draft is awaiting the team’s technical checks. Figure inputs and analysis methods are documented in the [evidence index](evidence/notes/README.md).
+Read the [four-page report for group review](report/Group13_Report_Refined.pdf). This revision incorporates feedback on the distance guard, trial order and laser diagnostic. Figure inputs and analysis methods are documented in the [evidence index](evidence/notes/README.md).
 
 Use this directory as the repository root. All inputs needed for the two result tables are included. The quickest check is the archived analysis below. The live route needs a Linux ROS installation. Commands assume Bash, a fresh terminal and a working directory at the repository root.
 
@@ -20,6 +20,10 @@ For a separate offline environment, run `python3 -m venv .venv`, then `.venv/bin
 |---|---|
 | derived/table1.csv | Six rows. Strict matches are 18/18 on Branch for each policy, 28/36 vs 23/36 on Loop and 25/36 vs 22/36 on Blocked. Times use completed runs. Distance uses all six. |
 | derived/runs.csv | 36 unique trials, including budget terminations. The 11 cm column is a post hoc sensitivity check. |
+| derived/near_goal.csv | Robot distances at result production and rejection for all four near-goal cases. |
+| derived/v03_blocked.csv | Initial valve bypasses, subsequent wall views and matched outcomes. |
+| derived/refit_scope.csv | Original errors and recording metadata for the subset in Wu’s diagnostic. |
+| derived/loop_outlier.csv | The single EXIT registration beyond 25 cm. |
 | derived/table2.csv | Five switches with arrival attempt and final sign error. Raw identifiers and full precision are retained. |
 | derived/interruptions.csv | Four interrupted drives, linked to the physical plate by class and position. |
 | derived/figure3.png | Counts per physical plate at the two scoring gates, drawn from boards.csv. |
@@ -64,7 +68,7 @@ The integration directory is `06_experiments/mission_integration_20261124`. Its 
 
 ## Evidence and interpretation
 
-`evidence/formal.zip` contains unchanged selected files from Lu's archive, with member hashes in `evidence/files.json`. The complete archive has SHA-256 `61fe69b0d0f6ac997fc97cf8e27470dd59af35a264732e24679c5bcd7d7eecd1`. The compact copy includes all scoring inputs, transitions and navigation logs, plus the full decision inputs from the four runs that switched. Large image streams and bags remain in the original archive. The excluded startup attempt has its own manifest entry. Its rerun is included.
+`evidence/formal.zip` contains unchanged selected files from Lu's archive, with member hashes in `evidence/files.json`. The complete archive has SHA-256 `61fe69b0d0f6ac997fc97cf8e27470dd59af35a264732e24679c5bcd7d7eecd1`. The compact copy includes all scoring inputs, transitions and navigation logs, plus the event records for switched runs, Blocked runs and near-goal cases, the near-goal adapter logs and available recording metadata. Large image streams and bags remain in the original archive. The excluded startup attempt has its own manifest entry. Its rerun is included.
 
 For each switch, the script joins the request to its TICK, the subsequent cancellation acknowledgement, and the new navigation token. It supplies the same recorded candidate pair and state to both frozen policy functions. This evaluates the immediate choice at selected switch times. Only the Proposed continuation was recorded at those states. A first drive is the first token for the replacement. Eventual arrival requires an uncancelled status 4 for the same goal ID. Local map gain counts newly known 0.1 m probes within 1.5 m of that goal after the first action. It includes cells that could also have become known on the original route.
 
