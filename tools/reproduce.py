@@ -70,7 +70,7 @@ def audit_switches(path, s):
            request_to_send_s=round(sent['at']-now,3),first_token=first['token'],first_status=first['status'],
            interruption=cause,first_local_gain_m2=round(gain['observed_gain_m2'],3),
            first_travel_m=round(gain['travel_m'],3),nav_attempts=len(finishes),new_goal_reached=success is not None,
-           success_token=success['token'] if success else '',request_to_success_s=round(success['at']-now,3) if success else ''))
+           first_success_attempt=finishes.index(success)+1 if success else '',success_token=success['token'] if success else '',request_to_success_s=round(success['at']-now,3) if success else ''))
     return result
 
 def reproduce(data,out):

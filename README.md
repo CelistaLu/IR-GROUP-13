@@ -2,23 +2,29 @@
 
 Group 13's simulated TurtleBot3 starts with an empty map and a required count for each sign class. It explores an underground passage, confirms EXIT, VALVE and ELECTRIC signs with a camera, and returns their 3-D map positions and evidence images. We compare keeping a frontier goal with replacing it when the laser has already mapped much of the destination.
 
+Read the [four-page report for group review](report/Group13_Report_Refined.pdf). The draft is awaiting the team’s technical checks. Figure inputs and analysis methods are documented in the [evidence index](evidence/notes/README.md).
+
 Use this directory as the repository root. All inputs needed for the two result tables are included. The quickest check is the archived analysis below. The live route needs a Linux ROS installation. Commands assume Bash, a fresh terminal and a working directory at the repository root.
 
-## Reproduce the paper in one command
+## Reproduce Tables I and II and Figure 3
 
-With Python 3.12 and NumPy installed, run
+With Python 3.12, NumPy and Matplotlib installed, run
 
 ```bash
-python3 tools/reproduce.py
+python3 tools/reproduce_report.py
 ```
 
-For a separate offline environment, run `python3 -m venv .venv`, then `.venv/bin/python -m pip install -r requirements-offline.txt` and `.venv/bin/python tools/reproduce.py`. For the offline tests, use `PATH="$PWD/.venv/bin:$PATH" bash tools/test.sh`. Keep the virtual environment out of the ROS build shell.
+For a separate offline environment, run `python3 -m venv .venv`, then `.venv/bin/python -m pip install -r requirements-offline.txt` and `.venv/bin/python tools/reproduce_report.py`. For the offline tests, use `PATH="$PWD/.venv/bin:$PATH" bash tools/test.sh`. Keep the virtual environment out of the ROS build shell.
 
 | Output | What to check |
 |---|---|
 | derived/table1.csv | Six rows. Strict matches are 18/18 on Branch for each policy, 28/36 vs 23/36 on Loop and 25/36 vs 22/36 on Blocked. Times use completed runs. Distance uses all six. |
 | derived/runs.csv | 36 unique trials, including budget terminations. The 11 cm column is a post hoc sensitivity check. |
-| derived/switches.csv | Table II. Five requests, four first drives cancelled for a sign candidate, one immediate arrival and three eventual arrivals. |
+| derived/table2.csv | Five switches with arrival attempt and final sign error. Raw identifiers and full precision are retained. |
+| derived/interruptions.csv | Four interrupted drives, linked to the physical plate by class and position. |
+| derived/figure3.png | Counts per physical plate at the two scoring gates, drawn from boards.csv. |
+| derived/search_jobs.csv | Completed replacement searches in the 18 Proposed runs. |
+| derived/switches.csv | Navigation records used in Table II. Five requests, four first drives cancelled for a sign candidate, one immediate arrival and three eventual arrivals. |
 | derived/freeze.txt | 36 passes, with 12 warnings about unavailable active SLAM snapshots in the original D batch. |
 
 The script verifies hashes, runs the freeze checker, independently matches signs at each tolerance and compares results with the archived run and group tables. Re-running replaces the derived files. Use `--out other_directory` for a separate copy. To use the complete archive, pass `--archive /path/to/Robotics_v4_36runs_complete.zip`. Both inputs give the same tables.
