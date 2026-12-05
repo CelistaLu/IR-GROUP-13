@@ -32,7 +32,7 @@ sudo apt install ros-jazzy-desktop ros-jazzy-ros-gz ros-jazzy-navigation2 \
   ros-jazzy-nav2-bringup ros-jazzy-nav2-minimal-tb3-sim ros-jazzy-slam-toolbox \
   ros-jazzy-cv-bridge ros-jazzy-xacro ros-jazzy-rosbag2-storage-mcap \
   python3-colcon-common-extensions python3-numpy python3-scipy python3-yaml \
-  python3-opencv xvfb xauth
+  python3-opencv python3-matplotlib xvfb xauth
 bash tools/build.sh
 bash tools/run.sh branch proposed example_branch_01 81
 python3 tools/score_run.py results/example_branch_01

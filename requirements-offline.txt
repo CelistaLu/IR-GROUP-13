@@ -2,3 +2,4 @@ numpy
 scipy
 PyYAML
 opencv-python-headless
+matplotlib
