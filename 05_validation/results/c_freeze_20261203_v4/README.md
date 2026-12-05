@@ -1,10 +1,10 @@
 # C-side Freeze Manifest, Version 4 (2026-12-03)
 
-The version 4 code commit is `4749fd1`, superseding version 3 `25c3d6f`. This version was validated in ROS 2 Jazzy and Gazebo simulation. New runs are checked against the manifest in this directory. Historical runs are counted separately in three batches. [Version 1 `ab5b10d`](../c_freeze_20261203/README_CN.md) · [Version 2 `df89566`](../c_freeze_20261203_v2/README_CN.md) · [Version 3 `25c3d6f`](../c_freeze_20261203_v3/README_CN.md)
+The version 4 code commit is `4749fd1`, superseding version 3 `25c3d6f`. This version was validated in ROS 2 Jazzy and Gazebo simulation. New runs are checked against the manifest in this directory. Historical runs are counted separately in three batches. [Version 1 `ab5b10d`](../c_freeze_20261203/README.md) · [Version 2 `df89566`](../c_freeze_20261203_v2/README.md) · [Version 3 `25c3d6f`](../c_freeze_20261203_v3/README.md)
 
 ## What changed compared with version 3
 
-**Correction.** In the version 3 freeze notes and the version 3 notes for D, C described the scoring requirement for position error as still unclear. On 12-03 the group made it explicit: **the primary result is the number of same-class, one-to-one matches with 3D position error ≤10 cm, reported together with the number of matches within ≤25 cm and the number of runtime registrations**. Each tolerance is paired separately. A registration outside the tolerance counts as a false positive, and the corresponding unmatched true sign counts as a false negative. [Scoring rules §8.1](../b_d_strategy_brief_20261203/README_CN.md#81-主结果怎么报)
+**Correction.** In the version 3 freeze notes and the version 3 notes for D, C described the scoring requirement for position error as still unclear. On 12-03 the group made it explicit: **the primary result is the number of same-class, one-to-one matches with 3D position error ≤10 cm, reported together with the number of matches within ≤25 cm and the number of runtime registrations**. Each tolerance is paired separately. A registration outside the tolerance counts as a false positive, and the corresponding unmatched true sign counts as a false negative. [Scoring rules §8.1](../b_d_strategy_brief_20261203/README.md#81-主结果怎么报)
 
 Runs by C locally and by D using `ab5b10d` produced 188 registrations in total. Grouped by the horizontal distance from the robot base to the sign when confirmation started, 93% of the ≤2.5 m group met the 10 cm requirement (median error 0.03 m), while the 2.5–3.5 m, 3.5–4.5 m and >4.5 m groups reached only 39%, 30% and 22% respectively. The median errors of the far groups are 0.14–0.17 m, and 78%–100% still pass under the 25 cm tolerance. In D's six blocked runs, `loop_sign_electric_04` could only be seen from far away in about four runs.
 
@@ -20,7 +20,7 @@ Runs by C locally and by D using `ab5b10d` produced 188 registrations in total. 
 | Square-on revisit and stagnation timer | Square-on revisit first; sign stops deducted from the 120 s stagnation timer | Both rules kept; revisits for provisional signs only choose near points |
 | Parameter reference runs for the manifest | `v3f_branch_baseline_01`, `v3f_branch_proposed_01` | `v4_branch_baseline_01`, `v4_branch_proposed_01` |
 
-**Version 4 keeps the version 3 parameter values.** Provisional holding, near-first registration and end-of-run fallback are fixed behaviours with no new parameters. [Strategy brief §5.4, §7](../b_d_strategy_brief_20261203/README_CN.md) · [Branch README §4.1–4.2](../../../README.md)
+**Version 4 keeps the version 3 parameter values.** Provisional holding, near-first registration and end-of-run fallback are fixed behaviours with no new parameters. [Strategy brief §5.4, §7](../b_d_strategy_brief_20261203/README.md) · [Branch README §4.1–4.2](../../../README.md)
 
 ## What is frozen
 
