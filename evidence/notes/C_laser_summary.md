@@ -1,31 +1,31 @@
-### 5.1 24 条登记超过 10 cm：来自确认时刻的 SLAM 位姿
+### 5.1 24 registrations beyond 10 cm: they come from the SLAM pose at confirmation time
 
-**现象**
+**Observation**
 
-- 24 条全部来自近处确认，集中在三块牌上：两块 ELECTRIC 共 16 条，`valve_02` 5 条，`exit_01` 2 条；另有 1 条是 `valve_03`。
-- 同一块牌每局都往同一侧偏：
-  - `electric_04` 23/23 偏 +x，中位 7.5 cm；
-  - `electric_05` 23/23 偏 +x，中位 7.1 cm；
-  - `valve_02` 12/12 偏 +y，中位 8.3 cm。
+- All 24 came from near confirmations and are concentrated on three signs: 16 on the two ELECTRIC signs, 5 on `valve_02` and 2 on `exit_01`; 1 more is on `valve_03`.
+- The same sign is offset to the same side in every run:
+  - `electric_04` 23/23 offset in +x, median 7.5 cm;
+  - `electric_05` 23/23 offset in +x, median 7.1 cm;
+  - `valve_02` 12/12 offset in +y, median 8.3 cm.
 
-**证据：激光复核**
+**Evidence: laser refit**
 
-- 用录包里确认时刻的激光对齐仿真墙体，重新估计机器人位姿，牌子的原始观测保持不变。
-- 能复核的 18 局 95 条中，正式评分有 19 条超过 10 cm，复核后全部回到 10 cm 以内（最大 7.3 cm）。
-- 95 条的误差中位数从 6.34 cm 降到 2.37 cm。
+- The laser scan recorded in the bag at confirmation time is aligned to the simulated walls to re-estimate the robot pose, while the sign's original observation is kept unchanged.
+- Of the 95 registrations in the 18 runs that could be refitted, 19 exceeded 10 cm in formal scoring; after the refit all of them came back within 10 cm (maximum 7.3 cm).
+- The median error of the 95 registrations dropped from 6.34 cm to 2.37 cm.
 
-**已排除的原因**
+**Causes ruled out**
 
-- 真值：与世界文件算出的牌面中心完全一致；
-- C 的三帧平均：158 条登记的三帧坐标完全相同；
-- 取 TF 的时间：确认时机器人是停着的；
-- 激光和相机的固定安装位置：与 TF 一致。
+- Ground truth: exactly matches the sign face centre computed from the world file;
+- C's three-frame averaging: the three-frame coordinates of 158 registrations are exactly identical;
+- TF lookup time: the robot was stationary at confirmation;
+- Fixed mounting positions of the laser and camera: consistent with TF.
 
-**位姿误差的规律**
+**Pattern of the pose error**
 
-- 95 条中有 88 条，SLAM 估计的位置偏 +x。离出生点越远偏得越多：x 方向每米约 0.6 cm，y 方向每米约 0.8 cm（相关系数 −0.58 和 −0.49）。
-- 这就是同一块牌每局往同一侧偏的原因。看起来像地图被拉长了约 0.6–0.8%，为什么会这样还不清楚（第 7 节 B1）。
+- In 88 of the 95 registrations, the SLAM-estimated position is offset in +x. The farther from the spawn point, the larger the offset: about 0.6 cm per metre in x and about 0.8 cm per metre in y (correlation coefficients −0.58 and −0.49).
+- This is why the same sign is offset to the same side in every run. It looks as if the map were stretched by about 0.6–0.8%; why this happens is still unclear (Section 7, B1).
 
-**状态：** 原因已定位到 SLAM 位姿这一环，根源待查。激光复核只能用于离线归因，不改正式成绩。D 原始批 blocked 的 5 条超差没有录包，没有复核（第 7 节 D2）。
+**Status:** The cause has been traced to the SLAM pose stage; the root cause is still to be investigated. The laser refit can only be used for offline attribution and does not change the formal scores. The 5 out-of-tolerance registrations in D's original blocked batch have no recorded bags and were not refitted (Section 7, D2).
 
-- **激光复核：** loop 两种策略的位姿修正量相近（中位 5.1 cm 对 5.4 cm），复核后两边都是 34/34 在 10 cm 以内。
+- **Laser refit:** the pose corrections of the two strategies on loop are similar (median 5.1 cm vs 5.4 cm), and after the refit both have 34/34 within 10 cm.

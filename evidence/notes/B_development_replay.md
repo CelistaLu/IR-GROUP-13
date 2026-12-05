@@ -1,48 +1,48 @@
-# B 的 SLAM 离线回放检查 — 2026-12-01
+# B's Offline SLAM Replay Check — 2026-12-01
 
-建议：优先用 **S1 做下一轮在线整轮联调**。这次同输入离线对照支持 S1；尚未完成三图验收，也没有证明误回环已在所有情形下消除。正式配置尚未修改。
+Recommendation: use **S1 for the next round of full online integration testing**. This same-input offline comparison supports S1; the three-map acceptance has not been completed, and it has not been shown that false loop closures are eliminated in all situations. The formal configuration has not been changed yet.
 
-## 输入与环境
+## Inputs and environment
 
-- 用户上传：`handoff_B_results_20261201_162027.zip`，包含 6 个完整回放、1 个 120 秒预检、原始地图与 TF、参数、日志、汇总表。
-- Ubuntu 24.04.5，ROS Jazzy，ARM64 / QEMU / 6 vCPU，slam_toolbox `2.8.5-1noble.20261106.034518`。
-- C 的参考为 AMD64 构建 `2.8.5-1noble.20260915.204151`；所有本机结果均明确记录 `build_differs` 并使用兼容选项。未冒充完全相同的二进制环境。
-- 全部为 1× 回放；没有执行 2× 验证。
+- Uploaded by the user: `handoff_B_results_20261201_162027.zip`, containing 6 full replays, one 120-second pre-check, the original maps and TF, parameters, logs and summary tables.
+- Ubuntu 24.04.5, ROS Jazzy, ARM64 / QEMU / 6 vCPU, slam_toolbox `2.8.5-1noble.20261106.034518`.
+- C's reference is the AMD64 build `2.8.5-1noble.20260915.204151`; all results on this machine explicitly record `build_differs` and use compatibility options. This is not passed off as an identical binary environment.
+- All replays are at 1× speed; no 2× validation was run.
 
-## 结果
+## Results
 
-| 输入 | 参数 | 跳变数 | 扫描节点 | Ceres 求解 / 优化事件簇 | 墙点距真值 ≤10 cm | ≤25 cm | 占据格数 |
+| Input | Parameters | Jumps | Scan nodes | Ceres solves / optimisation event clusters | Wall points ≤10 cm from ground truth | ≤25 cm | Occupied cells |
 |---|---|---:|---:|---:|---:|---:|---:|
-| 跳变录包 | S0 | 1 | 745 | 2 / 1 | 39.15% | 57.38% | 6833 |
-| 跳变录包 | S1 | 0 | 745 | 1 / 1 | 91.17% | 100.00% | 3285 |
-| 跳变录包 | S2 | 0 | 160 | 1 / 1 | 82.89% | 100.00% | 2425 |
-| 正常对照 | S0 | 0 | 901 | 18 / 2 | 96.93% | 100.00% | 3194 |
-| 正常对照 | S1 | 0 | 901 | 2 / 2 | 99.85% | 100.00% | 3307 |
-| 正常对照 | S2 | 0 | 213 | 1 / 1 | 93.90% | 100.00% | 2999 |
+| Jump bag | S0 | 1 | 745 | 2 / 1 | 39.15% | 57.38% | 6833 |
+| Jump bag | S1 | 0 | 745 | 1 / 1 | 91.17% | 100.00% | 3285 |
+| Jump bag | S2 | 0 | 160 | 1 / 1 | 82.89% | 100.00% | 2425 |
+| Normal control | S0 | 0 | 901 | 18 / 2 | 96.93% | 100.00% | 3194 |
+| Normal control | S1 | 0 | 901 | 2 / 2 | 99.85% | 100.00% | 3307 |
+| Normal control | S2 | 0 | 213 | 1 / 1 | 93.90% | 100.00% | 2999 |
 
-墙点比例是“本次地图的占据格中心，距真值墙点不超过阈值”的单向几何指标。它不是地图覆盖率、双向地图准确率、标牌检测准确率或课程成绩；少画墙也可能提高部分单向指标。这里没有另行拟合地图对齐。真值只用于实验后评估。提供的结果包没有参考栅格本身，因此该列来自回放输出；本检查独立核对了原始地图的占据格数量。
+The wall-point ratio is a one-directional geometric metric: "occupied-cell centres in this map that lie within the threshold of a ground-truth wall point". It is not map coverage, two-way map accuracy, sign detection accuracy or a course grade; drawing fewer walls can also raise some one-directional metrics. No separate map alignment was fitted here. Ground truth is used only for post-experiment evaluation. The provided result package does not include the reference grid itself, so this column comes from the replay output; this check independently verified the occupied-cell counts of the original maps.
 
-## 为什么优先 S1
+## Why S1 first
 
-1. 跳变录包的 S0 在任务约 599 秒处复现错误回环：触发位移 1.115684 m，稳定后的净位移 1.127929 m。与 C 在线跳变时刻相差 0.002 秒，扫描节点均为 745，最终地图占据格数和地图指标相同。
-2. 同一份输入上，S1、S2 都没有触发跳变，但 S1 的真值墙点 10 cm 指标分别为 91.17% / 99.85%，优于 S2 的 82.89% / 93.90%。
-3. S1 在两份输入中仍有 1 / 2 个优化事件簇，且运行时 `do_loop_closing=true`。它没有通过关闭全部回环来得到零跳变。事件簇按 C 的规则由 Ceres 求解时刻推断，并不证明每一个具体正确回环约束都保留下来了。
-4. S1 与 S0 的扫描节点数相同（745 / 901）；S2 则降至 160 / 213。全部回放接收到相应录包的全部激光：3027 / 3035，因此不能把 S2 节点更少解释成传输丢帧；它改变了扫描接纳与匹配条件。
-5. 正常对照的 S0 也通过一致性检查：节点 901 对 901、均零跳变、事件簇均为 2；但 Ceres 求解 18 次对在线 16 次，最终变换差约 1.95 cm / 0.128°，并非逐项完全相同。
+1. On the jump bag, S0 reproduces the false loop closure at about 599 s into the mission: trigger displacement 1.115684 m, net displacement after settling 1.127929 m. This differs from C's online jump time by 0.002 s, both have 745 scan nodes, and the final map's occupied-cell count and map metrics are identical.
+2. On the same input, neither S1 nor S2 triggered a jump, but S1's 10 cm ground-truth wall-point metric is 91.17% / 99.85% on the two inputs, better than S2's 82.89% / 93.90%.
+3. S1 still has 1 / 2 optimisation event clusters on the two inputs, and runs with `do_loop_closing=true`. It did not reach zero jumps by turning off all loop closures. Event clusters are inferred from Ceres solve times following C's rule, and do not prove that every specific correct loop-closure constraint was kept.
+4. S1 has the same number of scan nodes as S0 (745 / 901); S2 drops to 160 / 213. Every replay received all laser scans of the corresponding bag: 3027 / 3035, so S2's fewer nodes cannot be explained as frames dropped in transport; it changes the scan acceptance and matching conditions.
+5. S0 on the normal control also passes the consistency check: 901 vs 901 nodes, zero jumps in both, and 2 event clusters in both; but there are 18 Ceres solves versus 16 online, and the final transform differs by about 1.95 cm / 0.128°, so it is not identical item by item.
 
-## 原始记录核对
+## Raw record checks
 
-- 6 轮完整回放均 status=ok，9 项运输/TF 检查全为 true；无时钟倒退、原始 map-parent TF 转发或额外 map→odom 发布者。
-- 核对激活后的实际参数：S0/S1/S2 的 7 个实验参数均符合交接设定，参数快照无 mismatch；均 restamp_tf=false、transform_timeout=0.2、do_loop_closing=true。
-- 独立读取 final_map.npy，全部占据格数量与报告相符；读取 TF CSV，时间不倒退、末值与结果一致；graph_history 末值与节点数一致。
-- 独立对 TF CSV 在 5 Hz 固定 2 秒窗口计算平移/转角变化，只有跳变录包的 S0 跨过 0.5 m / 5° 门槛；完整数值见 replay_audit.json。这是额外交叉核对，不代替 C 冻结的带稳定判定的完整检测器。
-- 从 slam.log 复数 Ceres 的 num_threads 警告行，与各报告求解计数一致。求解计数依赖此日志代理，不是独立的回环约束真值。
-- 日志包含已记录的 stack_size_to_use 未初始化参数警告，不能将检查通过写成“日志完全没有警告”。
+- All 6 full replays have status=ok, and all 9 transport/TF checks are true; there is no clock going backwards, no forwarding of the original map-parent TF, and no extra map→odom publisher.
+- The actual parameters after activation were checked: the 7 experimental parameters of S0/S1/S2 all match the handoff settings, and the parameter snapshots show no mismatch; all have restamp_tf=false, transform_timeout=0.2, do_loop_closing=true.
+- final_map.npy was read independently, and all occupied-cell counts match the report; the TF CSV was read, its timestamps never go backwards, and its final values match the results; the last graph_history value matches the node count.
+- Translation/rotation changes were computed independently from the TF CSV over a fixed 2-second window at 5 Hz; only S0 on the jump bag crosses the 0.5 m / 5° threshold; the full values are in replay_audit.json. This is an extra cross-check and does not replace C's frozen full detector with its settling judgement.
+- The Ceres num_threads warning lines were recounted from slam.log and match the solve counts in each report. The solve count relies on this log proxy and is not independent ground truth for loop-closure constraints.
+- The logs contain the already recorded warning about the uninitialised stack_size_to_use parameter, so passing this check must not be written up as "the logs have no warnings at all".
 
-## 下一步
+## Next steps
 
-1. 把原始结果包与本摘要发给 C，建议以 S1 作为下一轮联调参数，不再盲目加大连续链长度。
-2. 用 S1 临时参数重跑 loop 的完整在线任务：激光/SLAM、A 检测、B 相机时间坐标转换、C 探索确认与去重、最后停止和日志。检查跳变/墙面、重复登记、位置误差、任务完成与 TF/导航。
-3. 再对分叉和堵塞场景做回归，通过后将一份带版本记录的参数用于 baseline 与 proposed 的正式实验。
+1. Send the original result package and this summary to C, recommending S1 as the parameters for the next integration round instead of blindly increasing the continuous chain length further.
+2. Rerun the full online loop mission with the temporary S1 parameters: laser/SLAM, A's detection, B's camera time and coordinate transforms, C's exploration confirmation and deduplication, and finally the stop and logs. Check jumps/walls, duplicate registrations, position error, mission completion and TF/navigation.
+3. Then run regressions on the branch and blocked scenes; once they pass, use one version-recorded parameter set for the formal baseline and proposed experiments.
 
-本次回放只重新运行 SLAM。虽然录包名含 baseline/proposed，它不是两种探索策略的新对比，也没有重新验证 A/B/C 的在线标牌登记结果。仅两份固定轨迹，不能估计所有地图的失败率。map→odom 的最终变换幅度是 SLAM 对里程计坐标的校正，不能直接当作真实定位误差。
+This replay only reran SLAM. Although the bag names contain baseline/proposed, it is not a new comparison of the two exploration strategies, and it did not re-validate the online sign registration results of A/B/C. With only two fixed trajectories, the failure rate across all maps cannot be estimated. The magnitude of the final map→odom transform is SLAM's correction to the odometry frame and cannot be taken directly as the true localisation error.
