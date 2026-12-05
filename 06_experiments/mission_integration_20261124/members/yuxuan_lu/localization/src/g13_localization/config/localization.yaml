@@ -1,0 +1,33 @@
+wheel_odometry:
+  ros__parameters:
+    use_sim_time: true
+    wheel_radius: 0.033
+    wheel_separation: 0.287
+    left_joint: wheel_left_joint
+    right_joint: wheel_right_joint
+    left_sign: 1.0
+    right_sign: 1.0
+    wrapped_encoders: false
+    max_encoder_gap: 0.5
+    stale_timeout: 0.5
+    max_wheel_speed: 40.0
+    distance_noise: 0.002
+    relative_noise: 0.01
+    odom_frame: odom
+    base_frame: base_footprint
+    joint_topic: /joint_states
+    odom_topic: /odom
+target_mapper:
+  ros__parameters:
+    use_sim_time: true
+    map_frame: map
+    optical_frame: inspection_camera_optical_frame
+    input_topic: /inspection/detections
+    output_topic: /inspection/mapped_observations
+    required_ids: [sign_electric, sign_valve, sign_exit]
+    required_classes: [ELECTRIC, VALVE, EXIT]
+    max_age: 1.0
+    tf_wait: 0.4
+    max_reprojection_error: 3.0
+    max_range: 8.0
+    queue_size: 50

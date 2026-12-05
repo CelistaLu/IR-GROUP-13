@@ -1,0 +1,41 @@
+[
+  {
+    "id": "sign_electric",
+    "class": "ELECTRIC",
+    "frame": "world",
+    "position": [
+      3.4,
+      0.0,
+      0.34
+    ],
+    "yaw": 3.141592653589793,
+    "width": 0.48,
+    "height": 0.32
+  },
+  {
+    "id": "sign_valve",
+    "class": "VALVE",
+    "frame": "world",
+    "position": [
+      0.1,
+      2.3,
+      0.34
+    ],
+    "yaw": 3.141592653589793,
+    "width": 0.48,
+    "height": 0.32
+  },
+  {
+    "id": "sign_exit",
+    "class": "EXIT",
+    "frame": "world",
+    "position": [
+      -3.4,
+      0.0,
+      0.34
+    ],
+    "yaw": 0.0,
+    "width": 0.48,
+    "height": 0.32
+  }
+]

@@ -1,1 +1,80 @@
-# IR-GROUP-13
+# Autonomous sign inspection in unknown corridors
+
+Group 13's simulated TurtleBot3 starts with an empty map and a required count for each sign class. It explores an underground passage, confirms EXIT, VALVE and ELECTRIC signs with a camera, and returns their 3-D map positions and evidence images. We compare keeping a frontier goal with replacing it when the laser has already mapped much of the destination.
+
+Use this directory as the repository root. All inputs needed for the two result tables are included. The quickest check is the archived analysis below. The live route needs a Linux ROS installation. Commands assume Bash, a fresh terminal and a working directory at the repository root.
+
+## Reproduce the paper in one command
+
+With Python 3.12 and NumPy installed, run
+
+```bash
+python3 tools/reproduce.py
+```
+
+For a separate offline environment, run `python3 -m venv .venv`, then `.venv/bin/python -m pip install -r requirements-offline.txt` and `.venv/bin/python tools/reproduce.py`. For the offline tests, use `PATH="$PWD/.venv/bin:$PATH" bash tools/test.sh`. Keep the virtual environment out of the ROS build shell.
+
+| Output | What to check |
+|---|---|
+| derived/table1.csv | Six rows. Strict matches are 18/18 on Branch for each policy, 28/36 vs 23/36 on Loop and 25/36 vs 22/36 on Blocked. Times use completed runs. Distance uses all six. |
+| derived/runs.csv | 36 unique trials, including budget terminations. The 11 cm column is a post hoc sensitivity check. |
+| derived/switches.csv | Table II. Five requests, four first drives cancelled for a sign candidate, one immediate arrival and three eventual arrivals. |
+| derived/freeze.txt | 36 passes, with 12 warnings about unavailable active SLAM snapshots in the original D batch. |
+
+The script verifies hashes, runs the freeze checker, independently matches signs at each tolerance and compares results with the archived run and group tables. Re-running replaces the derived files. Use `--out other_directory` for a separate copy. To use the complete archive, pass `--archive /path/to/Robotics_v4_36runs_complete.zip`. Both inputs give the same tables.
+
+## Run one mission in Gazebo
+
+Use Ubuntu 24.04 with ROS 2 Jazzy and Gazebo Harmonic. Start with the [ROS Jazzy Ubuntu installation](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html). With the ROS apt sources configured, the main dependencies are
+
+```bash
+sudo apt install ros-jazzy-desktop ros-jazzy-ros-gz ros-jazzy-navigation2 \
+  ros-jazzy-nav2-bringup ros-jazzy-nav2-minimal-tb3-sim ros-jazzy-slam-toolbox \
+  ros-jazzy-cv-bridge ros-jazzy-xacro ros-jazzy-rosbag2-storage-mcap \
+  python3-colcon-common-extensions python3-numpy python3-scipy python3-yaml \
+  python3-opencv xvfb xauth
+bash tools/build.sh
+bash tools/run.sh branch proposed example_branch_01 81
+python3 tools/score_run.py results/example_branch_01
+```
+
+The build installs the interfaces, localisation and mission packages in a local colcon overlay. The run script starts the headless simulator, continuous detector, SLAM, Nav2 and mission controller. It records SLAM input, runs motion validation and checks the freeze. Use one mission at a time, a new ID and an unused ROS domain. The budget is 600 simulated seconds after readiness. Allow time for startup and shutdown. The launcher preserves previous runs and refuses duplicate IDs.
+
+Read `results/example_branch_01/summary.json` for termination, inventory and verified stop, `targets.csv` for positions, and `final_map.pgm` for the map. Look under `live_logs/example_branch_01` for harness output, active parameters and images. A freeze pass checks provenance. The mission outcome and positional matches are separate measurements. For a startup failure, retain the logs, check the build, ROS domain and sensor readiness, then retry with a fresh ID. If a config hash differs, check line endings before editing values. Two YAML files retain their original CRLF bytes through .gitattributes.
+
+For six runs per cell in the 3 × 2 design, `bash tools/matrix.sh newbatch 51` runs both policies sequentially for each trial, using domains 51–86. This is a new batch. Allow several hours and space for recordings. The script stops on harness or freeze failure. The original runs had uncontrolled seeds, two batches and two operators. Individual trajectories and timings vary. The original recording order is in the manifest.
+
+## Where the decisions happen
+
+| Stage | Implementation |
+|---|---|
+| Simulated robot and layouts | The pinned simulation tree in the integration directory contains the models, worlds, camera and laser configuration. |
+| Perception | Sheng Lin's continuous detector under a_live_continuous estimates the plate pose from its four corners. |
+| Localisation and scoring | Yuxuan Lu's members/yuxuan_lu/localization provides custom wheel odometry, timestamped transforms, the SLAM configuration and offline class/position scoring. |
+| Planning and action | Yutian Wu's 03_src/frontiers and 03_src/mission_control select reachable frontiers and schedule sign checks. 03_src/ros/g13_mission sends goals to Nav2, monitors cancellation and verifies stopping. |
+| Formal trials | Yuxuan Lu (B) ran twelve Loop and six Branch trials. Zhengpeng Ren (D) ran twelve Blocked and six Branch trials. **Yuxuan Lu consolidated both batches into the complete 36-run archive.** Yutian Wu independently rescored the archive and analysed the laser and route diagnostics. |
+
+The integration directory is `06_experiments/mission_integration_20261124`. Its name comes from the original harness. The source has already been assembled, so there is no need to run the historical prepare_workspace.py or create sibling checkouts. Older component notes describe development stages. The commands here apply to the delivered layout. Source pins are A 18ed6ef, B 60116ee, C 4749fd1, with freeze metadata at 544bde4. The auxiliary single-sign detector is pinned to 6306b80. Source hashes for the 68 frozen C files are checked byte for byte. The historical Windows manifest for 123 teammate files permits LF/CRLF equivalence. The live freeze checks the exact active scenario and SLAM file hashes.
+
+## Evidence and interpretation
+
+`evidence/formal.zip` contains unchanged selected files from Lu's archive, with member hashes in `evidence/files.json`. The complete archive has SHA-256 `61fe69b0d0f6ac997fc97cf8e27470dd59af35a264732e24679c5bcd7d7eecd1`. The compact copy includes all scoring inputs, transitions and navigation logs, plus the full decision inputs from the four runs that switched. Large image streams and bags remain in the original archive. The excluded startup attempt has its own manifest entry. Its rerun is included.
+
+For each switch, the script joins the request to its TICK, the subsequent cancellation acknowledgement, and the new navigation token. It supplies the same recorded candidate pair and state to both frozen policy functions. This evaluates the immediate choice at selected switch times. Only the Proposed continuation was recorded at those states. A first drive is the first token for the replacement. Eventual arrival requires an uncancelled status 4 for the same goal ID. Local map gain counts newly known 0.1 m probes within 1.5 m of that goal after the first action. It includes cells that could also have become known on the original route.
+
+The main inventory gate is 10 cm. At 25 cm the totals are 79 vs 78. Registrations are 79 each. Each policy had 90 truth opportunities, of which 84 were observable. Blocked has a hidden valve and a separate observable side-wall valve. Successful stopping and full registration are different outcomes. The two Loop switches came from one timeout. The shorter completed-run times cannot be attributed to those switches. The development replay and Wu's laser diagnostic are documented under evidence/notes. Recreating the laser refit requires Wu's separate scripts and the corresponding recordings. Its corrected poses do not enter the official scores.
+
+## Validation performed for this review
+
+```bash
+bash tools/test.sh
+bash tools/build.sh
+ROS_DOMAIN_ID=96 bash tools/test_ros.sh
+python3 tools/score_run.py evidence/verification
+```
+
+On 5 December 2026 a clean project directory in the existing ROS2-Ubuntu VM built all three packages. The 309 offline tests covered frontiers (68), mission control (138), registration (17), localisation and scoring (77), and detection (9). The ROS environment also ran 4 pose and 111 adapter tests. All passed. The offline script stages the original map fixtures in a temporary directory, preserving frozen test sources. The separate Branch Proposed validation registered three signs, matched all three at 10 cm and stopped at 114.201 simulated seconds. The first packaging check identified two line-ending mismatches. After restoring the frozen bytes, a second fresh build and run passed. Neither validation run enters the 36. Selected outputs are in evidence/verification. The full matrix and package installation on a blank OS were not repeated during this review.
+
+## AI assistance and submission
+
+ChatGPT and Codex assisted with report drafting, editing and formatting, analysis of archived records, the replay and reproduction scripts, packaging and validation. The formal results come from the team's original simulation runs. This records the assistance known for this revision. The team is collecting each member's tool use for its separate declaration. Confidential individual contribution reports belong in the separate submission channel.

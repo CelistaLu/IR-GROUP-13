@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.venv/
+build/
+install/
+log/
+/live_logs/
+/results/
+/derived/
+.DS_Store

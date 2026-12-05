@@ -1,0 +1,45 @@
+{
+  "analysis": "static 2D raster approximation; not Gazebo/vision validation",
+  "grid_resolution_m": 0.025,
+  "clearance_radius_m": 0.22,
+  "start_connected_area_m2": 13.458125000000003,
+  "touches_external_boundary": false,
+  "wall_count": 26,
+  "signs": [
+    {
+      "target": "sign_electric",
+      "sampled_visible_approach_count": 278,
+      "example": [
+        1.9999999999999787,
+        -0.5250000000000123
+      ]
+    },
+    {
+      "target": "sign_valve",
+      "sampled_visible_approach_count": 254,
+      "example": [
+        -1.1500000000000101,
+        1.4999999999999805
+      ]
+    },
+    {
+      "target": "sign_exit",
+      "sampled_visible_approach_count": 198,
+      "example": [
+        -3.125000000000003,
+        -0.5000000000000124
+      ]
+    }
+  ],
+  "saved_pgm": {
+    "shape": [
+      139,
+      143
+    ],
+    "pixel_counts": {
+      "0": 840,
+      "205": 11268,
+      "254": 7769
+    }
+  }
+}

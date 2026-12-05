@@ -1,0 +1,8 @@
+Starting >>> g13_interfaces
+Finished <<< g13_interfaces [4.58s]
+Starting >>> g13_localization
+Finished <<< g13_localization [0.80s]
+Starting >>> g13_mission
+Finished <<< g13_mission [0.87s]
+
+Summary: 3 packages finished [6.37s]

@@ -1,0 +1,29 @@
+# Runtime inventory only: no target positions, reachability or saved maps.
+# IDs are an interface allow-list, not evidence that A can recognise instances.
+branch:
+  world_file: config/underground_branch_signs.sdf.xacro
+  spawn: [-2.0, 0.0, 0.01, 0.0]
+  targets:
+    sign_electric: ELECTRIC
+    sign_valve: VALVE
+    sign_exit: EXIT
+loop:
+  world_file: config/underground_loop_obstacles_signs.sdf.xacro
+  spawn: [-4.5, 0.0, 0.01, 0.0]
+  targets:
+    loop_sign_exit_00: EXIT
+    loop_sign_exit_01: EXIT
+    loop_sign_valve_02: VALVE
+    loop_sign_valve_03: VALVE
+    loop_sign_electric_04: ELECTRIC
+    loop_sign_electric_05: ELECTRIC
+blocked:
+  world_file: config/underground_blocked.sdf.xacro
+  spawn: [-4.5, 0.0, 0.01, 0.0]
+  targets:
+    loop_sign_exit_00: EXIT
+    loop_sign_exit_01: EXIT
+    loop_sign_valve_02: VALVE
+    loop_sign_valve_03: VALVE
+    loop_sign_electric_04: ELECTRIC
+    loop_sign_electric_05: ELECTRIC

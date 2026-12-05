@@ -1,0 +1,5 @@
+06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/src/g13_localization/config/slam.yaml -text
+06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/src/g13_localization/config/scenarios.yaml -text
+
+*.py text eol=lf
+*.sh text eol=lf

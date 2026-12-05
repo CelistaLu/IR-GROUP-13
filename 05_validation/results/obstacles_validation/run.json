@@ -1,0 +1,4320 @@
+{
+  "reason": "cleanup_attempt_limit",
+  "parameters": {
+    "output": "C_Exploration_Mission/05_validation/results/obstacles_validation",
+    "budget": 600.0,
+    "goal_timeout": 60.0
+  },
+  "distance_m": 84.18773196982522,
+  "shared_frontier_settings": {
+    "clearance": 0.23,
+    "min_goal_distance": 0.65,
+    "candidate_spacing": 0.65,
+    "gain_radius": 1.5,
+    "minimum_gain_m2": 0.12,
+    "visit_radius": 0.65,
+    "local_change_m2": 0.2,
+    "low_gain_m2": 0.12,
+    "max_low_gain_visits": 2,
+    "cooldown_s": 30.0,
+    "cleanup_view_clearance": 0.35,
+    "cleanup_max_attempts": 6,
+    "cleanup_no_gain_limit": 2
+  },
+  "cancel_acknowledged": true,
+  "samples": [
+    {
+      "elapsed_wall_s": 2.2524187540000185,
+      "sim_time_s": 66.528,
+      "map_to_odom_stamp_s": 68.51,
+      "odom_to_base_stamp_s": 66.528,
+      "x": -0.00418018332338154,
+      "y": -8.598206459642009e-06,
+      "known_area_m2": 3.8450001145899306,
+      "free_area_m2": 3.5875001069158325
+    },
+    {
+      "elapsed_wall_s": 3.253348208000034,
+      "sim_time_s": 67.53,
+      "map_to_odom_stamp_s": 69.509,
+      "odom_to_base_stamp_s": 67.5,
+      "x": -0.10691376125357731,
+      "y": -0.00794890026846098,
+      "known_area_m2": 3.8450001145899306,
+      "free_area_m2": 3.5875001069158325
+    },
+    {
+      "elapsed_wall_s": 4.253505027000017,
+      "sim_time_s": 68.529,
+      "map_to_odom_stamp_s": 70.511,
+      "odom_to_base_stamp_s": 68.508,
+      "x": -0.15954273888382525,
+      "y": -0.02363003220298201,
+      "known_area_m2": 3.8450001145899306,
+      "free_area_m2": 3.5875001069158325
+    },
+    {
+      "elapsed_wall_s": 5.253546740000047,
+      "sim_time_s": 69.531,
+      "map_to_odom_stamp_s": 71.531,
+      "odom_to_base_stamp_s": 69.516,
+      "x": -0.13396870256234183,
+      "y": 0.003473549302830282,
+      "known_area_m2": 3.8450001145899306,
+      "free_area_m2": 3.5875001069158325
+    },
+    {
+      "elapsed_wall_s": 6.253561493999996,
+      "sim_time_s": 70.53,
+      "map_to_odom_stamp_s": 72.53,
+      "odom_to_base_stamp_s": 70.524,
+      "x": -0.12361391255999826,
+      "y": 0.02951817381349732,
+      "known_area_m2": 3.8450001145899306,
+      "free_area_m2": 3.5875001069158325
+    },
+    {
+      "elapsed_wall_s": 7.253870298000038,
+      "sim_time_s": 71.529,
+      "map_to_odom_stamp_s": 73.511,
+      "odom_to_base_stamp_s": 71.496,
+      "x": -0.14285823205255702,
+      "y": 0.10868323273660045,
+      "known_area_m2": 3.8450001145899306,
+      "free_area_m2": 3.5875001069158325
+    },
+    {
+      "elapsed_wall_s": 8.255856847000018,
+      "sim_time_s": 72.534,
+      "map_to_odom_stamp_s": 74.531,
+      "odom_to_base_stamp_s": 72.504,
+      "x": -0.1141366216389012,
+      "y": 0.07971734776863838,
+      "known_area_m2": 3.8450001145899306,
+      "free_area_m2": 3.5875001069158325
+    },
+    {
+      "elapsed_wall_s": 9.25786401900001,
+      "sim_time_s": 73.536,
+      "map_to_odom_stamp_s": 75.53,
+      "odom_to_base_stamp_s": 73.512,
+      "x": -0.1820992745314581,
+      "y": 0.1418830875398976,
+      "known_area_m2": 3.8450001145899306,
+      "free_area_m2": 3.5875001069158325
+    },
+    {
+      "elapsed_wall_s": 10.26002401400001,
+      "sim_time_s": 74.538,
+      "map_to_odom_stamp_s": 76.529,
+      "odom_to_base_stamp_s": 74.52,
+      "x": -0.2958540903622973,
+      "y": 0.25686568149127836,
+      "known_area_m2": 3.8450001145899306,
+      "free_area_m2": 3.5875001069158325
+    },
+    {
+      "elapsed_wall_s": 11.261828769000033,
+      "sim_time_s": 75.54,
+      "map_to_odom_stamp_s": 77.531,
+      "odom_to_base_stamp_s": 75.528,
+      "x": -0.38842170056268854,
+      "y": 0.43265582174570943,
+      "known_area_m2": 3.8450001145899306,
+      "free_area_m2": 3.5875001069158325
+    },
+    {
+      "elapsed_wall_s": 12.262123914000028,
+      "sim_time_s": 76.539,
+      "map_to_odom_stamp_s": 78.53,
+      "odom_to_base_stamp_s": 76.536,
+      "x": -0.4200508961194172,
+      "y": 0.732488021461737,
+      "known_area_m2": 3.8450001145899306,
+      "free_area_m2": 3.5875001069158325
+    },
+    {
+      "elapsed_wall_s": 13.262764181000023,
+      "sim_time_s": 77.541,
+      "map_to_odom_stamp_s": 79.529,
+      "odom_to_base_stamp_s": 77.508,
+      "x": -0.34420961908073966,
+      "y": 1.0126401655103545,
+      "known_area_m2": 3.8450001145899306,
+      "free_area_m2": 3.5875001069158325
+    },
+    {
+      "elapsed_wall_s": 14.264848434000044,
+      "sim_time_s": 78.543,
+      "map_to_odom_stamp_s": 80.531,
+      "odom_to_base_stamp_s": 78.516,
+      "x": -0.15286206630485347,
+      "y": 1.247059831677556,
+      "known_area_m2": 13.117500390931967,
+      "free_area_m2": 12.332500367537143
+    },
+    {
+      "elapsed_wall_s": 15.267001825000023,
+      "sim_time_s": 79.545,
+      "map_to_odom_stamp_s": 81.53,
+      "odom_to_base_stamp_s": 79.524,
+      "x": -0.0241204551298885,
+      "y": 1.3263266510616682,
+      "known_area_m2": 13.117500390931967,
+      "free_area_m2": 12.332500367537143
+    },
+    {
+      "elapsed_wall_s": 16.268744475999995,
+      "sim_time_s": 80.547,
+      "map_to_odom_stamp_s": 82.529,
+      "odom_to_base_stamp_s": 80.532,
+      "x": -0.034569391727280865,
+      "y": 1.3371066665401898,
+      "known_area_m2": 13.117500390931967,
+      "free_area_m2": 12.332500367537143
+    },
+    {
+      "elapsed_wall_s": 17.27085250600004,
+      "sim_time_s": 81.549,
+      "map_to_odom_stamp_s": 83.528,
+      "odom_to_base_stamp_s": 81.54,
+      "x": -0.034569391727280865,
+      "y": 1.3371066665401898,
+      "known_area_m2": 13.117500390931967,
+      "free_area_m2": 12.332500367537143
+    },
+    {
+      "elapsed_wall_s": 18.272958087999996,
+      "sim_time_s": 82.551,
+      "map_to_odom_stamp_s": 84.53,
+      "odom_to_base_stamp_s": 82.548,
+      "x": -0.034569391727280865,
+      "y": 1.3371066665401898,
+      "known_area_m2": 13.117500390931967,
+      "free_area_m2": 12.332500367537143
+    },
+    {
+      "elapsed_wall_s": 19.27343206300003,
+      "sim_time_s": 83.55,
+      "map_to_odom_stamp_s": 85.529,
+      "odom_to_base_stamp_s": 83.52,
+      "x": -0.00012713052340091596,
+      "y": 1.3435407393615197,
+      "known_area_m2": 15.600000464916233,
+      "free_area_m2": 14.657500436827544
+    },
+    {
+      "elapsed_wall_s": 20.273654831999977,
+      "sim_time_s": 84.549,
+      "map_to_odom_stamp_s": 86.549,
+      "odom_to_base_stamp_s": 84.528,
+      "x": 0.23734141397692662,
+      "y": 1.3876835525170426,
+      "known_area_m2": 15.600000464916233,
+      "free_area_m2": 14.657500436827544
+    },
+    {
+      "elapsed_wall_s": 21.27580413300001,
+      "sim_time_s": 85.554,
+      "map_to_odom_stamp_s": 87.551,
+      "odom_to_base_stamp_s": 85.536,
+      "x": 0.5218806073136213,
+      "y": 1.4930492684173944,
+      "known_area_m2": 15.600000464916233,
+      "free_area_m2": 14.657500436827544
+    },
+    {
+      "elapsed_wall_s": 22.276106851000065,
+      "sim_time_s": 86.553,
+      "map_to_odom_stamp_s": 88.55,
+      "odom_to_base_stamp_s": 86.544,
+      "x": 0.7107368551846738,
+      "y": 1.662786961570631,
+      "known_area_m2": 15.600000464916233,
+      "free_area_m2": 14.657500436827544
+    },
+    {
+      "elapsed_wall_s": 23.27641601900001,
+      "sim_time_s": 87.552,
+      "map_to_odom_stamp_s": 89.549,
+      "odom_to_base_stamp_s": 87.552,
+      "x": 0.8474968024055088,
+      "y": 1.9237598862574952,
+      "known_area_m2": 15.600000464916233,
+      "free_area_m2": 14.657500436827544
+    },
+    {
+      "elapsed_wall_s": 24.276443103000076,
+      "sim_time_s": 88.554,
+      "map_to_odom_stamp_s": 90.551,
+      "odom_to_base_stamp_s": 88.524,
+      "x": 0.9186519451539205,
+      "y": 2.119476856444158,
+      "known_area_m2": 17.507500521764165,
+      "free_area_m2": 16.435000489801173
+    },
+    {
+      "elapsed_wall_s": 25.276557834000016,
+      "sim_time_s": 89.553,
+      "map_to_odom_stamp_s": 91.55,
+      "odom_to_base_stamp_s": 89.532,
+      "x": 0.967918602160187,
+      "y": 2.224922697279664,
+      "known_area_m2": 17.507500521764165,
+      "free_area_m2": 16.435000489801173
+    },
+    {
+      "elapsed_wall_s": 26.277018287999965,
+      "sim_time_s": 90.555,
+      "map_to_odom_stamp_s": 92.549,
+      "odom_to_base_stamp_s": 90.54,
+      "x": 1.006897370598415,
+      "y": 2.257470124188739,
+      "known_area_m2": 17.507500521764165,
+      "free_area_m2": 16.435000489801173
+    },
+    {
+      "elapsed_wall_s": 27.27889063599997,
+      "sim_time_s": 91.557,
+      "map_to_odom_stamp_s": 93.551,
+      "odom_to_base_stamp_s": 91.548,
+      "x": 1.235115566434468,
+      "y": 2.294099568784303,
+      "known_area_m2": 17.507500521764165,
+      "free_area_m2": 16.435000489801173
+    },
+    {
+      "elapsed_wall_s": 28.280935129000056,
+      "sim_time_s": 92.559,
+      "map_to_odom_stamp_s": 94.55,
+      "odom_to_base_stamp_s": 92.556,
+      "x": 1.5871504059216914,
+      "y": 2.227651096190002,
+      "known_area_m2": 17.507500521764165,
+      "free_area_m2": 16.435000489801173
+    },
+    {
+      "elapsed_wall_s": 29.28280650000005,
+      "sim_time_s": 93.561,
+      "map_to_odom_stamp_s": 95.549,
+      "odom_to_base_stamp_s": 93.528,
+      "x": 1.807188339679891,
+      "y": 2.071465443218009,
+      "known_area_m2": 20.3650006069243,
+      "free_area_m2": 19.135000570267444
+    },
+    {
+      "elapsed_wall_s": 30.28484204900002,
+      "sim_time_s": 94.563,
+      "map_to_odom_stamp_s": 96.551,
+      "odom_to_base_stamp_s": 94.536,
+      "x": 1.8297082835707408,
+      "y": 2.0411456742317378,
+      "known_area_m2": 20.3650006069243,
+      "free_area_m2": 19.135000570267444
+    },
+    {
+      "elapsed_wall_s": 31.28594468900002,
+      "sim_time_s": 95.562,
+      "map_to_odom_stamp_s": 97.55,
+      "odom_to_base_stamp_s": 95.544,
+      "x": 1.879158447840336,
+      "y": 2.082411672931585,
+      "known_area_m2": 20.3650006069243,
+      "free_area_m2": 19.135000570267444
+    },
+    {
+      "elapsed_wall_s": 32.288823896,
+      "sim_time_s": 96.567,
+      "map_to_odom_stamp_s": 98.549,
+      "odom_to_base_stamp_s": 96.552,
+      "x": 1.8796642923965734,
+      "y": 2.0828338838621567,
+      "known_area_m2": 20.3650006069243,
+      "free_area_m2": 19.135000570267444
+    },
+    {
+      "elapsed_wall_s": 33.29079587899997,
+      "sim_time_s": 97.569,
+      "map_to_odom_stamp_s": 99.551,
+      "odom_to_base_stamp_s": 97.56,
+      "x": 1.8796642923965734,
+      "y": 2.0828338838621567,
+      "known_area_m2": 20.3650006069243,
+      "free_area_m2": 19.135000570267444
+    },
+    {
+      "elapsed_wall_s": 34.29084042400001,
+      "sim_time_s": 98.568,
+      "map_to_odom_stamp_s": 100.55,
+      "odom_to_base_stamp_s": 98.568,
+      "x": 1.9217972656856903,
+      "y": 2.114128628429534,
+      "known_area_m2": 23.222500692084438,
+      "free_area_m2": 21.84250065095723
+    },
+    {
+      "elapsed_wall_s": 35.29182603800001,
+      "sim_time_s": 99.57,
+      "map_to_odom_stamp_s": 101.549,
+      "odom_to_base_stamp_s": 99.54,
+      "x": 2.0628904910811956,
+      "y": 2.222969665264883,
+      "known_area_m2": 23.222500692084438,
+      "free_area_m2": 21.84250065095723
+    },
+    {
+      "elapsed_wall_s": 36.29338223899998,
+      "sim_time_s": 100.569,
+      "map_to_odom_stamp_s": 102.551,
+      "odom_to_base_stamp_s": 100.548,
+      "x": 2.1809912610275153,
+      "y": 2.3255129463186406,
+      "known_area_m2": 23.222500692084438,
+      "free_area_m2": 21.84250065095723
+    },
+    {
+      "elapsed_wall_s": 37.29339590600006,
+      "sim_time_s": 101.571,
+      "map_to_odom_stamp_s": 103.55,
+      "odom_to_base_stamp_s": 101.556,
+      "x": 2.23320116091641,
+      "y": 2.3943527362843904,
+      "known_area_m2": 23.222500692084438,
+      "free_area_m2": 21.84250065095723
+    },
+    {
+      "elapsed_wall_s": 38.29340962099997,
+      "sim_time_s": 102.57,
+      "map_to_odom_stamp_s": 104.549,
+      "odom_to_base_stamp_s": 102.564,
+      "x": 2.2342253875137885,
+      "y": 2.3894052579515455,
+      "known_area_m2": 23.222500692084438,
+      "free_area_m2": 21.84250065095723
+    },
+    {
+      "elapsed_wall_s": 39.293563989999996,
+      "sim_time_s": 103.569,
+      "map_to_odom_stamp_s": 105.569,
+      "odom_to_base_stamp_s": 103.536,
+      "x": 2.286806199345002,
+      "y": 2.342778265022499,
+      "known_area_m2": 25.195000750869518,
+      "free_area_m2": 23.65500070497394
+    },
+    {
+      "elapsed_wall_s": 40.293641906000005,
+      "sim_time_s": 104.571,
+      "map_to_odom_stamp_s": 106.571,
+      "odom_to_base_stamp_s": 104.544,
+      "x": 2.5400155276732774,
+      "y": 2.273343470203596,
+      "known_area_m2": 25.195000750869518,
+      "free_area_m2": 23.65500070497394
+    },
+    {
+      "elapsed_wall_s": 41.29479781499998,
+      "sim_time_s": 105.573,
+      "map_to_odom_stamp_s": 107.57,
+      "odom_to_base_stamp_s": 105.552,
+      "x": 2.99711965836875,
+      "y": 2.278146029536327,
+      "known_area_m2": 25.195000750869518,
+      "free_area_m2": 23.65500070497394
+    },
+    {
+      "elapsed_wall_s": 42.29679625199998,
+      "sim_time_s": 106.575,
+      "map_to_odom_stamp_s": 108.569,
+      "odom_to_base_stamp_s": 106.56,
+      "x": 3.4600469865955583,
+      "y": 2.304542630296896,
+      "known_area_m2": 25.195000750869518,
+      "free_area_m2": 23.65500070497394
+    },
+    {
+      "elapsed_wall_s": 43.29880632600003,
+      "sim_time_s": 107.577,
+      "map_to_odom_stamp_s": 109.571,
+      "odom_to_base_stamp_s": 107.568,
+      "x": 3.912775156729239,
+      "y": 2.321322832036631,
+      "known_area_m2": 25.195000750869518,
+      "free_area_m2": 23.65500070497394
+    },
+    {
+      "elapsed_wall_s": 44.29878828400007,
+      "sim_time_s": 108.576,
+      "map_to_odom_stamp_s": 110.57,
+      "odom_to_base_stamp_s": 108.54,
+      "x": 4.355183048280546,
+      "y": 2.3853070091859903,
+      "known_area_m2": 28.415000846832996,
+      "free_area_m2": 26.57000079184771
+    },
+    {
+      "elapsed_wall_s": 45.299824071000046,
+      "sim_time_s": 109.578,
+      "map_to_odom_stamp_s": 111.569,
+      "odom_to_base_stamp_s": 109.548,
+      "x": 4.796832878440342,
+      "y": 2.4895418565398155,
+      "known_area_m2": 28.415000846832996,
+      "free_area_m2": 26.57000079184771
+    },
+    {
+      "elapsed_wall_s": 46.30064589199998,
+      "sim_time_s": 110.577,
+      "map_to_odom_stamp_s": 112.571,
+      "odom_to_base_stamp_s": 110.556,
+      "x": 5.207542075845877,
+      "y": 2.6031004379498506,
+      "known_area_m2": 28.415000846832996,
+      "free_area_m2": 26.57000079184771
+    },
+    {
+      "elapsed_wall_s": 47.300856201000045,
+      "sim_time_s": 111.579,
+      "map_to_odom_stamp_s": 113.57,
+      "odom_to_base_stamp_s": 111.564,
+      "x": 5.5056352808882485,
+      "y": 2.635358502256252,
+      "known_area_m2": 28.415000846832996,
+      "free_area_m2": 26.57000079184771
+    },
+    {
+      "elapsed_wall_s": 48.30284389700006,
+      "sim_time_s": 112.581,
+      "map_to_odom_stamp_s": 114.569,
+      "odom_to_base_stamp_s": 112.572,
+      "x": 5.687573379858509,
+      "y": 2.558261844421132,
+      "known_area_m2": 28.415000846832996,
+      "free_area_m2": 26.57000079184771
+    },
+    {
+      "elapsed_wall_s": 49.30493936099998,
+      "sim_time_s": 113.583,
+      "map_to_odom_stamp_s": 115.571,
+      "odom_to_base_stamp_s": 113.58,
+      "x": 5.721819217421423,
+      "y": 2.5262517798366333,
+      "known_area_m2": 32.430000966489324,
+      "free_area_m2": 30.110000897347934
+    },
+    {
+      "elapsed_wall_s": 50.30687777899999,
+      "sim_time_s": 114.585,
+      "map_to_odom_stamp_s": 116.57,
+      "odom_to_base_stamp_s": 114.552,
+      "x": 5.7218003791916106,
+      "y": 2.526339935724702,
+      "known_area_m2": 32.430000966489324,
+      "free_area_m2": 30.110000897347934
+    },
+    {
+      "elapsed_wall_s": 51.30878045900005,
+      "sim_time_s": 115.587,
+      "map_to_odom_stamp_s": 117.569,
+      "odom_to_base_stamp_s": 115.56,
+      "x": 5.7218003791916106,
+      "y": 2.526339935724702,
+      "known_area_m2": 32.430000966489324,
+      "free_area_m2": 30.110000897347934
+    },
+    {
+      "elapsed_wall_s": 52.310822597000026,
+      "sim_time_s": 116.589,
+      "map_to_odom_stamp_s": 118.571,
+      "odom_to_base_stamp_s": 116.568,
+      "x": 5.7218003791916106,
+      "y": 2.526339935724702,
+      "known_area_m2": 32.430000966489324,
+      "free_area_m2": 30.110000897347934
+    },
+    {
+      "elapsed_wall_s": 53.31297790700006,
+      "sim_time_s": 117.591,
+      "map_to_odom_stamp_s": 119.57,
+      "odom_to_base_stamp_s": 117.576,
+      "x": 5.7218003791916106,
+      "y": 2.526339935724702,
+      "known_area_m2": 32.430000966489324,
+      "free_area_m2": 30.110000897347934
+    },
+    {
+      "elapsed_wall_s": 54.31343990900001,
+      "sim_time_s": 118.59,
+      "map_to_odom_stamp_s": 120.59,
+      "odom_to_base_stamp_s": 118.584,
+      "x": 5.714202358429595,
+      "y": 2.569800646178892,
+      "known_area_m2": 32.430000966489324,
+      "free_area_m2": 30.110000897347934
+    },
+    {
+      "elapsed_wall_s": 55.313514569999995,
+      "sim_time_s": 119.589,
+      "map_to_odom_stamp_s": 121.589,
+      "odom_to_base_stamp_s": 119.556,
+      "x": 5.664182016664387,
+      "y": 2.7588776958619023,
+      "known_area_m2": 32.430000966489324,
+      "free_area_m2": 30.110000897347934
+    },
+    {
+      "elapsed_wall_s": 56.31362009000003,
+      "sim_time_s": 120.591,
+      "map_to_odom_stamp_s": 122.591,
+      "odom_to_base_stamp_s": 120.564,
+      "x": 5.641699694299001,
+      "y": 2.8053468972299704,
+      "known_area_m2": 32.430000966489324,
+      "free_area_m2": 30.110000897347934
+    },
+    {
+      "elapsed_wall_s": 57.31455772800001,
+      "sim_time_s": 121.59,
+      "map_to_odom_stamp_s": 123.59,
+      "odom_to_base_stamp_s": 121.572,
+      "x": 5.692648647785815,
+      "y": 2.78727037224469,
+      "known_area_m2": 32.430000966489324,
+      "free_area_m2": 30.110000897347934
+    },
+    {
+      "elapsed_wall_s": 58.31467190200004,
+      "sim_time_s": 122.592,
+      "map_to_odom_stamp_s": 124.589,
+      "odom_to_base_stamp_s": 122.58,
+      "x": 5.863503456117928,
+      "y": 2.803992295196073,
+      "known_area_m2": 32.430000966489324,
+      "free_area_m2": 30.110000897347934
+    },
+    {
+      "elapsed_wall_s": 59.314699975999986,
+      "sim_time_s": 123.591,
+      "map_to_odom_stamp_s": 125.591,
+      "odom_to_base_stamp_s": 123.588,
+      "x": 6.224092798911006,
+      "y": 2.9013582292312847,
+      "known_area_m2": 32.430000966489324,
+      "free_area_m2": 30.110000897347934
+    },
+    {
+      "elapsed_wall_s": 60.31472116000003,
+      "sim_time_s": 124.59,
+      "map_to_odom_stamp_s": 126.59,
+      "odom_to_base_stamp_s": 124.56,
+      "x": 6.661353968583013,
+      "y": 2.950851171130556,
+      "known_area_m2": 32.430000966489324,
+      "free_area_m2": 30.110000897347934
+    },
+    {
+      "elapsed_wall_s": 61.31680507599998,
+      "sim_time_s": 125.595,
+      "map_to_odom_stamp_s": 127.589,
+      "odom_to_base_stamp_s": 125.568,
+      "x": 7.119615177756731,
+      "y": 2.8854439358749775,
+      "known_area_m2": 32.430000966489324,
+      "free_area_m2": 30.110000897347934
+    },
+    {
+      "elapsed_wall_s": 62.31886367300007,
+      "sim_time_s": 126.597,
+      "map_to_odom_stamp_s": 128.591,
+      "odom_to_base_stamp_s": 126.576,
+      "x": 7.583096662218971,
+      "y": 2.8069096346809173,
+      "known_area_m2": 32.430000966489324,
+      "free_area_m2": 30.110000897347934
+    },
+    {
+      "elapsed_wall_s": 63.32082142799999,
+      "sim_time_s": 127.599,
+      "map_to_odom_stamp_s": 129.59,
+      "odom_to_base_stamp_s": 127.584,
+      "x": 8.03451116228659,
+      "y": 2.731224467401578,
+      "known_area_m2": 32.430000966489324,
+      "free_area_m2": 30.110000897347934
+    },
+    {
+      "elapsed_wall_s": 64.322859661,
+      "sim_time_s": 128.601,
+      "map_to_odom_stamp_s": 130.589,
+      "odom_to_base_stamp_s": 128.592,
+      "x": 8.403641881371309,
+      "y": 2.6745199677322002,
+      "known_area_m2": 35.88000106930733,
+      "free_area_m2": 33.25250099100173
+    },
+    {
+      "elapsed_wall_s": 65.32302301199996,
+      "sim_time_s": 129.6,
+      "map_to_odom_stamp_s": 131.591,
+      "odom_to_base_stamp_s": 129.6,
+      "x": 8.56956618425793,
+      "y": 2.545808218859152,
+      "known_area_m2": 35.88000106930733,
+      "free_area_m2": 33.25250099100173
+    },
+    {
+      "elapsed_wall_s": 66.32398507199997,
+      "sim_time_s": 130.602,
+      "map_to_odom_stamp_s": 132.59,
+      "odom_to_base_stamp_s": 130.572,
+      "x": 8.580616599024111,
+      "y": 2.5180580950767073,
+      "known_area_m2": 35.88000106930733,
+      "free_area_m2": 33.25250099100173
+    },
+    {
+      "elapsed_wall_s": 67.32471200100002,
+      "sim_time_s": 131.601,
+      "map_to_odom_stamp_s": 133.589,
+      "odom_to_base_stamp_s": 131.58,
+      "x": 8.586351601077887,
+      "y": 2.5282165805914394,
+      "known_area_m2": 35.88000106930733,
+      "free_area_m2": 33.25250099100173
+    },
+    {
+      "elapsed_wall_s": 68.32475168499997,
+      "sim_time_s": 132.603,
+      "map_to_odom_stamp_s": 134.591,
+      "odom_to_base_stamp_s": 132.588,
+      "x": 8.586351601077885,
+      "y": 2.5282165805914367,
+      "known_area_m2": 35.88000106930733,
+      "free_area_m2": 33.25250099100173
+    },
+    {
+      "elapsed_wall_s": 69.32583707500004,
+      "sim_time_s": 133.602,
+      "map_to_odom_stamp_s": 135.59,
+      "odom_to_base_stamp_s": 133.596,
+      "x": 8.569740025668398,
+      "y": 2.512428854175382,
+      "known_area_m2": 38.60500115051867,
+      "free_area_m2": 35.86000106871129
+    },
+    {
+      "elapsed_wall_s": 70.32589020000006,
+      "sim_time_s": 134.604,
+      "map_to_odom_stamp_s": 136.589,
+      "odom_to_base_stamp_s": 134.568,
+      "x": 8.531786792308663,
+      "y": 2.448534020036688,
+      "known_area_m2": 38.60500115051867,
+      "free_area_m2": 35.86000106871129
+    },
+    {
+      "elapsed_wall_s": 71.327970558,
+      "sim_time_s": 135.606,
+      "map_to_odom_stamp_s": 137.591,
+      "odom_to_base_stamp_s": 135.576,
+      "x": 8.492739104077426,
+      "y": 2.1598438579568033,
+      "known_area_m2": 38.60500115051867,
+      "free_area_m2": 35.86000106871129
+    },
+    {
+      "elapsed_wall_s": 72.32978183100005,
+      "sim_time_s": 136.608,
+      "map_to_odom_stamp_s": 138.59,
+      "odom_to_base_stamp_s": 136.584,
+      "x": 8.505858516062,
+      "y": 1.709102030557754,
+      "known_area_m2": 38.60500115051867,
+      "free_area_m2": 35.86000106871129
+    },
+    {
+      "elapsed_wall_s": 73.33182822999999,
+      "sim_time_s": 137.61,
+      "map_to_odom_stamp_s": 139.589,
+      "odom_to_base_stamp_s": 137.592,
+      "x": 8.532834640609845,
+      "y": 1.2454908106520126,
+      "known_area_m2": 38.60500115051867,
+      "free_area_m2": 35.86000106871129
+    },
+    {
+      "elapsed_wall_s": 74.33340752300006,
+      "sim_time_s": 138.609,
+      "map_to_odom_stamp_s": 140.591,
+      "odom_to_base_stamp_s": 138.6,
+      "x": 8.502730344910923,
+      "y": 0.8221299328245337,
+      "known_area_m2": 44.53500132724644,
+      "free_area_m2": 41.550001238286505
+    },
+    {
+      "elapsed_wall_s": 75.33338645099997,
+      "sim_time_s": 139.611,
+      "map_to_odom_stamp_s": 141.611,
+      "odom_to_base_stamp_s": 139.608,
+      "x": 8.497193374655794,
+      "y": 0.617480056312631,
+      "known_area_m2": 44.53500132724644,
+      "free_area_m2": 41.550001238286505
+    },
+    {
+      "elapsed_wall_s": 76.33482714799999,
+      "sim_time_s": 140.613,
+      "map_to_odom_stamp_s": 142.61,
+      "odom_to_base_stamp_s": 140.58,
+      "x": 8.497193374655794,
+      "y": 0.617480056312631,
+      "known_area_m2": 44.53500132724644,
+      "free_area_m2": 41.550001238286505
+    },
+    {
+      "elapsed_wall_s": 77.336802331,
+      "sim_time_s": 141.615,
+      "map_to_odom_stamp_s": 143.609,
+      "odom_to_base_stamp_s": 141.588,
+      "x": 8.507193374655794,
+      "y": 0.6174800563126327,
+      "known_area_m2": 44.53500132724644,
+      "free_area_m2": 41.550001238286505
+    },
+    {
+      "elapsed_wall_s": 78.33885110900002,
+      "sim_time_s": 142.617,
+      "map_to_odom_stamp_s": 144.611,
+      "odom_to_base_stamp_s": 142.596,
+      "x": 8.507193374655794,
+      "y": 0.6174800563126327,
+      "known_area_m2": 44.53500132724644,
+      "free_area_m2": 41.550001238286505
+    },
+    {
+      "elapsed_wall_s": 79.34082379700004,
+      "sim_time_s": 143.619,
+      "map_to_odom_stamp_s": 145.61,
+      "odom_to_base_stamp_s": 143.604,
+      "x": 8.506277326120893,
+      "y": 0.5815495631478854,
+      "known_area_m2": 46.76750139378012,
+      "free_area_m2": 43.602501299455774
+    },
+    {
+      "elapsed_wall_s": 80.34279996900005,
+      "sim_time_s": 144.621,
+      "map_to_odom_stamp_s": 146.609,
+      "odom_to_base_stamp_s": 144.612,
+      "x": 8.469311501211353,
+      "y": 0.36280945961256983,
+      "known_area_m2": 46.76750139378012,
+      "free_area_m2": 43.602501299455774
+    },
+    {
+      "elapsed_wall_s": 81.34491892700004,
+      "sim_time_s": 145.623,
+      "map_to_odom_stamp_s": 147.611,
+      "odom_to_base_stamp_s": 145.62,
+      "x": 8.362001872983951,
+      "y": 0.0777018380672385,
+      "known_area_m2": 46.76750139378012,
+      "free_area_m2": 43.602501299455774
+    },
+    {
+      "elapsed_wall_s": 82.34709667099997,
+      "sim_time_s": 146.625,
+      "map_to_odom_stamp_s": 148.61,
+      "odom_to_base_stamp_s": 146.592,
+      "x": 8.236439866592407,
+      "y": -0.2889449237119083,
+      "known_area_m2": 46.76750139378012,
+      "free_area_m2": 43.602501299455774
+    },
+    {
+      "elapsed_wall_s": 83.34714183500006,
+      "sim_time_s": 147.624,
+      "map_to_odom_stamp_s": 149.609,
+      "odom_to_base_stamp_s": 147.6,
+      "x": 8.174334623998579,
+      "y": -0.7085902319630203,
+      "known_area_m2": 46.76750139378012,
+      "free_area_m2": 43.602501299455774
+    },
+    {
+      "elapsed_wall_s": 84.34741504599998,
+      "sim_time_s": 148.623,
+      "map_to_odom_stamp_s": 150.611,
+      "odom_to_base_stamp_s": 148.608,
+      "x": 8.195343814486677,
+      "y": -1.1030122878597661,
+      "known_area_m2": 49.9025014872104,
+      "free_area_m2": 46.49000138550998
+    },
+    {
+      "elapsed_wall_s": 85.34979527700006,
+      "sim_time_s": 149.628,
+      "map_to_odom_stamp_s": 151.61,
+      "odom_to_base_stamp_s": 149.616,
+      "x": 8.284576327206999,
+      "y": -1.3745879144474895,
+      "known_area_m2": 49.9025014872104,
+      "free_area_m2": 46.49000138550998
+    },
+    {
+      "elapsed_wall_s": 86.35184711699998,
+      "sim_time_s": 150.63,
+      "map_to_odom_stamp_s": 152.609,
+      "odom_to_base_stamp_s": 150.624,
+      "x": 8.51230779821026,
+      "y": -1.6267492348136252,
+      "known_area_m2": 49.9025014872104,
+      "free_area_m2": 46.49000138550998
+    },
+    {
+      "elapsed_wall_s": 87.35344779400003,
+      "sim_time_s": 151.629,
+      "map_to_odom_stamp_s": 153.611,
+      "odom_to_base_stamp_s": 151.596,
+      "x": 8.689947646559986,
+      "y": -1.7168526149374046,
+      "known_area_m2": 49.9025014872104,
+      "free_area_m2": 46.49000138550998
+    },
+    {
+      "elapsed_wall_s": 88.353490625,
+      "sim_time_s": 152.631,
+      "map_to_odom_stamp_s": 154.61,
+      "odom_to_base_stamp_s": 152.604,
+      "x": 8.668183455979047,
+      "y": -1.7302902845017059,
+      "known_area_m2": 49.9025014872104,
+      "free_area_m2": 46.49000138550998
+    },
+    {
+      "elapsed_wall_s": 89.35349016499998,
+      "sim_time_s": 153.63,
+      "map_to_odom_stamp_s": 155.63,
+      "odom_to_base_stamp_s": 153.612,
+      "x": 8.685395093513275,
+      "y": -1.7337521826189641,
+      "known_area_m2": 51.862501545622955,
+      "free_area_m2": 48.33000144034625
+    },
+    {
+      "elapsed_wall_s": 90.35365034700004,
+      "sim_time_s": 154.629,
+      "map_to_odom_stamp_s": 156.629,
+      "odom_to_base_stamp_s": 154.62,
+      "x": 8.670555637329583,
+      "y": -1.7292620145821889,
+      "known_area_m2": 51.862501545622955,
+      "free_area_m2": 48.33000144034625
+    },
+    {
+      "elapsed_wall_s": 91.35584929200007,
+      "sim_time_s": 155.634,
+      "map_to_odom_stamp_s": 157.631,
+      "odom_to_base_stamp_s": 155.628,
+      "x": 8.67618952141634,
+      "y": -1.731803734930464,
+      "known_area_m2": 51.862501545622955,
+      "free_area_m2": 48.33000144034625
+    },
+    {
+      "elapsed_wall_s": 92.35841114700003,
+      "sim_time_s": 156.636,
+      "map_to_odom_stamp_s": 158.63,
+      "odom_to_base_stamp_s": 156.6,
+      "x": 8.680853208845484,
+      "y": -1.7347716361747005,
+      "known_area_m2": 51.862501545622955,
+      "free_area_m2": 48.33000144034625
+    },
+    {
+      "elapsed_wall_s": 93.35989677399999,
+      "sim_time_s": 157.638,
+      "map_to_odom_stamp_s": 159.629,
+      "odom_to_base_stamp_s": 157.608,
+      "x": 8.69774432841943,
+      "y": -1.7454394871610615,
+      "known_area_m2": 51.862501545622955,
+      "free_area_m2": 48.33000144034625
+    },
+    {
+      "elapsed_wall_s": 94.361874129,
+      "sim_time_s": 158.64,
+      "map_to_odom_stamp_s": 160.631,
+      "odom_to_base_stamp_s": 158.616,
+      "x": 8.845655472485912,
+      "y": -1.8247446784858308,
+      "known_area_m2": 51.862501545622955,
+      "free_area_m2": 48.33000144034625
+    },
+    {
+      "elapsed_wall_s": 95.36209728299997,
+      "sim_time_s": 159.639,
+      "map_to_odom_stamp_s": 161.63,
+      "odom_to_base_stamp_s": 159.624,
+      "x": 9.049515996529921,
+      "y": -1.8671415422817594,
+      "known_area_m2": 51.862501545622955,
+      "free_area_m2": 48.33000144034625
+    },
+    {
+      "elapsed_wall_s": 96.36293519200007,
+      "sim_time_s": 160.641,
+      "map_to_odom_stamp_s": 162.629,
+      "odom_to_base_stamp_s": 160.632,
+      "x": 9.151551258462176,
+      "y": -1.8681809177979776,
+      "known_area_m2": 51.862501545622955,
+      "free_area_m2": 48.33000144034625
+    },
+    {
+      "elapsed_wall_s": 97.36486379700006,
+      "sim_time_s": 161.643,
+      "map_to_odom_stamp_s": 163.631,
+      "odom_to_base_stamp_s": 161.64,
+      "x": 9.151551258462176,
+      "y": -1.8681809177979776,
+      "known_area_m2": 51.862501545622955,
+      "free_area_m2": 48.33000144034625
+    },
+    {
+      "elapsed_wall_s": 98.36682512400006,
+      "sim_time_s": 162.645,
+      "map_to_odom_stamp_s": 164.63,
+      "odom_to_base_stamp_s": 162.612,
+      "x": 9.141551258462172,
+      "y": -1.8781809177979778,
+      "known_area_m2": 51.862501545622955,
+      "free_area_m2": 48.33000144034625
+    },
+    {
+      "elapsed_wall_s": 99.36890485800001,
+      "sim_time_s": 163.647,
+      "map_to_odom_stamp_s": 165.629,
+      "odom_to_base_stamp_s": 163.62,
+      "x": 9.120670188899872,
+      "y": -1.87837893374093,
+      "known_area_m2": 54.840001634359375,
+      "free_area_m2": 51.1075015231222
+    },
+    {
+      "elapsed_wall_s": 100.36993321699998,
+      "sim_time_s": 164.646,
+      "map_to_odom_stamp_s": 166.631,
+      "odom_to_base_stamp_s": 164.628,
+      "x": 9.081406522759497,
+      "y": -1.8759812506320221,
+      "known_area_m2": 54.840001634359375,
+      "free_area_m2": 51.1075015231222
+    },
+    {
+      "elapsed_wall_s": 101.37003312899998,
+      "sim_time_s": 165.648,
+      "map_to_odom_stamp_s": 167.63,
+      "odom_to_base_stamp_s": 165.636,
+      "x": 9.114735458191856,
+      "y": -1.920801370089069,
+      "known_area_m2": 54.840001634359375,
+      "free_area_m2": 51.1075015231222
+    },
+    {
+      "elapsed_wall_s": 102.37178697200005,
+      "sim_time_s": 166.65,
+      "map_to_odom_stamp_s": 168.629,
+      "odom_to_base_stamp_s": 166.644,
+      "x": 9.091373703933563,
+      "y": -2.123968738480342,
+      "known_area_m2": 54.840001634359375,
+      "free_area_m2": 51.1075015231222
+    },
+    {
+      "elapsed_wall_s": 103.37348776200002,
+      "sim_time_s": 167.649,
+      "map_to_odom_stamp_s": 169.631,
+      "odom_to_base_stamp_s": 167.616,
+      "x": 8.933205367412741,
+      "y": -2.253018853164003,
+      "known_area_m2": 54.840001634359375,
+      "free_area_m2": 51.1075015231222
+    },
+    {
+      "elapsed_wall_s": 104.37392315000005,
+      "sim_time_s": 168.651,
+      "map_to_odom_stamp_s": 170.63,
+      "odom_to_base_stamp_s": 168.624,
+      "x": 8.60638789400871,
+      "y": -2.290569572837107,
+      "known_area_m2": 57.83750172369184,
+      "free_area_m2": 53.90750160656871
+    },
+    {
+      "elapsed_wall_s": 105.37489248700007,
+      "sim_time_s": 169.653,
+      "map_to_odom_stamp_s": 171.65,
+      "odom_to_base_stamp_s": 169.632,
+      "x": 8.165686905356784,
+      "y": -2.2850485494933803,
+      "known_area_m2": 57.83750172369184,
+      "free_area_m2": 53.90750160656871
+    },
+    {
+      "elapsed_wall_s": 106.37690175200004,
+      "sim_time_s": 170.655,
+      "map_to_odom_stamp_s": 172.649,
+      "odom_to_base_stamp_s": 170.64,
+      "x": 7.7609301740100936,
+      "y": -2.353202784437901,
+      "known_area_m2": 57.83750172369184,
+      "free_area_m2": 53.90750160656871
+    },
+    {
+      "elapsed_wall_s": 107.37892068100001,
+      "sim_time_s": 171.657,
+      "map_to_odom_stamp_s": 173.651,
+      "odom_to_base_stamp_s": 171.648,
+      "x": 7.3574399048456165,
+      "y": -2.3715480192571974,
+      "known_area_m2": 57.83750172369184,
+      "free_area_m2": 53.90750160656871
+    },
+    {
+      "elapsed_wall_s": 108.37897641199999,
+      "sim_time_s": 172.656,
+      "map_to_odom_stamp_s": 174.65,
+      "odom_to_base_stamp_s": 172.656,
+      "x": 7.054673449814609,
+      "y": -2.3646430942435845,
+      "known_area_m2": 57.83750172369184,
+      "free_area_m2": 53.90750160656871
+    },
+    {
+      "elapsed_wall_s": 109.37996019300004,
+      "sim_time_s": 173.655,
+      "map_to_odom_stamp_s": 175.649,
+      "odom_to_base_stamp_s": 173.628,
+      "x": 6.894515492529855,
+      "y": -2.3443136240281395,
+      "known_area_m2": 62.355001858323824,
+      "free_area_m2": 58.165001733452094
+    },
+    {
+      "elapsed_wall_s": 110.38014545699997,
+      "sim_time_s": 174.657,
+      "map_to_odom_stamp_s": 176.651,
+      "odom_to_base_stamp_s": 174.636,
+      "x": 6.820466060387792,
+      "y": -2.3144289753534193,
+      "known_area_m2": 62.355001858323824,
+      "free_area_m2": 58.165001733452094
+    },
+    {
+      "elapsed_wall_s": 111.38084092000003,
+      "sim_time_s": 175.659,
+      "map_to_odom_stamp_s": 177.65,
+      "odom_to_base_stamp_s": 175.644,
+      "x": 6.666829762814554,
+      "y": -2.19226965726813,
+      "known_area_m2": 62.355001858323824,
+      "free_area_m2": 58.165001733452094
+    },
+    {
+      "elapsed_wall_s": 112.38287430700001,
+      "sim_time_s": 176.661,
+      "map_to_odom_stamp_s": 178.649,
+      "odom_to_base_stamp_s": 176.652,
+      "x": 6.474154088817489,
+      "y": -2.088945228662886,
+      "known_area_m2": 62.355001858323824,
+      "free_area_m2": 58.165001733452094
+    },
+    {
+      "elapsed_wall_s": 113.38488995300003,
+      "sim_time_s": 177.663,
+      "map_to_odom_stamp_s": 179.651,
+      "odom_to_base_stamp_s": 177.66,
+      "x": 6.4426577160384335,
+      "y": -2.080003414806571,
+      "known_area_m2": 62.355001858323824,
+      "free_area_m2": 58.165001733452094
+    },
+    {
+      "elapsed_wall_s": 114.38687469200005,
+      "sim_time_s": 178.665,
+      "map_to_odom_stamp_s": 180.65,
+      "odom_to_base_stamp_s": 178.632,
+      "x": 6.436935130208275,
+      "y": -2.0806887471787396,
+      "known_area_m2": 63.8525019029528,
+      "free_area_m2": 59.52250177390875
+    },
+    {
+      "elapsed_wall_s": 115.38868294800005,
+      "sim_time_s": 179.664,
+      "map_to_odom_stamp_s": 181.649,
+      "odom_to_base_stamp_s": 179.64,
+      "x": 6.415419076467545,
+      "y": -2.0874725052026037,
+      "known_area_m2": 63.8525019029528,
+      "free_area_m2": 59.52250177390875
+    },
+    {
+      "elapsed_wall_s": 116.39104798299996,
+      "sim_time_s": 180.669,
+      "map_to_odom_stamp_s": 182.651,
+      "odom_to_base_stamp_s": 180.648,
+      "x": 6.232251063781462,
+      "y": -2.1828675235350494,
+      "known_area_m2": 63.8525019029528,
+      "free_area_m2": 59.52250177390875
+    },
+    {
+      "elapsed_wall_s": 117.39283510600006,
+      "sim_time_s": 181.671,
+      "map_to_odom_stamp_s": 183.65,
+      "odom_to_base_stamp_s": 181.656,
+      "x": 5.837737738368395,
+      "y": -2.3614655184205686,
+      "known_area_m2": 63.8525019029528,
+      "free_area_m2": 59.52250177390875
+    },
+    {
+      "elapsed_wall_s": 118.39336015099997,
+      "sim_time_s": 182.67,
+      "map_to_odom_stamp_s": 184.649,
+      "odom_to_base_stamp_s": 182.664,
+      "x": 5.384591760999807,
+      "y": -2.4309897706105623,
+      "known_area_m2": 63.8525019029528,
+      "free_area_m2": 59.52250177390875
+    },
+    {
+      "elapsed_wall_s": 119.39340209100004,
+      "sim_time_s": 183.669,
+      "map_to_odom_stamp_s": 185.651,
+      "odom_to_base_stamp_s": 183.636,
+      "x": 4.9283539439006425,
+      "y": -2.425058187092616,
+      "known_area_m2": 64.91250193454327,
+      "free_area_m2": 60.477501802369964
+    },
+    {
+      "elapsed_wall_s": 120.39361504800007,
+      "sim_time_s": 184.671,
+      "map_to_odom_stamp_s": 186.65,
+      "odom_to_base_stamp_s": 184.644,
+      "x": 4.483647036892453,
+      "y": -2.3891310296885053,
+      "known_area_m2": 64.91250193454327,
+      "free_area_m2": 60.477501802369964
+    },
+    {
+      "elapsed_wall_s": 121.39484752000004,
+      "sim_time_s": 185.673,
+      "map_to_odom_stamp_s": 187.67,
+      "odom_to_base_stamp_s": 185.652,
+      "x": 4.068773886137963,
+      "y": -2.3547875748998734,
+      "known_area_m2": 64.91250193454327,
+      "free_area_m2": 60.477501802369964
+    },
+    {
+      "elapsed_wall_s": 122.396885188,
+      "sim_time_s": 186.675,
+      "map_to_odom_stamp_s": 188.669,
+      "odom_to_base_stamp_s": 186.66,
+      "x": 3.6337274520507687,
+      "y": -2.291743960339972,
+      "known_area_m2": 64.91250193454327,
+      "free_area_m2": 60.477501802369964
+    },
+    {
+      "elapsed_wall_s": 123.39866607900007,
+      "sim_time_s": 187.674,
+      "map_to_odom_stamp_s": 189.671,
+      "odom_to_base_stamp_s": 187.668,
+      "x": 3.215949645758838,
+      "y": -2.2434621543646576,
+      "known_area_m2": 64.91250193454327,
+      "free_area_m2": 60.477501802369964
+    },
+    {
+      "elapsed_wall_s": 124.39875206799996,
+      "sim_time_s": 188.676,
+      "map_to_odom_stamp_s": 190.67,
+      "odom_to_base_stamp_s": 188.676,
+      "x": 2.92433008918412,
+      "y": -2.178799074121272,
+      "known_area_m2": 66.83000199168922,
+      "free_area_m2": 62.12250185139479
+    },
+    {
+      "elapsed_wall_s": 125.39987733499999,
+      "sim_time_s": 189.678,
+      "map_to_odom_stamp_s": 191.669,
+      "odom_to_base_stamp_s": 189.648,
+      "x": 2.7026601432147865,
+      "y": -2.119624909037621,
+      "known_area_m2": 66.83000199168922,
+      "free_area_m2": 62.12250185139479
+    },
+    {
+      "elapsed_wall_s": 126.40175247999997,
+      "sim_time_s": 190.68,
+      "map_to_odom_stamp_s": 192.671,
+      "odom_to_base_stamp_s": 190.656,
+      "x": 2.6136491036933203,
+      "y": -2.1283377238024253,
+      "known_area_m2": 66.83000199168922,
+      "free_area_m2": 62.12250185139479
+    },
+    {
+      "elapsed_wall_s": 127.40379657700004,
+      "sim_time_s": 191.682,
+      "map_to_odom_stamp_s": 193.67,
+      "odom_to_base_stamp_s": 191.664,
+      "x": 2.639991427758701,
+      "y": -2.071992969532578,
+      "known_area_m2": 66.83000199168922,
+      "free_area_m2": 62.12250185139479
+    },
+    {
+      "elapsed_wall_s": 128.40593285200003,
+      "sim_time_s": 192.684,
+      "map_to_odom_stamp_s": 194.669,
+      "odom_to_base_stamp_s": 192.672,
+      "x": 2.6503355398759836,
+      "y": -2.034782215235237,
+      "known_area_m2": 66.83000199168922,
+      "free_area_m2": 62.12250185139479
+    },
+    {
+      "elapsed_wall_s": 129.40745879499997,
+      "sim_time_s": 193.683,
+      "map_to_odom_stamp_s": 195.671,
+      "odom_to_base_stamp_s": 193.68,
+      "x": 2.6403716022288113,
+      "y": -2.08550916004147,
+      "known_area_m2": 67.30250200577082,
+      "free_area_m2": 62.475001861900104
+    },
+    {
+      "elapsed_wall_s": 130.40745460199997,
+      "sim_time_s": 194.685,
+      "map_to_odom_stamp_s": 196.67,
+      "odom_to_base_stamp_s": 194.652,
+      "x": 2.596438100196617,
+      "y": -2.169185363017106,
+      "known_area_m2": 67.30250200577082,
+      "free_area_m2": 62.475001861900104
+    },
+    {
+      "elapsed_wall_s": 131.40894382300002,
+      "sim_time_s": 195.687,
+      "map_to_odom_stamp_s": 197.669,
+      "odom_to_base_stamp_s": 195.66,
+      "x": 2.31836690519751,
+      "y": -2.323233521607956,
+      "known_area_m2": 67.30250200577082,
+      "free_area_m2": 62.475001861900104
+    },
+    {
+      "elapsed_wall_s": 132.41081315700006,
+      "sim_time_s": 196.689,
+      "map_to_odom_stamp_s": 198.671,
+      "odom_to_base_stamp_s": 196.668,
+      "x": 1.86106828240825,
+      "y": -2.3934593441748153,
+      "known_area_m2": 67.30250200577082,
+      "free_area_m2": 62.475001861900104
+    },
+    {
+      "elapsed_wall_s": 133.41283196700005,
+      "sim_time_s": 197.691,
+      "map_to_odom_stamp_s": 199.67,
+      "odom_to_base_stamp_s": 197.676,
+      "x": 1.3975586600775967,
+      "y": -2.4035064323351296,
+      "known_area_m2": 67.30250200577082,
+      "free_area_m2": 62.475001861900104
+    },
+    {
+      "elapsed_wall_s": 134.41335725100004,
+      "sim_time_s": 198.69,
+      "map_to_odom_stamp_s": 200.669,
+      "odom_to_base_stamp_s": 198.684,
+      "x": 0.9342921413757621,
+      "y": -2.4221612639255916,
+      "known_area_m2": 67.595002014488,
+      "free_area_m2": 62.69750186853112
+    },
+    {
+      "elapsed_wall_s": 135.413393256,
+      "sim_time_s": 199.689,
+      "map_to_odom_stamp_s": 201.671,
+      "odom_to_base_stamp_s": 199.656,
+      "x": 0.4977640143382062,
+      "y": -2.464683302743833,
+      "known_area_m2": 67.595002014488,
+      "free_area_m2": 62.69750186853112
+    },
+    {
+      "elapsed_wall_s": 136.41343272900002,
+      "sim_time_s": 200.691,
+      "map_to_odom_stamp_s": 202.67,
+      "odom_to_base_stamp_s": 200.664,
+      "x": 0.04706357858080534,
+      "y": -2.5025974955756465,
+      "known_area_m2": 67.595002014488,
+      "free_area_m2": 62.69750186853112
+    },
+    {
+      "elapsed_wall_s": 137.41343169200007,
+      "sim_time_s": 201.69,
+      "map_to_odom_stamp_s": 203.69,
+      "odom_to_base_stamp_s": 201.672,
+      "x": -0.32347183482244124,
+      "y": -2.576871789950367,
+      "known_area_m2": 67.595002014488,
+      "free_area_m2": 62.69750186853112
+    },
+    {
+      "elapsed_wall_s": 138.41343599500004,
+      "sim_time_s": 202.689,
+      "map_to_odom_stamp_s": 204.689,
+      "odom_to_base_stamp_s": 202.68,
+      "x": -0.5960043330148155,
+      "y": -2.6765782244173884,
+      "known_area_m2": 67.595002014488,
+      "free_area_m2": 62.69750186853112
+    },
+    {
+      "elapsed_wall_s": 139.41347312199997,
+      "sim_time_s": 203.691,
+      "map_to_odom_stamp_s": 205.691,
+      "odom_to_base_stamp_s": 203.688,
+      "x": -0.8445389196210223,
+      "y": -2.868552611816143,
+      "known_area_m2": 67.92250202424826,
+      "free_area_m2": 62.810001871883884
+    },
+    {
+      "elapsed_wall_s": 140.413475636,
+      "sim_time_s": 204.69,
+      "map_to_odom_stamp_s": 206.69,
+      "odom_to_base_stamp_s": 204.66,
+      "x": -0.9979630510688912,
+      "y": -3.0511470084842847,
+      "known_area_m2": 67.92250202424826,
+      "free_area_m2": 62.810001871883884
+    },
+    {
+      "elapsed_wall_s": 141.41352372500006,
+      "sim_time_s": 205.689,
+      "map_to_odom_stamp_s": 207.689,
+      "odom_to_base_stamp_s": 205.668,
+      "x": -1.076426346542677,
+      "y": -3.1089581489564284,
+      "known_area_m2": 67.92250202424826,
+      "free_area_m2": 62.810001871883884
+    },
+    {
+      "elapsed_wall_s": 142.41586264799997,
+      "sim_time_s": 206.694,
+      "map_to_odom_stamp_s": 208.691,
+      "odom_to_base_stamp_s": 206.676,
+      "x": -1.0928573409395985,
+      "y": -3.1149137424149864,
+      "known_area_m2": 67.92250202424826,
+      "free_area_m2": 62.810001871883884
+    },
+    {
+      "elapsed_wall_s": 143.41740625200003,
+      "sim_time_s": 207.693,
+      "map_to_odom_stamp_s": 209.69,
+      "odom_to_base_stamp_s": 207.684,
+      "x": -1.0866925607274571,
+      "y": -3.1214727248604555,
+      "known_area_m2": 67.92250202424826,
+      "free_area_m2": 62.810001871883884
+    },
+    {
+      "elapsed_wall_s": 144.41752039099998,
+      "sim_time_s": 208.695,
+      "map_to_odom_stamp_s": 210.689,
+      "odom_to_base_stamp_s": 208.692,
+      "x": -1.085485998535456,
+      "y": -3.1751228017645667,
+      "known_area_m2": 67.92250202424826,
+      "free_area_m2": 62.810001871883884
+    },
+    {
+      "elapsed_wall_s": 145.418793773,
+      "sim_time_s": 209.697,
+      "map_to_odom_stamp_s": 211.691,
+      "odom_to_base_stamp_s": 209.664,
+      "x": -1.085209161456066,
+      "y": -3.174609061337,
+      "known_area_m2": 67.92250202424826,
+      "free_area_m2": 62.810001871883884
+    },
+    {
+      "elapsed_wall_s": 146.42091263700007,
+      "sim_time_s": 210.699,
+      "map_to_odom_stamp_s": 212.69,
+      "odom_to_base_stamp_s": 210.672,
+      "x": -1.085209161456066,
+      "y": -3.174609061337,
+      "known_area_m2": 67.92250202424826,
+      "free_area_m2": 62.810001871883884
+    },
+    {
+      "elapsed_wall_s": 147.42282413100003,
+      "sim_time_s": 211.701,
+      "map_to_odom_stamp_s": 213.689,
+      "odom_to_base_stamp_s": 211.68,
+      "x": -1.085209161456066,
+      "y": -3.174609061337,
+      "known_area_m2": 67.92250202424826,
+      "free_area_m2": 62.810001871883884
+    },
+    {
+      "elapsed_wall_s": 148.42496034100003,
+      "sim_time_s": 212.703,
+      "map_to_odom_stamp_s": 214.691,
+      "odom_to_base_stamp_s": 212.688,
+      "x": -1.085209161456066,
+      "y": -3.174609061337,
+      "known_area_m2": 67.92250202424826,
+      "free_area_m2": 62.810001871883884
+    },
+    {
+      "elapsed_wall_s": 149.42693684199998,
+      "sim_time_s": 213.705,
+      "map_to_odom_stamp_s": 215.69,
+      "odom_to_base_stamp_s": 213.696,
+      "x": -1.0496768749927599,
+      "y": -3.1033639135707687,
+      "known_area_m2": 67.92250202424826,
+      "free_area_m2": 62.810001871883884
+    },
+    {
+      "elapsed_wall_s": 150.42701898399997,
+      "sim_time_s": 214.704,
+      "map_to_odom_stamp_s": 216.689,
+      "odom_to_base_stamp_s": 214.704,
+      "x": -0.7835107005840224,
+      "y": -2.780306843107877,
+      "known_area_m2": 67.92250202424826,
+      "free_area_m2": 62.810001871883884
+    },
+    {
+      "elapsed_wall_s": 151.42808115500003,
+      "sim_time_s": 215.706,
+      "map_to_odom_stamp_s": 217.691,
+      "odom_to_base_stamp_s": 215.676,
+      "x": -0.44817496627260117,
+      "y": -2.484616337629075,
+      "known_area_m2": 67.92250202424826,
+      "free_area_m2": 62.810001871883884
+    },
+    {
+      "elapsed_wall_s": 152.429803941,
+      "sim_time_s": 216.708,
+      "map_to_odom_stamp_s": 218.69,
+      "odom_to_base_stamp_s": 216.684,
+      "x": -0.10980444170121485,
+      "y": -2.1722484659916272,
+      "known_area_m2": 67.92250202424826,
+      "free_area_m2": 62.810001871883884
+    },
+    {
+      "elapsed_wall_s": 153.431883948,
+      "sim_time_s": 217.71,
+      "map_to_odom_stamp_s": 219.689,
+      "odom_to_base_stamp_s": 217.692,
+      "x": 0.17273006403258845,
+      "y": -1.8175741420259541,
+      "known_area_m2": 67.92250202424826,
+      "free_area_m2": 62.810001871883884
+    },
+    {
+      "elapsed_wall_s": 154.43232085300002,
+      "sim_time_s": 218.709,
+      "map_to_odom_stamp_s": 220.691,
+      "odom_to_base_stamp_s": 218.7,
+      "x": 0.4496728208059661,
+      "y": -1.4818920101437945,
+      "known_area_m2": 67.9425020248443,
+      "free_area_m2": 62.820001872181905
+    },
+    {
+      "elapsed_wall_s": 155.43283054700004,
+      "sim_time_s": 219.711,
+      "map_to_odom_stamp_s": 221.69,
+      "odom_to_base_stamp_s": 219.708,
+      "x": 0.5456009389551971,
+      "y": -1.0835642263047358,
+      "known_area_m2": 67.9425020248443,
+      "free_area_m2": 62.820001872181905
+    },
+    {
+      "elapsed_wall_s": 156.43339394700007,
+      "sim_time_s": 220.71,
+      "map_to_odom_stamp_s": 222.689,
+      "odom_to_base_stamp_s": 220.68,
+      "x": 0.4415620889428202,
+      "y": -0.653408803293362,
+      "known_area_m2": 67.9425020248443,
+      "free_area_m2": 62.820001872181905
+    },
+    {
+      "elapsed_wall_s": 157.43353406600005,
+      "sim_time_s": 221.709,
+      "map_to_odom_stamp_s": 223.691,
+      "odom_to_base_stamp_s": 221.688,
+      "x": 0.23048731766834582,
+      "y": -0.31834420664648466,
+      "known_area_m2": 67.9425020248443,
+      "free_area_m2": 62.820001872181905
+    },
+    {
+      "elapsed_wall_s": 158.435859999,
+      "sim_time_s": 222.714,
+      "map_to_odom_stamp_s": 224.711,
+      "odom_to_base_stamp_s": 222.696,
+      "x": -0.0398998660825366,
+      "y": -0.07480390314970335,
+      "known_area_m2": 67.9425020248443,
+      "free_area_m2": 62.820001872181905
+    },
+    {
+      "elapsed_wall_s": 159.43792610600002,
+      "sim_time_s": 223.716,
+      "map_to_odom_stamp_s": 225.71,
+      "odom_to_base_stamp_s": 223.704,
+      "x": -0.2957639414517503,
+      "y": 0.16430366156426948,
+      "known_area_m2": 68.03750202767553,
+      "free_area_m2": 62.82750187240542
+    },
+    {
+      "elapsed_wall_s": 160.440408118,
+      "sim_time_s": 224.718,
+      "map_to_odom_stamp_s": 226.709,
+      "odom_to_base_stamp_s": 224.712,
+      "x": -0.4228287812288193,
+      "y": 0.4547740023139266,
+      "known_area_m2": 68.03750202767553,
+      "free_area_m2": 62.82750187240542
+    },
+    {
+      "elapsed_wall_s": 161.44179615499996,
+      "sim_time_s": 225.72,
+      "map_to_odom_stamp_s": 227.711,
+      "odom_to_base_stamp_s": 225.684,
+      "x": -0.47126497966111874,
+      "y": 0.7290592788191905,
+      "known_area_m2": 68.03750202767553,
+      "free_area_m2": 62.82750187240542
+    },
+    {
+      "elapsed_wall_s": 162.44249421700005,
+      "sim_time_s": 226.719,
+      "map_to_odom_stamp_s": 228.71,
+      "odom_to_base_stamp_s": 226.692,
+      "x": -0.41802959079343893,
+      "y": 0.9524437806071158,
+      "known_area_m2": 68.03750202767553,
+      "free_area_m2": 62.82750187240542
+    },
+    {
+      "elapsed_wall_s": 163.442629115,
+      "sim_time_s": 227.718,
+      "map_to_odom_stamp_s": 229.709,
+      "odom_to_base_stamp_s": 227.7,
+      "x": -0.2842488654399963,
+      "y": 1.0914435496310089,
+      "known_area_m2": 68.03750202767553,
+      "free_area_m2": 62.82750187240542
+    },
+    {
+      "elapsed_wall_s": 164.44477846500007,
+      "sim_time_s": 228.723,
+      "map_to_odom_stamp_s": 230.711,
+      "odom_to_base_stamp_s": 228.708,
+      "x": -0.07283314976612529,
+      "y": 1.2176256184908951,
+      "known_area_m2": 68.09000202924015,
+      "free_area_m2": 62.80250187166037
+    },
+    {
+      "elapsed_wall_s": 165.44686248800002,
+      "sim_time_s": 229.725,
+      "map_to_odom_stamp_s": 231.71,
+      "odom_to_base_stamp_s": 229.716,
+      "x": 0.285176787016814,
+      "y": 1.3592420155723262,
+      "known_area_m2": 68.09000202924015,
+      "free_area_m2": 62.80250187166037
+    },
+    {
+      "elapsed_wall_s": 166.44890542499996,
+      "sim_time_s": 230.727,
+      "map_to_odom_stamp_s": 232.709,
+      "odom_to_base_stamp_s": 230.724,
+      "x": 0.5778656374729535,
+      "y": 1.5551959978797434,
+      "known_area_m2": 68.09000202924015,
+      "free_area_m2": 62.80250187166037
+    },
+    {
+      "elapsed_wall_s": 167.450895614,
+      "sim_time_s": 231.729,
+      "map_to_odom_stamp_s": 233.711,
+      "odom_to_base_stamp_s": 231.696,
+      "x": 0.7296131565611379,
+      "y": 1.7186014830162701,
+      "known_area_m2": 68.09000202924015,
+      "free_area_m2": 62.80250187166037
+    },
+    {
+      "elapsed_wall_s": 168.45227291500004,
+      "sim_time_s": 232.728,
+      "map_to_odom_stamp_s": 234.71,
+      "odom_to_base_stamp_s": 232.704,
+      "x": 0.8243017057505858,
+      "y": 1.904700725988593,
+      "known_area_m2": 68.09000202924015,
+      "free_area_m2": 62.80250187166037
+    },
+    {
+      "elapsed_wall_s": 169.45241411800004,
+      "sim_time_s": 233.73,
+      "map_to_odom_stamp_s": 235.709,
+      "odom_to_base_stamp_s": 233.712,
+      "x": 0.910097919635733,
+      "y": 2.082123297618724,
+      "known_area_m2": 68.17000203162434,
+      "free_area_m2": 62.760001870393765
+    },
+    {
+      "elapsed_wall_s": 170.45349474699998,
+      "sim_time_s": 234.729,
+      "map_to_odom_stamp_s": 236.711,
+      "odom_to_base_stamp_s": 234.72,
+      "x": 0.959365009890146,
+      "y": 2.155429931943562,
+      "known_area_m2": 68.17000203162434,
+      "free_area_m2": 62.760001870393765
+    },
+    {
+      "elapsed_wall_s": 171.45355887800002,
+      "sim_time_s": 235.731,
+      "map_to_odom_stamp_s": 237.731,
+      "odom_to_base_stamp_s": 235.728,
+      "x": 1.0728059992077865,
+      "y": 2.223776880334103,
+      "known_area_m2": 68.17000203162434,
+      "free_area_m2": 62.760001870393765
+    },
+    {
+      "elapsed_wall_s": 172.453594032,
+      "sim_time_s": 236.73,
+      "map_to_odom_stamp_s": 238.709,
+      "odom_to_base_stamp_s": 236.7,
+      "x": 1.3550692659585182,
+      "y": 2.2692567974973423,
+      "known_area_m2": 68.17000203162434,
+      "free_area_m2": 62.760001870393765
+    },
+    {
+      "elapsed_wall_s": 173.453846413,
+      "sim_time_s": 237.732,
+      "map_to_odom_stamp_s": 239.729,
+      "odom_to_base_stamp_s": 237.708,
+      "x": 1.811604934595479,
+      "y": 2.2700736324179824,
+      "known_area_m2": 68.17000203162434,
+      "free_area_m2": 62.760001870393765
+    },
+    {
+      "elapsed_wall_s": 174.45610056599998,
+      "sim_time_s": 238.734,
+      "map_to_odom_stamp_s": 240.731,
+      "odom_to_base_stamp_s": 238.716,
+      "x": 2.3049713405125654,
+      "y": 2.2913569227014854,
+      "known_area_m2": 68.3275020363182,
+      "free_area_m2": 62.820001872181905
+    },
+    {
+      "elapsed_wall_s": 175.45788798799998,
+      "sim_time_s": 239.736,
+      "map_to_odom_stamp_s": 241.73,
+      "odom_to_base_stamp_s": 239.724,
+      "x": 2.7684300392069554,
+      "y": 2.277501851647995,
+      "known_area_m2": 68.3275020363182,
+      "free_area_m2": 62.820001872181905
+    },
+    {
+      "elapsed_wall_s": 176.45985808200004,
+      "sim_time_s": 240.738,
+      "map_to_odom_stamp_s": 242.729,
+      "odom_to_base_stamp_s": 240.732,
+      "x": 3.2409940770456585,
+      "y": 2.2730662922575986,
+      "known_area_m2": 68.3275020363182,
+      "free_area_m2": 62.820001872181905
+    },
+    {
+      "elapsed_wall_s": 177.46251340600003,
+      "sim_time_s": 241.74,
+      "map_to_odom_stamp_s": 243.731,
+      "odom_to_base_stamp_s": 241.704,
+      "x": 3.6724073808766113,
+      "y": 2.2918544704176034,
+      "known_area_m2": 68.3275020363182,
+      "free_area_m2": 62.820001872181905
+    },
+    {
+      "elapsed_wall_s": 178.46379587899997,
+      "sim_time_s": 242.742,
+      "map_to_odom_stamp_s": 244.73,
+      "odom_to_base_stamp_s": 242.712,
+      "x": 4.101130745441676,
+      "y": 2.384264556810823,
+      "known_area_m2": 68.3275020363182,
+      "free_area_m2": 62.820001872181905
+    },
+    {
+      "elapsed_wall_s": 179.465833734,
+      "sim_time_s": 243.744,
+      "map_to_odom_stamp_s": 245.729,
+      "odom_to_base_stamp_s": 243.72,
+      "x": 4.389296902717679,
+      "y": 2.598888491497261,
+      "known_area_m2": 68.52000204205514,
+      "free_area_m2": 62.995001877397314
+    },
+    {
+      "elapsed_wall_s": 180.46798128300003,
+      "sim_time_s": 244.746,
+      "map_to_odom_stamp_s": 246.731,
+      "odom_to_base_stamp_s": 244.728,
+      "x": 4.548383527926954,
+      "y": 2.9612200062001373,
+      "known_area_m2": 68.52000204205514,
+      "free_area_m2": 62.995001877397314
+    },
+    {
+      "elapsed_wall_s": 181.46989355099998,
+      "sim_time_s": 245.748,
+      "map_to_odom_stamp_s": 247.73,
+      "odom_to_base_stamp_s": 245.736,
+      "x": 4.625712829830577,
+      "y": 3.412505191096153,
+      "known_area_m2": 68.52000204205514,
+      "free_area_m2": 62.995001877397314
+    },
+    {
+      "elapsed_wall_s": 182.471870444,
+      "sim_time_s": 246.75,
+      "map_to_odom_stamp_s": 248.729,
+      "odom_to_base_stamp_s": 246.744,
+      "x": 4.713963019325302,
+      "y": 3.7690121464411805,
+      "known_area_m2": 68.52000204205514,
+      "free_area_m2": 62.995001877397314
+    },
+    {
+      "elapsed_wall_s": 183.47227498399997,
+      "sim_time_s": 247.749,
+      "map_to_odom_stamp_s": 249.731,
+      "odom_to_base_stamp_s": 247.716,
+      "x": 4.754330669622251,
+      "y": 4.09023378021348,
+      "known_area_m2": 68.52000204205514,
+      "free_area_m2": 62.995001877397314
+    },
+    {
+      "elapsed_wall_s": 184.47282707200003,
+      "sim_time_s": 248.751,
+      "map_to_odom_stamp_s": 250.73,
+      "odom_to_base_stamp_s": 248.724,
+      "x": 4.809213706242022,
+      "y": 4.326252172382478,
+      "known_area_m2": 68.72250204809012,
+      "free_area_m2": 63.13750188164414
+    },
+    {
+      "elapsed_wall_s": 185.473398433,
+      "sim_time_s": 249.75,
+      "map_to_odom_stamp_s": 251.729,
+      "odom_to_base_stamp_s": 249.732,
+      "x": 4.933511404077355,
+      "y": 4.53317750097378,
+      "known_area_m2": 68.72250204809012,
+      "free_area_m2": 63.13750188164414
+    },
+    {
+      "elapsed_wall_s": 186.47343653299998,
+      "sim_time_s": 250.749,
+      "map_to_odom_stamp_s": 252.749,
+      "odom_to_base_stamp_s": 250.74,
+      "x": 5.157133221873283,
+      "y": 4.688869091441115,
+      "known_area_m2": 68.72250204809012,
+      "free_area_m2": 63.13750188164414
+    },
+    {
+      "elapsed_wall_s": 187.47344673499998,
+      "sim_time_s": 251.751,
+      "map_to_odom_stamp_s": 253.751,
+      "odom_to_base_stamp_s": 251.748,
+      "x": 5.256191399554647,
+      "y": 4.694865814132914,
+      "known_area_m2": 68.72250204809012,
+      "free_area_m2": 63.13750188164414
+    },
+    {
+      "elapsed_wall_s": 188.473505837,
+      "sim_time_s": 252.75,
+      "map_to_odom_stamp_s": 254.75,
+      "odom_to_base_stamp_s": 252.72,
+      "x": 5.225546363347266,
+      "y": 4.741278956936199,
+      "known_area_m2": 68.72250204809012,
+      "free_area_m2": 63.13750188164414
+    },
+    {
+      "elapsed_wall_s": 189.47389967300006,
+      "sim_time_s": 253.752,
+      "map_to_odom_stamp_s": 255.749,
+      "odom_to_base_stamp_s": 253.728,
+      "x": 5.232913296010854,
+      "y": 4.802284392923898,
+      "known_area_m2": 68.77250204958023,
+      "free_area_m2": 63.165001882463706
+    },
+    {
+      "elapsed_wall_s": 190.47589295699999,
+      "sim_time_s": 254.754,
+      "map_to_odom_stamp_s": 256.751,
+      "odom_to_base_stamp_s": 254.736,
+      "x": 5.233872964483867,
+      "y": 4.803875619032416,
+      "known_area_m2": 68.77250204958023,
+      "free_area_m2": 63.165001882463706
+    },
+    {
+      "elapsed_wall_s": 191.477846155,
+      "sim_time_s": 255.756,
+      "map_to_odom_stamp_s": 257.75,
+      "odom_to_base_stamp_s": 255.744,
+      "x": 5.233872964483867,
+      "y": 4.803875619032416,
+      "known_area_m2": 68.77250204958023,
+      "free_area_m2": 63.165001882463706
+    },
+    {
+      "elapsed_wall_s": 192.47983423700003,
+      "sim_time_s": 256.758,
+      "map_to_odom_stamp_s": 258.749,
+      "odom_to_base_stamp_s": 256.752,
+      "x": 5.233872964483867,
+      "y": 4.803875619032416,
+      "known_area_m2": 68.77250204958023,
+      "free_area_m2": 63.165001882463706
+    },
+    {
+      "elapsed_wall_s": 193.48193591500007,
+      "sim_time_s": 257.76,
+      "map_to_odom_stamp_s": 259.751,
+      "odom_to_base_stamp_s": 257.724,
+      "x": 5.233872964483867,
+      "y": 4.803875619032416,
+      "known_area_m2": 68.77250204958023,
+      "free_area_m2": 63.165001882463706
+    },
+    {
+      "elapsed_wall_s": 194.48384834000007,
+      "sim_time_s": 258.762,
+      "map_to_odom_stamp_s": 260.75,
+      "odom_to_base_stamp_s": 258.732,
+      "x": 5.147864430998018,
+      "y": 4.690838629328648,
+      "known_area_m2": 68.77250204958023,
+      "free_area_m2": 63.165001882463706
+    },
+    {
+      "elapsed_wall_s": 195.48580483899997,
+      "sim_time_s": 259.764,
+      "map_to_odom_stamp_s": 261.749,
+      "odom_to_base_stamp_s": 259.74,
+      "x": 4.893739793197281,
+      "y": 4.325480002734052,
+      "known_area_m2": 68.77250204958023,
+      "free_area_m2": 63.165001882463706
+    },
+    {
+      "elapsed_wall_s": 196.48788746100007,
+      "sim_time_s": 260.766,
+      "map_to_odom_stamp_s": 262.751,
+      "odom_to_base_stamp_s": 260.748,
+      "x": 4.7562907077284855,
+      "y": 3.895439643729487,
+      "known_area_m2": 68.77250204958023,
+      "free_area_m2": 63.165001882463706
+    },
+    {
+      "elapsed_wall_s": 197.48981059300007,
+      "sim_time_s": 261.768,
+      "map_to_odom_stamp_s": 263.75,
+      "odom_to_base_stamp_s": 261.756,
+      "x": 4.809871625536785,
+      "y": 3.4383099661802072,
+      "known_area_m2": 68.77250204958023,
+      "free_area_m2": 63.165001882463706
+    },
+    {
+      "elapsed_wall_s": 198.49061415400007,
+      "sim_time_s": 262.767,
+      "map_to_odom_stamp_s": 264.749,
+      "odom_to_base_stamp_s": 262.764,
+      "x": 5.051881471948775,
+      "y": 3.058509880068256,
+      "known_area_m2": 68.77250204958023,
+      "free_area_m2": 63.165001882463706
+    },
+    {
+      "elapsed_wall_s": 199.49073052600005,
+      "sim_time_s": 263.766,
+      "map_to_odom_stamp_s": 265.751,
+      "odom_to_base_stamp_s": 263.736,
+      "x": 5.3240511538038096,
+      "y": 2.862101142264192,
+      "known_area_m2": 68.82500205114485,
+      "free_area_m2": 63.195001883357776
+    },
+    {
+      "elapsed_wall_s": 200.49286818900003,
+      "sim_time_s": 264.771,
+      "map_to_odom_stamp_s": 266.75,
+      "odom_to_base_stamp_s": 264.744,
+      "x": 5.607344120390846,
+      "y": 2.82303843208177,
+      "known_area_m2": 68.82500205114485,
+      "free_area_m2": 63.195001883357776
+    },
+    {
+      "elapsed_wall_s": 201.49342639700006,
+      "sim_time_s": 265.77,
+      "map_to_odom_stamp_s": 267.749,
+      "odom_to_base_stamp_s": 265.752,
+      "x": 5.941122220910722,
+      "y": 2.868262472163849,
+      "known_area_m2": 68.82500205114485,
+      "free_area_m2": 63.195001883357776
+    },
+    {
+      "elapsed_wall_s": 202.49357228800005,
+      "sim_time_s": 266.769,
+      "map_to_odom_stamp_s": 268.751,
+      "odom_to_base_stamp_s": 266.76,
+      "x": 6.391704000704725,
+      "y": 2.9558943859564333,
+      "known_area_m2": 68.82500205114485,
+      "free_area_m2": 63.195001883357776
+    },
+    {
+      "elapsed_wall_s": 203.495908521,
+      "sim_time_s": 267.774,
+      "map_to_odom_stamp_s": 269.771,
+      "odom_to_base_stamp_s": 267.768,
+      "x": 6.844323672653744,
+      "y": 2.9346976148586768,
+      "known_area_m2": 68.82500205114485,
+      "free_area_m2": 63.195001883357776
+    },
+    {
+      "elapsed_wall_s": 204.49793694700003,
+      "sim_time_s": 268.776,
+      "map_to_odom_stamp_s": 270.77,
+      "odom_to_base_stamp_s": 268.74,
+      "x": 7.278570887620879,
+      "y": 2.8343629358670084,
+      "known_area_m2": 68.88500205293299,
+      "free_area_m2": 63.190001883208765
+    },
+    {
+      "elapsed_wall_s": 205.499838593,
+      "sim_time_s": 269.778,
+      "map_to_odom_stamp_s": 271.769,
+      "odom_to_base_stamp_s": 269.748,
+      "x": 7.679411223268412,
+      "y": 2.589870763947736,
+      "known_area_m2": 68.88500205293299,
+      "free_area_m2": 63.190001883208765
+    },
+    {
+      "elapsed_wall_s": 206.50065698999998,
+      "sim_time_s": 270.777,
+      "map_to_odom_stamp_s": 272.771,
+      "odom_to_base_stamp_s": 270.756,
+      "x": 7.967193759487908,
+      "y": 2.22816082845525,
+      "known_area_m2": 68.88500205293299,
+      "free_area_m2": 63.190001883208765
+    },
+    {
+      "elapsed_wall_s": 207.50073812700003,
+      "sim_time_s": 271.776,
+      "map_to_odom_stamp_s": 273.77,
+      "odom_to_base_stamp_s": 271.764,
+      "x": 8.198776098386691,
+      "y": 1.8472996638468218,
+      "known_area_m2": 68.88500205293299,
+      "free_area_m2": 63.190001883208765
+    },
+    {
+      "elapsed_wall_s": 208.500767715,
+      "sim_time_s": 272.778,
+      "map_to_odom_stamp_s": 274.769,
+      "odom_to_base_stamp_s": 272.772,
+      "x": 8.406136651503044,
+      "y": 1.432616626473137,
+      "known_area_m2": 68.88500205293299,
+      "free_area_m2": 63.190001883208765
+    },
+    {
+      "elapsed_wall_s": 209.50176135200007,
+      "sim_time_s": 273.78,
+      "map_to_odom_stamp_s": 275.771,
+      "odom_to_base_stamp_s": 273.744,
+      "x": 8.665918236276987,
+      "y": 1.0749087359125251,
+      "known_area_m2": 68.90250205345454,
+      "free_area_m2": 63.22750188432635
+    },
+    {
+      "elapsed_wall_s": 210.50377300200006,
+      "sim_time_s": 274.782,
+      "map_to_odom_stamp_s": 276.77,
+      "odom_to_base_stamp_s": 274.752,
+      "x": 8.948072107014557,
+      "y": 0.7251777884269083,
+      "known_area_m2": 68.90250205345454,
+      "free_area_m2": 63.22750188432635
+    },
+    {
+      "elapsed_wall_s": 211.50590453600006,
+      "sim_time_s": 275.784,
+      "map_to_odom_stamp_s": 277.769,
+      "odom_to_base_stamp_s": 275.76,
+      "x": 9.211883646391168,
+      "y": 0.5035762775588145,
+      "known_area_m2": 68.90250205345454,
+      "free_area_m2": 63.22750188432635
+    },
+    {
+      "elapsed_wall_s": 212.507926274,
+      "sim_time_s": 276.786,
+      "map_to_odom_stamp_s": 278.771,
+      "odom_to_base_stamp_s": 276.768,
+      "x": 9.457225579665264,
+      "y": 0.33835347496421264,
+      "known_area_m2": 68.90250205345454,
+      "free_area_m2": 63.22750188432635
+    },
+    {
+      "elapsed_wall_s": 213.50992716499997,
+      "sim_time_s": 277.788,
+      "map_to_odom_stamp_s": 279.77,
+      "odom_to_base_stamp_s": 277.776,
+      "x": 9.637453954074918,
+      "y": 0.1688352199143944,
+      "known_area_m2": 68.90250205345454,
+      "free_area_m2": 63.22750188432635
+    },
+    {
+      "elapsed_wall_s": 214.51058277500005,
+      "sim_time_s": 278.787,
+      "map_to_odom_stamp_s": 280.769,
+      "odom_to_base_stamp_s": 278.784,
+      "x": 9.828227647117346,
+      "y": -0.12789330675203073,
+      "known_area_m2": 69.05000205785038,
+      "free_area_m2": 63.315001886934056
+    },
+    {
+      "elapsed_wall_s": 215.51074747299998,
+      "sim_time_s": 279.786,
+      "map_to_odom_stamp_s": 281.771,
+      "odom_to_base_stamp_s": 279.756,
+      "x": 9.923934339193304,
+      "y": -0.4917910213155289,
+      "known_area_m2": 69.05000205785038,
+      "free_area_m2": 63.315001886934056
+    },
+    {
+      "elapsed_wall_s": 216.51277760400006,
+      "sim_time_s": 280.791,
+      "map_to_odom_stamp_s": 282.77,
+      "odom_to_base_stamp_s": 280.764,
+      "x": 9.95991332125218,
+      "y": -0.8120958531130427,
+      "known_area_m2": 69.05000205785038,
+      "free_area_m2": 63.315001886934056
+    },
+    {
+      "elapsed_wall_s": 217.513407179,
+      "sim_time_s": 281.787,
+      "map_to_odom_stamp_s": 283.766,
+      "odom_to_base_stamp_s": 281.772,
+      "x": 9.939000693976988,
+      "y": -1.0650605670250455,
+      "known_area_m2": 69.05000205785038,
+      "free_area_m2": 63.315001886934056
+    },
+    {
+      "elapsed_wall_s": 218.51341082000005,
+      "sim_time_s": 282.786,
+      "map_to_odom_stamp_s": 284.768,
+      "odom_to_base_stamp_s": 282.78,
+      "x": 9.900976824953595,
+      "y": -1.1306182681910795,
+      "known_area_m2": 69.05000205785038,
+      "free_area_m2": 63.315001886934056
+    },
+    {
+      "elapsed_wall_s": 219.51340668899996,
+      "sim_time_s": 283.788,
+      "map_to_odom_stamp_s": 285.767,
+      "odom_to_base_stamp_s": 283.752,
+      "x": 9.964419889163379,
+      "y": -1.1242451963864868,
+      "known_area_m2": 69.20750206254424,
+      "free_area_m2": 63.445001890808356
+    },
+    {
+      "elapsed_wall_s": 220.51346100000006,
+      "sim_time_s": 284.787,
+      "map_to_odom_stamp_s": 286.766,
+      "odom_to_base_stamp_s": 284.76,
+      "x": 9.964419889163365,
+      "y": -1.1242451963864875,
+      "known_area_m2": 69.20750206254424,
+      "free_area_m2": 63.445001890808356
+    },
+    {
+      "elapsed_wall_s": 221.51362357,
+      "sim_time_s": 285.786,
+      "map_to_odom_stamp_s": 287.768,
+      "odom_to_base_stamp_s": 285.768,
+      "x": 9.964419889163365,
+      "y": -1.1242451963864872,
+      "known_area_m2": 69.20750206254424,
+      "free_area_m2": 63.445001890808356
+    },
+    {
+      "elapsed_wall_s": 222.51364650300007,
+      "sim_time_s": 286.788,
+      "map_to_odom_stamp_s": 288.788,
+      "odom_to_base_stamp_s": 286.776,
+      "x": 9.964419889163365,
+      "y": -1.1242451963864875,
+      "known_area_m2": 69.20750206254424,
+      "free_area_m2": 63.445001890808356
+    },
+    {
+      "elapsed_wall_s": 223.51511664499998,
+      "sim_time_s": 287.79,
+      "map_to_odom_stamp_s": 289.787,
+      "odom_to_base_stamp_s": 287.784,
+      "x": 9.964419889163365,
+      "y": -1.1242451963864875,
+      "known_area_m2": 69.20750206254424,
+      "free_area_m2": 63.445001890808356
+    },
+    {
+      "elapsed_wall_s": 224.51687506800005,
+      "sim_time_s": 288.792,
+      "map_to_odom_stamp_s": 290.786,
+      "odom_to_base_stamp_s": 288.756,
+      "x": 9.967545633615783,
+      "y": -1.1241644859245996,
+      "known_area_m2": 69.20750206254424,
+      "free_area_m2": 63.445001890808356
+    },
+    {
+      "elapsed_wall_s": 225.51782370799998,
+      "sim_time_s": 289.791,
+      "map_to_odom_stamp_s": 291.788,
+      "odom_to_base_stamp_s": 289.764,
+      "x": 9.96397794403871,
+      "y": -1.1222304409727806,
+      "known_area_m2": 69.20750206254424,
+      "free_area_m2": 63.445001890808356
+    },
+    {
+      "elapsed_wall_s": 226.51788181600006,
+      "sim_time_s": 290.79,
+      "map_to_odom_stamp_s": 292.787,
+      "odom_to_base_stamp_s": 290.772,
+      "x": 9.931017644521216,
+      "y": -1.0893892542077117,
+      "known_area_m2": 69.20750206254424,
+      "free_area_m2": 63.445001890808356
+    },
+    {
+      "elapsed_wall_s": 227.51996773900004,
+      "sim_time_s": 291.795,
+      "map_to_odom_stamp_s": 293.786,
+      "odom_to_base_stamp_s": 291.78,
+      "x": 9.887111820589148,
+      "y": -0.907970082322664,
+      "known_area_m2": 69.20750206254424,
+      "free_area_m2": 63.445001890808356
+    },
+    {
+      "elapsed_wall_s": 228.52189066,
+      "sim_time_s": 292.797,
+      "map_to_odom_stamp_s": 294.788,
+      "odom_to_base_stamp_s": 292.788,
+      "x": 9.88306625171867,
+      "y": -0.49040438747638293,
+      "known_area_m2": 69.20750206254424,
+      "free_area_m2": 63.445001890808356
+    },
+    {
+      "elapsed_wall_s": 229.52394555200004,
+      "sim_time_s": 293.799,
+      "map_to_odom_stamp_s": 295.787,
+      "odom_to_base_stamp_s": 293.796,
+      "x": 9.804683379123347,
+      "y": -0.03561667794688145,
+      "known_area_m2": 69.2300020632148,
+      "free_area_m2": 63.4625018913299
+    },
+    {
+      "elapsed_wall_s": 230.525969461,
+      "sim_time_s": 294.801,
+      "map_to_odom_stamp_s": 296.786,
+      "odom_to_base_stamp_s": 294.768,
+      "x": 9.57062270393597,
+      "y": 0.34194952868764994,
+      "known_area_m2": 69.2300020632148,
+      "free_area_m2": 63.4625018913299
+    },
+    {
+      "elapsed_wall_s": 231.526835705,
+      "sim_time_s": 295.8,
+      "map_to_odom_stamp_s": 297.788,
+      "odom_to_base_stamp_s": 295.776,
+      "x": 9.18477251218349,
+      "y": 0.6231640343101654,
+      "known_area_m2": 69.2300020632148,
+      "free_area_m2": 63.4625018913299
+    },
+    {
+      "elapsed_wall_s": 232.52712814600005,
+      "sim_time_s": 296.802,
+      "map_to_odom_stamp_s": 298.787,
+      "odom_to_base_stamp_s": 296.784,
+      "x": 8.832443609579778,
+      "y": 0.9242406373933154,
+      "known_area_m2": 69.2300020632148,
+      "free_area_m2": 63.4625018913299
+    },
+    {
+      "elapsed_wall_s": 233.52759119299998,
+      "sim_time_s": 297.801,
+      "map_to_odom_stamp_s": 299.786,
+      "odom_to_base_stamp_s": 297.792,
+      "x": 8.5521238849657,
+      "y": 1.278973006474515,
+      "known_area_m2": 69.2300020632148,
+      "free_area_m2": 63.4625018913299
+    },
+    {
+      "elapsed_wall_s": 234.52785043800003,
+      "sim_time_s": 298.8,
+      "map_to_odom_stamp_s": 300.788,
+      "odom_to_base_stamp_s": 298.8,
+      "x": 8.293854718907683,
+      "y": 1.6634687057638182,
+      "known_area_m2": 69.27750206463041,
+      "free_area_m2": 63.49250189222397
+    },
+    {
+      "elapsed_wall_s": 235.52786264399998,
+      "sim_time_s": 299.802,
+      "map_to_odom_stamp_s": 301.787,
+      "odom_to_base_stamp_s": 299.772,
+      "x": 8.080902094672533,
+      "y": 2.051015444346082,
+      "known_area_m2": 69.27750206463041,
+      "free_area_m2": 63.49250189222397
+    },
+    {
+      "elapsed_wall_s": 236.527982452,
+      "sim_time_s": 300.801,
+      "map_to_odom_stamp_s": 302.786,
+      "odom_to_base_stamp_s": 300.78,
+      "x": 7.81803119685066,
+      "y": 2.429688272709754,
+      "known_area_m2": 69.27750206463041,
+      "free_area_m2": 63.49250189222397
+    },
+    {
+      "elapsed_wall_s": 237.527992181,
+      "sim_time_s": 301.803,
+      "map_to_odom_stamp_s": 303.788,
+      "odom_to_base_stamp_s": 301.788,
+      "x": 7.493478881774359,
+      "y": 2.7158062041877704,
+      "known_area_m2": 69.27750206463041,
+      "free_area_m2": 63.49250189222397
+    },
+    {
+      "elapsed_wall_s": 238.52879220000005,
+      "sim_time_s": 302.802,
+      "map_to_odom_stamp_s": 304.787,
+      "odom_to_base_stamp_s": 302.796,
+      "x": 7.141527979727017,
+      "y": 2.8781945725060103,
+      "known_area_m2": 69.27750206463041,
+      "free_area_m2": 63.49250189222397
+    },
+    {
+      "elapsed_wall_s": 239.52883830800005,
+      "sim_time_s": 303.804,
+      "map_to_odom_stamp_s": 305.786,
+      "odom_to_base_stamp_s": 303.768,
+      "x": 6.708425689738548,
+      "y": 2.9526176030803715,
+      "known_area_m2": 69.32500206604601,
+      "free_area_m2": 63.51750189296903
+    },
+    {
+      "elapsed_wall_s": 240.53105174399997,
+      "sim_time_s": 304.806,
+      "map_to_odom_stamp_s": 306.788,
+      "odom_to_base_stamp_s": 304.776,
+      "x": 6.266164895594351,
+      "y": 2.952597833302422,
+      "known_area_m2": 69.32500206604601,
+      "free_area_m2": 63.51750189296903
+    },
+    {
+      "elapsed_wall_s": 241.53299288,
+      "sim_time_s": 305.808,
+      "map_to_odom_stamp_s": 307.787,
+      "odom_to_base_stamp_s": 305.784,
+      "x": 5.81060871437936,
+      "y": 2.867846873982657,
+      "known_area_m2": 69.32500206604601,
+      "free_area_m2": 63.51750189296903
+    },
+    {
+      "elapsed_wall_s": 242.53325774700005,
+      "sim_time_s": 306.807,
+      "map_to_odom_stamp_s": 308.786,
+      "odom_to_base_stamp_s": 306.792,
+      "x": 5.377848512780827,
+      "y": 2.7894279217182607,
+      "known_area_m2": 69.32500206604601,
+      "free_area_m2": 63.51750189296903
+    },
+    {
+      "elapsed_wall_s": 243.53331453800007,
+      "sim_time_s": 307.806,
+      "map_to_odom_stamp_s": 309.806,
+      "odom_to_base_stamp_s": 307.8,
+      "x": 4.9322233738868615,
+      "y": 2.670043520389223,
+      "known_area_m2": 69.32500206604601,
+      "free_area_m2": 63.51750189296903
+    },
+    {
+      "elapsed_wall_s": 244.53346612299998,
+      "sim_time_s": 308.808,
+      "map_to_odom_stamp_s": 310.787,
+      "odom_to_base_stamp_s": 308.772,
+      "x": 4.5115961445981245,
+      "y": 2.5169965686095326,
+      "known_area_m2": 69.34750206671657,
+      "free_area_m2": 63.50250189252199
+    },
+    {
+      "elapsed_wall_s": 245.53347956500005,
+      "sim_time_s": 309.807,
+      "map_to_odom_stamp_s": 311.807,
+      "odom_to_base_stamp_s": 309.78,
+      "x": 4.094959481757444,
+      "y": 2.362912411062788,
+      "known_area_m2": 69.34750206671657,
+      "free_area_m2": 63.50250189252199
+    },
+    {
+      "elapsed_wall_s": 246.53392621000006,
+      "sim_time_s": 310.809,
+      "map_to_odom_stamp_s": 312.806,
+      "odom_to_base_stamp_s": 310.788,
+      "x": 3.6525813849162976,
+      "y": 2.2872547087595185,
+      "known_area_m2": 69.34750206671657,
+      "free_area_m2": 63.50250189252199
+    },
+    {
+      "elapsed_wall_s": 247.53608185499996,
+      "sim_time_s": 311.811,
+      "map_to_odom_stamp_s": 313.808,
+      "odom_to_base_stamp_s": 311.796,
+      "x": 3.1891241860176813,
+      "y": 2.278151216491369,
+      "known_area_m2": 69.34750206671657,
+      "free_area_m2": 63.50250189252199
+    },
+    {
+      "elapsed_wall_s": 248.53796668900003,
+      "sim_time_s": 312.81,
+      "map_to_odom_stamp_s": 314.807,
+      "odom_to_base_stamp_s": 312.804,
+      "x": 2.7254474635846013,
+      "y": 2.269685483678574,
+      "known_area_m2": 69.34750206671657,
+      "free_area_m2": 63.50250189252199
+    },
+    {
+      "elapsed_wall_s": 249.53804069000006,
+      "sim_time_s": 313.812,
+      "map_to_odom_stamp_s": 315.806,
+      "odom_to_base_stamp_s": 313.812,
+      "x": 2.2618167674976704,
+      "y": 2.276150619436025,
+      "known_area_m2": 69.38750206790866,
+      "free_area_m2": 63.505001892596496
+    },
+    {
+      "elapsed_wall_s": 250.53911456500003,
+      "sim_time_s": 314.814,
+      "map_to_odom_stamp_s": 316.808,
+      "odom_to_base_stamp_s": 314.784,
+      "x": 1.8163076834184897,
+      "y": 2.2670545551538455,
+      "known_area_m2": 69.38750206790866,
+      "free_area_m2": 63.505001892596496
+    },
+    {
+      "elapsed_wall_s": 251.540911742,
+      "sim_time_s": 315.816,
+      "map_to_odom_stamp_s": 317.807,
+      "odom_to_base_stamp_s": 315.792,
+      "x": 1.4232235878118935,
+      "y": 2.261310946546378,
+      "known_area_m2": 69.38750206790866,
+      "free_area_m2": 63.505001892596496
+    },
+    {
+      "elapsed_wall_s": 252.54307718299998,
+      "sim_time_s": 316.818,
+      "map_to_odom_stamp_s": 318.806,
+      "odom_to_base_stamp_s": 316.8,
+      "x": 1.1504405165653078,
+      "y": 2.2606680821869727,
+      "known_area_m2": 69.38750206790866,
+      "free_area_m2": 63.505001892596496
+    },
+    {
+      "elapsed_wall_s": 253.545308413,
+      "sim_time_s": 317.82,
+      "map_to_odom_stamp_s": 319.808,
+      "odom_to_base_stamp_s": 317.808,
+      "x": 1.032458860755138,
+      "y": 2.271848734513177,
+      "known_area_m2": 69.38750206790866,
+      "free_area_m2": 63.505001892596496
+    },
+    {
+      "elapsed_wall_s": 254.54689104599998,
+      "sim_time_s": 318.822,
+      "map_to_odom_stamp_s": 320.807,
+      "odom_to_base_stamp_s": 318.816,
+      "x": 0.963344476892428,
+      "y": 2.2743568664839877,
+      "known_area_m2": 69.43500206932427,
+      "free_area_m2": 63.44250189073385
+    },
+    {
+      "elapsed_wall_s": 255.54796817599998,
+      "sim_time_s": 319.821,
+      "map_to_odom_stamp_s": 321.806,
+      "odom_to_base_stamp_s": 319.788,
+      "x": 0.9402116755868495,
+      "y": 2.2766460269880415,
+      "known_area_m2": 69.43500206932427,
+      "free_area_m2": 63.44250189073385
+    },
+    {
+      "elapsed_wall_s": 256.5479936990001,
+      "sim_time_s": 320.82,
+      "map_to_odom_stamp_s": 322.808,
+      "odom_to_base_stamp_s": 320.796,
+      "x": 0.9407080951534116,
+      "y": 2.2762782070931475,
+      "known_area_m2": 69.43500206932427,
+      "free_area_m2": 63.44250189073385
+    },
+    {
+      "elapsed_wall_s": 257.548012754,
+      "sim_time_s": 321.822,
+      "map_to_odom_stamp_s": 323.807,
+      "odom_to_base_stamp_s": 321.804,
+      "x": 0.9339840271033604,
+      "y": 2.2791847413711546,
+      "known_area_m2": 69.43500206932427,
+      "free_area_m2": 63.44250189073385
+    },
+    {
+      "elapsed_wall_s": 258.548130553,
+      "sim_time_s": 322.821,
+      "map_to_odom_stamp_s": 324.806,
+      "odom_to_base_stamp_s": 322.812,
+      "x": 0.8762559083859875,
+      "y": 2.318458034242725,
+      "known_area_m2": 69.43500206932427,
+      "free_area_m2": 63.44250189073385
+    },
+    {
+      "elapsed_wall_s": 259.551061266,
+      "sim_time_s": 323.826,
+      "map_to_odom_stamp_s": 325.808,
+      "odom_to_base_stamp_s": 323.82,
+      "x": 0.7358980586821315,
+      "y": 2.5022079458656763,
+      "known_area_m2": 69.43500206932427,
+      "free_area_m2": 63.44250189073385
+    },
+    {
+      "elapsed_wall_s": 260.55301271499997,
+      "sim_time_s": 324.828,
+      "map_to_odom_stamp_s": 326.807,
+      "odom_to_base_stamp_s": 324.792,
+      "x": 0.573746808400141,
+      "y": 2.7582901378929154,
+      "known_area_m2": 69.43500206932427,
+      "free_area_m2": 63.44250189073385
+    },
+    {
+      "elapsed_wall_s": 261.553426658,
+      "sim_time_s": 325.827,
+      "map_to_odom_stamp_s": 327.806,
+      "odom_to_base_stamp_s": 325.8,
+      "x": 0.356451767301437,
+      "y": 2.9607760109535137,
+      "known_area_m2": 69.43500206932427,
+      "free_area_m2": 63.44250189073385
+    },
+    {
+      "elapsed_wall_s": 262.5539048,
+      "sim_time_s": 326.829,
+      "map_to_odom_stamp_s": 328.826,
+      "odom_to_base_stamp_s": 326.808,
+      "x": 0.06762449406817458,
+      "y": 3.0343079342520785,
+      "known_area_m2": 69.43500206932427,
+      "free_area_m2": 63.44250189073385
+    },
+    {
+      "elapsed_wall_s": 263.5559678810001,
+      "sim_time_s": 327.831,
+      "map_to_odom_stamp_s": 329.828,
+      "odom_to_base_stamp_s": 327.816,
+      "x": 0.027099408158181182,
+      "y": 3.0316155770684166,
+      "known_area_m2": 69.43500206932427,
+      "free_area_m2": 63.44250189073385
+    },
+    {
+      "elapsed_wall_s": 264.557878703,
+      "sim_time_s": 328.83,
+      "map_to_odom_stamp_s": 330.827,
+      "odom_to_base_stamp_s": 328.824,
+      "x": 0.034101336948667176,
+      "y": 3.1229421590038227,
+      "known_area_m2": 69.44250206954779,
+      "free_area_m2": 63.445001890808356
+    },
+    {
+      "elapsed_wall_s": 265.557879206,
+      "sim_time_s": 329.832,
+      "map_to_odom_stamp_s": 331.826,
+      "odom_to_base_stamp_s": 329.796,
+      "x": 0.020393859773164644,
+      "y": 3.1500027793420835,
+      "known_area_m2": 69.44250206954779,
+      "free_area_m2": 63.445001890808356
+    },
+    {
+      "elapsed_wall_s": 266.55894542000004,
+      "sim_time_s": 330.834,
+      "map_to_odom_stamp_s": 332.828,
+      "odom_to_base_stamp_s": 330.804,
+      "x": 0.020393859773164644,
+      "y": 3.1500027793420835,
+      "known_area_m2": 69.44250206954779,
+      "free_area_m2": 63.445001890808356
+    },
+    {
+      "elapsed_wall_s": 267.560995663,
+      "sim_time_s": 331.836,
+      "map_to_odom_stamp_s": 333.827,
+      "odom_to_base_stamp_s": 331.812,
+      "x": 0.020393859773164644,
+      "y": 3.1500027793420835,
+      "known_area_m2": 69.44250206954779,
+      "free_area_m2": 63.445001890808356
+    },
+    {
+      "elapsed_wall_s": 268.56291308400006,
+      "sim_time_s": 332.838,
+      "map_to_odom_stamp_s": 334.826,
+      "odom_to_base_stamp_s": 332.82,
+      "x": 0.020393859773164644,
+      "y": 3.1500027793420835,
+      "known_area_m2": 69.44250206954779,
+      "free_area_m2": 63.445001890808356
+    },
+    {
+      "elapsed_wall_s": 269.564860386,
+      "sim_time_s": 333.84,
+      "map_to_odom_stamp_s": 335.828,
+      "odom_to_base_stamp_s": 333.828,
+      "x": -0.004266267488131026,
+      "y": 3.1772073509664214,
+      "known_area_m2": 69.44250206954779,
+      "free_area_m2": 63.445001890808356
+    },
+    {
+      "elapsed_wall_s": 270.56693696300005,
+      "sim_time_s": 334.842,
+      "map_to_odom_stamp_s": 336.827,
+      "odom_to_base_stamp_s": 334.836,
+      "x": -0.04117235303679781,
+      "y": 3.226444778214257,
+      "known_area_m2": 69.44250206954779,
+      "free_area_m2": 63.445001890808356
+    },
+    {
+      "elapsed_wall_s": 271.568878857,
+      "sim_time_s": 335.844,
+      "map_to_odom_stamp_s": 337.826,
+      "odom_to_base_stamp_s": 335.808,
+      "x": -0.03507828531095175,
+      "y": 3.194936170602856,
+      "known_area_m2": 69.44250206954779,
+      "free_area_m2": 63.445001890808356
+    },
+    {
+      "elapsed_wall_s": 272.57097411399997,
+      "sim_time_s": 336.846,
+      "map_to_odom_stamp_s": 338.828,
+      "odom_to_base_stamp_s": 336.816,
+      "x": -0.01966028789810946,
+      "y": 3.146658507655574,
+      "known_area_m2": 69.44250206954779,
+      "free_area_m2": 63.445001890808356
+    },
+    {
+      "elapsed_wall_s": 273.571884936,
+      "sim_time_s": 337.845,
+      "map_to_odom_stamp_s": 339.827,
+      "odom_to_base_stamp_s": 337.824,
+      "x": -0.19602680747038775,
+      "y": 2.981922578453796,
+      "known_area_m2": 69.44250206954779,
+      "free_area_m2": 63.445001890808356
+    },
+    {
+      "elapsed_wall_s": 274.572184629,
+      "sim_time_s": 338.847,
+      "map_to_odom_stamp_s": 340.826,
+      "odom_to_base_stamp_s": 338.832,
+      "x": -0.4897308509172815,
+      "y": 2.816770524662313,
+      "known_area_m2": 69.58500207379461,
+      "free_area_m2": 63.55750189416112
+    },
+    {
+      "elapsed_wall_s": 275.57341218799996,
+      "sim_time_s": 339.846,
+      "map_to_odom_stamp_s": 341.828,
+      "odom_to_base_stamp_s": 339.84,
+      "x": -0.7058377608641897,
+      "y": 2.6144168096325076,
+      "known_area_m2": 69.58500207379461,
+      "free_area_m2": 63.55750189416112
+    },
+    {
+      "elapsed_wall_s": 276.573483833,
+      "sim_time_s": 340.848,
+      "map_to_odom_stamp_s": 342.827,
+      "odom_to_base_stamp_s": 340.812,
+      "x": -0.7192786764625922,
+      "y": 2.499009118612353,
+      "known_area_m2": 69.58500207379461,
+      "free_area_m2": 63.55750189416112
+    },
+    {
+      "elapsed_wall_s": 277.574986734,
+      "sim_time_s": 341.85,
+      "map_to_odom_stamp_s": 343.847,
+      "odom_to_base_stamp_s": 341.82,
+      "x": -0.7426932149489164,
+      "y": 2.533732985644291,
+      "known_area_m2": 69.58500207379461,
+      "free_area_m2": 63.55750189416112
+    },
+    {
+      "elapsed_wall_s": 278.5770250890001,
+      "sim_time_s": 342.852,
+      "map_to_odom_stamp_s": 344.846,
+      "odom_to_base_stamp_s": 342.828,
+      "x": -0.7476246806335902,
+      "y": 2.5379807668022245,
+      "known_area_m2": 69.58500207379461,
+      "free_area_m2": 63.55750189416112
+    },
+    {
+      "elapsed_wall_s": 279.578893338,
+      "sim_time_s": 343.854,
+      "map_to_odom_stamp_s": 345.848,
+      "odom_to_base_stamp_s": 343.836,
+      "x": -0.7582992608648058,
+      "y": 2.546350471464002,
+      "known_area_m2": 69.60750207446517,
+      "free_area_m2": 63.55750189416112
+    },
+    {
+      "elapsed_wall_s": 280.580867854,
+      "sim_time_s": 344.856,
+      "map_to_odom_stamp_s": 346.847,
+      "odom_to_base_stamp_s": 344.844,
+      "x": -0.7371651249186515,
+      "y": 2.520869075761652,
+      "known_area_m2": 69.60750207446517,
+      "free_area_m2": 63.55750189416112
+    },
+    {
+      "elapsed_wall_s": 281.581561939,
+      "sim_time_s": 345.855,
+      "map_to_odom_stamp_s": 347.846,
+      "odom_to_base_stamp_s": 345.852,
+      "x": -0.7191487083669522,
+      "y": 2.460027369042942,
+      "known_area_m2": 69.60750207446517,
+      "free_area_m2": 63.55750189416112
+    },
+    {
+      "elapsed_wall_s": 282.581560302,
+      "sim_time_s": 346.854,
+      "map_to_odom_stamp_s": 348.848,
+      "odom_to_base_stamp_s": 346.824,
+      "x": -0.757815880646468,
+      "y": 2.208046577089031,
+      "known_area_m2": 69.60750207446517,
+      "free_area_m2": 63.55750189416112
+    },
+    {
+      "elapsed_wall_s": 283.58160590200004,
+      "sim_time_s": 347.856,
+      "map_to_odom_stamp_s": 349.847,
+      "odom_to_base_stamp_s": 347.832,
+      "x": -0.8640339187594206,
+      "y": 1.9046936645214776,
+      "known_area_m2": 69.60750207446517,
+      "free_area_m2": 63.55750189416112
+    },
+    {
+      "elapsed_wall_s": 284.58309150200006,
+      "sim_time_s": 348.858,
+      "map_to_odom_stamp_s": 350.846,
+      "odom_to_base_stamp_s": 348.84,
+      "x": -0.8798536565090582,
+      "y": 1.7318954656506271,
+      "known_area_m2": 69.62500207498671,
+      "free_area_m2": 63.550001893937605
+    },
+    {
+      "elapsed_wall_s": 285.584978811,
+      "sim_time_s": 349.86,
+      "map_to_odom_stamp_s": 351.848,
+      "odom_to_base_stamp_s": 349.848,
+      "x": -0.9039961217216695,
+      "y": 1.7552474881416749,
+      "known_area_m2": 69.62500207498671,
+      "free_area_m2": 63.550001893937605
+    },
+    {
+      "elapsed_wall_s": 286.58701099700005,
+      "sim_time_s": 350.862,
+      "map_to_odom_stamp_s": 352.847,
+      "odom_to_base_stamp_s": 350.856,
+      "x": -0.9540778850740852,
+      "y": 1.7587280687956064,
+      "known_area_m2": 69.62500207498671,
+      "free_area_m2": 63.550001893937605
+    },
+    {
+      "elapsed_wall_s": 287.58889495600005,
+      "sim_time_s": 351.864,
+      "map_to_odom_stamp_s": 353.846,
+      "odom_to_base_stamp_s": 351.828,
+      "x": -0.9645169754609757,
+      "y": 1.754682730223645,
+      "known_area_m2": 69.62500207498671,
+      "free_area_m2": 63.550001893937605
+    },
+    {
+      "elapsed_wall_s": 288.59096030200004,
+      "sim_time_s": 352.866,
+      "map_to_odom_stamp_s": 354.848,
+      "odom_to_base_stamp_s": 352.836,
+      "x": -0.9645169754609757,
+      "y": 1.754682730223645,
+      "known_area_m2": 69.62500207498671,
+      "free_area_m2": 63.550001893937605
+    },
+    {
+      "elapsed_wall_s": 289.592984326,
+      "sim_time_s": 353.868,
+      "map_to_odom_stamp_s": 355.847,
+      "odom_to_base_stamp_s": 353.844,
+      "x": -0.9723672886296515,
+      "y": 1.7553610035216323,
+      "known_area_m2": 69.62750207506122,
+      "free_area_m2": 63.54500189378859
+    },
+    {
+      "elapsed_wall_s": 290.593336202,
+      "sim_time_s": 354.867,
+      "map_to_odom_stamp_s": 356.846,
+      "odom_to_base_stamp_s": 354.852,
+      "x": -0.9513219176181369,
+      "y": 1.7595298268944708,
+      "known_area_m2": 69.62750207506122,
+      "free_area_m2": 63.54500189378859
+    },
+    {
+      "elapsed_wall_s": 291.593368441,
+      "sim_time_s": 355.866,
+      "map_to_odom_stamp_s": 357.866,
+      "odom_to_base_stamp_s": 355.86,
+      "x": -0.90192830978564,
+      "y": 1.7406621356036351,
+      "known_area_m2": 69.62750207506122,
+      "free_area_m2": 63.54500189378859
+    },
+    {
+      "elapsed_wall_s": 292.59341846700005,
+      "sim_time_s": 356.868,
+      "map_to_odom_stamp_s": 358.847,
+      "odom_to_base_stamp_s": 356.832,
+      "x": -0.8145960167308909,
+      "y": 1.6522089360251333,
+      "known_area_m2": 69.62750207506122,
+      "free_area_m2": 63.54500189378859
+    },
+    {
+      "elapsed_wall_s": 293.593439639,
+      "sim_time_s": 357.867,
+      "map_to_odom_stamp_s": 359.867,
+      "odom_to_base_stamp_s": 357.84,
+      "x": -0.7134340451463965,
+      "y": 1.4837859014818333,
+      "known_area_m2": 69.62750207506122,
+      "free_area_m2": 63.54500189378859
+    },
+    {
+      "elapsed_wall_s": 294.593574876,
+      "sim_time_s": 358.866,
+      "map_to_odom_stamp_s": 360.866,
+      "odom_to_base_stamp_s": 358.848,
+      "x": -0.5792686014735394,
+      "y": 1.2737201877290412,
+      "known_area_m2": 69.62750207506122,
+      "free_area_m2": 63.54500189378859
+    },
+    {
+      "elapsed_wall_s": 295.59600222299997,
+      "sim_time_s": 359.871,
+      "map_to_odom_stamp_s": 361.868,
+      "odom_to_base_stamp_s": 359.856,
+      "x": -0.4566604192659346,
+      "y": 1.1652216126643602,
+      "known_area_m2": 69.62750207506122,
+      "free_area_m2": 63.54500189378859
+    },
+    {
+      "elapsed_wall_s": 296.597786108,
+      "sim_time_s": 360.87,
+      "map_to_odom_stamp_s": 362.867,
+      "odom_to_base_stamp_s": 360.864,
+      "x": -0.29556728505295454,
+      "y": 1.1508641575437955,
+      "known_area_m2": 69.62750207506122,
+      "free_area_m2": 63.54500189378859
+    },
+    {
+      "elapsed_wall_s": 297.59792148700006,
+      "sim_time_s": 361.872,
+      "map_to_odom_stamp_s": 363.866,
+      "odom_to_base_stamp_s": 361.872,
+      "x": -0.03438004530985678,
+      "y": 1.214606190492642,
+      "known_area_m2": 69.62750207506122,
+      "free_area_m2": 63.54500189378859
+    },
+    {
+      "elapsed_wall_s": 298.598862959,
+      "sim_time_s": 362.874,
+      "map_to_odom_stamp_s": 364.868,
+      "odom_to_base_stamp_s": 362.844,
+      "x": 0.34560830471370574,
+      "y": 1.4021768316648846,
+      "known_area_m2": 69.62750207506122,
+      "free_area_m2": 63.54500189378859
+    },
+    {
+      "elapsed_wall_s": 299.60089907800005,
+      "sim_time_s": 363.876,
+      "map_to_odom_stamp_s": 365.867,
+      "odom_to_base_stamp_s": 363.852,
+      "x": 0.6393139536557051,
+      "y": 1.6190740984185354,
+      "known_area_m2": 69.63250207521023,
+      "free_area_m2": 63.54500189378859
+    },
+    {
+      "elapsed_wall_s": 300.602932867,
+      "sim_time_s": 364.878,
+      "map_to_odom_stamp_s": 366.866,
+      "odom_to_base_stamp_s": 364.86,
+      "x": 0.7804279729028614,
+      "y": 1.8032232422735353,
+      "known_area_m2": 69.63250207521023,
+      "free_area_m2": 63.54500189378859
+    },
+    {
+      "elapsed_wall_s": 301.604824221,
+      "sim_time_s": 365.88,
+      "map_to_odom_stamp_s": 367.868,
+      "odom_to_base_stamp_s": 365.868,
+      "x": 0.8762984472696038,
+      "y": 1.9805380652795384,
+      "known_area_m2": 69.63250207521023,
+      "free_area_m2": 63.54500189378859
+    },
+    {
+      "elapsed_wall_s": 302.606946509,
+      "sim_time_s": 366.882,
+      "map_to_odom_stamp_s": 368.867,
+      "odom_to_base_stamp_s": 366.876,
+      "x": 0.9539474910014982,
+      "y": 2.1440990302331553,
+      "known_area_m2": 69.63250207521023,
+      "free_area_m2": 63.54500189378859
+    },
+    {
+      "elapsed_wall_s": 303.607855109,
+      "sim_time_s": 367.881,
+      "map_to_odom_stamp_s": 369.866,
+      "odom_to_base_stamp_s": 367.848,
+      "x": 1.031135271053739,
+      "y": 2.2313401585441714,
+      "known_area_m2": 69.63250207521023,
+      "free_area_m2": 63.54500189378859
+    },
+    {
+      "elapsed_wall_s": 304.60784265500007,
+      "sim_time_s": 368.88,
+      "map_to_odom_stamp_s": 370.868,
+      "odom_to_base_stamp_s": 368.856,
+      "x": 1.1906967328435538,
+      "y": 2.2860123471252463,
+      "known_area_m2": 69.63500207528473,
+      "free_area_m2": 63.5475018938631
+    },
+    {
+      "elapsed_wall_s": 305.607855691,
+      "sim_time_s": 369.882,
+      "map_to_odom_stamp_s": 371.867,
+      "odom_to_base_stamp_s": 369.864,
+      "x": 1.6024657827271487,
+      "y": 2.298363945826636,
+      "known_area_m2": 69.63500207528473,
+      "free_area_m2": 63.5475018938631
+    },
+    {
+      "elapsed_wall_s": 306.60887385100006,
+      "sim_time_s": 370.884,
+      "map_to_odom_stamp_s": 372.866,
+      "odom_to_base_stamp_s": 370.872,
+      "x": 2.075679837416072,
+      "y": 2.2815933944036657,
+      "known_area_m2": 69.63500207528473,
+      "free_area_m2": 63.5475018938631
+    },
+    {
+      "elapsed_wall_s": 307.610973214,
+      "sim_time_s": 371.886,
+      "map_to_odom_stamp_s": 373.868,
+      "odom_to_base_stamp_s": 371.88,
+      "x": 2.539231742091793,
+      "y": 2.2721335143761316,
+      "known_area_m2": 69.63500207528473,
+      "free_area_m2": 63.5475018938631
+    },
+    {
+      "elapsed_wall_s": 308.61302445300004,
+      "sim_time_s": 372.888,
+      "map_to_odom_stamp_s": 374.867,
+      "odom_to_base_stamp_s": 372.852,
+      "x": 2.9863278172962464,
+      "y": 2.2765380898092316,
+      "known_area_m2": 69.63500207528473,
+      "free_area_m2": 63.5475018938631
+    },
+    {
+      "elapsed_wall_s": 309.613401883,
+      "sim_time_s": 373.887,
+      "map_to_odom_stamp_s": 375.866,
+      "odom_to_base_stamp_s": 373.86,
+      "x": 3.4499689000010214,
+      "y": 2.292502048050505,
+      "known_area_m2": 69.64000207543374,
+      "free_area_m2": 63.5475018938631
+    },
+    {
+      "elapsed_wall_s": 310.613478498,
+      "sim_time_s": 374.886,
+      "map_to_odom_stamp_s": 376.868,
+      "odom_to_base_stamp_s": 374.868,
+      "x": 3.9128622121761345,
+      "y": 2.3167844595114477,
+      "known_area_m2": 69.64000207543374,
+      "free_area_m2": 63.5475018938631
+    },
+    {
+      "elapsed_wall_s": 311.615962465,
+      "sim_time_s": 375.891,
+      "map_to_odom_stamp_s": 377.888,
+      "odom_to_base_stamp_s": 375.876,
+      "x": 4.370332792691153,
+      "y": 2.38149736650731,
+      "known_area_m2": 69.64000207543374,
+      "free_area_m2": 63.5475018938631
+    },
+    {
+      "elapsed_wall_s": 312.6178222610001,
+      "sim_time_s": 376.89,
+      "map_to_odom_stamp_s": 378.887,
+      "odom_to_base_stamp_s": 376.884,
+      "x": 4.819079606940251,
+      "y": 2.4969177914406075,
+      "known_area_m2": 69.64000207543374,
+      "free_area_m2": 63.5475018938631
+    },
+    {
+      "elapsed_wall_s": 313.617776398,
+      "sim_time_s": 377.892,
+      "map_to_odom_stamp_s": 379.886,
+      "odom_to_base_stamp_s": 377.856,
+      "x": 5.255710813432614,
+      "y": 2.6515942998052795,
+      "known_area_m2": 69.64000207543374,
+      "free_area_m2": 63.5475018938631
+    },
+    {
+      "elapsed_wall_s": 314.61803506100006,
+      "sim_time_s": 378.891,
+      "map_to_odom_stamp_s": 380.888,
+      "odom_to_base_stamp_s": 378.864,
+      "x": 5.660358856587009,
+      "y": 2.799454614523491,
+      "known_area_m2": 69.67250207640232,
+      "free_area_m2": 63.507501892671
+    },
+    {
+      "elapsed_wall_s": 315.618173408,
+      "sim_time_s": 379.893,
+      "map_to_odom_stamp_s": 381.887,
+      "odom_to_base_stamp_s": 379.872,
+      "x": 6.100186163798631,
+      "y": 2.90935755292238,
+      "known_area_m2": 69.67250207640232,
+      "free_area_m2": 63.507501892671
+    },
+    {
+      "elapsed_wall_s": 316.619972915,
+      "sim_time_s": 380.895,
+      "map_to_odom_stamp_s": 382.886,
+      "odom_to_base_stamp_s": 380.88,
+      "x": 6.55983426759946,
+      "y": 2.9603677171687863,
+      "known_area_m2": 69.67250207640232,
+      "free_area_m2": 63.507501892671
+    },
+    {
+      "elapsed_wall_s": 317.621932987,
+      "sim_time_s": 381.897,
+      "map_to_odom_stamp_s": 383.888,
+      "odom_to_base_stamp_s": 381.888,
+      "x": 7.020386724831103,
+      "y": 2.910859627695402,
+      "known_area_m2": 69.67250207640232,
+      "free_area_m2": 63.507501892671
+    },
+    {
+      "elapsed_wall_s": 318.62207698700007,
+      "sim_time_s": 382.896,
+      "map_to_odom_stamp_s": 384.887,
+      "odom_to_base_stamp_s": 382.896,
+      "x": 7.47659137485286,
+      "y": 2.8279744449283184,
+      "known_area_m2": 69.67250207640232,
+      "free_area_m2": 63.507501892671
+    },
+    {
+      "elapsed_wall_s": 319.622916578,
+      "sim_time_s": 383.898,
+      "map_to_odom_stamp_s": 385.886,
+      "odom_to_base_stamp_s": 383.868,
+      "x": 7.919600610285733,
+      "y": 2.7880132982984396,
+      "known_area_m2": 69.68500207677485,
+      "free_area_m2": 63.51500189289452
+    },
+    {
+      "elapsed_wall_s": 320.6248355110001,
+      "sim_time_s": 384.9,
+      "map_to_odom_stamp_s": 386.888,
+      "odom_to_base_stamp_s": 384.876,
+      "x": 8.381162399659791,
+      "y": 2.7441679366954443,
+      "known_area_m2": 69.68500207677485,
+      "free_area_m2": 63.51500189289452
+    },
+    {
+      "elapsed_wall_s": 321.62692810100003,
+      "sim_time_s": 385.902,
+      "map_to_odom_stamp_s": 387.887,
+      "odom_to_base_stamp_s": 385.884,
+      "x": 8.831891959518346,
+      "y": 2.710895375170456,
+      "known_area_m2": 69.68500207677485,
+      "free_area_m2": 63.51500189289452
+    },
+    {
+      "elapsed_wall_s": 322.62765549500006,
+      "sim_time_s": 386.901,
+      "map_to_odom_stamp_s": 388.886,
+      "odom_to_base_stamp_s": 386.892,
+      "x": 9.150333148439882,
+      "y": 2.6531713820863425,
+      "known_area_m2": 69.68500207677485,
+      "free_area_m2": 63.51500189289452
+    },
+    {
+      "elapsed_wall_s": 323.627844229,
+      "sim_time_s": 387.9,
+      "map_to_odom_stamp_s": 389.888,
+      "odom_to_base_stamp_s": 387.9,
+      "x": 9.312153119025426,
+      "y": 2.5576775318886122,
+      "known_area_m2": 69.68500207677485,
+      "free_area_m2": 63.51500189289452
+    },
+    {
+      "elapsed_wall_s": 324.629827586,
+      "sim_time_s": 388.905,
+      "map_to_odom_stamp_s": 390.887,
+      "odom_to_base_stamp_s": 388.872,
+      "x": 9.321423669483304,
+      "y": 2.551011952559132,
+      "known_area_m2": 69.7475020786375,
+      "free_area_m2": 63.460001891255395
+    },
+    {
+      "elapsed_wall_s": 325.631891766,
+      "sim_time_s": 389.907,
+      "map_to_odom_stamp_s": 391.886,
+      "odom_to_base_stamp_s": 389.88,
+      "x": 9.321423669483309,
+      "y": 2.5510119525591186,
+      "known_area_m2": 69.7475020786375,
+      "free_area_m2": 63.460001891255395
+    },
+    {
+      "elapsed_wall_s": 326.63333998600007,
+      "sim_time_s": 390.906,
+      "map_to_odom_stamp_s": 392.888,
+      "odom_to_base_stamp_s": 390.888,
+      "x": 9.321423669483309,
+      "y": 2.5510119525591186,
+      "known_area_m2": 69.7475020786375,
+      "free_area_m2": 63.460001891255395
+    },
+    {
+      "elapsed_wall_s": 327.633398247,
+      "sim_time_s": 391.908,
+      "map_to_odom_stamp_s": 393.908,
+      "odom_to_base_stamp_s": 391.896,
+      "x": 9.321423669483309,
+      "y": 2.5510119525591186,
+      "known_area_m2": 69.7475020786375,
+      "free_area_m2": 63.460001891255395
+    },
+    {
+      "elapsed_wall_s": 328.63346596800005,
+      "sim_time_s": 392.907,
+      "map_to_odom_stamp_s": 394.907,
+      "odom_to_base_stamp_s": 392.904,
+      "x": 9.321423669483309,
+      "y": 2.5510119525591186,
+      "known_area_m2": 69.7475020786375,
+      "free_area_m2": 63.460001891255395
+    },
+    {
+      "elapsed_wall_s": 329.63355728100004,
+      "sim_time_s": 393.906,
+      "map_to_odom_stamp_s": 395.906,
+      "odom_to_base_stamp_s": 393.876,
+      "x": 9.31589727159521,
+      "y": 2.5677563011154847,
+      "known_area_m2": 69.7475020786375,
+      "free_area_m2": 63.460001891255395
+    },
+    {
+      "elapsed_wall_s": 330.633790165,
+      "sim_time_s": 394.908,
+      "map_to_odom_stamp_s": 396.908,
+      "odom_to_base_stamp_s": 394.884,
+      "x": 9.315474777736979,
+      "y": 2.5518352808661975,
+      "known_area_m2": 69.7475020786375,
+      "free_area_m2": 63.460001891255395
+    },
+    {
+      "elapsed_wall_s": 331.635245925,
+      "sim_time_s": 395.907,
+      "map_to_odom_stamp_s": 397.907,
+      "odom_to_base_stamp_s": 395.892,
+      "x": 9.257171118791,
+      "y": 2.454935150505748,
+      "known_area_m2": 69.7475020786375,
+      "free_area_m2": 63.460001891255395
+    },
+    {
+      "elapsed_wall_s": 332.637022576,
+      "sim_time_s": 396.912,
+      "map_to_odom_stamp_s": 398.906,
+      "odom_to_base_stamp_s": 396.9,
+      "x": 8.965660893735805,
+      "y": 2.2657533523347997,
+      "known_area_m2": 69.7475020786375,
+      "free_area_m2": 63.460001891255395
+    },
+    {
+      "elapsed_wall_s": 333.638918034,
+      "sim_time_s": 397.914,
+      "map_to_odom_stamp_s": 399.908,
+      "odom_to_base_stamp_s": 397.908,
+      "x": 8.552646697630918,
+      "y": 2.055453707434071,
+      "known_area_m2": 69.7475020786375,
+      "free_area_m2": 63.460001891255395
+    },
+    {
+      "elapsed_wall_s": 334.640965719,
+      "sim_time_s": 398.916,
+      "map_to_odom_stamp_s": 400.907,
+      "odom_to_base_stamp_s": 398.88,
+      "x": 8.193386394453615,
+      "y": 1.8221032524610368,
+      "known_area_m2": 69.77250207938255,
+      "free_area_m2": 63.45250189103187
+    },
+    {
+      "elapsed_wall_s": 335.642963791,
+      "sim_time_s": 399.918,
+      "map_to_odom_stamp_s": 401.906,
+      "odom_to_base_stamp_s": 399.888,
+      "x": 7.937583151562612,
+      "y": 1.6145326289395587,
+      "known_area_m2": 69.77250207938255,
+      "free_area_m2": 63.45250189103187
+    },
+    {
+      "elapsed_wall_s": 336.645095615,
+      "sim_time_s": 400.917,
+      "map_to_odom_stamp_s": 402.908,
+      "odom_to_base_stamp_s": 400.896,
+      "x": 7.804171864297388,
+      "y": 1.5680902416701774,
+      "known_area_m2": 69.77250207938255,
+      "free_area_m2": 63.45250189103187
+    },
+    {
+      "elapsed_wall_s": 337.646982166,
+      "sim_time_s": 401.922,
+      "map_to_odom_stamp_s": 403.907,
+      "odom_to_base_stamp_s": 401.904,
+      "x": 7.788701291422791,
+      "y": 1.57764727556899,
+      "known_area_m2": 69.77250207938255,
+      "free_area_m2": 63.45250189103187
+    },
+    {
+      "elapsed_wall_s": 338.648882528,
+      "sim_time_s": 402.924,
+      "map_to_odom_stamp_s": 404.906,
+      "odom_to_base_stamp_s": 402.912,
+      "x": 7.788701291422791,
+      "y": 1.57764727556899,
+      "known_area_m2": 69.77250207938255,
+      "free_area_m2": 63.45250189103187
+    },
+    {
+      "elapsed_wall_s": 339.65088466599997,
+      "sim_time_s": 403.926,
+      "map_to_odom_stamp_s": 405.908,
+      "odom_to_base_stamp_s": 403.92,
+      "x": 7.884507490416158,
+      "y": 1.5788093348524652,
+      "known_area_m2": 69.78250207968058,
+      "free_area_m2": 63.45250189103187
+    },
+    {
+      "elapsed_wall_s": 340.652954085,
+      "sim_time_s": 404.928,
+      "map_to_odom_stamp_s": 406.907,
+      "odom_to_base_stamp_s": 404.892,
+      "x": 7.98338005341783,
+      "y": 1.5736036138246232,
+      "known_area_m2": 69.78250207968058,
+      "free_area_m2": 63.45250189103187
+    },
+    {
+      "elapsed_wall_s": 341.65340919,
+      "sim_time_s": 405.927,
+      "map_to_odom_stamp_s": 407.906,
+      "odom_to_base_stamp_s": 405.9,
+      "x": 7.962244046115133,
+      "y": 1.5864779429277753,
+      "known_area_m2": 69.78250207968058,
+      "free_area_m2": 63.45250189103187
+    },
+    {
+      "elapsed_wall_s": 342.653425903,
+      "sim_time_s": 406.926,
+      "map_to_odom_stamp_s": 408.908,
+      "odom_to_base_stamp_s": 406.908,
+      "x": 7.92334832727713,
+      "y": 1.6635685114072438,
+      "known_area_m2": 69.78250207968058,
+      "free_area_m2": 63.45250189103187
+    },
+    {
+      "elapsed_wall_s": 343.653572279,
+      "sim_time_s": 407.928,
+      "map_to_odom_stamp_s": 409.907,
+      "odom_to_base_stamp_s": 407.916,
+      "x": 7.901528108599352,
+      "y": 1.8799341488507937,
+      "known_area_m2": 69.78250207968058,
+      "free_area_m2": 63.45250189103187
+    },
+    {
+      "elapsed_wall_s": 344.65377307800003,
+      "sim_time_s": 408.927,
+      "map_to_odom_stamp_s": 410.927,
+      "odom_to_base_stamp_s": 408.924,
+      "x": 7.878609602805238,
+      "y": 2.2094403811366403,
+      "known_area_m2": 69.78250207968058,
+      "free_area_m2": 63.45250189103187
+    },
+    {
+      "elapsed_wall_s": 345.65382659000005,
+      "sim_time_s": 409.926,
+      "map_to_odom_stamp_s": 411.926,
+      "odom_to_base_stamp_s": 409.896,
+      "x": 7.756002319033724,
+      "y": 2.5118810076715983,
+      "known_area_m2": 69.78250207968058,
+      "free_area_m2": 63.45250189103187
+    },
+    {
+      "elapsed_wall_s": 346.655995723,
+      "sim_time_s": 410.931,
+      "map_to_odom_stamp_s": 412.928,
+      "odom_to_base_stamp_s": 410.904,
+      "x": 7.465839055292353,
+      "y": 2.7516575401688232,
+      "known_area_m2": 69.78250207968058,
+      "free_area_m2": 63.45250189103187
+    },
+    {
+      "elapsed_wall_s": 347.657869694,
+      "sim_time_s": 411.933,
+      "map_to_odom_stamp_s": 413.927,
+      "odom_to_base_stamp_s": 411.912,
+      "x": 7.095109669474114,
+      "y": 2.8850001592749717,
+      "known_area_m2": 69.78250207968058,
+      "free_area_m2": 63.45250189103187
+    },
+    {
+      "elapsed_wall_s": 348.659914903,
+      "sim_time_s": 412.935,
+      "map_to_odom_stamp_s": 414.926,
+      "odom_to_base_stamp_s": 412.92,
+      "x": 6.662488765194345,
+      "y": 2.9549809876327524,
+      "known_area_m2": 69.78250207968058,
+      "free_area_m2": 63.45250189103187
+    },
+    {
+      "elapsed_wall_s": 349.661956265,
+      "sim_time_s": 413.937,
+      "map_to_odom_stamp_s": 415.928,
+      "odom_to_base_stamp_s": 413.928,
+      "x": 6.220395936002566,
+      "y": 2.9532203604322387,
+      "known_area_m2": 69.81000208050014,
+      "free_area_m2": 63.465001891404405
+    },
+    {
+      "elapsed_wall_s": 350.66374430600007,
+      "sim_time_s": 414.936,
+      "map_to_odom_stamp_s": 416.927,
+      "odom_to_base_stamp_s": 414.936,
+      "x": 5.7716860728974995,
+      "y": 2.888742923164572,
+      "known_area_m2": 69.81000208050014,
+      "free_area_m2": 63.465001891404405
+    },
+    {
+      "elapsed_wall_s": 351.66381901200003,
+      "sim_time_s": 415.938,
+      "map_to_odom_stamp_s": 417.926,
+      "odom_to_base_stamp_s": 415.908,
+      "x": 5.345830571312934,
+      "y": 2.8632571196093677,
+      "known_area_m2": 69.81000208050014,
+      "free_area_m2": 63.465001891404405
+    },
+    {
+      "elapsed_wall_s": 352.665006816,
+      "sim_time_s": 416.94,
+      "map_to_odom_stamp_s": 418.928,
+      "odom_to_base_stamp_s": 416.916,
+      "x": 5.004012760422244,
+      "y": 3.005795741621437,
+      "known_area_m2": 69.81000208050014,
+      "free_area_m2": 63.465001891404405
+    },
+    {
+      "elapsed_wall_s": 353.66706622,
+      "sim_time_s": 417.942,
+      "map_to_odom_stamp_s": 419.927,
+      "odom_to_base_stamp_s": 417.924,
+      "x": 4.696033241885267,
+      "y": 3.264457198305858,
+      "known_area_m2": 69.81000208050014,
+      "free_area_m2": 63.465001891404405
+    },
+    {
+      "elapsed_wall_s": 354.669005853,
+      "sim_time_s": 418.944,
+      "map_to_odom_stamp_s": 420.926,
+      "odom_to_base_stamp_s": 418.932,
+      "x": 4.424614803204153,
+      "y": 3.4634728774756045,
+      "known_area_m2": 69.82750208102168,
+      "free_area_m2": 63.465001891404405
+    },
+    {
+      "elapsed_wall_s": 355.6710445730001,
+      "sim_time_s": 419.946,
+      "map_to_odom_stamp_s": 421.928,
+      "odom_to_base_stamp_s": 419.94,
+      "x": 4.240419918056841,
+      "y": 3.5064729278503277,
+      "known_area_m2": 69.82750208102168,
+      "free_area_m2": 63.465001891404405
+    },
+    {
+      "elapsed_wall_s": 356.67325871400004,
+      "sim_time_s": 420.948,
+      "map_to_odom_stamp_s": 422.927,
+      "odom_to_base_stamp_s": 420.912,
+      "x": 4.239430880343588,
+      "y": 3.506634502139283,
+      "known_area_m2": 69.82750208102168,
+      "free_area_m2": 63.465001891404405
+    },
+    {
+      "elapsed_wall_s": 357.6733700820001,
+      "sim_time_s": 421.947,
+      "map_to_odom_stamp_s": 423.926,
+      "odom_to_base_stamp_s": 421.92,
+      "x": 4.239430880343588,
+      "y": 3.506634502139283,
+      "known_area_m2": 69.82750208102168,
+      "free_area_m2": 63.465001891404405
+    },
+    {
+      "elapsed_wall_s": 358.67343418600007,
+      "sim_time_s": 422.946,
+      "map_to_odom_stamp_s": 424.925,
+      "odom_to_base_stamp_s": 422.928,
+      "x": 4.239430880343588,
+      "y": 3.506634502139283,
+      "known_area_m2": 69.82750208102168,
+      "free_area_m2": 63.465001891404405
+    },
+    {
+      "elapsed_wall_s": 359.675903182,
+      "sim_time_s": 423.951,
+      "map_to_odom_stamp_s": 425.948,
+      "odom_to_base_stamp_s": 423.936,
+      "x": 4.239430880343588,
+      "y": 3.506634502139283,
+      "known_area_m2": 69.82750208102168,
+      "free_area_m2": 63.465001891404405
+    },
+    {
+      "elapsed_wall_s": 360.67787506200006,
+      "sim_time_s": 424.953,
+      "map_to_odom_stamp_s": 426.947,
+      "odom_to_base_stamp_s": 424.944,
+      "x": 4.239430880343588,
+      "y": 3.506634502139283,
+      "known_area_m2": 69.82750208102168,
+      "free_area_m2": 63.465001891404405
+    },
+    {
+      "elapsed_wall_s": 361.67798715500004,
+      "sim_time_s": 425.952,
+      "map_to_odom_stamp_s": 427.946,
+      "odom_to_base_stamp_s": 425.952,
+      "x": 4.239430880343588,
+      "y": 3.506634502139283,
+      "known_area_m2": 69.82750208102168,
+      "free_area_m2": 63.465001891404405
+    },
+    {
+      "elapsed_wall_s": 362.678975666,
+      "sim_time_s": 426.954,
+      "map_to_odom_stamp_s": 428.948,
+      "odom_to_base_stamp_s": 426.924,
+      "x": 4.239430880343588,
+      "y": 3.506634502139283,
+      "known_area_m2": 69.82750208102168,
+      "free_area_m2": 63.465001891404405
+    },
+    {
+      "elapsed_wall_s": 363.681021486,
+      "sim_time_s": 427.956,
+      "map_to_odom_stamp_s": 429.947,
+      "odom_to_base_stamp_s": 427.932,
+      "x": 4.239430880343588,
+      "y": 3.506634502139283,
+      "known_area_m2": 69.82750208102168,
+      "free_area_m2": 63.465001891404405
+    },
+    {
+      "elapsed_wall_s": 364.68307462,
+      "sim_time_s": 428.958,
+      "map_to_odom_stamp_s": 430.946,
+      "odom_to_base_stamp_s": 428.94,
+      "x": 4.239430880343588,
+      "y": 3.506634502139283,
+      "known_area_m2": 69.82750208102168,
+      "free_area_m2": 63.465001891404405
+    },
+    {
+      "elapsed_wall_s": 365.685047464,
+      "sim_time_s": 429.96,
+      "map_to_odom_stamp_s": 431.948,
+      "odom_to_base_stamp_s": 429.948,
+      "x": 4.239430880343588,
+      "y": 3.506634502139283,
+      "known_area_m2": 69.82750208102168,
+      "free_area_m2": 63.465001891404405
+    },
+    {
+      "elapsed_wall_s": 366.686959413,
+      "sim_time_s": 430.962,
+      "map_to_odom_stamp_s": 432.947,
+      "odom_to_base_stamp_s": 430.956,
+      "x": 4.239430880343588,
+      "y": 3.506634502139283,
+      "known_area_m2": 69.82750208102168,
+      "free_area_m2": 63.465001891404405
+    },
+    {
+      "elapsed_wall_s": 367.689171541,
+      "sim_time_s": 431.964,
+      "map_to_odom_stamp_s": 433.946,
+      "odom_to_base_stamp_s": 431.928,
+      "x": 4.239430880343588,
+      "y": 3.506634502139283,
+      "known_area_m2": 69.82750208102168,
+      "free_area_m2": 63.465001891404405
+    },
+    {
+      "elapsed_wall_s": 368.69101304300005,
+      "sim_time_s": 432.966,
+      "map_to_odom_stamp_s": 434.948,
+      "odom_to_base_stamp_s": 432.936,
+      "x": 4.239430880343588,
+      "y": 3.506634502139283,
+      "known_area_m2": 69.82750208102168,
+      "free_area_m2": 63.465001891404405
+    }
+  ],
+  "events": [
+    {
+      "elapsed_wall_s": 2.071,
+      "event": "goal_sent",
+      "x": -0.008766572404165451,
+      "y": 1.3291178414806488,
+      "yaw": 0.0,
+      "frontier_cells": 240,
+      "travel_distance": 1.3500000201165676,
+      "score": 1.610447799518462,
+      "expected_gain_m2": 2.697500080391765,
+      "kind": "frontier"
+    },
+    {
+      "elapsed_wall_s": 15.122,
+      "event": "goal_result",
+      "status": 4,
+      "error": 0
+    },
+    {
+      "elapsed_wall_s": 18.755,
+      "event": "viewpoint_observed",
+      "x": -0.008766572404165451,
+      "y": 1.3291178414806488,
+      "succeeded": true,
+      "kind": "frontier",
+      "observed_gain_m2": 4.170000000000001,
+      "travel_m": 1.9412614425396457,
+      "fresh_map": true,
+      "post_arrival_map": true
+    },
+    {
+      "elapsed_wall_s": 18.805,
+      "event": "goal_sent",
+      "x": 1.8593674000287224,
+      "y": 2.0791178526565197,
+      "yaw": -2.677945044588987,
+      "frontier_cells": 9,
+      "travel_distance": 2.650000039488077,
+      "score": 0.9247312025019635,
+      "expected_gain_m2": 2.1500000640749937,
+      "kind": "frontier"
+    },
+    {
+      "elapsed_wall_s": 31.306,
+      "event": "goal_result",
+      "status": 4,
+      "error": 0
+    },
+    {
+      "elapsed_wall_s": 33.755,
+      "event": "viewpoint_observed",
+      "x": 1.8593674000287224,
+      "y": 2.0791178526565197,
+      "succeeded": true,
+      "kind": "frontier",
+      "observed_gain_m2": 2.1700000000000004,
+      "travel_m": 2.4715550431603344,
+      "fresh_map": true,
+      "post_arrival_map": true
+    },
+    {
+      "elapsed_wall_s": 33.811,
+      "event": "goal_sent",
+      "x": 5.7093674573981925,
+      "y": 2.5327350768522017,
+      "yaw": -1.5707963267948966,
+      "frontier_cells": 15,
+      "travel_distance": 4.300000064074993,
+      "score": 0.8269841432192219,
+      "expected_gain_m2": 2.6050000776350504,
+      "kind": "frontier"
+    },
+    {
+      "elapsed_wall_s": 49.26,
+      "event": "goal_result",
+      "status": 4,
+      "error": 0
+    },
+    {
+      "elapsed_wall_s": 53.755,
+      "event": "viewpoint_observed",
+      "x": 5.7093674573981925,
+      "y": 2.5327350768522017,
+      "succeeded": true,
+      "kind": "frontier",
+      "observed_gain_m2": 3.1000000000000005,
+      "travel_m": 4.069819907743441,
+      "fresh_map": true,
+      "post_arrival_map": true
+    },
+    {
+      "elapsed_wall_s": 53.854,
+      "event": "goal_sent",
+      "x": 8.588732036500158,
+      "y": 2.5327350768522017,
+      "yaw": -2.5535900500422257,
+      "frontier_cells": 3,
+      "travel_distance": 3.0500000454485416,
+      "score": 0.8128713040385582,
+      "expected_gain_m2": 2.052500061169267,
+      "kind": "frontier"
+    },
+    {
+      "elapsed_wall_s": 67.104,
+      "event": "goal_result",
+      "status": 4,
+      "error": 0
+    },
+    {
+      "elapsed_wall_s": 68.756,
+      "event": "viewpoint_observed",
+      "x": 8.588732036500158,
+      "y": 2.5327350768522017,
+      "succeeded": true,
+      "kind": "frontier",
+      "observed_gain_m2": 3.3600000000000008,
+      "travel_m": 3.3525307923451937,
+      "fresh_map": true,
+      "post_arrival_map": true
+    },
+    {
+      "elapsed_wall_s": 68.835,
+      "event": "goal_sent",
+      "x": 8.529666619035524,
+      "y": 0.426718675816141,
+      "yaw": -1.5707963267948966,
+      "frontier_cells": 497,
+      "travel_distance": 2.450000036507845,
+      "score": 1.080898899750086,
+      "expected_gain_m2": 2.405000071674586,
+      "kind": "frontier"
+    },
+    {
+      "elapsed_wall_s": 74.835,
+      "event": "goal_result",
+      "status": 4,
+      "error": 0
+    },
+    {
+      "elapsed_wall_s": 78.756,
+      "event": "viewpoint_observed",
+      "x": 8.529666619035524,
+      "y": 0.426718675816141,
+      "succeeded": true,
+      "kind": "frontier",
+      "observed_gain_m2": 3.3300000000000005,
+      "travel_m": 1.9337868073645623,
+      "fresh_map": true,
+      "post_arrival_map": true
+    },
+    {
+      "elapsed_wall_s": 78.857,
+      "event": "goal_sent",
+      "x": 8.679666621270698,
+      "y": -1.7455735847680778,
+      "yaw": 0.0,
+      "frontier_cells": 545,
+      "travel_distance": 2.500000037252903,
+      "score": 0.8800000189410316,
+      "expected_gain_m2": 1.9800000590085989,
+      "kind": "frontier"
+    },
+    {
+      "elapsed_wall_s": 87.357,
+      "event": "goal_result",
+      "status": 4,
+      "error": 0
+    },
+    {
+      "elapsed_wall_s": 88.756,
+      "event": "viewpoint_observed",
+      "x": 8.679666621270698,
+      "y": -1.7455735847680778,
+      "succeeded": true,
+      "kind": "frontier",
+      "observed_gain_m2": 1.8300000000000003,
+      "travel_m": 2.614578365513795,
+      "fresh_map": true,
+      "post_arrival_map": true
+    },
+    {
+      "elapsed_wall_s": 88.841,
+      "event": "goal_sent",
+      "x": 9.329666630956453,
+      "y": -1.6455735832779617,
+      "yaw": 0.0,
+      "frontier_cells": 115,
+      "travel_distance": 0.7500000111758709,
+      "score": 1.2109091220759165,
+      "expected_gain_m2": 1.6650000496208672,
+      "kind": "frontier"
+    },
+    {
+      "elapsed_wall_s": 95.742,
+      "event": "goal_result",
+      "status": 4,
+      "error": 0
+    },
+    {
+      "elapsed_wall_s": 98.756,
+      "event": "viewpoint_observed",
+      "x": 9.329666630956453,
+      "y": -1.6455735832779617,
+      "succeeded": true,
+      "kind": "frontier",
+      "observed_gain_m2": 1.3900000000000003,
+      "travel_m": 0.5675857078212196,
+      "fresh_map": true,
+      "post_arrival_map": true
+    },
+    {
+      "elapsed_wall_s": 98.87,
+      "event": "goal_sent",
+      "x": 6.5796665899782605,
+      "y": -1.6955735840230197,
+      "yaw": -2.8632929945846817,
+      "frontier_cells": 3,
+      "travel_distance": 2.7500000409781933,
+      "score": 1.221052657435145,
+      "expected_gain_m2": 2.9000000864267355,
+      "kind": "frontier"
+    },
+    {
+      "elapsed_wall_s": 113.33,
+      "event": "goal_result",
+      "status": 4,
+      "error": 0
+    },
+    {
+      "elapsed_wall_s": 113.757,
+      "event": "viewpoint_observed",
+      "x": 6.5796665899782605,
+      "y": -1.6955735840230197,
+      "succeeded": true,
+      "kind": "frontier",
+      "observed_gain_m2": 2.24,
+      "travel_m": 3.165476512406027,
+      "fresh_map": true,
+      "post_arrival_map": true
+    },
+    {
+      "elapsed_wall_s": 113.888,
+      "event": "goal_sent",
+      "x": 2.6296665311186738,
+      "y": -1.895573587003252,
+      "yaw": -1.5707963267948966,
+      "frontier_cells": 418,
+      "travel_distance": 4.200000062584877,
+      "score": 0.5838709792488571,
+      "expected_gain_m2": 1.8100000539422039,
+      "kind": "frontier"
+    },
+    {
+      "elapsed_wall_s": 127.688,
+      "event": "goal_result",
+      "status": 4,
+      "error": 0
+    },
+    {
+      "elapsed_wall_s": 128.757,
+      "event": "viewpoint_observed",
+      "x": 2.6296665311186738,
+      "y": -1.895573587003252,
+      "succeeded": true,
+      "kind": "frontier",
+      "observed_gain_m2": 1.4300000000000004,
+      "travel_m": 4.0263300855702795,
+      "fresh_map": true,
+      "post_arrival_map": true
+    },
+    {
+      "elapsed_wall_s": 128.817,
+      "event": "goal_sent",
+      "x": -1.1203335247606807,
+      "y": -3.1955736063747615,
+      "yaw": 0.982793723247329,
+      "frontier_cells": 61,
+      "travel_distance": 4.90000007301569,
+      "score": 0.29057971572996794,
+      "expected_gain_m2": 1.0025000298768285,
+      "kind": "frontier"
+    },
+    {
+      "elapsed_wall_s": 144.767,
+      "event": "goal_result",
+      "status": 4,
+      "error": 0
+    },
+    {
+      "elapsed_wall_s": 148.757,
+      "event": "viewpoint_observed",
+      "x": -1.1203335247606807,
+      "y": -3.1955736063747615,
+      "succeeded": true,
+      "kind": "frontier",
+      "observed_gain_m2": 0.33000000000000007,
+      "travel_m": 4.179056831559361,
+      "fresh_map": true,
+      "post_arrival_map": true
+    },
+    {
+      "elapsed_wall_s": 148.812,
+      "event": "goal_sent",
+      "x": 5.229666569861693,
+      "y": 4.854426513579586,
+      "yaw": -2.356194490192345,
+      "frontier_cells": 44,
+      "travel_distance": 14.350000213831663,
+      "score": 0.1694189630779997,
+      "expected_gain_m2": 1.385000041276217,
+      "kind": "frontier"
+    },
+    {
+      "elapsed_wall_s": 189.562,
+      "event": "goal_result",
+      "status": 4,
+      "error": 0
+    },
+    {
+      "elapsed_wall_s": 193.758,
+      "event": "viewpoint_observed",
+      "x": 5.229666569861693,
+      "y": 4.854426513579586,
+      "succeeded": true,
+      "kind": "frontier",
+      "observed_gain_m2": 0.39000000000000007,
+      "travel_m": 13.13966618175899,
+      "fresh_map": true,
+      "post_arrival_map": true
+    },
+    {
+      "elapsed_wall_s": 193.789,
+      "event": "goal_sent",
+      "x": 10.130390695555969,
+      "y": -1.199321884186686,
+      "yaw": 2.999695598985629,
+      "frontier_cells": 26,
+      "travel_distance": 10.900000162422657,
+      "score": 0.07131783068484537,
+      "expected_gain_m2": 0.4600000137090684,
+      "kind": "frontier"
+    },
+    {
+      "elapsed_wall_s": 219.39,
+      "event": "goal_result",
+      "status": 4,
+      "error": 0
+    },
+    {
+      "elapsed_wall_s": 223.76,
+      "event": "viewpoint_observed",
+      "x": 10.130390695555969,
+      "y": -1.199321884186686,
+      "succeeded": true,
+      "kind": "frontier",
+      "observed_gain_m2": 0.17000000000000004,
+      "travel_m": 9.457060676726186,
+      "fresh_map": true,
+      "post_arrival_map": true
+    },
+    {
+      "elapsed_wall_s": 224.057,
+      "event": "cleanup_started",
+      "distance_m": 50.918708354509036,
+      "clearance": 0.35,
+      "raw_frontier_cells": 93,
+      "clusters": 0,
+      "reachable_candidates": 0,
+      "robot_in_safe_free_space": true,
+      "safe_frontier_cells": 0,
+      "cooldown_filtered": 0,
+      "low_gain_filtered": 0,
+      "history_filtered": 0,
+      "eligible_candidates": 15,
+      "cleanup_attempts": 0,
+      "cleanup_unknown_edge_cells": 95,
+      "cleanup_viewpoints": 15
+    },
+    {
+      "elapsed_wall_s": 224.067,
+      "event": "goal_sent",
+      "x": 0.026061046656326248,
+      "y": 3.149299379742036,
+      "yaw": -0.6495494221356567,
+      "frontier_cells": 10,
+      "travel_distance": 14.200000211596489,
+      "score": 0.0016447368682261526,
+      "expected_gain_m2": 0.025000000745058065,
+      "kind": "cleanup"
+    },
+    {
+      "elapsed_wall_s": 265.267,
+      "event": "goal_result",
+      "status": 4,
+      "error": 0
+    },
+    {
+      "elapsed_wall_s": 268.759,
+      "event": "viewpoint_observed",
+      "x": 0.026061046656326248,
+      "y": 3.149299379742036,
+      "succeeded": true,
+      "kind": "cleanup",
+      "observed_gain_m2": 0.020000000000000004,
+      "travel_m": 12.914900856977589,
+      "fresh_map": true,
+      "post_arrival_map": true
+    },
+    {
+      "elapsed_wall_s": 268.981,
+      "event": "goal_sent",
+      "x": -0.769192950015392,
+      "y": 2.5457484476078545,
+      "yaw": -0.4708938589807022,
+      "frontier_cells": 6,
+      "travel_distance": 1.4000000208616257,
+      "score": 0.006250000131937365,
+      "expected_gain_m2": 0.01500000044703484,
+      "kind": "cleanup"
+    },
+    {
+      "elapsed_wall_s": 277.681,
+      "event": "goal_result",
+      "status": 4,
+      "error": 0
+    },
+    {
+      "elapsed_wall_s": 278.759,
+      "event": "viewpoint_observed",
+      "x": -0.769192950015392,
+      "y": 2.5457484476078545,
+      "succeeded": true,
+      "kind": "cleanup",
+      "observed_gain_m2": 0.015000000000000003,
+      "travel_m": 1.2422900895933466,
+      "fresh_map": true,
+      "post_arrival_map": true
+    },
+    {
+      "elapsed_wall_s": 279.031,
+      "event": "goal_sent",
+      "x": -0.9691929529956242,
+      "y": 1.7457484356869255,
+      "yaw": 0.6676655885933547,
+      "frontier_cells": 4,
+      "travel_distance": 1.0000000149011612,
+      "score": 0.005000000111758709,
+      "expected_gain_m2": 0.010000000298023226,
+      "kind": "cleanup"
+    },
+    {
+      "elapsed_wall_s": 286.911,
+      "event": "goal_result",
+      "status": 4,
+      "error": 0
+    },
+    {
+      "elapsed_wall_s": 288.761,
+      "event": "viewpoint_observed",
+      "x": -0.9691929529956242,
+      "y": 1.7457484356869255,
+      "succeeded": true,
+      "kind": "cleanup",
+      "observed_gain_m2": 0.012500000000000002,
+      "travel_m": 0.9594762173144318,
+      "fresh_map": true,
+      "post_arrival_map": true
+    },
+    {
+      "elapsed_wall_s": 288.987,
+      "event": "goal_sent",
+      "x": 9.430807201976453,
+      "y": 2.7457484505880867,
+      "yaw": -1.4197809838735371,
+      "frontier_cells": 2,
+      "travel_distance": 11.400000169873238,
+      "score": 0.0004032258129447047,
+      "expected_gain_m2": 0.005000000149011613,
+      "kind": "cleanup"
+    },
+    {
+      "elapsed_wall_s": 324.537,
+      "event": "goal_result",
+      "status": 4,
+      "error": 0
+    },
+    {
+      "elapsed_wall_s": 328.761,
+      "event": "viewpoint_observed",
+      "x": 9.430807201976453,
+      "y": 2.7457484505880867,
+      "succeeded": true,
+      "kind": "cleanup",
+      "observed_gain_m2": 0.030000000000000006,
+      "travel_m": 11.222689099651546,
+      "fresh_map": true,
+      "post_arrival_map": true
+    },
+    {
+      "elapsed_wall_s": 328.965,
+      "event": "goal_sent",
+      "x": 7.829866890175811,
+      "y": 1.5432368628942257,
+      "yaw": 2.9708574421145104,
+      "frontier_cells": 1,
+      "travel_distance": 2.500000037252903,
+      "score": 0.0007142857279704541,
+      "expected_gain_m2": 0.0025000000745058065,
+      "kind": "cleanup"
+    },
+    {
+      "elapsed_wall_s": 336.805,
+      "event": "goal_result",
+      "status": 4,
+      "error": 0
+    },
+    {
+      "elapsed_wall_s": 338.761,
+      "event": "viewpoint_observed",
+      "x": 7.829866890175811,
+      "y": 1.5432368628942257,
+      "succeeded": true,
+      "kind": "cleanup",
+      "observed_gain_m2": 0.005000000000000001,
+      "travel_m": 1.8795589112102675,
+      "fresh_map": true,
+      "post_arrival_map": true
+    },
+    {
+      "elapsed_wall_s": 338.963,
+      "event": "goal_sent",
+      "x": 4.229877951419565,
+      "y": 3.5435159799535594,
+      "yaw": -3.104572537715863,
+      "frontier_cells": 1,
+      "travel_distance": 5.500000081956387,
+      "score": 0.000384615391228326,
+      "expected_gain_m2": 0.0025000000745058065,
+      "kind": "cleanup"
+    },
+    {
+      "elapsed_wall_s": 355.594,
+      "event": "goal_result",
+      "status": 4,
+      "error": 0
+    },
+    {
+      "elapsed_wall_s": 358.761,
+      "event": "viewpoint_observed",
+      "x": 4.229877951419565,
+      "y": 3.5435159799535594,
+      "succeeded": true,
+      "kind": "cleanup",
+      "observed_gain_m2": 0.005000000000000001,
+      "travel_m": 5.050108440569005,
+      "fresh_map": true,
+      "post_arrival_map": true
+    },
+    {
+      "elapsed_wall_s": 358.779,
+      "event": "empty_recheck",
+      "count": 1,
+      "raw_frontier_cells": 90,
+      "clusters": 0,
+      "reachable_candidates": 0,
+      "robot_in_safe_free_space": true,
+      "safe_frontier_cells": 0,
+      "cooldown_filtered": 0,
+      "low_gain_filtered": 0,
+      "history_filtered": 0,
+      "eligible_candidates": 0,
+      "cleanup_attempts": 6,
+      "cleanup_stop_reason": "cleanup_attempt_limit"
+    },
+    {
+      "elapsed_wall_s": 364.852,
+      "event": "empty_recheck",
+      "count": 2,
+      "raw_frontier_cells": 90,
+      "clusters": 0,
+      "reachable_candidates": 0,
+      "robot_in_safe_free_space": true,
+      "safe_frontier_cells": 0,
+      "cooldown_filtered": 0,
+      "low_gain_filtered": 0,
+      "history_filtered": 0,
+      "eligible_candidates": 0,
+      "cleanup_attempts": 6,
+      "cleanup_stop_reason": "cleanup_attempt_limit"
+    },
+    {
+      "elapsed_wall_s": 368.892,
+      "event": "empty_recheck",
+      "count": 3,
+      "raw_frontier_cells": 90,
+      "clusters": 0,
+      "reachable_candidates": 0,
+      "robot_in_safe_free_space": true,
+      "safe_frontier_cells": 0,
+      "cooldown_filtered": 0,
+      "low_gain_filtered": 0,
+      "history_filtered": 0,
+      "eligible_candidates": 0,
+      "cleanup_attempts": 6,
+      "cleanup_stop_reason": "cleanup_attempt_limit"
+    }
+  ],
+  "final_frontier_diagnostics": {
+    "raw_frontier_cells": 90,
+    "clusters": 0,
+    "reachable_candidates": 0,
+    "robot_in_safe_free_space": true,
+    "safe_frontier_cells": 0,
+    "cooldown_filtered": 0,
+    "low_gain_filtered": 0,
+    "history_filtered": 0,
+    "eligible_candidates": 0,
+    "cleanup_attempts": 6,
+    "cleanup_stop_reason": "cleanup_attempt_limit"
+  },
+  "baseline_rule": "keep active goal until result or timeout; no mid-goal reassessment",
+  "scope": "exploration harness only; no target detection or mission state machine"
+}

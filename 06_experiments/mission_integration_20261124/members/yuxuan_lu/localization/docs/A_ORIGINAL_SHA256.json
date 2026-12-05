@@ -1,0 +1,106 @@
+[
+  {
+    "path": "README.md",
+    "sha256": "a76d7746164eb8f2a632c5678ca3b9c10b8011b6dbeae879c6894d7b441a4ac8"
+  },
+  {
+    "path": "members/sheng_lin/simulation/README.md",
+    "sha256": "a0ea623745ab5869512eecec1517bb46b9ff747494bd2a3599b01bf83e337139"
+  },
+  {
+    "path": "members/sheng_lin/simulation/.gitignore",
+    "sha256": "7b7d2dd1d7dd5f8f7867bb90a1f66ccec6746a10cafcd2783c64a5b10f1d84a7"
+  },
+  {
+    "path": "members/sheng_lin/simulation/maps/underground_branch_v1.pgm",
+    "sha256": "458b3dde2557c8eb67577b08c756c5597ec5d195399a2754e8ddfe8ed7280f86"
+  },
+  {
+    "path": "members/sheng_lin/simulation/maps/underground_branch_v1.yaml",
+    "sha256": "2163b2e890ccef1b0c595fd823769357d60ea3aefa0e21dbfb07533c7c1ade44"
+  },
+  {
+    "path": "members/sheng_lin/simulation/config/tb3_rgb.sdf.xacro",
+    "sha256": "6f544ddec3811b7941fe79fed5ca80ef972626c30f2098d8a39bbbc3f82460f2"
+  },
+  {
+    "path": "members/sheng_lin/simulation/config/utm_nav.rviz",
+    "sha256": "a01fd7e471ead6a7a9c10bac873dbeb91310ff69144de2eeb095dd9563b8bcc0"
+  },
+  {
+    "path": "members/sheng_lin/simulation/config/underground_branch_signs.json",
+    "sha256": "2a08ee257bcf24548967435a550fb5b0156beff40f148738acac7af9f8d57ada"
+  },
+  {
+    "path": "members/sheng_lin/simulation/config/tb3_software.sdf.xacro",
+    "sha256": "b223997cd48c5ccfe0b88fcb4f17d3e3af8797498b568bfca4228bc92263b497"
+  },
+  {
+    "path": "members/sheng_lin/simulation/config/tb3_demo.yaml",
+    "sha256": "46d45db08a050545b7f06475071a75cbeafd179fffd0e1e30baefa9e9d76e5ef"
+  },
+  {
+    "path": "members/sheng_lin/simulation/config/underground_branch_signs.sdf.xacro",
+    "sha256": "d0345b144d7b4392bc822eb80e9d1e9706bdb4942ad145d8ff360832aca8cba1"
+  },
+  {
+    "path": "members/sheng_lin/simulation/config/underground_branch.sdf.xacro",
+    "sha256": "a81aff9e59dfa2603dcae860117787cfa50357c683f7bf4249efbeb6105b111e"
+  },
+  {
+    "path": "members/sheng_lin/simulation/docs/environment.md",
+    "sha256": "9a689da2b2223fa3c441105b1f44a9e1f9a0bab6706b7d608dbdc6532637d792"
+  },
+  {
+    "path": "members/sheng_lin/simulation/docs/navigation_return.txt",
+    "sha256": "598a4751d199a76c053ce515c4973dd86c88eeb3513d187e5fee650902bdad57"
+  },
+  {
+    "path": "members/sheng_lin/simulation/docs/navigation_ui.txt",
+    "sha256": "e831a0cd2a2b65f98bce56886289cddab825b13878d232e38d093f8d449fa226"
+  },
+  {
+    "path": "members/sheng_lin/simulation/docs/navigation_validation.txt",
+    "sha256": "d58188bbad11a995568d8626fa596cd0feff33b8c7c17d86cd48483be3c04c65"
+  },
+  {
+    "path": "members/sheng_lin/simulation/docs/utm_simulation.md",
+    "sha256": "1c4146c55d38a6f80df3e516c7f4c772cea6ac52cc65f3a46afbfae5232873c6"
+  },
+  {
+    "path": "members/sheng_lin/simulation/scripts/start_branch.sh",
+    "sha256": "80c59ee715d8a117767cf3020c63ee14e2b7c179d3ca8e0e82949e610151e559"
+  },
+  {
+    "path": "members/sheng_lin/simulation/scripts/add_inspection_signs.py",
+    "sha256": "e8f099bc721e203885ff24d9d083bda2fcbc48ccc9f574a3e939416df4f0619f"
+  },
+  {
+    "path": "members/sheng_lin/simulation/scripts/start_branch_signs.sh",
+    "sha256": "9af75852d9f1e0e760ba15e83afb1535a29d8e93d42b329d6e2d7065fa79840e"
+  },
+  {
+    "path": "members/sheng_lin/simulation/scripts/start_branch_rgb.sh",
+    "sha256": "7e97cb90f69df339b09ff137d7a854cc8ffb0f7a75901f3843cd8ff370c9a878"
+  },
+  {
+    "path": "members/sheng_lin/simulation/scripts/start_sim.sh",
+    "sha256": "3351d5b060fc3a6e9b81745bb666d346cc3c75958f4171c8548fafa620860726"
+  },
+  {
+    "path": "members/sheng_lin/simulation/src/.gitkeep",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "members/sheng_lin/simulation/models/inspection_signs/meshes/EXIT.dae",
+    "sha256": "fbcb8fc2f6d3d249a128a64c267d56df93f75160ab8ae64514a775c6df9a1443"
+  },
+  {
+    "path": "members/sheng_lin/simulation/models/inspection_signs/meshes/VALVE.dae",
+    "sha256": "e1a6a014233595d48fa8698879d090c8e4435e5fff1ee8ca920ed7f5e7e7db0d"
+  },
+  {
+    "path": "members/sheng_lin/simulation/models/inspection_signs/meshes/ELECTRIC.dae",
+    "sha256": "c8bc2c20168db2c1b71daf868949c24dff3076cef0ab45e72477827f3f26828f"
+  }
+]
