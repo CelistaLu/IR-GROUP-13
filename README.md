@@ -35,7 +35,7 @@ The script verifies hashes, runs the freeze checker, independently matches signs
 
 ## Run one mission in Gazebo
 
-Use Ubuntu 24.04 with ROS 2 Jazzy and Gazebo Harmonic. Start with the [ROS Jazzy Ubuntu installation](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html). With the ROS apt sources configured, the main dependencies are
+Use Ubuntu 24.04 with ROS 2 Jazzy and Gazebo Harmonic. Start with the [ROS Jazzy Ubuntu installation](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html). If the documentation site does not load, see the [official Jazzy installation source](https://github.com/ros2/ros2_documentation/blob/jazzy/source/Installation/Ubuntu-Install-Debs.rst). With the ROS apt sources configured, the main dependencies are
 
 ```bash
 sudo apt install ros-jazzy-desktop ros-jazzy-ros-gz ros-jazzy-navigation2 \
@@ -85,7 +85,7 @@ python3 tools/score_run.py evidence/verification
 
 On 5 December 2026 a clean project directory in the existing ROS2-Ubuntu VM built all three packages. The 309 offline tests covered frontiers (68), mission control (138), registration (17), localisation and scoring (77), and the continuous detector (9). The ROS environment also ran 4 pose and 111 adapter tests. All passed. The separate Branch Proposed validation registered three signs, matched all three at 10 cm and stopped at 114.201 simulated seconds. The first packaging check identified two line-ending mismatches. After restoring the frozen bytes, a second fresh build and run passed. Neither validation run enters the 36. Selected outputs are in evidence/verification. The full matrix and package installation on a blank OS were not repeated during this review.
 
-The current offline test entry reads the fixtures directly from the submission tree and runs the nine single-sign detector tests as well, for 318 offline tests in total. The [image index](evidence/notes/image_index.csv) lists the compact and full archive member paths for each available registration photograph.
+The current offline test entry reads the fixtures directly from the submission tree and runs the nine single-sign detector tests as well, for 318 offline tests in total. The [image index](evidence/notes/image_index.csv) covers all 158 formal registrations. The compact archive includes all 113 available formal photographs. The 45 missing photographs belong to the original Branch and Blocked batches. Three verification images are stored separately. Run `python3 tools/check_images.py` to check coverage and hashes.
 
 ## AI assistance and submission
 

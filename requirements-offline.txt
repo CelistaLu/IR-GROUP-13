@@ -3,3 +3,4 @@ scipy
 PyYAML
 opencv-python-headless
 matplotlib
+Pillow
