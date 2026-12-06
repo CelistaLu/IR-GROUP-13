@@ -2,18 +2,18 @@
 
 Group 13's simulated TurtleBot3 starts with an empty map and a required count for each sign class. It explores an underground passage, confirms EXIT, VALVE and ELECTRIC signs with a camera, and returns their 3-D map positions and evidence images. We compare keeping a frontier goal with replacing it when the laser has already mapped much of the destination.
 
-The [four-page technical report](report/Group13_Report_Refined.pdf) and [group declaration of AI use](report/Group13_AI_Use_Declaration.pdf) accompany this code. The [evidence index](evidence/notes/README.md) explains the figure inputs and the offline analyses. The saved [Table I](evidence/notes/table1.csv) and [Table II](evidence/notes/table2.csv) can be compared with the regenerated files in `derived/`.
+The [four-page technical report](report/Group13_Technical_Report.pdf) and [group declaration of AI use](report/Group13_AI_Use_Declaration.pdf) accompany this code. The [evidence index](evidence/notes/README.md) explains the figure inputs and the offline analyses. The saved [Table I](evidence/notes/table1.csv) and [Table II](evidence/notes/table2.csv) can be compared with the regenerated files in `derived/`.
 
 ## Get the code
 
-The project is on the `review/submission-v4` branch. With repository access, use the following commands in a new directory. The handover file START_HERE.txt identifies the exact submission commit.
+The final submission is on `main`. The `review/submission-v4` branch points to the same commit at release. With repository access, use the following commands in a new directory. The handover file START_HERE.txt identifies the exact submission commit.
 
 ```bash
-git clone --branch review/submission-v4 --single-branch https://github.com/CelistaLu/IR-GROUP-13.git
+git clone --branch main --single-branch https://github.com/CelistaLu/IR-GROUP-13.git
 cd IR-GROUP-13
 ```
 
-The group package also includes a self-contained Git bundle for this branch. To clone from that file offline, follow START_HERE.txt. Installing dependencies on a new machine may require network access.
+The group package also includes a self-contained Git bundle with both branches. To clone from that file offline, follow START_HERE.txt. Installing dependencies on a new machine may require network access.
 
 
 Use this directory as the repository root. All inputs needed for the two result tables are included. The quickest check is the archived analysis below. The live route needs a Linux ROS installation. Commands assume Bash, a fresh terminal and a working directory at the repository root.
