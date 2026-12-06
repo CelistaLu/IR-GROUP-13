@@ -1,0 +1,6 @@
+run_id,request_elapsed_s,old_gain_m2,new_gain_m2,local_gain_m2,first_drive,arrival_attempt,e05_final_error_cm,trial_label
+d_v4_blocked_proposed_01,144.201,0.21750000648200518,2.3300000694394116,1.68,E05 sighted,Unreached,6.222,Blocked / orig. 1
+d_v4_blocked_proposed_03,187.2,0.07000000208616258,2.1925000653415925,1.37,E05 sighted,3,12.09,Blocked / orig. 3
+b_v4_add_loop_proposed_02,124.8,0.16500000491738323,2.0775000619143253,1.7,E05 sighted,2,16.62,Loop / add. 2
+b_v4_add_loop_proposed_02,301.8,0.04250000126659871,0.7700000229477884,0.17,Arrived,1,,Loop / add. 2
+d_v4b_blocked_proposed_02_rerun,101.802,0.08250000245869162,2.235000066608191,1.47,E05 sighted,Unreached,5.666,Blocked / add. 2 (rerun)

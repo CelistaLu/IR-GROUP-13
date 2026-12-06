@@ -2,13 +2,25 @@
 
 Group 13's simulated TurtleBot3 starts with an empty map and a required count for each sign class. It explores an underground passage, confirms EXIT, VALVE and ELECTRIC signs with a camera, and returns their 3-D map positions and evidence images. We compare keeping a frontier goal with replacing it when the laser has already mapped much of the destination.
 
-Read the [four-page report for group review](report/Group13_Report_Refined.pdf). This revision incorporates feedback on the distance guard, trial order and laser diagnostic. Figure inputs and analysis methods are documented in the [evidence index](evidence/notes/README.md).
+The [four-page technical report](report/Group13_Report_Refined.pdf) and [group declaration of AI use](report/Group13_AI_Use_Declaration.pdf) accompany this code. The [evidence index](evidence/notes/README.md) explains the figure inputs and the offline analyses. The saved [Table I](evidence/notes/table1.csv) and [Table II](evidence/notes/table2.csv) can be compared with the regenerated files in `derived/`.
+
+## Get the code
+
+The project is on the `review/submission-v4` branch. With repository access, use the following commands in a new directory. The handover file START_HERE.txt identifies the exact submission commit.
+
+```bash
+git clone --branch review/submission-v4 --single-branch https://github.com/CelistaLu/IR-GROUP-13.git
+cd IR-GROUP-13
+```
+
+The group package also includes a self-contained Git bundle for this branch. To clone from that file offline, follow START_HERE.txt. Installing dependencies on a new machine may require network access.
+
 
 Use this directory as the repository root. All inputs needed for the two result tables are included. The quickest check is the archived analysis below. The live route needs a Linux ROS installation. Commands assume Bash, a fresh terminal and a working directory at the repository root.
 
 ## Reproduce Tables I and II and Figure 3
 
-With Python 3.12, NumPy and Matplotlib installed, run
+With Python 3.12 and the [offline dependencies](requirements-offline.txt) installed, run
 
 ```bash
 python3 tools/reproduce_report.py
@@ -88,6 +100,8 @@ On 5 December 2026 a clean project directory in the existing ROS2-Ubuntu VM buil
 
 The current offline test entry reads the fixtures directly from the submission tree and runs the nine single-sign detector tests as well, for 318 offline tests in total. The [image index](evidence/notes/image_index.csv) covers all 158 formal registrations. The compact archive includes all 158 formal photographs, including 45 from the original Branch and Blocked batches checked against Ren’s [collection receipt](evidence/notes/D_collection_receipt.csv). Three verification images are stored separately. Run `python3 tools/check_images.py` to check coverage and hashes.
 
+A later check used a fresh export of commit `3e15105` in a new directory on the existing Ubuntu VM. Three ROS packages built, all 115 ROS tests passed and the archived report was regenerated. A separate Branch Proposed mission, `audit_branch_01`, registered all three signs and stopped after 124.2 simulated seconds. All three matched at 10 cm and the submission freeze check passed. This check is outside the 36 formal trials. The handover adds documentation, saved tables and the group declaration to the tested code. The check used the VM’s existing dependencies and covered one live mission.
+
 ## AI assistance and submission
 
-ChatGPT and Codex assisted with report drafting, editing and formatting, analysis of archived records, the replay and reproduction scripts, packaging and validation. Codex wrote and ran the independent wall fit on Ren’s recovered scans, compared wall association methods and revised the discussion. This diagnostic is separate from Wu’s analysis. The formal results come from the team's original simulation runs. This records the assistance known for this revision. The team is collecting each member's tool use for its separate declaration. Confidential individual contribution reports belong in the separate submission channel.
+ChatGPT and Codex assisted with report drafting, editing and formatting, analysis of archived records, the replay and reproduction scripts, packaging and validation. Codex wrote and ran the independent wall fit on Ren’s recovered scans, compared wall association methods and revised the discussion. This diagnostic is separate from Wu’s analysis. The formal results come from the team's original simulation runs. The [group declaration](report/Group13_AI_Use_Declaration.pdf) describes the tools, purposes and assisted parts for all four members. Codex also helped prepare and test the Git handover. Confidential individual contribution reports belong in the separate submission channel.
