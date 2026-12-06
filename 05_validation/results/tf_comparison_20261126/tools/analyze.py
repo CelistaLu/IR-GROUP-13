@@ -213,7 +213,7 @@ for condition in ['default', 'restamp']:
         for m in metrics}, 'pooled': {m: sum(r.get(m, 0) for r in group)
         for m in ['goals_sent', 'goals_succeeded', 'goals_aborted', 'goals_tf102', 'goals_cancelled', 'tf_future', 'tf_past']}}
 report = {'runs': rows, 'formal_summary': grouped,
-          'localization_error': '未测量：没有独立真值轨迹，不能以轮式里程计自比代替定位误差。'}
+          'localization_error': 'Not measured: there is no independent ground-truth trajectory, and comparing wheel odometry against itself cannot replace localization error.'}
 (root/'analysis.json').write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding='utf-8')
 with (root/'run_metrics.csv').open('w', newline='', encoding='utf-8') as stream:
     writer = csv.DictWriter(stream, fieldnames=['run_id', 'condition', 'diagnostic', 'needs_review',

@@ -4979,5 +4979,5 @@
       }
     }
   },
-  "localization_error": "未测量：没有独立真值轨迹，不能以轮式里程计自比代替定位误差。"
+  "localization_error": "Not measured: there is no independent ground-truth trajectory, and comparing wheel odometry against itself cannot replace localization error."
 }

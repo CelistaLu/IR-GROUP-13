@@ -1,7 +1,7 @@
-我用同一 B 轮式里程计栈，只改 restamp_tf 和 transform_timeout，交替完成每组 3 次正式运行。
-102 中止为 default 6/19、restamp 6/17（分母排除主动取消），本次没有观察到减少。
-default 有 9 次 TF 健康告警；restamp 没有，但一次因 Spin 703 碰撞预警达到恢复上限。
-独立诊断中 default 的 map→odom 最大接收间隔为 3.441 s，odom→base 为 45 ms；restamp 分别为 21/39 ms。
-restamp 的 map→odom 时间戳约领先 2 s；这不是定位精度或真实处理延迟改善的证明。
-B 记录器任务段地图位姿无效率中位数为 4.848%/0.328%，但 restamp 启动缺失更多；定位误差未测量。
-八次均验证停稳；样本少、种子不受控，诊断线索偏向 map→odom 可用性，尚未确认内部根因。
+Using the same B wheel odometry stack and changing only restamp_tf and transform_timeout, I ran 3 formal runs per group, alternating.
+102 aborts: default 6/19, restamp 6/17 (active cancellations excluded from the denominator); no reduction was observed this time.
+default had 9 TF health warnings; restamp had none, but one run reached the recovery limit because of Spin 703 collision warnings.
+In the separate diagnostics, default's max map→odom receive interval was 3.441 s and odom→base 45 ms; restamp's were 21/39 ms.
+restamp's map→odom timestamps lead by about 2 s; this is not proof of better localization accuracy or real processing delay.
+Median invalid map pose rate in the B recorder's mission segment was 4.848%/0.328%, but restamp missed more at startup; localization error not measured.
+All eight runs verified standstill; small sample, seeds not controlled; diagnostic clues point to map→odom availability, internal root cause not yet confirmed.

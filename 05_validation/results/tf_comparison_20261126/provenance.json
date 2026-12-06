@@ -95,5 +95,5 @@
     "reachable_clearance_m": 0.23,
     "alignment": "world_x = map_x - 2; world_y = map_y"
   },
-  "localization_error": "未测量：本次不采集运行时真值，没有独立真值轨迹，现有工具不能仅凭 B poses.csv 计算定位误差。"
+  "localization_error": "Not measured: no run-time ground truth was collected this time, there is no independent ground-truth trajectory, and the existing tools cannot compute localization error from B poses.csv alone."
 }

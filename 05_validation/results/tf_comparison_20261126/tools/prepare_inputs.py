@@ -49,6 +49,6 @@ provenance = {'date_local': '2026-11-26', 'timezone': 'Europe/London',
     'diagnostic_order': ['tf_default_diag_01', 'tf_restamp_diag_01'],
     'coverage': {'script': '03_src/frontiers/evaluate_coverage.py', 'resolution_m': .05,
       'reachable_clearance_m': .23, 'alignment': 'world_x = map_x - 2; world_y = map_y'},
-    'localization_error': '未测量：本次不采集运行时真值，没有独立真值轨迹，现有工具不能仅凭 B poses.csv 计算定位误差。'}
+    'localization_error': 'Not measured: no run-time ground truth was collected this time, there is no independent ground-truth trajectory, and the existing tools cannot compute localization error from B poses.csv alone.'}
 (root/'provenance.json').write_text(json.dumps(provenance, indent=2, ensure_ascii=False))
 print(json.dumps({'files': paths, 'diff': differences, 'teammate_files_checked': len(manifest)}, indent=2))
