@@ -53,7 +53,8 @@ def main():
                      no_eligible_frontier=reasons.get('no_eligible_frontier',0),
                      near_goal=reasons.get('near_goal',0),applied=reasons.get('switch_applied',0)))
                 if args.archive:
-                    records=(json.loads(line) for line in z.read(str(path.relative_to(root)/'adapter.jsonl')).splitlines())
+                    member = (path.relative_to(root) / 'adapter.jsonl').as_posix()
+                    records=(json.loads(line) for line in z.read(member).splitlines())
                     check(Counter(o['reason'] for o in records if o['event']=='proposed_alternative_result')==reasons,run)
             for change in audit_switches(path,s):
                 if change['interruption']!='CANDIDATE':continue

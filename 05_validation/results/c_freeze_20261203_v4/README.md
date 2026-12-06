@@ -1,10 +1,10 @@
 # C-side Freeze Manifest, Version 4 (2026-12-03)
 
-The version 4 code commit is `4749fd1`, superseding version 3 `25c3d6f`. This version was validated in ROS 2 Jazzy and Gazebo simulation. New runs are checked against the manifest in this directory. Historical runs are counted separately in three batches. [Version 1 `ab5b10d`](../c_freeze_20261203/README.md) · [Version 2 `df89566`](../c_freeze_20261203_v2/README.md) · [Version 3 `25c3d6f`](../c_freeze_20261203_v3/README.md)
+The version 4 code commit is `4749fd1`, superseding version 3 `25c3d6f`. This version was validated in ROS 2 Jazzy and Gazebo simulation. New runs are checked against the manifest in this directory. Historical runs are counted separately in three batches. [Version 1 `ab5b10d`](https://github.com/CelistaLu/IR-GROUP-13/blob/544bde43e7de17c91578f7979e6f6221ad6e749e/05_validation/results/c_freeze_20261203/README_CN.md) · [Version 2 `df89566`](https://github.com/CelistaLu/IR-GROUP-13/blob/544bde43e7de17c91578f7979e6f6221ad6e749e/05_validation/results/c_freeze_20261203_v2/README_CN.md) · [Version 3 `25c3d6f`](https://github.com/CelistaLu/IR-GROUP-13/blob/544bde43e7de17c91578f7979e6f6221ad6e749e/05_validation/results/c_freeze_20261203_v3/README_CN.md)
 
 ## What changed compared with version 3
 
-**Correction.** In the version 3 freeze notes and the version 3 notes for D, C described the scoring requirement for position error as still unclear. On 12-03 the group made it explicit: **the primary result is the number of same-class, one-to-one matches with 3D position error ≤10 cm, reported together with the number of matches within ≤25 cm and the number of runtime registrations**. Each tolerance is paired separately. A registration outside the tolerance counts as a false positive, and the corresponding unmatched true sign counts as a false negative. [Scoring rules §8.1](../b_d_strategy_brief_20261203/README.md#81-主结果怎么报)
+**Correction.** In the version 3 freeze notes and the version 3 notes for D, C described the scoring requirement for position error as still unclear. On 12-03 the group made it explicit: **the primary result is the number of same-class, one-to-one matches with 3D position error ≤10 cm, reported together with the number of matches within ≤25 cm and the number of runtime registrations**. Each tolerance is paired separately. A registration outside the tolerance counts as a false positive, and the corresponding unmatched true sign counts as a false negative. [Scoring rules §8.1](https://github.com/CelistaLu/IR-GROUP-13/blob/544bde43e7de17c91578f7979e6f6221ad6e749e/05_validation/results/b_d_strategy_brief_20261203/README_CN.md?plain=1#L255-L264)
 
 Runs by C locally and by D using `ab5b10d` produced 188 registrations in total. Grouped by the horizontal distance from the robot base to the sign when confirmation started, 93% of the ≤2.5 m group met the 10 cm requirement (median error 0.03 m), while the 2.5–3.5 m, 3.5–4.5 m and >4.5 m groups reached only 39%, 30% and 22% respectively. The median errors of the far groups are 0.14–0.17 m, and 78%–100% still pass under the 25 cm tolerance. In D's six blocked runs, `loop_sign_electric_04` could only be seen from far away in about four runs.
 
@@ -20,7 +20,7 @@ Runs by C locally and by D using `ab5b10d` produced 188 registrations in total. 
 | Square-on revisit and stagnation timer | Square-on revisit first; sign stops deducted from the 120 s stagnation timer | Both rules kept; revisits for provisional signs only choose near points |
 | Parameter reference runs for the manifest | `v3f_branch_baseline_01`, `v3f_branch_proposed_01` | `v4_branch_baseline_01`, `v4_branch_proposed_01` |
 
-**Version 4 keeps the version 3 parameter values.** Provisional holding, near-first registration and end-of-run fallback are fixed behaviours with no new parameters. [Strategy brief §5.4, §7](../b_d_strategy_brief_20261203/README.md) · [Branch README §4.1–4.2](../../../README.md)
+**Version 4 keeps the version 3 parameter values.** Provisional holding, near-first registration and end-of-run fallback are fixed behaviours with no new parameters. [Strategy brief §5.4](https://github.com/CelistaLu/IR-GROUP-13/blob/544bde43e7de17c91578f7979e6f6221ad6e749e/05_validation/results/b_d_strategy_brief_20261203/README_CN.md?plain=1#L181-L196) · [§7](https://github.com/CelistaLu/IR-GROUP-13/blob/544bde43e7de17c91578f7979e6f6221ad6e749e/05_validation/results/b_d_strategy_brief_20261203/README_CN.md?plain=1#L217-L252) · [C branch README §4.1–4.2](https://github.com/CelistaLu/IR-GROUP-13/blob/544bde43e7de17c91578f7979e6f6221ad6e749e/README.md?plain=1#L80-L134)
 
 ## What is frozen
 
@@ -39,17 +39,17 @@ The manifest was generated from code commit `4749fd1` and the measured parameter
 ## Files
 
 - [Freeze manifest](c_freeze_manifest.json)
-- [Per-run check script](check_c_freeze.py), a byte-for-byte copy of the version 3 script; by default it reads the manifest in the same directory.
-- [Manifest generation script](build_manifest.py), which records the commit, reference runs and data sources.
+- [Per-run check script](check_c_freeze.py). Its default checks the original v4 source hashes in the adjacent manifest. New runs from this checkout use `--submission` to select the [packaging hashes](submission_source_changes.json). Both profiles check the same mission parameters and run options.
+- [Manifest generation script](build_manifest.py). It rebuilds the original freeze from the packaged [reference runs](reference_runs/) and configuration. Use `--output /tmp/c_freeze_manifest.json` to compare a regenerated copy.
 - [Check output for the reference runs and the counterexample](reference_run_checks.txt)
 
 ## How to check each run
 
-In C's clone, update to `4749fd1` and rebuild `g13_mission`. After each run, run the following command from the clone root:
+From the submission repository root, check a new run using the same ID passed to `tools/run.sh`. The example assumes the ID from the [root README](../../../README.md).
 
 ```bash
 python3 05_validation/results/c_freeze_20261203_v4/check_c_freeze.py \
-  --log /path/to/d_runs/<run_id> --results results/<run_id>
+  --submission --log live_logs/example_branch_01 --results results/example_branch_01
 ```
 
 `RESULT PASS` with exit code 0 means the run passed the frozen-configuration check. `FAIL` lists the differences, which can be used to work out which batch the run belongs to. If SLAM inputs were not recorded, a `WARN` appears, meaning there is no basis for checking the actual SLAM parameters. The freeze check and target-accuracy scoring are two independent steps.

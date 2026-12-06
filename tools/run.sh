@@ -6,4 +6,4 @@ if [[ $# != 4 || ! "$1" =~ ^(branch|loop|blocked)$ || ! "$2" =~ ^(baseline|propo
   exit 2
 fi
 bash 03_src/ros/g13_mission/scripts/live.sh --test search --motion-validation --scene "$1" --strategy "$2" --detector continuous --record-slam-inputs --run-id "$3" --domain "$4" --log-root "$PWD/live_logs"
-python3 05_validation/results/c_freeze_20261203_v4/check_c_freeze.py --log "live_logs/$3" --results "results/$3"
+python3 05_validation/results/c_freeze_20261203_v4/check_c_freeze.py --submission --log "live_logs/$3" --results "results/$3"

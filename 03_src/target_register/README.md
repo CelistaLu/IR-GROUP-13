@@ -3,11 +3,11 @@
 This is a pure-Python module with no third-party dependencies and no need for ROS. The core file is target_register.py, the simulated demo is demo.py, and the automated tests are test_target_register.py.
 
 ## Running
-Open PowerShell in C:\workspace\IR_project:
+Run these commands in PowerShell from the submission repository root.
 
 ```powershell
-python C_Exploration_Mission/03_src/target_register/demo.py
-python -m unittest discover -s C_Exploration_Mission/03_src/target_register -p test_target_register.py -v
+python 03_src/target_register/demo.py
+python -m unittest discover -s 03_src/target_register -p test_target_register.py -v
 ```
 
 The demo result is written to 05_validation/results/simulated_target_records.json; running the demo again updates this simulated file.

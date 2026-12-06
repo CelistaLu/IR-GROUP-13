@@ -1,14 +1,36 @@
 """Offline audit of retained live logs and source integrity; no ROS/runtime inputs."""
+import argparse
 from collections import Counter
 import csv
 import hashlib
 import json
 import math
 from pathlib import Path
+import subprocess
+import sys
+import tempfile
 
 c_root = Path(__file__).resolve().parents[4]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--legacy-root', type=Path,
+                    help='original C checkout containing the November mission logs and results')
+args = parser.parse_args()
+if args.legacy_root:
+    c_root = args.legacy_root.resolve()
 validation = c_root/'05_validation/results/mission_node_20261124'
 integration = c_root/'06_experiments/mission_integration_20261124'
+
+if not (validation/'before_sha256.json').is_file():
+    if args.legacy_root:
+        parser.error(f'original source inventory missing from {validation}')
+    # The submission contains a compact 36-run archive and a separate validation run.
+    # Reuse their audits; neither requires the original machine or a writable checkout.
+    sample = c_root/'evidence/verification'
+    freeze = c_root/'05_validation/results/c_freeze_20261203_v4/check_c_freeze.py'
+    subprocess.run([sys.executable, str(freeze), '--log', str(sample), '--results', str(sample)], check=True)
+    with tempfile.TemporaryDirectory() as out:
+        subprocess.run([sys.executable, str(c_root/'tools/reproduce.py'), '--out', out], check=True)
+    raise SystemExit(0)
 
 def read(path):
     return json.loads(path.read_text(encoding='utf-8-sig'))
@@ -16,17 +38,17 @@ def read(path):
 def jsonl(path):
     return [json.loads(line) for line in path.read_text().splitlines()]
 
-def integrity(manifest, root):
+def integrity(manifest, root, prefix=''):
     original = read(manifest)
     changed = []
     for name, digest in original.items():
-        path = root.joinpath(*name.replace('\\', '/').split('/'))
+        path = root / name.replace('\\', '/').removeprefix(prefix)
         if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             changed.append(name)
     return {'checked': len(original), 'changed': changed}
 
 report = {'scope': 'offline audit, not another live run',
-    'original_c_files': integrity(validation/'before_sha256.json', c_root.parent),
+    'original_c_files': integrity(validation/'before_sha256.json', c_root, 'C_Exploration_Mission/'),
     'teammate_sources': integrity(integration/'teammate_sources_sha256.json', integration),
     'runs': {}}
 

@@ -14,7 +14,6 @@ from sign_detector import SignDetector
 
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_RUN = Path.home() / "vision_holdout_8kbk3b0f"
 LABELS = {"exit00": "EXIT", "exit01": "EXIT", "valve03": "VALVE",
           "electric04": "ELECTRIC", "electric05": "ELECTRIC"}
 INFO_TOPIC = "/inspection_camera/camera_info"
@@ -86,22 +85,34 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("group", choices=LABELS)
     parser.add_argument("frame", type=int, help="One-based index in the exported group")
-    parser.add_argument("--run-dir", type=Path, default=DEFAULT_RUN)
-    parser.add_argument("--bag", type=Path, help="Read image and CameraInfo from this MCAP bag")
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--bag", type=Path, help="Read image and CameraInfo from this MCAP bag")
+    source.add_argument("--run-dir", type=Path,
+                        help="Export directory containing results.csv and the group's raw PNGs")
+    parser.add_argument("--holdout-dir", type=Path,
+                        help="Directory containing <group>_take01 calibration bags for exported frames")
     args = parser.parse_args()
+    if args.bag is not None and args.holdout_dir is not None:
+        parser.error("--holdout-dir is used with --run-dir")
 
     if args.bag is not None:
         image, info, stamp_ns = read_bag_frame(args.bag, args.frame)
         image_source = args.bag
     else:
-        with (args.run_dir / "results.csv").open() as stream:
+        holdout_dir = args.holdout_dir or ROOT / "validation/vision/holdout"
+        bag = holdout_dir / f"{args.group}_take01"
+        if not bag.exists():
+            parser.error(f"Missing calibration bag {bag}. Supply its parent with --holdout-dir.")
+        index = args.run_dir / "results.csv"
+        if not index.is_file():
+            parser.error(f"Missing exported capture index: {index}")
+        with index.open() as stream:
             captures = [
                 row for row in csv.DictReader(stream) if row["group"] == args.group
             ]
         if not 1 <= args.frame <= len(captures):
             parser.error(f"{args.group} has {len(captures)} exported frames; use a 1-based index")
         stamp_ns = int(captures[args.frame - 1]["stamp_ns"])
-        bag = ROOT / "validation/vision/holdout" / f"{args.group}_take01"
         info = camera_info_at(bag, stamp_ns)
         image_source = args.run_dir / args.group / f"{args.frame:02d}_raw.png"
         image = cv2.imread(str(image_source))

@@ -15,6 +15,8 @@ parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.R
 parser.add_argument("--log", type=Path, required=True, help="the run's directory under --log-root")
 parser.add_argument("--results", type=Path, required=True, help="results/<run_id> in the C clone")
 parser.add_argument("--manifest", type=Path, default=Path(__file__).with_name("c_freeze_manifest.json"))
+parser.add_argument("--submission", action="store_true",
+                    help="check a new run from the path-corrected submission checkout")
 args = parser.parse_args()
 
 frozen = json.loads(args.manifest.read_text(encoding="utf-8"))
@@ -40,7 +42,13 @@ def diff_dict(label, actual, wanted):
 
 
 # 1. C source files (same file set and hashing as run_live_test.py) and teammate versions.
-diff_dict("C source sha256", context.get("mission_source_sha256", {}), frozen["mission_source_sha256"])
+sources = frozen["mission_source_sha256"]
+if args.submission:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+    from source_integrity import submission_hashes
+    sources = submission_hashes(sources, "c_source_sha256")
+diff_dict("C source sha256", context.get("mission_source_sha256", {}), sources)
 expect("teammate_source_versions", context.get("teammate_source_versions"), frozen["teammate_source_versions"])
 
 # 2. Run options set by the test entry.
@@ -78,6 +86,8 @@ else:
     warnings.append("slam_actual_params.json not found (run without --record-slam-inputs?); SLAM values not checked")
 
 print(f"run {context.get('run_id')} ({strategy}, {context.get('scene')}) against C freeze {frozen['c_commit'][:7]}")
+if args.submission:
+    print("C source profile: path-corrected submission")
 for line in warnings:
     print("WARN", line)
 for line in failures:

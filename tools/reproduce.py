@@ -4,6 +4,7 @@ import argparse, csv, hashlib, json, math, subprocess, sys, tempfile, zipfile
 from types import SimpleNamespace
 from statistics import median
 from collections import defaultdict
+from source_integrity import verify_submission_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 TEAM = ROOT/'06_experiments/mission_integration_20261124'
@@ -140,11 +141,7 @@ if __name__=='__main__':
     p.add_argument('--archive',type=Path,default=ROOT/'evidence/formal.zip')
     p.add_argument('--out',type=Path,default=ROOT/'derived')
     args=p.parse_args()
-    for name,digest in js(FREEZE/'c_freeze_manifest.json')['mission_source_sha256'].items():
-        check(hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest,name)
-    for name,digest in js(TEAM/'teammate_sources_sha256.json').items():
-        b=(TEAM/name.replace(chr(92),'/')).read_bytes()
-        check(digest in {hashlib.sha256(v).hexdigest() for v in (b,b.replace(b'\n',b'\r\n'))},name)
+    verify_submission_sources(ROOT)
     with tempfile.TemporaryDirectory() as td, zipfile.ZipFile(args.archive) as z:
         for name,digest in js(ROOT/'evidence/files.json').items():
             blob=z.read(name)

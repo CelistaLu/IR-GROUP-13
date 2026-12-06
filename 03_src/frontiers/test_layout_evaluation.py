@@ -5,7 +5,8 @@ import numpy as np
 from evaluate_layout import scene_rectangles, raster_reference
 from evaluate_clearance import centre_clearance
 
-CONFIG = Path(__file__).resolve().parents[3] / 'sheng_lin/simulation/config'
+ROOT = Path(__file__).resolve().parents[2]
+CONFIG = ROOT / '06_experiments/mission_integration_20261124/members/sheng_lin/simulation/config'
 
 
 class LayoutEvaluationTests(unittest.TestCase):

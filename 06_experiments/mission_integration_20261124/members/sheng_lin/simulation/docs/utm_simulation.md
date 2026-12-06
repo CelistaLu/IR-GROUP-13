@@ -1,9 +1,9 @@
 # UTM simulation quick start (2026-11-05)
 
-In an Ubuntu terminal:
+From the submission repository root in an Ubuntu terminal, run the UTM baseline.
 
 ```bash
-cd ~/hazard_robot_ws
+cd 06_experiments/mission_integration_20261124/members/sheng_lin/simulation
 bash scripts/start_sim.sh
 ```
 

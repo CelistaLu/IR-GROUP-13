@@ -1,11 +1,16 @@
 """Run isolated suites and retain full stdout/stderr plus real pass/fail counts."""
+import argparse
 import json
 from pathlib import Path
 import subprocess
 import sys
 
 c_root = Path(__file__).resolve().parents[4]
-output = c_root/'05_validation/results/mission_node_20261124'
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--output-dir', type=Path, default=c_root/'05_validation/results/mission_node_20261124',
+                    help='directory for individual suite logs and unit_suites.json')
+output = parser.parse_args().output_dir
+output.mkdir(parents=True, exist_ok=True)
 reports = []
 for name, path in [('mission_control', c_root/'03_src/mission_control'),
                    ('frontiers', c_root/'03_src/frontiers'),

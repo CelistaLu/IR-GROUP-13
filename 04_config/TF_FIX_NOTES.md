@@ -14,6 +14,6 @@ Source references:
 https://github.com/SteveMacenski/slam_toolbox/blob/2.8.5/src/slam_toolbox_common.cpp
 https://github.com/ros-navigation/navigation2/blob/jazzy/nav2_mppi_controller/src/path_handler.cpp
 
-The launch entry points start_test_scene.sh and start_branch_wsl.sh use this configuration; an old scene that is already running does not change automatically and only picks it up after the next restart.
+The submission uses this configuration in the [branch scene launcher](../03_src/frontiers/start_test_scene.sh) and [loop layout launcher](../03_src/frontiers/start_layout_test.sh). Restart the scene to load changes.
 
-Actual results are in ../05_validation/results/tf_fix_validation.md.
+The [TF validation report](https://github.com/CelistaLu/IR-GROUP-13/blob/544bde43e7de17c91578f7979e6f6221ad6e749e/05_validation/results/tf_fix_validation.md) records the original results.

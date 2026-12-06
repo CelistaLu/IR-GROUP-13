@@ -11,25 +11,26 @@ with a fallback for the existing standalone tests. Use a normal colcon build
 
 ## Build and launch
 
-Build C in the same colcon workspace as B; there must be exactly one
-`g13_interfaces` package:
+From the submission repository root, build C in B's colcon workspace and start the Branch simulation.
 
 ```bash
+bash tools/build.sh
 source /opt/ros/jazzy/setup.bash
-cd /path/to/B/members/yuxuan_lu/localization
-colcon build --base-paths src /path/to/C_Exploration_Mission/03_src/ros/g13_mission
+cd 06_experiments/mission_integration_20261124/members/yuxuan_lu/localization
 source install/setup.bash
 bash scripts/start_with_a.sh scenario:=branch navigation:=true record:=true run_id:=NEW_B_RUN
 ```
 
-In another terminal with the same ROS domain and sourced workspace:
+In a second terminal at the submission repository root, use the same ROS domain and load the workspace.
 
 ```bash
-ros2 launch g13_mission mission.launch.py scene:=branch run_id:=NEW_C_RUN output_root:=/path/to/results
+source /opt/ros/jazzy/setup.bash
+source 06_experiments/mission_integration_20261124/members/yuxuan_lu/localization/install/setup.bash
+ros2 launch g13_mission mission.launch.py scene:=branch run_id:=NEW_C_RUN output_root:="$PWD/results"
 ```
 
 Do not run A's all-in-one launcher at the same time. Start only A's vision node
-when required. `scripts/live.sh` is a reproducible isolated test harness using B's
+when required. `03_src/ros/g13_mission/scripts/live.sh` is a reproducible isolated test harness using B's
 launcher. It executes B's committed CRLF launcher with LF-normalized text and its
 original `$0`; the source file is never edited. All run IDs must be new.
 
@@ -38,7 +39,7 @@ The scenario inventory comes from B's installed
 explicit subset of that inventory, used only for the single-EXIT MVP. For example:
 
 ```bash
-ros2 run g13_mission mission_node --ros-args --params-file /path/to/config/mission.yaml \
+ros2 run g13_mission mission_node --ros-args --params-file 03_src/ros/g13_mission/config/mission.yaml \
   -p run_id:=single_exit_NEW -p 'required_target_ids:=[sign_exit]'
 ```
 
@@ -163,7 +164,7 @@ markers on `/mission/confirmed_markers` are separate from B's orange previews.
 `tests/test_support.py` and the register tests run without ROS. The action adapter
 mock tests need installed ROS types but no graph/simulator. They are not live
 evidence. Actual live results, including failed attempts and historical comparison,
-are recorded in `05_validation/results/mission_node_20261124/validation.md`.
+are recorded in the [November integration report](https://github.com/CelistaLu/IR-GROUP-13/blob/544bde43e7de17c91578f7979e6f6221ad6e749e/05_validation/results/mission_node_20261124/validation.md).
 Final verification: 152 tests passed, followed by successful branch exploration,
 single-EXIT confirmation and camera-delivery dropout protocols. The branch run
 still had three Nav2 TF-error results under B's default SLAM configuration; the
@@ -186,12 +187,12 @@ is paused or absent, resume it to let cancellation/stop verification finish;
 the test harness has an outer wall-time guard and never treats forced shutdown
 as proof of stopping.
 
-Reproduce the requested live sequence in WSL, using fresh IDs:
+Run the following commands from the submission root in WSL, using fresh IDs.
 
 ```bash
-bash scripts/live.sh --test exploration --run-id branch_NEW --domain 188
-bash scripts/live.sh --test mvp --run-id exit_NEW --domain 189
-bash scripts/live.sh --test fault --run-id fault_NEW --domain 190
+bash 03_src/ros/g13_mission/scripts/live.sh --test exploration --run-id branch_NEW --domain 188
+bash 03_src/ros/g13_mission/scripts/live.sh --test mvp --run-id exit_NEW --domain 189
+bash 03_src/ros/g13_mission/scripts/live.sh --test fault --run-id fault_NEW --domain 190
 ```
 
 The MVP recreates B's documented handoff fixture before starting the simulator;

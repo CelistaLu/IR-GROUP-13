@@ -61,10 +61,10 @@ Read the [interface contract](docs/INTERFACES.md), [acceptance plan](docs/ACCEPT
 
 Keep A's `members/sheng_lin/simulation/` directory alongside `members/yuxuan_lu/localization/`. The three-map integration branch includes the pinned A subtree; the older B-only branch does not. Do not overwrite a teammate's newer files with an old ZIP.
 
-From the repository root:
+From the submission repository root, enter the packaged localisation workspace.
 
 ```bash
-cd members/yuxuan_lu/localization
+cd 06_experiments/mission_integration_20261124/members/yuxuan_lu/localization
 source /opt/ros/jazzy/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --symlink-install --base-paths src

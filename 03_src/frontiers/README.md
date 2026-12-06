@@ -27,9 +27,8 @@ When ordinary frontiers are exhausted, it first tries the safe cleanup sweep des
 ## Running on Ubuntu / WSL
 Requires an existing ROS 2 Jazzy, Nav2, SLAM and Gazebo setup, plus numpy/scipy for the system Python. Plotting evaluation additionally needs matplotlib; this machine already has it.
 
-Terminal 1:
+Open both terminals at the submission repository root. In terminal 1, start the scene.
 ```bash
-cd "/workspace/IR_project/C_Exploration_Mission"
 bash 03_src/frontiers/start_test_scene.sh
 ```
 Defaults are ROS_DOMAIN_ID=89 and GZ_PARTITION=ir_frontier_test, isolated from the original scene's domain 88. Other domains and partitions can be set before launch; all ROS commands below must use the same domain. Wait for Navigation active before testing.
@@ -38,7 +37,6 @@ Terminal 2:
 ```bash
 source /opt/ros/jazzy/setup.bash
 export ROS_DOMAIN_ID=89
-cd "/workspace/IR_project/C_Exploration_Mission"
 python3 03_src/frontiers/baseline_explorer.py --output 05_validation/results/my_frontier_test --budget 180
 ```
 Use a different output directory each time; the program refuses to overwrite existing results. Do not send manual goals from RViz while the robot is moving. The output topic /frontier_candidates is a MarkerArray and can be added as a display in RViz.
@@ -55,15 +53,15 @@ Each run outputs run.json, initial/final map.npy, map.json and PGM. run.json con
 
 Accuracy evaluation reads Gazebo ground truth and scene walls separately. The test uses the known spawn pose for a fixed alignment: world_x=map_x-2, world_y=map_y; this is not a general world/map TF interface. Trajectories are matched by simulation time with a maximum time difference of 0.3 seconds. Wall error only evaluates how well observed occupied cells fit the wall surfaces; it cannot prove the accuracy of unobserved regions or of the whole map. A's scene odometry is currently used; this does not mean B's custom odometry has been validated.
 
-Full results and known issues for this round are in ../../05_validation/results/frontier_validation.md. Logs keep failures; reaching the end of the time budget cannot be counted as a fully successful exploration.
+Full results and known issues for this round are in the [frontier validation report](https://github.com/CelistaLu/IR-GROUP-13/blob/544bde43e7de17c91578f7979e6f6221ad6e749e/05_validation/results/frontier_validation.md). Logs keep failures; reaching the end of the time budget cannot be counted as a fully successful exploration.
 
 ## Longer validation after the TF fix
 
-The launch script now uses 04_config/frontier_nav_tf.yaml, which sets SLAM restamp_tf=true and transform_timeout=2.0; the original Nav2 parameters are kept. An already running old scene must be restarted to load it. Detailed reasons and limitations are in ../../04_config/TF_FIX_NOTES.md.
+The launch script now uses 04_config/frontier_nav_tf.yaml, which sets SLAM restamp_tf=true and transform_timeout=2.0; the original Nav2 parameters are kept. An already running old scene must be restarted to load it. Detailed reasons and limitations are in the [TF configuration notes](../../04_config/TF_FIX_NOTES.md).
 
 Add --budget 600 --goal-timeout 60 to the run command to use a 10-minute wall-clock limit to check whether frontiers are exhausted naturally. The time budget is not the same as exploration completion; always check the stop reason and the independent coverage.
 
-Results after the TF fix are in ../../05_validation/results/tf_fix_validation.md. evaluate_coverage.py is only for offline evaluation of in-scene coverage and does not provide goals to the robot.
+Results after the TF fix are in the [TF validation report](https://github.com/CelistaLu/IR-GROUP-13/blob/544bde43e7de17c91578f7979e6f6221ad6e749e/05_validation/results/tf_fix_validation.md). evaluate_coverage.py is only for offline evaluation of in-scene coverage and does not provide goals to the robot.
 
 ## Shared interface for the two future strategies
 
@@ -71,7 +69,7 @@ Each run creates its own `FrontierSelector()`; memory must not be kept across ex
 
 Currently only the sequential test loop uses this interface. In future, both strategies must share these settings, gain definitions and update rules; the difference lies in "when to re-evaluate / whether to switch mid-way", not in extra Proposed-only optimisations added to frontier scoring. A mid-way switch that did not reach its goal cannot be marked as a successful visit. Shared parameters are frozen through a pilot experiment before the formal experiments.
 
-`evaluate_efficiency.py` computes offline the length of route re-passing over 0.25 m cells, repeated visits to nearby goals, and low-gain visits. Repeated segments include necessary return trips and are not equivalent to wasted routes. This change and its validation are described in the [shared frontier optimisation report](../../05_validation/results/shared_frontier_validation.md).
+`evaluate_efficiency.py` computes offline the length of route re-passing over 0.25 m cells, repeated visits to nearby goals, and low-gain visits. Repeated segments include necessary return trips and are not equivalent to wasted routes. This change and its validation are described in the [shared frontier optimisation report](https://github.com/CelistaLu/IR-GROUP-13/blob/544bde43e7de17c91578f7979e6f6221ad6e749e/05_validation/results/shared_frontier_validation.md).
 
 ## Safe cleanup observation
 
@@ -83,16 +81,16 @@ After the efficiency optimisation, candidates that pass the cost check are tiere
 
 On-the-way cleanup happens at most 2 times and counts towards the original total limit of 6, keeping the remaining attempts for the final stage; there is no switching mid-way through an active navigation goal. When normal exploration gains at least 0.20 m² of new local evidence, the consecutive no-progress cleanup counter can be cleared, but the total count and the tried neighbourhoods are not cleared. In the logs, `opportunistic=true` marks on-the-way cleanup; `pre_cleanup` is the snapshot before the first cleanup of any kind, and `pre_terminal_cleanup` is the snapshot before the first cleanup after ordinary frontiers are exhausted; the two must not be mixed up. The actual distance of all cleanups is counted, not just the final-stage distance.
 
-The first efficiency optimisation reproduced a long return trip on the loop map; three full results (including the worse runs) are in the [cleanup efficiency report](../../05_validation/results/cleanup_efficiency_validation.md). The user then explicitly set the acceptance criterion as "reachable area stays at 100%, and wall-adjacent coverage differences are reported truthfully". The current version adds the cost limits below; evidence from multiple validations must still be kept before the formal experiments.
+The first efficiency optimisation reproduced a long return trip on the loop map; three full results (including the worse runs) are in the [cleanup efficiency report](https://github.com/CelistaLu/IR-GROUP-13/blob/544bde43e7de17c91578f7979e6f6221ad6e749e/05_validation/results/cleanup_efficiency_validation.md). The user then explicitly set the acceptance criterion as "reachable area stays at 100%, and wall-adjacent coverage differences are reported truthfully". The current version adds the cost limits below; evidence from multiple validations must still be kept before the formal experiments.
 
 - The cost threshold is applied only to cleanup near known obstacles: skip when the expected gain is below 0.12 m² and the known path exceeds 4 m; wall-adjacent cleanup additionally shares a 10 m travel budget, which includes on-the-way cleanup.
 - `protects_open_unknown=true` means that among the unknown cells visible from the candidate, some are at least 0.23 m from online known obstacles. Such candidates, which may add open-area coverage, and all regular frontiers are not subject to the cost limits above. This flag is a conservative online estimate, not a claim, based on ground truth, that the region is definitely reachable.
 - It checks the safe grid path first and then rechecks with the full path length returned by Nav2; after the visit, `finish(..., travel_m=actual odometry increment)` counts it against the budget, including distance already travelled by failed navigations. Both future strategies must pass the actual travel in the same way. Replanning during a single execution may make the actual distance exceed the estimate, so the budget is a limit applied before a goal is sent, not a hard cap enforcing an emergency stop at runtime.
 - Logs record the number of cost-filtered candidates, the wall-adjacent cleanup distance used, protected candidates, and `cleanup_cost_rejected`. The stop reason `cleanup_cost_limit` only says that the remaining candidates were constrained by cost; it does not mean coverage met the target. Reachable area and indoor coverage must still be reported offline.
 
-In the current cost-limited version, the retests on both maps met the user-confirmed 100% reachable-area standard; wall-adjacent differences and historical worse runs are kept. See the [cost-limited version validation report](../../05_validation/results/bounded_cleanup_validation.md). These two simulations do not replace the repeated, fixed-condition validation of the formal experiments.
+In the current cost-limited version, the retests on both maps met the user-confirmed 100% reachable-area standard; wall-adjacent differences and historical worse runs are kept. See the [cost-limited version validation report](https://github.com/CelistaLu/IR-GROUP-13/blob/544bde43e7de17c91578f7979e6f6221ad6e749e/05_validation/results/bounded_cleanup_validation.md). These two simulations do not replace the repeated, fixed-condition validation of the formal experiments.
 
-In the run logs, `kind=cleanup` marks a cleanup, and `pre_cleanup_map.*` is saved before the first cleanup. Exit reasons distinguish candidate exhaustion, count limit and no-progress limit; an exit reason cannot be used to claim 100% coverage of the real map. Wall-adjacent unknown cells may lie behind the SLAM wall line, and geometric reference coverage is affected by registration and rasterisation; the metric must not be improved by lowering the safety distance, selecting points with ground truth, or forcing unknown cells to free. Cleanup may add necessary return trips, so coverage gain and extra distance should be reported together. See the [cleanup coverage validation](../../05_validation/results/cleanup_validation.md).
+In the run logs, `kind=cleanup` marks a cleanup, and `pre_cleanup_map.*` is saved before the first cleanup. Exit reasons distinguish candidate exhaustion, count limit and no-progress limit; an exit reason cannot be used to claim 100% coverage of the real map. Wall-adjacent unknown cells may lie behind the SLAM wall line, and geometric reference coverage is affected by registration and rasterisation; the metric must not be improved by lowering the safety distance, selecting points with ground truth, or forcing unknown cells to free. Cleanup may add necessary return trips, so coverage gain and extra distance should be reported together. See the [cleanup coverage validation](https://github.com/CelistaLu/IR-GROUP-13/blob/544bde43e7de17c91578f7979e6f6221ad6e749e/05_validation/results/cleanup_validation.md).
 
 ## Validation on the other two maps
 
@@ -100,14 +98,14 @@ Run the commands below from the project root; `loop` is the loop map and `obstac
 
 ```bash
 export ROS_DOMAIN_ID=98 GZ_PARTITION=ir_obstacles_validation
-bash C_Exploration_Mission/03_src/frontiers/start_layout_test.sh obstacles
+bash 03_src/frontiers/start_layout_test.sh obstacles
 ```
 
 ```bash
 source /opt/ros/jazzy/setup.bash
 export ROS_DOMAIN_ID=98
-python3 C_Exploration_Mission/03_src/frontiers/baseline_explorer.py \
-  --output C_Exploration_Mission/05_validation/results/my_obstacles_run \
+python3 03_src/frontiers/baseline_explorer.py \
+  --output 05_validation/results/my_obstacles_run \
   --budget 600 --goal-timeout 60
 ```
 
@@ -116,21 +114,21 @@ Independent ground-truth recording must start before exploration and use the sam
 ```bash
 source /opt/ros/jazzy/setup.bash
 export GZ_PARTITION=ir_obstacles_validation
-python3 C_Exploration_Mission/03_src/frontiers/record_truth.py \
-  C_Exploration_Mission/05_validation/results/my_obstacles_truth.jsonl 680
+python3 03_src/frontiers/record_truth.py \
+  05_validation/results/my_obstacles_truth.jsonl 680
 ```
 
 Afterwards, use the new generic loop-layout evaluator:
 
 ```bash
-python3 C_Exploration_Mission/03_src/frontiers/evaluate_layout.py \
-  C_Exploration_Mission/05_validation/results/my_obstacles_run \
-  sheng_lin/simulation/config/underground_loop_obstacles.sdf.xacro \
-  --truth C_Exploration_Mission/05_validation/results/my_obstacles_truth.jsonl
+python3 03_src/frontiers/evaluate_layout.py \
+  05_validation/results/my_obstacles_run \
+  06_experiments/mission_integration_20261124/members/sheng_lin/simulation/config/underground_loop_obstacles.sdf.xacro \
+  --truth 05_validation/results/my_obstacles_truth.jsonl
 ```
 
-This evaluator includes all static collision objects and excludes the enclosed central island; horizontal pipes use their ground projection. The default fixed alignment is `world_x=map_x-4.5, world_y=map_y`; the `-2` offset of the first map must not be reused. The command lines of the old `evaluate_coverage.py` / `evaluate_run.py` / `evaluate_clearance.py` are still specific to the first branch map and are not used for the loop maps. This round only validates the existing shared algorithm; exploration thresholds were not tuned for the new maps. Results and limitations are in the [two-layout validation report](../../05_validation/results/two_layouts_validation.md).
+This evaluator includes all static collision objects and excludes the enclosed central island; horizontal pipes use their ground projection. The default fixed alignment is `world_x=map_x-4.5, world_y=map_y`; the `-2` offset of the first map must not be reused. The command lines of the old `evaluate_coverage.py` / `evaluate_run.py` / `evaluate_clearance.py` are still specific to the first branch map and are not used for the loop maps. This round only validates the existing shared algorithm; exploration thresholds were not tuned for the new maps. Results and limitations are in the [two-layout validation report](https://github.com/CelistaLu/IR-GROUP-13/blob/544bde43e7de17c91578f7979e6f6221ad6e749e/05_validation/results/two_layouts_validation.md).
 ## Headless-only test of the new blocked layout
 
-On 2026-11-18 the underground_blocked scene was downloaded from the A branch, and two independent headless tests were completed with the existing algorithm and parameters. In the first round a safety check exited early; the retest reached 100% reachable coverage. Failures, navigation recoveries and coverage differences are all kept; see the [headless test report](../../05_validation/results/blocked_headless_validation.md).
-The test runner is at ../../06_experiments/run_blocked_headless.py. It disables the Gazebo GUI and RViz, uses ground truth only for offline evaluation, and stops this round's processes automatically at the end. The original algorithm code and parameters were not modified.
+On 2026-11-18 the underground_blocked scene was downloaded from the A branch, and two independent headless tests were completed with the existing algorithm and parameters. In the first round a safety check exited early; the retest reached 100% reachable coverage. Failures, navigation recoveries and coverage differences are all kept; see the [headless test report](https://github.com/CelistaLu/IR-GROUP-13/blob/544bde43e7de17c91578f7979e6f6221ad6e749e/05_validation/results/blocked_headless_validation.md).
+The [test runner used for those trials](https://github.com/CelistaLu/IR-GROUP-13/blob/544bde43e7de17c91578f7979e6f6221ad6e749e/06_experiments/run_blocked_headless.py) is available in the historical C snapshot. It disables the Gazebo GUI and RViz, uses ground truth only for offline evaluation, and stops this round's processes automatically at the end. The original algorithm code and parameters were not modified.

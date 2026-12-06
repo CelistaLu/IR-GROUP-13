@@ -20,10 +20,10 @@ all targets. Each world is a separate run, not a combined map.
 
 ## Build and run in Ubuntu 24.04 / ROS 2 Jazzy
 
-From the repository root on `feature/b-three-map-integration`:
+These commands reproduce the original integration workflow from the submission repository root.
 
 ```bash
-cd members/yuxuan_lu/localization
+cd 06_experiments/mission_integration_20261124/members/yuxuan_lu/localization
 source /opt/ros/jazzy/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --symlink-install --base-paths src
