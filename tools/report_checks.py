@@ -14,6 +14,8 @@ def trial_label(r):
     return f"{r['scene'].title()} / {batch} {slot(r['run_id'])}{extra}"
 
 def check_report(out, archive):
+    from d12_evidence import supplement
+    extra=supplement()
     runs=rows(out/'runs.csv')
     ids={r['run_id']:r for r in runs}
     table=rows(out/'table1.csv')
@@ -75,8 +77,9 @@ def check_report(out, archive):
             inc=r['scene']=='loop' or (r['scene']=='blocked' and r['batch']=='02_additional')
             misses=int(r['registered'])-int(r['matches_10cm'])
             check(not inc or bag in z.namelist(),rid)
-            if misses and not inc:check(r['scene']=='blocked' and bag not in z.namelist(),rid)
-            coverage.append(dict(run_id=rid,trial_label=trial_label(r),policy=r['strategy'],scan_metadata=bag in z.namelist(),refit_scope=inc,registered=int(r['registered']),above_10cm=misses))
+            new=r['scene']=='blocked' and r['batch']=='01_original'
+            if misses and not inc:check(new and bag in extra,rid)
+            coverage.append(dict(run_id=rid,trial_label=trial_label(r),policy=r['strategy'],scan_metadata=bag in z.namelist(),refit_scope=inc,scan_metadata_in_d12=bag in extra,independent_refit_scope=new,registered=int(r['registered']),above_10cm=misses))
             if r['scene']=='loop':
                 for v in csv.DictReader(io.StringIO(z.read(group+'targets.csv').decode('utf-8-sig'))):
                     error,board=closest(v['class_label'],[float(v[k]) for k in 'xyz'])

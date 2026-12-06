@@ -22,16 +22,17 @@ For a separate offline environment, run `python3 -m venv .venv`, then `.venv/bin
 | derived/runs.csv | 36 unique trials, including budget terminations. The 11 cm column is a post hoc sensitivity check. |
 | derived/near_goal.csv | Robot distances at result production and rejection for all four near-goal cases. |
 | derived/v03_blocked.csv | Initial valve bypasses, subsequent wall views and matched outcomes. |
-| derived/refit_scope.csv | Original errors and recording metadata for the subset in Wu’s diagnostic. |
+| derived/refit_scope.csv | Historical scan metadata and separate flags for Wu’s refit and the original Blocked refit. |
 | derived/loop_outlier.csv | The single EXIT registration beyond 25 cm. |
 | derived/table2.csv | Five switches with arrival attempt and final sign error. Raw identifiers and full precision are retained. |
 | derived/interruptions.csv | Four interrupted drives, linked to the physical plate by class and position. |
 | derived/figure3.png | Counts per physical plate at the two scoring gates, drawn from boards.csv. |
 | derived/search_jobs.csv | Completed replacement searches in the 18 Proposed runs. |
 | derived/switches.csv | Navigation records used in Table II. Five requests, four first drives cancelled for a sign candidate, one immediate arrival and three eventual arrivals. |
-| derived/freeze.txt | 36 passes, with 12 warnings about active SLAM snapshots omitted from the lightweight export used for the original D batch. |
+| derived/d12_refit.csv | Independent wall fits for the 27 original Blocked registrations, including the five remaining strict errors. |
+| derived/freeze.txt | 36 passes and zero warnings after adding the 12 recovered snapshots. Seven frozen runtime SLAM values checked per run. |
 
-The script verifies hashes, runs the freeze checker, independently matches signs at each tolerance and compares results with the archived run and group tables. Re-running replaces the derived files. Use `--out other_directory` for a separate copy. To use the complete archive, pass `--archive /path/to/Robotics_v4_36runs_complete.zip`. Both inputs give the same tables.
+The script verifies hashes, runs the freeze checker, independently matches signs at each tolerance and compares results with the archived run and group tables. Re-running replaces the derived files. Use `--out other_directory` for a separate copy. To use the complete archive, pass `--archive /path/to/Robotics_v4_36runs_complete.zip`. Both inputs give the same tables. In either case the script also loads [Ren’s supplement](evidence/notes/D12.md) for the parameter checks and a separate offline diagnostic. The archived manifest and formal scores remain unchanged.
 
 ## Run one mission in Gazebo
 
@@ -72,7 +73,7 @@ The integration directory is `06_experiments/mission_integration_20261124`. It i
 
 For each switch, the script joins the request to its TICK, the subsequent cancellation acknowledgement, and the new navigation token. It supplies the same recorded candidate pair and state to both frozen policy functions. This evaluates the immediate choice at selected switch times. Only the Proposed continuation was recorded at those states. A first drive is the first token for the replacement. Eventual arrival requires an uncancelled status 4 for the same goal ID. Local map gain counts newly known 0.1 m probes within 1.5 m of that goal after the first action. It includes cells that could also have become known on the original route.
 
-The main inventory gate is 10 cm. At 25 cm the totals are 79 vs 78. Registrations are 79 each. Each policy had 90 truth opportunities, of which 84 were observable. Blocked has a hidden valve and a separate observable side-wall valve. Successful stopping and full registration are different outcomes. The two Loop switches came from one timeout. The shorter completed-run times cannot be attributed to those switches. The development replay and Wu's laser diagnostic are documented under evidence/notes. Recreating the laser refit requires Wu's separate scripts and the corresponding recordings. Its corrected poses do not enter the official scores.
+The main inventory gate is 10 cm. At 25 cm the totals are 79 vs 78. Registrations are 79 each. Each policy had 90 truth opportunities, of which 84 were observable. Blocked has a hidden valve and a separate observable side-wall valve. Successful stopping and full registration are different outcomes. The two Loop switches came from one timeout. The shorter completed-run times cannot be attributed to those switches. The development replay and Wu's laser diagnostic are documented under evidence/notes. Recreating Wu’s refit requires his separate scripts and the corresponding recordings. The independent diagnostic on the six original Blocked runs can be repeated from the included scans. Official scores use the original poses.
 
 ## Validation performed for this review
 
@@ -89,4 +90,4 @@ The current offline test entry reads the fixtures directly from the submission t
 
 ## AI assistance and submission
 
-ChatGPT and Codex assisted with report drafting, editing and formatting, analysis of archived records, the replay and reproduction scripts, packaging and validation. The formal results come from the team's original simulation runs. This records the assistance known for this revision. The team is collecting each member's tool use for its separate declaration. Confidential individual contribution reports belong in the separate submission channel.
+ChatGPT and Codex assisted with report drafting, editing and formatting, analysis of archived records, the replay and reproduction scripts, packaging and validation. Codex wrote and ran the independent wall fit on Ren’s recovered scans, compared wall association methods and revised the discussion. This diagnostic is separate from Wu’s analysis. The formal results come from the team's original simulation runs. This records the assistance known for this revision. The team is collecting each member's tool use for its separate declaration. Confidential individual contribution reports belong in the separate submission channel.

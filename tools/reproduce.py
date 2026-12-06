@@ -89,6 +89,8 @@ def reproduce(data,out):
         check(js(log/'test_result.json')['status']=='passed' and s['verified_stop'],rid)
         proc=subprocess.run([sys.executable,str(FREEZE/'check_c_freeze.py'),'--log',str(log),'--results',str(path)],capture_output=True,text=True)
         check(proc.returncode==0,proc.stdout+proc.stderr)
+        snapshot=js(log/'slam_actual_params.json')
+        check(snapshot['state']=='active' and snapshot['node']=='/slam_toolbox' and 'WARN' not in proc.stdout,rid)
         logs.append(proc.stdout)
         truth=js(reference/'truth'/f'{scene}_front_face_centres.json')
         alignment=js(reference/'alignments.json')[scene]
@@ -97,7 +99,7 @@ def reproduce(data,out):
         switches.extend(events)
         r=dict(run_id=rid,scene=scene,strategy=policy,batch=x['batch'],registered=len(targets),effective_switches=len(events),
                elapsed_sim_s=s['elapsed_sim_s'],distance_m=s['distance_m'],termination=s['termination_reason'],
-               live_slam_snapshot_in_archive=int((log/'slam_actual_params.json').is_file()))
+               live_slam_snapshot_in_archive=int(x['live_slam_snapshot_in_archive']),live_slam_snapshot_checked=1)
         for cm in (10,11,25):
             score=score_targets(targets,truth,alignment,cm/100)
             r[f'matches_{cm}cm']=score['correct_unique_targets']
@@ -133,7 +135,7 @@ def reproduce(data,out):
     out.mkdir(exist_ok=True,parents=True)
     write(out/'table1.csv',table);write(out/'runs.csv',runs);write(out/'switches.csv',switches)
     (out/'freeze.txt').write_text(''.join(logs))
-    print('Verified 36 runs, six groups and',len(switches),'switches. The scoring archive omits SLAM snapshots for',
+    print('Verified 36 runs, six groups and',len(switches),'switches. Verified 36 active SLAM snapshots, including the supplement for',
           sum(1-r['live_slam_snapshot_in_archive'] for r in runs),'runs. Outputs in',out)
 
 if __name__=='__main__':
@@ -149,4 +151,6 @@ if __name__=='__main__':
             dest=Path(td)/name
             dest.parent.mkdir(exist_ok=True,parents=True)
             dest.write_bytes(blob)
+        from d12_evidence import add_snapshots
+        add_snapshots(Path(td))
         reproduce(Path(td),args.out)
