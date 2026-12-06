@@ -79,7 +79,7 @@ def check_report(out, archive):
             check(not inc or bag in z.namelist(),rid)
             new=r['scene']=='blocked' and r['batch']=='01_original'
             if misses and not inc:check(new and bag in extra,rid)
-            coverage.append(dict(run_id=rid,trial_label=trial_label(r),policy=r['strategy'],scan_metadata=bag in z.namelist(),refit_scope=inc,scan_metadata_in_d12=bag in extra,independent_refit_scope=new,registered=int(r['registered']),above_10cm=misses))
+            coverage.append(dict(run_id=rid,trial_label=trial_label(r),policy=r['strategy'],scan_metadata=bag in z.namelist(),initial_wu_scope=inc,refit_scope=inc or new,scan_metadata_in_d12=bag in extra,independent_refit_scope=new,registered=int(r['registered']),above_10cm=misses))
             if r['scene']=='loop':
                 for v in csv.DictReader(io.StringIO(z.read(group+'targets.csv').decode('utf-8-sig'))):
                     error,board=closest(v['class_label'],[float(v[k]) for k in 'xyz'])
@@ -89,7 +89,9 @@ def check_report(out, archive):
         selected=[r for r in v03 if r['policy']==policy and r['bypass']]
         check(len(selected)==3 and sum(r['matched_25cm'] for r in selected)==num, policy)
         check(all(r['last_nav_kind']=='wall_view' for r in selected if r['matched_25cm']),policy)
-    subset=[r for r in coverage if r['refit_scope']]
+    subset=[r for r in coverage if r['initial_wu_scope']]
+    combined=[r for r in coverage if r['refit_scope']]
+    check((len(combined),sum(r['registered'] for r in combined),sum(r['above_10cm'] for r in combined))==(24,122,24),'combined Wu refit')
     check((len(subset),sum(r['registered'] for r in subset),sum(r['above_10cm'] for r in subset))==(18,95,19),'refit inputs')
     check(sum(r['above_10cm'] for r in coverage)==24,'strict errors')
     for name,rr in [('near_goal',near),('v03_blocked',v03),('refit_scope',coverage),('loop_outlier',outliers)]:write(out/(name+'.csv'),rr)

@@ -32,6 +32,8 @@ def main():
     write(out/'table2.csv',table)
     from report_checks import check_report
     check_report(out, args.archive or ROOT/"evidence/formal.zip")
+    from wu_check import saved
+    saved(out/'wu_summary.json')
     from refit_d12 import main as refit
     refit(out/'d12_refit.csv')
     run('plot_boards.py',str(out))

@@ -1,0 +1,39 @@
+{
+  "combined": {
+    "runs": 24,
+    "registrations": 122,
+    "frames": 366,
+    "over_10cm_before": 24,
+    "over_10cm_after": 0,
+    "median_before_cm": 5.7,
+    "median_after_cm": 2.02,
+    "max_after_last_cm": 7.12,
+    "max_after_any_cm": 7.29,
+    "larger_error_after": 7
+  },
+  "initial": {
+    "runs": 18,
+    "registrations": 95,
+    "frames": 285,
+    "over_10cm_before": 19,
+    "over_10cm_after": 0,
+    "median_before_cm": 6.34,
+    "median_after_cm": 2.37,
+    "max_after_last_cm": 7.12,
+    "max_after_any_cm": 7.29,
+    "larger_error_after": 5
+  },
+  "d2": {
+    "runs": 6,
+    "registrations": 27,
+    "frames": 81,
+    "over_10cm_before": 5,
+    "over_10cm_after": 0,
+    "median_before_cm": 4.25,
+    "median_after_cm": 1.38,
+    "max_after_last_cm": 3.57,
+    "max_after_any_cm": 3.57,
+    "larger_error_after": 2
+  },
+  "e04_last_cm": 1.68
+}
