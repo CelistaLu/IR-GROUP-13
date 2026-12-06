@@ -1,0 +1,12 @@
+{
+  "nearest_face": {
+    "beams": 360,
+    "within_5cm": 162,
+    "median_range_error_cm": 10.831
+  },
+  "first_hit": {
+    "beams": 360,
+    "within_5cm": 334,
+    "median_range_error_cm": 0.703
+  }
+}
