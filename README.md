@@ -51,7 +51,7 @@ Team boundaries ([02_interfaces/interface_contract.md](02_interfaces/interface_c
 | Baseline strategy | Done | [strategies.py](03_src/mission_control/strategies.py) |
 | Proposed strategy | Implemented and piloted. Parameters frozen on 3 December | [proposed.py](03_src/ros/g13_mission/g13_mission/proposed.py), §4.3, §5.6 |
 | SLAM jump guard | Implemented | [slam_jump.py](03_src/ros/g13_mission/g13_mission/slam_jump.py), [localization_guard.py](03_src/ros/g13_mission/g13_mission/localization_guard.py) |
-| Frozen parameter set | Done. Fourth freeze at `4749fd1` (3 Dec) | [c_freeze_20261203_v4](05_validation/results/c_freeze_20261203_v4/README_CN.md) |
+| Frozen parameter set | Done. Fourth freeze at `4749fd1` (3 Dec) | [c_freeze_20261203_v4](05_validation/results/c_freeze_20261203_v4/README.md) |
 | Formal paired experiments | **Not started** (D runs the batch with the fourth freeze) | §7 |
 | Report chapter and peer review | **Not started** | [07_report/outline.md](07_report/outline.md), [08_handover/checklist.md](08_handover/checklist.md) |
 
@@ -113,7 +113,7 @@ a run, to score coverage, map quality and sign positions.
 - **Confirmation range in v4.** The horizontal distance from the robot base to the mapped sign at the start of confirmation sets the range band. At ≤2.5 m a successful confirmation submits the near evidence for registration. Above 2.5 m a success stores the position and evidence under the sign's ID and queues a near revisit. It uses no near attempt. Further far confirmations of that sign are suppressed. An accepted near registration discards its provisional result.
   - A stored result does not satisfy the mission inventory. On every terminal path the remaining stored results are submitted as far fallbacks before the result files are written. The original end reason and completion decision are retained. Confirming the last visible signs from afar can therefore lengthen a run.
   - The range is checked again once the robot has stopped, because braking or turning can carry a near trigger past 2.5 m. If the sign then has no far attempt left, or already has provisional evidence, the confirmation is dropped without using an attempt and the mission resumes. V3 counted such a start as a near attempt. This keeps every near registration within 2.5 m. Transition reason: `confirmation_range_unavailable`.
-  - Six reference runs of v4 (one per scene and strategy, 3 Dec): 22 of 27 registrations within 10 cm and 26 within 25 cm, against 17/28 and 26/28 for v3. All 10 provisional results were later replaced by near registrations, so no far fallback was used. [Freeze and run details](05_validation/results/c_freeze_20261203_v4/README_CN.md)
+  - Six reference runs of v4 (one per scene and strategy, 3 Dec): 22 of 27 registrations within 10 cm and 26 within 25 cm, against 17/28 and 26/28 for v3. All 10 provisional results were later replaced by near registrations, so no far fallback was used. [Freeze and run details](05_validation/results/c_freeze_20261203_v4/README.md)
   - Each sign has four near attempts and a separate budget of four far failures. V4 uses the existing range, incidence and retry parameters. Across 188 historical registrations the 10 cm match rates were 93% at ≤2.5 m, 39% at 2.5–3.5 m, 30% at 3.5–4.5 m and 22% beyond 4.5 m.
   - Reason: in D's two branch runs of 3 Dec, the ELECTRIC board at the end of the corridor was seen head-on from 4.1–5.4 m. All 4 attempts were used there within the first 131 s, with no detection while stopped. Later, 292 and 94 detections from within 2.5 m were refused by the attempt limit, and the board was never registered.
   - Version 2 (`df89566`) refused far confirmations. In four of D's six blocked runs (`ab5b10d`), one ELECTRIC board was only seen from 3.9–4.8 m. Across the six runs 10 of 23 far starts succeeded. One board succeeded on its fourth far attempt.
@@ -354,7 +354,7 @@ bash 03_src/ros/g13_mission/scripts/live.sh --test search --motion-validation \
 
 More detail on launching, identity modes and stop guarantees: [g13_mission/README.md](03_src/ros/g13_mission/README.md).
 
-For the team's batch runs, the confirmed parameters, launch commands, Baseline/Proposed difference, and switching, stop and recovery rules are summarised (in Chinese) in [b_d_strategy_brief_20261203](05_validation/results/b_d_strategy_brief_20261203/README_CN.md).
+For the team's batch runs, the confirmed parameters, launch commands, Baseline/Proposed difference, and switching, stop and recovery rules are summarised (in Chinese) in [b_d_strategy_brief_20261203](05_validation/results/b_d_strategy_brief_20261203/README.md).
 
 ## 7. Open items and known limitations
 
