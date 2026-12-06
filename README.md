@@ -29,7 +29,7 @@ For a separate offline environment, run `python3 -m venv .venv`, then `.venv/bin
 | derived/figure3.png | Counts per physical plate at the two scoring gates, drawn from boards.csv. |
 | derived/search_jobs.csv | Completed replacement searches in the 18 Proposed runs. |
 | derived/switches.csv | Navigation records used in Table II. Five requests, four first drives cancelled for a sign candidate, one immediate arrival and three eventual arrivals. |
-| derived/freeze.txt | 36 passes, with 12 warnings about unavailable active SLAM snapshots in the original D batch. |
+| derived/freeze.txt | 36 passes, with 12 warnings about active SLAM snapshots omitted from the lightweight export used for the original D batch. |
 
 The script verifies hashes, runs the freeze checker, independently matches signs at each tolerance and compares results with the archived run and group tables. Re-running replaces the derived files. Use `--out other_directory` for a separate copy. To use the complete archive, pass `--archive /path/to/Robotics_v4_36runs_complete.zip`. Both inputs give the same tables.
 
@@ -85,7 +85,7 @@ python3 tools/score_run.py evidence/verification
 
 On 5 December 2026 a clean project directory in the existing ROS2-Ubuntu VM built all three packages. The 309 offline tests covered frontiers (68), mission control (138), registration (17), localisation and scoring (77), and the continuous detector (9). The ROS environment also ran 4 pose and 111 adapter tests. All passed. The separate Branch Proposed validation registered three signs, matched all three at 10 cm and stopped at 114.201 simulated seconds. The first packaging check identified two line-ending mismatches. After restoring the frozen bytes, a second fresh build and run passed. Neither validation run enters the 36. Selected outputs are in evidence/verification. The full matrix and package installation on a blank OS were not repeated during this review.
 
-The current offline test entry reads the fixtures directly from the submission tree and runs the nine single-sign detector tests as well, for 318 offline tests in total. The [image index](evidence/notes/image_index.csv) covers all 158 formal registrations. The compact archive includes all 113 available formal photographs. The 45 missing photographs belong to the original Branch and Blocked batches. Three verification images are stored separately. Run `python3 tools/check_images.py` to check coverage and hashes.
+The current offline test entry reads the fixtures directly from the submission tree and runs the nine single-sign detector tests as well, for 318 offline tests in total. The [image index](evidence/notes/image_index.csv) covers all 158 formal registrations. The compact archive includes all 158 formal photographs, including 45 from the original Branch and Blocked batches checked against Ren’s [collection receipt](evidence/notes/D_collection_receipt.csv). Three verification images are stored separately. Run `python3 tools/check_images.py` to check coverage and hashes.
 
 ## AI assistance and submission
 

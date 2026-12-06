@@ -133,7 +133,7 @@ def reproduce(data,out):
     out.mkdir(exist_ok=True,parents=True)
     write(out/'table1.csv',table);write(out/'runs.csv',runs);write(out/'switches.csv',switches)
     (out/'freeze.txt').write_text(''.join(logs))
-    print('Verified 36 runs, six groups and',len(switches),'switches. SLAM snapshots missing in',
+    print('Verified 36 runs, six groups and',len(switches),'switches. The scoring archive omits SLAM snapshots for',
           sum(1-r['live_slam_snapshot_in_archive'] for r in runs),'runs. Outputs in',out)
 
 if __name__=='__main__':
