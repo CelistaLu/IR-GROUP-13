@@ -1,19 +1,19 @@
-# 接口协商表
+# Interface negotiation table
 
-所有名称、类型、频率和阈值均待协商，表中数据项只是建议，不代表已存在的 ROS 接口。
+All names, types, rates and thresholds are still to be negotiated. The data items in the table are only suggestions and do not represent existing ROS interfaces.
 
-| 对接方 | 数据或控制 | 必须确认 |
+| Between | Data or control | Must be confirmed |
 | --- | --- | --- |
-| A → C | 目标候选、ID、相机相对位姿、检测时间 | 消息类型、有效性标识、重复检测语义 |
-| C ↔ A | Nav2 目标、取消、状态反馈；扫描与确认期间的运动控制 | 控制权、取消确认、到达/失败/超时判定 |
-| B → C | 地图、机器人估计位姿、TF 健康信息 | map/odom/base/camera 帧名、时间匹配、地图更新 |
-| B → C | 目标 map 坐标与变换有效性 | 目标 ID、检测时间、变换时间、过期处理 |
-| C → D | 状态、策略切换、目标登记、终止原因 | 日志格式、运行 ID、时间基准、保存责任 |
-| D → C | required IDs、运行预算、布局/起点/噪声种子 | 启动配置和可复现版本 |
+| A → C | Target candidates, ID, camera-relative pose, detection time | Message type, validity flag, semantics of repeated detections |
+| C ↔ A | Nav2 goals, cancellation, status feedback; motion control during sweeps and confirmation | Control ownership, cancellation acknowledgement, arrival/failure/timeout decisions |
+| B → C | Map, estimated robot pose, TF health information | map/odom/base/camera frame names, time matching, map updates |
+| B → C | Target map coordinates and transform validity | Target ID, detection time, transform time, handling of stale data |
+| C → D | State, strategy switches, target registrations, termination reason | Log format, run ID, time base, responsibility for saving |
+| D → C | required IDs, run budget, layout/start point/noise seed | Launch configuration and reproducible versions |
 
-## 责任边界
-A 负责视觉感知、相对位姿和 Nav2 集成；B 负责里程计、SLAM/TF、目标地图坐标与评估轨迹；C 负责探索和任务逻辑；D 负责仿真、启动器、日志验证和指标汇总。地图/图像/轨迹的最终保存方式需联合确认。
+## Responsibility boundaries
+A is responsible for visual perception, relative pose and Nav2 integration; B for odometry, SLAM/TF, target map coordinates and evaluation trajectories; C for exploration and mission logic; D for simulation, launchers, log validation and metric aggregation. How maps/images/trajectories are finally saved needs to be agreed jointly.
 
-## 建议目标登记字段
-ID、首次确认时间、map 位置、坐标系、有效观测次数、观测时间、证据索引。实际格式待确认。
-运行时逻辑不读取 ground truth；ground truth 仅用于独立评估。
+## Suggested target registration fields
+ID, first confirmation time, map position, coordinate frame, number of valid observations, observation times, evidence index. The actual format is to be confirmed.
+Run-time logic does not read ground truth; ground truth is used only for independent evaluation.

@@ -1,104 +1,104 @@
-# 第二轮审查修复（2026-11-29）
+# Second round of review fixes (2026-11-29)
 
-范围：针对 `motionfix_branch_01` / `motionfix_loop_01` 日志审查出的 4 个问题。**只做了离线单元测试与离线地图复现，没有重新编译安装，也没有运行新的仿真。** 以下"在线"数据都来自之前那两次运行。
+Scope: the 4 issues found by reviewing the `motionfix_branch_01` / `motionfix_loop_01` logs. **Only offline unit tests and offline map reproduction were done; nothing was rebuilt or installed, and no new simulation was run.** All "online" data below come from those two earlier runs.
 
-改前副本：`before/03_src/`（66 个文件，散列见 `before_sha256.txt`）。完整 diff：`source.diff`（9 个文件，+282 / −36 行）。改后散列：`after_sha256.txt`。
+Pre-change copies: `before/03_src/` (66 files, hashes in `before_sha256.txt`). Full diff: `source.diff` (9 files, +282 / −36 lines). Post-change hashes: `after_sha256.txt`.
 
-## 1. 复查实际没有换位置
+## 1. The revisit did not actually change position
 
-- 证据：branch 运行中，复查目标离失败位姿 0.20 m，实际停在离失败位姿 7.8 mm 的地方。B 的 `general_goal_checker.xy_goal_tolerance` = 0.25 m（`tb3_demo.yaml`），比 0.2 m 的挪动距离大，所以一出发就判为到达。
-- 改法（`revisit.py`）：按"Nav2 可能停在容差圆内任意一点"的最坏情况规划。计划挪动 = `shift_m + arrival_tolerance_m`（默认 0.45 m）；向牌子靠近时，计划距离至少为最小距离 + 容差，否则改为后退。这样无论停在容差圆内哪一点，离失败位姿都不少于 0.2 m，离牌子都不少于最小距离。原位后备的规则不变。
-- 新参数：`sign.revisit_arrival_tolerance_m = 0.25`，必须与 B 的 Nav2 容差一致；本轮没有改 B 的文件。
-- 到达日志（`node.py`）：`revisit_arrival` 新增 `planned_displacement_m`、`arrival_displacement_m`、`arrival_sign_range_m`、`original_pose_fallback`、`displacement_short`。
-- 副作用（实现选择）：以 branch 的情形为例（失败时距牌子 1.4 m），新目标是后退到 1.85 m，比原来远。换成 ArUco 后识别距离如何还未知，这个距离可由参数调整。
+- Evidence: in the branch run, the revisit goal was 0.20 m from the failure pose, but the robot actually stopped 7.8 mm from the failure pose. B's `general_goal_checker.xy_goal_tolerance` = 0.25 m (`tb3_demo.yaml`), larger than the 0.2 m move, so arrival was declared as soon as it set off.
+- Fix (`revisit.py`): plan for the worst case "Nav2 may stop at any point inside the tolerance circle". Planned move = `shift_m + arrival_tolerance_m` (default 0.45 m); when moving towards the sign, the planned distance is at least the minimum distance plus the tolerance, otherwise it backs off instead. This way, wherever it stops inside the tolerance circle, it is at least 0.2 m from the failure pose and at least the minimum distance from the sign. The in-place fallback rule is unchanged.
+- New parameter: `sign.revisit_arrival_tolerance_m = 0.25`, which must match B's Nav2 tolerance; B's files were not changed this round.
+- Arrival log (`node.py`): `revisit_arrival` adds `planned_displacement_m`, `arrival_displacement_m`, `arrival_sign_range_m`, `original_pose_fallback`, `displacement_short`.
+- Side effect (implementation choice): taking the branch case as an example (1.4 m from the sign at failure), the new goal backs off to 1.85 m, farther than before. The recognition distance after switching to ArUco is still unknown; this distance can be adjusted by parameter.
 
-## 2. 墙面选点慢，前 3 个候选近似重复
+## 2. Wall viewpoint selection was slow, and the top 3 candidates were near-duplicates
 
-- 证据：在线每次 6.9–8.2 s，算出 550–810 个候选却只用前 3 个。用 loop 的最终地图离线复现：6.1 s、1268 个，第 1 名和第 3 名相距 5 cm、目标重叠 94%。
-- 改法（`wall_view.py`）：
-  - 视线检查结果缓存（`_los`），地图更新时清空。`frontier_cleanup.clear_view` 本身未改。
-  - 每段墙面按 `wall.seed_spacing_m = 0.2` 取种子点。如果某个种子点没有可行视角，就让下一个元素接替。设为 0 即恢复逐格取种子。
-  - 排序后去重：目标与已保留候选重叠超过较小目标集的 `wall.max_target_overlap = 0.5` 时丢弃。设为 1 即关闭去重。排序公式不变。
-- 离线计时（`wall_selection_timing.txt`，同一张图、全部未看过，属于最慢的情形）：
+- Evidence: online each call took 6.9–8.2 s, computing 550–810 candidates but using only the top 3. Offline reproduction with the final loop map: 6.1 s, 1268 candidates; #1 and #3 were 5 cm apart with 94% target overlap.
+- Fix (`wall_view.py`):
+  - Line-of-sight check results are cached (`_los`) and cleared when the map updates. `frontier_cleanup.clear_view` itself is unchanged.
+  - Seed points are taken along each wall segment at `wall.seed_spacing_m = 0.2`. If a seed point has no feasible view, the next element takes over. Setting it to 0 restores per-cell seeds.
+  - Deduplication after sorting: a candidate is dropped when its targets overlap an already kept candidate by more than `wall.max_target_overlap = 0.5` of the smaller target set. Setting it to 1 turns deduplication off. The ranking formula is unchanged.
+- Offline timing (`wall_selection_timing.txt`, same map, nothing seen yet, i.e. the slowest case):
 
-| 设置 | 候选数 | 首次计算 | 地图不变时重复计算 | 最佳单点新增墙长 |
+| Setting | Candidates | First computation | Recomputation with unchanged map | Best single-point new wall length |
 |---|---:|---:|---:|---:|
-| 改前 | 1268 | 6.1 s | — | 1.65 m |
-| 仅缓存 | 1268 | 3.5 s | 0.22 s | 1.65 m |
-| 缓存 + 种子间距 | 314 | 1.5 s | 0.03 s | 1.60 m |
-| 默认（再加去重） | 63 | 1.5 s | 0.02 s | 1.60 m |
+| Before the change | 1268 | 6.1 s | — | 1.65 m |
+| Cache only | 1268 | 3.5 s | 0.22 s | 1.65 m |
+| Cache + seed spacing | 314 | 1.5 s | 0.03 s | 1.60 m |
+| Default (plus deduplication) | 63 | 1.5 s | 0.02 s | 1.60 m |
 
-  去重后前 3 名两两重叠 0%，相距 0.31–2.31 m。种子间距让最佳单点的新增墙长少了约 3%。在线运行中地图持续更新，每轮都会接近"首次计算"的耗时。
+  After deduplication the top 3 overlap 0% pairwise and are 0.31–2.31 m apart. Seed spacing reduces the best single point's new wall length by about 3%. In an online run the map keeps updating, so each round will be close to the "first computation" time.
 
-## 3. 转向系统性过冲
+## 3. Systematic turning overshoot
 
-- 证据：在线 TF 显示，对准转向 19.9° / 14.7° / 10.6° 后，确认开始时误差为 −5.9° / −5.0° / −5.5°（方向翻转）；偏角重试指令 12.6°，最后偏离对准方向 13.7°。把 `/cmd_vel` 积分到下一个动作，10°–360° 的每次 Spin 都超出目标 3.0–6.7°，中位数约 5.5°。机理（Spin 控制周期还是减速）未查证。
-- 改法：
-  - `sign_motion.compensated_turn`：指令角缩短 `motion.spin_overshoot_deg = 5`，但最多缩短一半，也不会反向。用于牌子对准、偏角重试和小弧起点复位；360° 扫描和 +40° 小弧本身不补偿。
-  - 偏角重试：`sign.retry_fit_margin_deg = 5`，要求停在计划朝向 ±5° 时牌子仍完整入画。在默认的 60° 相机下，竖直方向的限制先起作用，所以这项余量只在视场更窄时改变结果（有单元测试）。
-  - `wall.start_tolerance_deg` 从 2° 改为 4°（实现选择）：原来的 2° 低于 Spin 能达到的精度（残差中位数 5.8°）。
-- 日志：`sign_turn` 和 `restore_arc_start` 新增 `commanded_yaw`，可与 `relative_yaw` 对照。
-- 未验证：小于 10° 的转动在线没有数据，补偿量是否合适要等在线验证；过冲是否随场景或负载变化也未知。
+- Evidence: online TF shows that after alignment turns of 19.9° / 14.7° / 10.6°, the error when confirmation started was −5.9° / −5.0° / −5.5° (direction reversed); the offset retry was commanded 12.6° and ended 13.7° away from the alignment direction. Integrating `/cmd_vel` up to the next action, every Spin of 10°–360° overshot the target by 3.0–6.7°, median about 5.5°. The mechanism (Spin control period or deceleration) was not verified.
+- Fix:
+  - `sign_motion.compensated_turn`: the commanded angle is shortened by `motion.spin_overshoot_deg = 5`, but by at most half, and never reversed. Used for sign alignment, offset retries and small-arc start restoration; the 360° sweep and the +40° small arc themselves are not compensated.
+  - Offset retry: `sign.retry_fit_margin_deg = 5`, requiring the sign to still be fully in frame when stopping within ±5° of the planned heading. With the default 60° camera, the vertical limit takes effect first, so this margin only changes the result when the field of view is narrower (covered by a unit test).
+  - `wall.start_tolerance_deg` changed from 2° to 4° (implementation choice): the original 2° is below the accuracy Spin can achieve (median residual 5.8°).
+- Log: `sign_turn` and `restore_arc_start` add `commanded_yaw`, which can be compared with `relative_yaw`.
+- Not validated: there are no online data for turns below 10°, so whether the compensation is suitable awaits online validation; whether the overshoot varies with scene or load is also unknown.
 
-## 4. 复查抢不到名额时，日志原因错误
+## 4. Wrong log reason when a revisit cannot get a slot
 
-- 改法（`node.py`）：抢不到名额时，`NAV_ARRIVED` 不再带 `target_id`，状态机因此记 `revisit_slot_unavailable`。旧写法带的是 `target_id=None`，被记成 `not_required`；如果必需 ID 里恰好有 None，还会被当成目标去确认。日志原因不再沿用上一次关联留下的 `last_reason`：条目已释放或已到次数上限时写 `entry_released_or_attempt_limit`，否则写这次认领返回的原因。
-- 状态机未改，只新增一条用例锁定这个约定。
+- Fix (`node.py`): when no slot is available, `NAV_ARRIVED` no longer carries `target_id`, so the state machine records `revisit_slot_unavailable`. The old code carried `target_id=None`, which was recorded as `not_required`; and if None happened to be among the required IDs, it would even be treated as a target to confirm. The log reason no longer reuses the `last_reason` left over from the previous association: when the entry has been released or has reached its attempt limit it writes `entry_released_or_attempt_limit`, otherwise it writes the reason returned by this claim.
+- The state machine is unchanged; only one new case was added to lock in this convention.
 
-## 单元测试
+## Unit tests
 
-| | 状态机及牌子几何 | Frontier 及观察点 | 登记 | ROS 适配 | 合计 |
+| | State machine and sign geometry | Frontier and viewpoints | Registration | ROS adapter | Total |
 |---|---:|---:|---:|---:|---:|
-| 改前（本轮复现，`unit_tests_before.log`） | 94 | 56 | 16 | 60 | 226/226 |
-| 改后（`unit_tests_after.log`） | 97 | 59 | 16 | 62 | 234/234 |
+| Before the change (reproduced this round, `unit_tests_before.log`) | 94 | 56 | 16 | 60 | 226/226 |
+| After the change (`unit_tests_after.log`) | 97 | 59 | 16 | 62 | 234/234 |
 
-在 WSL/Jazzy 下直接加载源码运行，没有跳过。新增 8 项。把新测试放到改前代码上跑（`new_tests_on_old_code.log`、`tools/new_tests_on_old.sh`）：复查、墙面、转向补偿、复查名额这几项新测试都失败。另有 8 项读取历史数据的旧用例只因临时目录里没有这些数据路径而报错，与本轮改动无关：cleanup 效率 2 项、cleanup 1 项、selector 回放 1 项、布局评估 3 项、仿真复制 1 项。
+Run under WSL/Jazzy loading the source directly, with no skips. 8 new tests. Running the new tests on the pre-change code (`new_tests_on_old_code.log`, `tools/new_tests_on_old.sh`): the new revisit, wall, turn compensation and revisit-slot tests all fail. Another 8 old cases that read historical data errored only because those data paths were missing in the temporary directory, unrelated to this round's changes: 2 cleanup efficiency, 1 cleanup, 1 selector replay, 3 layout evaluation, 1 simulation copy.
 
-调整过的旧用例：
-- `test_revisit.py`：辅助函数默认传 `arrival_tolerance_m=0`，让原有 4 项继续检验原来的几何（新行为由新用例覆盖）。
-- `test_action_adapter.py`：两项纯几何用例（跨 ±180° 转向、小弧起点相对角）补上 `turn_overshoot = 0`，断言不变。复查认领用例改成共用辅助函数，补上 `failed_pose` 和目标坐标，原断言保留，并新增位移断言。
+Adjusted old cases:
+- `test_revisit.py`: the helper passes `arrival_tolerance_m=0` by default, so the original 4 cases keep checking the original geometry (the new behaviour is covered by new cases).
+- `test_action_adapter.py`: two pure-geometry cases (turning across ±180°, relative angle of the small-arc start) add `turn_overshoot = 0`, with assertions unchanged. The revisit claim case now uses the shared helper, adds `failed_pose` and the target coordinates, keeps the original assertions, and adds a displacement assertion.
 
-## 在线验证（WSL2 + Gazebo 仿真，不是实体机器人）
+## Online validation (WSL2 + Gazebo simulation, not a physical robot)
 
-运行时间：2026-11-29 04:47–05:01；loop_02 为 2026-11-30 00:09 起。
+Run time: 2026-11-29 04:47–05:01; loop_02 from 2026-11-30 00:09.
 
-准备工作：
-- `rebuild.sh` 成功，41 对源码与安装文件一致（`install_check.json`）。重跑 loop_02 前又核对了一次，仍然一致（`install_check_before_loop_02.json`）。
-- 每次运行前测了 Windows 时钟偏差，依次为 −0.116、−0.118、−0.123、−0.237 s（`clock_before_*.txt`），均在 0.3 s 门槛以内；最后一次比前几次大。各次运行中时钟回跳均为 0。
-- 检测器仍是 A 的旧版，随机种子未控制，每个场景只有一次完整的有效运行。
+Preparation:
+- `rebuild.sh` succeeded, and 41 pairs of source and installed files match (`install_check.json`). Checked again before rerunning loop_02, still matching (`install_check_before_loop_02.json`).
+- The Windows clock offset was measured before each run: −0.116, −0.118, −0.123 and −0.237 s in order (`clock_before_*.txt`), all within the 0.3 s gate; the last one was larger than the earlier ones. Clock jump-backs were 0 in every run.
+- The detector is still A's old version, random seeds were not controlled, and each scene has only one complete valid run.
 
-| 运行 | 结果 |
+| Run | Result |
 |---|---|
-| `motionfix2_branch_01` | **失败，是我的参数错误。** 用了 domain 241，超出 Fast DDS 上限 232，启动 2 s 后退出，仿真没有跑起来。记录保留。 |
-| `motionfix2_branch_02`（domain 214） | 通过：全部登记（3/3），用时 131.2 s，停稳核验通过，0 次恢复，0 次扫描失败或超时，0 次 102。没有进入墙面阶段，也没有触发复查。 |
-| `motionfix2_loop_01`（domain 215） | **被 Windows 关机打断。** 系统事件 1074 显示，2026-11-29 05:01:32 有人从开始菜单以本机登录用户的身份执行了"关闭电源"。中断时任务已进行 583.8 s，已登记 5/6，没有写出 summary.json。只把中断前的日志当作补充证据。 |
-| `motionfix2_loop_02`（domain 216） | 测试脚本通过。**任务因 600 s 时间预算结束**（601.8 s），登记 5/6，缺 1 块 ELECTRIC。停稳核验通过（verified_stop=true），0 次恢复，0 次 102，0 次 TF 外推日志，0 次健康异常。有 1 次扫描失败：一个墙面点的小弧被 Spin 以 703 碰撞拒绝，按 `sweep_failed` 跳过，没有消耗恢复次数。 |
+| `motionfix2_branch_01` | **Failed because of my parameter error.** Domain 241 was used, above Fast DDS's limit of 232; it exited 2 s after launch and the simulation never ran. The record is kept. |
+| `motionfix2_branch_02` (domain 214) | Passed: all registered (3/3), 131.2 s, standstill verification passed, 0 recoveries, 0 sweep failures or timeouts, 0 error 102. It never entered the wall phase and did not trigger a revisit. |
+| `motionfix2_loop_01` (domain 215) | **Interrupted by a Windows shutdown.** System event 1074 shows that at 2026-11-29 05:01:32 someone ran "Shut down" from the Start menu as the locally logged-in user. At the interruption the mission had run 583.8 s with 5/6 registered, and no summary.json was written. Only the logs before the interruption are used as supplementary evidence. |
+| `motionfix2_loop_02` (domain 216) | The test script passed. **The mission ended at the 600 s time budget** (601.8 s), with 5/6 registered and 1 ELECTRIC missing. Standstill verification passed (verified_stop=true), 0 recoveries, 0 error 102, 0 TF extrapolation logs, 0 health anomalies. There was 1 sweep failure: the small arc at one wall point was rejected by Spin with collision 703 and skipped as `sweep_failed`, without using up a recovery. |
 
-loop_02 墙面统计（summary.json）：
+loop_02 wall statistics (summary.json):
 
-| 发出 | 到达 | 拒绝（原因） | 墙面总长 | 已看 | 放弃 | 按预算结束时剩余 |
+| Sent | Arrived | Rejected (reason) | Total wall length | Seen | Abandoned | Remaining when the budget ended |
 |---:|---:|---|---:|---:|---:|---:|
-| 10 | 9 | 1（sweep_failed） | 69.4 m | 25.2 m | 2.1 m | 42.1 m |
+| 10 | 9 | 1 (sweep_failed) | 69.4 m | 25.2 m | 2.1 m | 42.1 m |
 
-时间到时还有 42.1 m 墙面既没看过也没放弃；预算没有改。第 10 个墙面点已发出，但还没到达就到了时间。
+When time ran out, 42.1 m of wall had been neither seen nor abandoned; the budget was not changed. The 10th wall point had been sent but not reached when time ran out.
 
-各修复的在线证据（`*_fix2.json`、`*_analysis.json`、`fix2_checks.py`）：
+Online evidence for each fix (`*_fix2.json`, `*_analysis.json`, `fix2_checks.py`):
 
-| 修复 | 本轮在线 | 上一轮在线（motionfix） |
+| Fix | Online this round | Online in the previous round (motionfix) |
 |---|---|---|
-| 1 复查位移 | 触发 2 次（loop_01、loop_02 各 1 次），计划位移都是 0.45 m，实际 0.428 m 和 0.469 m，到达时距牌子 1.91 m 和 1.52 m，没有出现位移不足。两次都是同一种情况：某块 ELECTRIC 的对准和偏角重试（第 3、4 次尝试）在复查点仍没确认成功，达到 4 次上限后被忽略。之后又出现 2 次 `sign_attempt_limit` 拒绝，同类的另一块 ELECTRIC 正常登记。换位成功了，但没有带来识别成功。 | 计划 0.20 m，实际只挪了 7.8 mm |
-| 2 墙面选点 | loop_02 调用 10 次，每次 2.0–2.4 s（地图未变时有 1 次 0.03 s），候选 43–53 个，0 次超时，0 次空结果，规划器 0 次拒绝。10 次选点合计约 20 s。loop_01 中断前也调用了 6 次，每次 2.7–2.9 s。 | 每次 6.9–8.2 s，10 次合计 75.6 s |
-| 3 转向补偿 | 对准后确认开始时的误差：branch 为 2.0、−1.8°；loop_01 为 −0.8 到 1.4°（6 次）；loop_02 为 −1.8、−1.4°。偏角重试停在偏离对准方向 9.1–9.9° 处（目标 8°，共 6 次）。loop_02 的 9 次墙面到达全部需要起点复位，到达误差中位数 12.0°，复位后小弧开扫误差中位数 2.2°，最大 2.5°。 | 对准后 −5.0 到 −5.9°；重试 13.7°；小弧开扫误差中位数 5.8°，最大 7.3° |
-| 4 复查名额日志 | 两次复查都抢到了名额 `C_ELECTRIC_2`，没有触发，**在线未验证** | — |
+| 1 Revisit displacement | Triggered 2 times (once each in loop_01 and loop_02); the planned displacement was 0.45 m both times, actual 0.428 m and 0.469 m, 1.91 m and 1.52 m from the sign on arrival, with no insufficient displacement. Both times were the same situation: the alignment and offset retry for one ELECTRIC sign (the 3rd and 4th attempts) still did not confirm at the revisit point, and it was ignored after reaching the cap of 4. 2 more `sign_attempt_limit` rejections followed, while the other ELECTRIC sign of the same class was registered normally. The repositioning worked, but did not lead to recognition success. | Planned 0.20 m, actually moved only 7.8 mm |
+| 2 Wall viewpoint selection | loop_02 called it 10 times, 2.0–2.4 s each (once 0.03 s when the map was unchanged), 43–53 candidates, 0 timeouts, 0 empty results, 0 planner rejections. The 10 selections took about 20 s in total. loop_01 also called it 6 times before the interruption, 2.7–2.9 s each. | 6.9–8.2 s each, 75.6 s for 10 calls |
+| 3 Turn compensation | Error when confirmation started after alignment: branch 2.0, −1.8°; loop_01 −0.8 to 1.4° (6 times); loop_02 −1.8, −1.4°. Offset retries stopped 9.1–9.9° from the alignment direction (target 8°, 6 times). All 9 wall arrivals in loop_02 needed start restoration; median arrival error 12.0°, and after restoration the median error when the small arc started was 2.2°, max 2.5°. | −5.0 to −5.9° after alignment; retry 13.7°; median small-arc start error 5.8°, max 7.3° |
+| 4 Revisit slot log | Both revisits got the slot `C_ELECTRIC_2`, so it was not triggered; **not validated online** | — |
 
-- 按 `/cmd_vel` 积分，Spin 在缩短后的指令之外仍多转约 6°（3 次有效运行中的转向及小弧，范围 3.7–7.5°；被 703 拒绝的那次除外）。5° 的补偿因此留下约 1–2° 残差，而且对准都是沿转向方向略微越过目标。3.4–5.5° 的小指令也会超出约 6°，说明过冲接近一个常数。默认值没有改，要不要改成 6° 待确认。
-- Spin 期间的最大指令角速度和轮式里程计都是 0.500 rad/s，`spin_actual_params.log` 为 max 0.5 / min 0.4。导航期间的指令最高到 0.95 rad/s，来自 Nav2 控制器自己的参数，不在本轮修改范围。
-- 开局扫描：branch_02 和 loop_02 都因发现 EXIT 中断，确认后完整重扫了一圈（360.7°、360.8°）。
-- 离线真值评估（只用于评估）：loop_02 有合格视角的牌子为 4/6。5 块已登记牌子的水平误差为 1.5–11.3 cm，最大的是 C_ELECTRIC_1，在 1.86 m 外、偏离正对 27° 处看到。
-- 对比上一轮 `motionfix_loop_01`（6/6，559.8 s 结束）：这一次少登记 1 块，并且按时间预算结束。两次之间检测结果不同，种子也没控制，这不是受控对比，不能归因于本轮的修复。那块一直确认不了的 ELECTRIC 共占用约 57 s：第一次停靠时的对准和重试用了 22.6 s（293.6–316.2 s），复查从请求到最后一次确认结束用了 34.2 s（350.8–385.0 s）。
+- Integrating `/cmd_vel`, Spin still turns about 6° beyond the shortened command (turns and small arcs in the 3 valid runs, range 3.7–7.5°; excluding the one rejected with 703). The 5° compensation therefore leaves a residual of about 1–2°, and alignments all slightly overshoot the target along the turning direction. Small commands of 3.4–5.5° also overshoot by about 6°, suggesting the overshoot is close to a constant. The default was not changed; whether to change it to 6° is to be confirmed.
+- During Spin the maximum commanded angular velocity and wheel odometry were both 0.500 rad/s, and `spin_actual_params.log` shows max 0.5 / min 0.4. Commands during navigation reached 0.95 rad/s, from the Nav2 controller's own parameters, outside the scope of this round's changes.
+- Opening sweep: branch_02 and loop_02 were both interrupted by finding EXIT, and after confirmation did a full re-sweep (360.7°, 360.8°).
+- Offline ground-truth evaluation (for evaluation only): loop_02 has 4/6 signs with a valid view. The horizontal errors of the 5 registered signs are 1.5–11.3 cm; the largest is C_ELECTRIC_1, seen from 1.86 m away at 27° off frontal.
+- Compared with the previous round's `motionfix_loop_01` (6/6, ended at 559.8 s): this time one fewer sign was registered, and the run ended at the time budget. Detection results differed between the two runs and seeds were not controlled, so this is not a controlled comparison and cannot be attributed to this round's fixes. The ELECTRIC sign that could never be confirmed took about 57 s in total: alignment and retries at the first stop took 22.6 s (293.6–316.2 s), and the revisit from request to the end of the last confirmation took 34.2 s (350.8–385.0 s).
 
-## 尚未完成
+## Not yet done
 
-- 修复 4 的在线验证（需要复查时恰好抢不到名额）。
-- 每个场景只有一次完整的有效运行，不能给出成功率。换成 ArUco 后需要重测识别相关结果。
-- 是否把过冲补偿从 5° 调到 6°，以及复查距离（这次到达时距牌子 1.5–1.9 m）是否适合 ArUco，待确认。
+- Online validation of fix 4 (needs a revisit that happens not to get a slot).
+- Each scene has only one complete valid run, so no success rate can be given. Recognition-related results need retesting after switching to ArUco.
+- Whether to raise the overshoot compensation from 5° to 6°, and whether the revisit distance (1.5–1.9 m from the sign on arrival this time) suits ArUco, are to be confirmed.

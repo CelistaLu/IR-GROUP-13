@@ -1,47 +1,47 @@
-# Frontier Exploration 与 Baseline 验证
+# Frontier exploration and Baseline validation
 
-日期：2026-11-14。场景：A 的 underground_branch_signs。环境：本机 WSL Ubuntu 24.04、ROS 2 Jazzy、Gazebo、Nav2、slam_toolbox。未使用目标检测或预设目标坐标进行探索。
+Date: 2026-11-14. Scene: A's underground_branch_signs. Environment: local WSL Ubuntu 24.04, ROS 2 Jazzy, Gazebo, Nav2, slam_toolbox. Exploration did not use target detection or preset target coordinates.
 
-## 完成内容
+## What was done
 
-实现在线地图 Frontier 提取、聚类、安全距离及连通性过滤、候选评分、Nav2 路径预检查和顺序导航测试循环。独立状态机与 Baseline/Proposed 策略类没有实现；这里只用“目标到达/失败/超时后再选目标”的规则测试 Baseline。
+Implemented online-map frontier extraction, clustering, safety-distance and connectivity filtering, candidate scoring, Nav2 path pre-checks and a sequential navigation test loop. A separate state machine and the Baseline/Proposed strategy classes were not implemented; here Baseline is only tested with the rule "select a new goal after the goal arrives/fails/times out".
 
-8 项算法单元测试通过，覆盖已知房间、未知地图、可通行候选点、不可达分区、旋转地图原点、机器人落在障碍、确定性排序、墙边伪 Frontier 过滤。
+8 algorithm unit tests passed, covering a known room, an unknown map, traversable candidate points, unreachable partitions, a rotated map origin, the robot standing in an obstacle, deterministic ordering, and filtering of spurious frontiers along walls.
 
-## 保留的测试结果
+## Kept test results
 
-| 运行 | 内容 | 结束原因 | 成功/失败/取消 | 里程计距离 | 已知地图面积 |
+| Run | Content | End reason | Succeeded/failed/cancelled | Odometry distance | Known map area |
 | --- | --- | --- | --- | --- | --- |
-| frontier_run1 | 初版，未过滤墙边伪 Frontier | 180 秒时间预算 | 9 / 6 / 1 | 16.43 m | 2.91 → 15.71 m² |
-| frontier_run2 | 修正版启动尝试，规划器生命周期响应超时 | startup_not_ready | 未发出目标 | 近似 0 | 不计探索成效 |
-| frontier_run3 | 修正版，全新独立场景 | 180 秒时间预算 | 14 / 4 / 1 | 27.07 m | 2.95 → 19.87 m² |
+| frontier_run1 | First version, spurious frontiers along walls not filtered | 180 s time budget | 9 / 6 / 1 | 16.43 m | 2.91 → 15.71 m² |
+| frontier_run2 | Launch attempt of the fixed version, planner lifecycle response timed out | startup_not_ready | No goal sent | About 0 | Exploration effect not counted |
+| frontier_run3 | Fixed version, brand-new separate scene | 180 s time budget | 14 / 4 / 1 | 27.07 m | 2.95 → 19.87 m² |
 
-两次有效运行均没有在前一个导航目标结束/取消前发出新目标（事件审计重叠次数 0）。不是两种策略对照实验，也不能从这两次试运行推断统计显著提升。
+In both valid runs, no new goal was sent before the previous navigation goal ended/was cancelled (0 overlaps in the event audit). This is not a comparison experiment between the two strategies, and no statistically significant improvement can be inferred from these two trial runs.
 
-## 修正版运动与精度检查
+## Motion and accuracy checks of the fixed version
 
-- Gazebo 独立真值记录的运动距离约 27.18 m；里程计约 27.07 m，证明机器人确实运动。
-- 179 个按仿真时间匹配的位姿样本：位置 RMSE 0.02765 m，最大误差 0.09583 m。
-- 619 个已观测占据栅格到场景墙面的距离：中位数 0.02381 m，95 分位 0.03381 m，全部在 0.10 m 内。
-- 自由栅格进入墙体内部（向内留 0.05 m 栅格误差余量）的比例为 0。
-- 到时导航取消获得确认；随后单次 /odom 读取显示线速度和角速度各分量均为 0。单次停止读数不是长期静止或碰撞监测证明。
+- The motion distance recorded by separate Gazebo ground truth is about 27.18 m; odometry about 27.07 m, showing that the robot really moved.
+- 179 pose samples matched by simulation time: position RMSE 0.02765 m, maximum error 0.09583 m.
+- Distance from 619 observed occupied cells to the scene walls: median 0.02381 m, 95th percentile 0.03381 m, all within 0.10 m.
+- The share of free cells inside walls (with a 0.05 m inward margin for cell error) is 0.
+- The navigation cancellation at the time limit was acknowledged; a subsequent single /odom reading showed every component of linear and angular velocity at 0. A single stop reading is not proof of long-term standstill or collision monitoring.
 
-解释：本轮观测到的墙体和运动轨迹与真值初步吻合。测试采用固定出生对齐 world_x=map_x-2、world_y=map_y，没有拟合地图以减小误差。匹配时间容差 0.3 秒；结果包含时间差影响。墙体误差是已观测区域的单向误差，不衡量所有墙体的召回或整图覆盖率。0.10 m 只是本次汇总用阈值，不是小组冻结的验收标准。
+Interpretation: the walls and motion trajectory observed in this round initially agree with ground truth. The test used a fixed spawn alignment world_x=map_x-2, world_y=map_y, without fitting the map to reduce error. The matching time tolerance is 0.3 s; the results include the effect of time differences. The wall error is a one-way error over observed areas and does not measure recall of all walls or whole-map coverage. 0.10 m is only the threshold used for this summary, not an acceptance criterion frozen by the group.
 
-## 未解决的问题
+## Unresolved issues
 
-4 个导航目标出现 map→odom 变换时间外推错误（Nav2 error_code=102）；已有 0.5 秒控制器容限仍不能完全避免。本轮记录失败后继续选择目标，并没有修复整个 TF 链路。需要后续定位 SLAM/控制器时间戳与调度问题。
+4 navigation goals hit map→odom transform time extrapolation errors (Nav2 error_code=102); the existing 0.5 s controller tolerance still cannot fully avoid them. This round recorded the failure and went on to select goals, without fixing the whole TF chain. The SLAM/controller timestamp and scheduling issue needs to be located later.
 
-3 分钟到时结束不表示完成整张地图。过滤规则可能忽略狭窄或很小的边界；评分是启发式，需后续调参。当前没有独立任务状态机、完整恢复机制、Proposed、相机扫描或目标登记联动。本轮只验证 A 场景现有里程计，不验证 B 的自定义里程计。
+Ending at the 3-minute limit does not mean the whole map was completed. The filtering rules may ignore narrow or very small boundaries; the scoring is heuristic and needs later tuning. There is currently no separate mission state machine, full recovery mechanism, Proposed, camera sweep or link with target registration. This round only validated the existing odometry in A's scene, not B's custom odometry.
 
-## 文件
+## Files
 
-- [修正版指标](frontier_run3/evaluation.json)
-- [修正版图表](frontier_run3/validation.png)
-- [修正版事件与轨迹](frontier_run3/run.json)
-- [仿真日志](frontier_run3/simulation.log)
-- [初版指标](frontier_run1/evaluation.json)
-- [启动失败记录](frontier_run2/run.json)
-- [运行说明](../../03_src/frontiers/README.md)
+- [Metrics of the fixed version](frontier_run3/evaluation.json)
+- [Plots of the fixed version](frontier_run3/validation.png)
+- [Events and trajectory of the fixed version](frontier_run3/run.json)
+- [Simulation log](frontier_run3/simulation.log)
+- [Metrics of the first version](frontier_run1/evaluation.json)
+- [Launch failure record](frontier_run2/run.json)
+- [Run instructions](../../03_src/frontiers/README.md)
 
-测试使用域89/90和独立 Gazebo 分区。测试结束后关闭本轮独立场景，原域88场景未修改。
+The tests used domains 89/90 and separate Gazebo partitions. After testing, this round's separate scenes were shut down; the original domain-88 scene was not modified.

@@ -1,22 +1,22 @@
-# C 部分报告提纲
+# Report outline for part C
 
-## 方法与责任范围
-说明 frontier 探索、策略比较和任务控制在整体系统中的作用。
+## Method and scope of responsibility
+Explain the role of frontier exploration, strategy comparison and mission control in the overall system.
 
-## Frontier 与共享评分
-描述地图处理、候选生成、可达性检查和评分公式；填写实际实现与理由。
+## Frontiers and shared scoring
+Describe map processing, candidate generation, reachability checks and the scoring formula; fill in the actual implementation and rationale.
 
-## Baseline 与 Proposed
-说明保持目标规则、最小保持时间、信息价值阈值和切换条件，交代共享设置。
+## Baseline and Proposed
+Explain the goal-holding rule, minimum hold time, information value threshold and switching conditions, and state the shared settings.
 
-## 确认、登记和恢复
-给出状态机、重复检测条件、有效变换要求、ID 去重、暂停/恢复及终止逻辑。
+## Confirmation, registration and recovery
+Give the state machine, repeated-detection conditions, valid-transform requirement, ID deduplication, pause/resume and termination logic.
 
-## 验证和实验
-引用实际测试证据与配对结果，报告失败；区分运行时完成和独立评估成功。
+## Validation and experiments
+Cite actual test evidence and paired results, and report failures; distinguish run-time completion from independent evaluation success.
 
-## 局限与个人贡献
-记录实际完成的代码、配置、验证和互审工作。未经实验支持的效果不写成结论。
+## Limitations and personal contribution
+Record the code, configuration, validation and peer-review work actually completed. Effects not supported by experiments are not written as conclusions.
 
-## 参考文献
-从 proposal 及后续实际阅读资料整理；引用前核验原文。
+## References
+Compiled from the proposal and material actually read afterwards; verify the original source before citing.

@@ -1,20 +1,20 @@
-# 任务状态机草案
+# Mission state machine draft
 
-以下状态名是实现建议，需与小组接口一致后定稿。
+The state names below are implementation suggestions and will be finalised once they agree with the group interfaces.
 
 INIT → EXPLORE → VIEWPOINT_SWEEP → EXPLORE
 EXPLORE / VIEWPOINT_SWEEP → CONFIRM → RESUME → EXPLORE
-任何活动状态 → HALT_RECOVER → 恢复活动状态或 TERMINATED
-所需目标全部登记 → COMPLETED
-时间预算、frontier 有界复查耗尽、持续停滞或不可恢复故障 → TERMINATED
+Any active state → HALT_RECOVER → back to the active state or TERMINATED
+All required targets registered → COMPLETED
+Time budget, bounded frontier recheck exhausted, persistent stall or unrecoverable fault → TERMINATED
 
-## 必须保持的行为
-- 持续检测；新候选触发有界静止或转动确认。
-- CONFIRM 期间不执行目标重估。
-- 确认前保存被暂停目标；成功或超时后检查其有效性再恢复。
-- 到达视点后，两种策略执行相同的有界相机扫描。
-- 登记要求重复有效检测和有效的 map 坐标变换；按 ID 去重。
-- 恢复、确认和 frontier 复查都必须有次数或时间边界。
-- 保存终止原因；运行时完成与基于 ground truth 的评估成功分别记录。
+## Behaviour that must be kept
+- Continuous detection; a new candidate triggers a bounded stationary or rotating confirmation.
+- No goal reassessment during CONFIRM.
+- The paused goal is saved before confirmation; after success or timeout its validity is checked before resuming.
+- After arriving at a viewpoint, both strategies perform the same bounded camera sweep.
+- Registration requires repeated valid detections and a valid map transform; deduplication by ID.
+- Recovery, confirmation and frontier rechecks must all be bounded by count or time.
+- The termination reason is saved; run-time completion and ground-truth-based evaluation success are recorded separately.
 
-待确定：事件优先级、取消导航的确认流程、确认期间传感器故障的恢复状态。
+To be decided: event priority, the confirmation flow for cancelling navigation, and the recovery state for sensor faults during confirmation.

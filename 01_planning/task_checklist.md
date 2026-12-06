@@ -1,32 +1,32 @@
-# 工作清单
+# Task checklist
 
-## 首个 48 小时：接口对齐
-- [ ] 与 A 确认检测候选、相对位姿、Nav2 目标发送/取消/反馈接口。
-- [ ] 与 B 确认地图、位姿、TF、目标地图坐标及时间匹配接口。
-- [ ] 与 D 确认传感器健康状态、仿真启动、运行预算和日志字段。
-- [ ] 明确模块语言、ROS 2 包结构与集成责任。
+## First 48 hours: interface alignment
+- [ ] Confirm with A the interfaces for detection candidates, relative pose, and Nav2 goal sending/cancellation/feedback.
+- [ ] Confirm with B the interfaces for map, pose, TF, target map coordinates and time matching.
+- [ ] Confirm with D the sensor health status, simulation launch, run budget and log fields.
+- [ ] Settle module languages, ROS 2 package structure and integration responsibilities.
 
-## 单目标 MVP
-- [ ] 从未知环境地图提取 frontier 并过滤不可达候选。
-- [ ] 选择并发送探索目标，处理到达、失败和超时。
-- [ ] 持续接收检测；新候选出现时暂停探索，执行有界确认。
-- [ ] 使用重复有效检测和有效 map 变换作为登记前提。
-- [ ] 登记一个目标、停止任务、保存结果及终止原因。
+## Single-target MVP
+- [ ] Extract frontiers from the map of an unknown environment and filter out unreachable candidates.
+- [ ] Select and send exploration goals; handle arrival, failure and timeout.
+- [ ] Receive detections continuously; when a new candidate appears, pause exploration and perform a bounded confirmation.
+- [ ] Use repeated valid detections and a valid map transform as preconditions for registration.
+- [ ] Register one target, stop the mission, and save the result and termination reason.
 
-## 核心功能
-- [ ] Baseline 保持目标，直到到达、失败或超时。
-- [ ] Proposed 在最小保持时间后重估；当前信息价值低于阈值且存在满足条件的可达替代目标时才切换。
-- [ ] 两种策略共享评分、感知、导航、恢复和到达视点后的有界相机扫描。
-- [ ] 确认期间暂停重估；确认成功或超时后，原目标仍有效时恢复。
-- [ ] 实现 ID 去重、有限确认重试和冷却。
-- [ ] 所有所需 ID 均有被接受的位置记录时才运行时完成。
-- [ ] 实现时间预算、frontier 有界复查耗尽、持续停滞、不可恢复故障等终止条件。
-- [ ] 对过期 scan、camera 或 TF 执行有界停止与恢复。
-- [ ] frontier 耗尽但仍缺目标时记录为未完成。
+## Core features
+- [ ] Baseline keeps its goal until arrival, failure or timeout.
+- [ ] Proposed reassesses after a minimum hold time; it switches only when the current information value is below the threshold and an eligible reachable alternative exists.
+- [ ] Both strategies share scoring, perception, navigation, recovery and the bounded camera sweep after arriving at a viewpoint.
+- [ ] Reassessment is paused during confirmation; after confirmation succeeds or times out, the original goal is resumed if it is still valid.
+- [ ] Implement ID deduplication, limited confirmation retries and cooldown.
+- [ ] Run-time completion only when every required ID has an accepted position record.
+- [ ] Implement termination conditions such as time budget, bounded frontier recheck exhausted, persistent stall and unrecoverable fault.
+- [ ] Perform a bounded stop and recovery for stale scan, camera or TF.
+- [ ] Record the run as incomplete when frontiers are exhausted but targets are still missing.
 
-## 验证与交付
-- [ ] 执行 05_validation/cases/validation_plan.md。
-- [ ] pilots 后冻结阈值，并保存冻结配置版本。
-- [ ] 参与 3 布局 × 2 起点 × 3 噪声种子 × 2 策略 = 36 次配对运行。
-- [ ] 保留失败运行；不把提前失败算作效率提升。
-- [ ] 提交代码、配置、验证证据和报告章节，完成一位队友的互审。
+## Validation and delivery
+- [ ] Execute 05_validation/cases/validation_plan.md.
+- [ ] Freeze thresholds after the pilots and save the frozen configuration version.
+- [ ] Take part in 3 layouts × 2 start points × 3 noise seeds × 2 strategies = 36 paired runs.
+- [ ] Keep failed runs; do not count early failure as an efficiency gain.
+- [ ] Submit code, configuration, validation evidence and report sections, and complete a peer review with one teammate.

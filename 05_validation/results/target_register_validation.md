@@ -1,13 +1,13 @@
-# 目标登记模块验证记录
+# Validation record of the target registration module
 
-日期：2026-10-31
-环境：本机 Python，标准库 unittest；无 ROS 和传感器依赖。
+Date: 2026-10-31
+Environment: local Python, standard library unittest; no ROS or sensor dependencies.
 
-结果：9 项自动测试全部通过。覆盖初始状态、有效登记、无效证据拒绝、重复 ID 保留首条记录、不累计重复证据摘要、失败后重新确认、完整目标集合判断、配置校验和 JSON 保存。无效证据测试含 11 个子场景。
+Result: all 9 automated tests passed. They cover the initial state, valid registration, rejection of invalid evidence, keeping the first record for a duplicate ID, not accumulating duplicate evidence summaries, reconfirmation after failure, checking the complete target set, configuration validation and JSON saving. The invalid-evidence test contains 11 sub-scenarios.
 
-7 步模拟任务结果：检测不足拒绝 → 无效变换拒绝 → ID 7 登记 → ID 7 去重 → ID 99 拒绝 → ID 3 登记 → ID 12 登记。最终进度 3/3，runtime_complete=true。
-输出：simulated_target_records.json（模拟数据，非真实实验结果）。
+Result of the 7-step simulated mission: too few detections rejected → invalid transform rejected → ID 7 registered → ID 7 deduplicated → ID 99 rejected → ID 3 registered → ID 12 registered. Final progress 3/3, runtime_complete=true.
+Output: simulated_target_records.json (simulated data, not real experimental results).
 
-首次沙箱运行中，8 项测试通过，JSON 测试因系统临时目录权限失败；获准在沙箱外重跑后，9 项测试及演示全部通过。
+In the first sandbox run, 8 tests passed and the JSON test failed because of permissions on the system temporary directory; after permission was granted to rerun outside the sandbox, all 9 tests and the demo passed.
 
-限制：尚未验证 ROS 接入、真实检测、TF 时间匹配或地图位置准确性。检测次数与变换有效性由模拟上游提供。
+Limitations: ROS integration, real detection, TF time matching and map position accuracy have not been validated yet. Detection counts and transform validity are provided by a simulated upstream.

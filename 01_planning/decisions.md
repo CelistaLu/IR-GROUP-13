@@ -1,5 +1,4 @@
-# 决策记录
+# Decision log
 
-| 日期 | 问题 | 决定 | 原因 | 影响模块 | 确认人 |
+| Date | Question | Decision | Reason | Affected modules | Confirmed by |
 | --- | --- | --- | --- | --- | --- |
-

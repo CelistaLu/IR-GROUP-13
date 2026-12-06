@@ -1,95 +1,95 @@
-# C 侧冻结清单，第二版（2026-12-03）
+# C-side freeze manifest, version 2 (2026-12-03)
 
-12-03 晚 C 改了牌子确认规则，所以按上一版清单的约定重新冻结：新提交另外生成一份清单，放在新目录里。上一版 [c_freeze_20261203](../c_freeze_20261203/README.md)（`ab5b10d`）保持不变。
+On the evening of 12-03, C changed the sign confirmation rules, so it re-froze according to the convention of the previous manifest: a separate manifest is generated for the new commit and put in a new directory. The previous version [c_freeze_20261203](../c_freeze_20261203/README.md) (`ab5b10d`) stays unchanged.
 
-**从现在起的正式运行，都用本目录的清单核对。** 用 `ab5b10d` 跑的局单独作为一个批次，不和新版本的局混在一起统计。
+**From now on, formal runs are all checked against the manifest in this directory.** Runs made with `ab5b10d` form a separate batch and are not mixed with runs of the new version in statistics.
 
-所有结果都来自 Gazebo 仿真，不是实体机器人。
+All results come from Gazebo simulation, not a physical robot.
 
-## 和上一版相比改了什么
+## What changed compared with the previous version
 
-代码提交 `df89566`，改动只在 C 的确认环节，探索策略和其余参数不变：
+Code commit `df89566`; the changes are only in C's confirmation step, and the exploration strategy and other parameters are unchanged:
 
-1. **确认距离门限**（新参数 `sign.max_confirm_range_m` = 2.5 m）。离机器人超过 2.5 m 的候选不停车、不占确认次数，走近后再触发。原因：D 在 12-03 跑的两局 branch，ELECTRIC 都在 4.1–5.4 m 外被看到，4 次确认机会在前 131 s 全部用完，之后走近了也不能再确认。
-2. **确认角度门限**（新参数 `sign.max_confirm_incidence_deg` = 60°）。牌面朝向由牌子后面已建图的墙面拟合得到。相机偏离牌面法线超过 60° 的候选不停车、不占确认次数，记为待重访。原因：相机在 2.5 m 以内时，超过 60° 开始的确认 30 次只成功 4 次；60° 以内是 185 次成功 137 次。
-3. **重访先去牌子正前方**（偏离牌面法线 0°、±20°、±40°，离牌子约 1.3 m 或 1.6 m）。找不到单一墙面时，仍按原来的方式沿视线挪动。原因：loop 里有一块 ELECTRIC 一直在 73–76° 的斜角确认失败，原来的重访沿同一条视线挪，角度不变。
+1. **Confirmation range gate** (new parameter `sign.max_confirm_range_m` = 2.5 m). Candidates more than 2.5 m from the robot do not cause a stop and do not use a confirmation attempt; they trigger again after the robot gets closer. Reason: in both branch runs D made on 12-03, ELECTRIC was seen from 4.1–5.4 m away, all 4 confirmation attempts were used up in the first 131 s, and it could no longer be confirmed even after getting closer.
+2. **Confirmation angle gate** (new parameter `sign.max_confirm_incidence_deg` = 60°). The sign face orientation is fitted from the mapped wall behind the sign. Candidates where the camera deviates more than 60° from the sign face normal do not cause a stop and do not use a confirmation attempt; they are recorded as pending revisit. Reason: within 2.5 m of the camera, confirmations started beyond 60° succeeded only 4 times out of 30; within 60°, 137 out of 185 succeeded.
+3. **Revisits go square-on to the sign first** (0°, ±20°, ±40° from the sign face normal, about 1.3 m or 1.6 m from the sign). When no single wall surface can be found, it still moves along the line of sight as before. Reason: in loop, one ELECTRIC kept failing confirmation at an oblique 73–76°, and the original revisit moved along the same line of sight, so the angle did not change.
 
-详细说明见分支 README §4.1、§4.2，以及[策略说明](../b_d_strategy_brief_20261203/README.md) §5.4。
+Details are in §4.1 and §4.2 of the branch README and §5.4 of the [strategy brief](../b_d_strategy_brief_20261203/README.md).
 
-和上一版清单逐项比较，只有这些不同：
+Compared item by item with the previous manifest, only these differ:
 
-| 项目 | 上一版 | 本版 |
+| Item | Previous version | This version |
 |---|---|---|
-| C 代码 | `ab5b10d` | `df89566`：`03_src` 里 67 个 `.py` 中有 9 个不同（3 个功能文件、1 个状态机调用、5 个测试文件） |
-| 两种策略共用的参数 | 97 个 | 99 个，多了上面 2 个门限参数，其余取值不变 |
-| 参考运行 | `bpin60116ee_branch_proposed_01`、`dryrun_branch_baseline_01` | `final_branch_proposed_01`、`final_branch_baseline_01` |
+| C code | `ab5b10d` | `df89566`: 9 of the 67 `.py` files in `03_src` differ (3 feature files, 1 state machine call, 5 test files) |
+| Parameters shared by both strategies | 97 | 99, adding the 2 gate parameters above; all other values unchanged |
+| Reference runs | `bpin60116ee_branch_proposed_01`, `dryrun_branch_baseline_01` | `final_branch_proposed_01`, `final_branch_baseline_01` |
 
-队友版本（B `60116ee`、A 连续检测器 `18ed6ef`、A 单牌检测器 `6306b80`）、运行选项、`mission.yaml`、场景清单和 SLAM 配置的哈希、SLAM 实际生效值、6 个 Proposed 专用参数，都和上一版相同。
+Teammate versions (B `60116ee`, A continuous detector `18ed6ef`, A single-sign detector `6306b80`), run options, `mission.yaml`, the hashes of the scene manifest and SLAM configuration, the SLAM values actually in effect, and the 6 Proposed-only parameters are all the same as in the previous version.
 
-## 冻结了什么
+## What is frozen
 
-| 项目 | 冻结值 | 怎么核对 |
+| Item | Frozen value | How to check |
 |---|---|---|
-| C 代码 | 提交 `df89566`；`03_src` 下全部 67 个 `.py` 文件的 SHA256 | 与每局 `test_context.json` 的 `mission_source_sha256` 逐个比较 |
-| 任务参数文件 | `mission.yaml` 的 SHA256 | 清单字段 `mission_yaml_sha256` |
-| 实际加载的任务参数 | 99 个两种策略共用的参数，加 6 个只有 Proposed 才有的 `proposed.*` 参数 | 与每局 `run_context.json` 的 `parameters` 逐项比较 |
-| 每局不同的参数 | `run_id`、`scene`、`strategy`、`output_root`、`scenarios_file`（本机路径）、`slam_params_file`（必须为空） | 只检查取值是否合法 |
-| 运行选项 | `--test search`、连续检测器 `18ed6ef`、`class_position`、开启墙面补看、Spin 限速 0.5 rad/s、不传 `--slam-params-file` | 读 `test_context.json` |
-| 队友版本 | B `60116ee`、A 连续检测器 `18ed6ef`、A 单牌检测器 `6306b80` | `teammate_source_versions` |
-| 场景清单和 SLAM 配置的内容 | `scenarios.yaml`、B 的 `slam.yaml`（S1）的 SHA256 | `run_context.json` 记录的哈希 |
-| SLAM 实际生效值 | 5 个回环参数和 2 个最小移动门槛 | 读 `slam_actual_params.json`（需要 `--record-slam-inputs`） |
+| C code | Commit `df89566`; SHA256 of all 67 `.py` files under `03_src` | Compared one by one with `mission_source_sha256` in each run's `test_context.json` |
+| Mission parameter file | SHA256 of `mission.yaml` | Manifest field `mission_yaml_sha256` |
+| Mission parameters actually loaded | 99 parameters shared by both strategies, plus 6 `proposed.*` parameters only Proposed has | Compared item by item with `parameters` in each run's `run_context.json` |
+| Parameters that differ per run | `run_id`, `scene`, `strategy`, `output_root`, `scenarios_file` (local path), `slam_params_file` (must be empty) | Only checked for valid values |
+| Run options | `--test search`, continuous detector `18ed6ef`, `class_position`, wall re-look enabled, Spin speed limit 0.5 rad/s, no `--slam-params-file` | Read from `test_context.json` |
+| Teammate versions | B `60116ee`, A continuous detector `18ed6ef`, A single-sign detector `6306b80` | `teammate_source_versions` |
+| Contents of the scene manifest and SLAM configuration | SHA256 of `scenarios.yaml` and B's `slam.yaml` (S1) | Hashes recorded in `run_context.json` |
+| SLAM values actually in effect | 5 loop-closure parameters and 2 minimum-movement thresholds | Read from `slam_actual_params.json` (requires `--record-slam-inputs`) |
 
-**清单的来源：** git 提交 `df89566` 本身，以及 12-03 用这个提交跑的两局 branch：`final_branch_baseline_01` 和 `final_branch_proposed_01`。这两局的 67 个源码哈希都与 `df89566` 完全一致，两种策略的共用参数也逐项相同。
+**Source of the manifest:** git commit `df89566` itself, and the two branch runs made with this commit on 12-03: `final_branch_baseline_01` and `final_branch_proposed_01`. The 67 source hashes of both runs match `df89566` exactly, and the shared parameters of both strategies are identical item by item.
 
-## 文件
+## Files
 
-- [c_freeze_manifest.json](c_freeze_manifest.json)：冻结清单。
-- [check_c_freeze.py](check_c_freeze.py)：逐局核对脚本，与上一版完全相同，只用 Python 标准库。默认读取同目录下的清单。
-- [build_manifest.py](build_manifest.py)：生成清单的脚本，用来说明清单是怎么来的。正式实验期间不要重新生成。
-- [reference_run_checks.txt](reference_run_checks.txt)：4 局参考运行的核对输出。
+- [c_freeze_manifest.json](c_freeze_manifest.json): the freeze manifest.
+- [check_c_freeze.py](check_c_freeze.py): per-run check script, identical to the previous version, using only the Python standard library. It reads the manifest in the same directory by default.
+- [build_manifest.py](build_manifest.py): the script that generated the manifest, showing how it was produced. Do not regenerate it during the formal experiments.
+- [reference_run_checks.txt](reference_run_checks.txt): check output for the 4 reference runs.
 
-## 每局怎么核对
+## How to check each run
 
-先把 C 的代码更新到 `df89566`，并重新编译 `g13_mission`。然后在 C 克隆的根目录运行：
+First update C's code to `df89566` and rebuild `g13_mission`. Then run from the root of the C clone:
 
 ```bash
 python3 05_validation/results/c_freeze_20261203_v2/check_c_freeze.py \
   --log /path/to/d_runs/<run_id> --results results/<run_id>
 ```
 
-- 最后一行为 `RESULT PASS`、退出码为 0，表示这一局用的是本版冻结的代码、参数和运行选项。
-- `FAIL` 会列出具体哪个文件、哪个参数或哪个选项不一致。这样的局不要并进正式结果，请把输出发给 C。
-- `WARN` 表示这一局没有加 `--record-slam-inputs`，所以 SLAM 实际值没有核对，其余项照常检查。
-- 如果代码没有更新或没有重新编译，会报 9 个源码哈希不同，以及缺少 2 个门限参数。
+- A last line of `RESULT PASS` with exit code 0 means the run used the code, parameters and run options frozen in this version.
+- `FAIL` lists exactly which file, parameter or option does not match. Do not merge such a run into the formal results; please send the output to C.
+- `WARN` means the run did not use `--record-slam-inputs`, so the SLAM values actually in effect were not checked; all other items are checked as usual.
+- If the code was not updated or not rebuilt, it reports 9 differing source hashes and 2 missing gate parameters.
 
-## 已做的测试
+## Tests done
 
-| 测试 | 结果 |
+| Test | Result |
 |---|---|
-| 4 局参考运行（branch、loop，各 Baseline、Proposed） | 全部 PASS |
-| 上一版的参考运行 `dryrun_branch_baseline_01`（`ab5b10d`） | FAIL，共 11 项：9 个源码文件不同，缺少 2 个门限参数 |
-| 12-03 只加了距离门限的中间版本 `gate_branch_proposed_01` | FAIL，共 8 项：7 个源码文件不同，缺少角度门限参数 |
-| 单元测试与节点测试 | mission_control 128、target_register 17、节点 107 全部通过；frontiers 65 个里有 3 个是原有错误（`test_layout_evaluation` 找不到 A 旧路径下的 xacro），与本次改动无关 |
+| 4 reference runs (branch, loop, each Baseline and Proposed) | All PASS |
+| The previous version's reference run `dryrun_branch_baseline_01` (`ab5b10d`) | FAIL, 11 items in total: 9 source files differ, 2 gate parameters missing |
+| The 12-03 intermediate version with only the range gate, `gate_branch_proposed_01` | FAIL, 8 items in total: 7 source files differ, angle gate parameter missing |
+| Unit and node tests | mission_control 128, target_register 17 and node 107 all pass; 3 of the 65 frontiers tests are existing errors (`test_layout_evaluation` cannot find the xacro under A's old path), unrelated to this change |
 
-## 4 局参考运行的结果
+## Results of the 4 reference runs
 
-每种条件只跑了 1 局，只能说明新版本能正常跑完，不能当作统计结论。
+Each condition ran only 1 run, which only shows that the new version runs to completion normally; it cannot be taken as a statistical conclusion.
 
-| 运行 | 场景 / 策略 | 结束原因 | 用时（仿真） | 登记 | 确认次数 |
+| Run | Scene / strategy | End reason | Time (simulation) | Registered | Confirmations |
 |---|---|---|---|---|---|
-| `final_branch_baseline_01` | branch / Baseline | 全部登记 | 267 s | 3/3 | 3，无失败 |
-| `final_branch_proposed_01` | branch / Proposed | 全部登记 | 175 s | 3/3 | 3，无失败 |
-| `final_loop_baseline_01` | loop / Baseline | 600 s 预算到点 | 601 s | 5/6，缺 `C_ELECTRIC_2` | 6，失败 1 次（VALVE，重访后登记） |
-| `final_loop_proposed_01` | loop / Proposed | 全部登记 | 547 s | 6/6 | 6，无失败 |
+| `final_branch_baseline_01` | branch / Baseline | All registered | 267 s | 3/3 | 3, no failures |
+| `final_branch_proposed_01` | branch / Proposed | All registered | 175 s | 3/3 | 3, no failures |
+| `final_loop_baseline_01` | loop / Baseline | 600 s budget reached | 601 s | 5/6, missing `C_ELECTRIC_2` | 6, 1 failure (VALVE, registered after revisit) |
+| `final_loop_proposed_01` | loop / Proposed | All registered | 547 s | 6/6 | 6, no failures |
 
-- 已登记牌子与真值（牌面中心，按出生位姿换到地图坐标）的距离最大约 0.10 m（loop Proposed 的一块 ELECTRIC），branch 两局都不超过 0.03 m。这只是 C 的粗算，正式评分以评估方为准。
-- 距离门限每局拦下 68–109 次过远的候选，都没有停车，也没有占用确认次数。角度门限只在 loop Proposed 里触发 1 次（EXIT，61°）。
-- **loop Baseline 漏掉的是 `loop_sign_electric_05`。** 这一局只在 4.2 m 和 7.5 m 处各看到它一次，被距离门限挡下；离它最近时（0.9 m）角度是 73°，A 没有发布检测。所以这块牌子既没有确认失败，也没有记为待重访；而且到 600 s 预算结束时前沿还没探索完，本来也轮不到重访。改动前（`ab5b10d` 加正面重访的中间版本）同一条件的一局，两块 ELECTRIC 都没有登记。
-- 已知局限：一块牌子如果整局只在 2.5 m 以外被看到，只能靠墙面补看或后续路线靠近；距离门限本身不会安排重访。
+- The maximum distance between registered signs and ground truth (sign-face centre, transformed to map coordinates using the spawn pose) is about 0.10 m (an ELECTRIC in loop Proposed); in both branch runs it is no more than 0.03 m. This is only C's rough calculation; the evaluators' formal scoring is authoritative.
+- The range gate blocked 68–109 too-distant candidates per run, none of which caused a stop or used a confirmation attempt. The angle gate triggered only once, in loop Proposed (EXIT, 61°).
+- **What loop Baseline missed is `loop_sign_electric_05`.** This run saw it only once each at 4.2 m and 7.5 m, both blocked by the range gate; at its closest (0.9 m) the angle was 73°, and A published no detection. So this sign neither failed confirmation nor was recorded as pending revisit; and by the end of the 600 s budget the frontiers were not fully explored, so a revisit would not have come up anyway. In a run under the same condition before the change (the intermediate version `ab5b10d` plus square-on revisit), neither ELECTRIC was registered.
+- Known limitation: if a sign is only ever seen beyond 2.5 m during the whole run, it can only be approached through wall re-looks or later routes; the range gate itself does not schedule a revisit.
 
-## 中途必须修改时
+## If something must change mid-way
 
-1. 修改后的提交另外生成一份新的冻结清单，放在新的目录里。
-2. 修改前后的运行分成不同批次记录，不混在一起统计。
+1. Generate a separate new freeze manifest for the modified commit and put it in a new directory.
+2. Record runs before and after the change as different batches, and do not mix them in statistics.
 
-本目录的清单保持不变。
+The manifest in this directory stays unchanged.

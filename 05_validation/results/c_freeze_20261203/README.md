@@ -1,57 +1,57 @@
-# C 侧冻结清单（2026-12-03）
+# C-side freeze manifest (2026-12-03)
 
-正式实验期间，C 这边冻结以下内容：代码版本、任务参数、运行选项，以及 C 在集成中固定的队友版本。评估方冻结的内容（评分器、容差、对齐文件、真值参考点）见[策略说明](../b_d_strategy_brief_20261203/README.md)第 8 节。
+During the formal experiments, C freezes the following: code version, mission parameters, run options, and the teammate versions C pins in the integration. What the evaluators freeze (scorer, tolerance, alignment file, ground-truth reference point) is in section 8 of the [strategy brief](../b_d_strategy_brief_20261203/README.md).
 
-本目录没有改动任何代码或参数，只记录当前固定版本，并提供逐局核对的工具。
+This directory changes no code or parameters; it only records the currently pinned versions and provides a tool for checking each run.
 
-## 冻结了什么
+## What is frozen
 
-| 项目 | 冻结值 | 怎么核对 |
+| Item | Frozen value | How to check |
 |---|---|---|
-| C 代码 | 提交 `ab5b10d`；`03_src` 下全部 67 个 `.py` 文件的 SHA256 | 与每局 `test_context.json` 的 `mission_source_sha256` 逐个比较 |
-| 任务参数文件 | `mission.yaml` 的 SHA256 | 清单字段 `mission_yaml_sha256` |
-| 实际加载的任务参数 | 97 个两种策略共用的参数，加 6 个只有 Proposed 才有的 `proposed.*` 参数 | 与每局 `run_context.json` 的 `parameters` 逐项比较 |
-| 每局不同的参数 | `run_id`、`scene`、`strategy`、`output_root`、`scenarios_file`（本机路径）、`slam_params_file`（必须为空） | 只检查取值是否合法 |
-| 运行选项 | `--test search`、连续检测器 `18ed6ef`、`class_position`、开启墙面补看、Spin 限速 0.5 rad/s、不传 `--slam-params-file` | 读 `test_context.json` |
-| 队友版本 | B `60116ee`、A 连续检测器 `18ed6ef`、A 单牌检测器 `6306b80` | `teammate_source_versions` |
-| 场景清单和 SLAM 配置的内容 | `scenarios.yaml`、B 的 `slam.yaml`（S1）的 SHA256 | `run_context.json` 记录的哈希 |
-| SLAM 实际生效值 | 5 个回环参数和 2 个最小移动门槛 | 读 `slam_actual_params.json`（需要 `--record-slam-inputs`） |
+| C code | Commit `ab5b10d`; SHA256 of all 67 `.py` files under `03_src` | Compared one by one with `mission_source_sha256` in each run's `test_context.json` |
+| Mission parameter file | SHA256 of `mission.yaml` | Manifest field `mission_yaml_sha256` |
+| Mission parameters actually loaded | 97 parameters shared by both strategies, plus 6 `proposed.*` parameters only Proposed has | Compared item by item with `parameters` in each run's `run_context.json` |
+| Parameters that differ per run | `run_id`, `scene`, `strategy`, `output_root`, `scenarios_file` (local path), `slam_params_file` (must be empty) | Only checked for valid values |
+| Run options | `--test search`, continuous detector `18ed6ef`, `class_position`, wall re-look enabled, Spin speed limit 0.5 rad/s, no `--slam-params-file` | Read from `test_context.json` |
+| Teammate versions | B `60116ee`, A continuous detector `18ed6ef`, A single-sign detector `6306b80` | `teammate_source_versions` |
+| Contents of the scene manifest and SLAM configuration | SHA256 of `scenarios.yaml` and B's `slam.yaml` (S1) | Hashes recorded in `run_context.json` |
+| SLAM values actually in effect | 5 loop-closure parameters and 2 minimum-movement thresholds | Read from `slam_actual_params.json` (requires `--record-slam-inputs`) |
 
-**清单的来源：** 冻结值来自 git 提交 `ab5b10d` 本身，以及两局固定版本运行：12-02 冒烟 `bpin60116ee_branch_proposed_01`（Proposed）和 12-02 新克隆试跑 `dryrun_branch_baseline_01`（Baseline）。这两局的 67 个源码哈希都与 `ab5b10d` 完全一致，两种策略的共用参数也逐项相同。
+**Source of the manifest:** the frozen values come from git commit `ab5b10d` itself and from two runs with the pinned versions: the 12-02 smoke test `bpin60116ee_branch_proposed_01` (Proposed) and the 12-02 fresh-clone trial `dryrun_branch_baseline_01` (Baseline). The 67 source hashes of both runs match `ab5b10d` exactly, and the shared parameters of both strategies are identical item by item.
 
-## 文件
+## Files
 
-- [c_freeze_manifest.json](c_freeze_manifest.json)：冻结清单。
-- [check_c_freeze.py](check_c_freeze.py)：逐局核对脚本，只用 Python 标准库。
-- [build_manifest.py](build_manifest.py)：生成清单的脚本，用来说明清单是怎么来的。正式实验期间不要重新生成。
+- [c_freeze_manifest.json](c_freeze_manifest.json): the freeze manifest.
+- [check_c_freeze.py](check_c_freeze.py): per-run check script, using only the Python standard library.
+- [build_manifest.py](build_manifest.py): the script that generated the manifest, showing how it was produced. Do not regenerate it during the formal experiments.
 
-## 每局怎么核对
+## How to check each run
 
-在 C 克隆的根目录运行：
+Run from the root of the C clone:
 
 ```bash
 python3 05_validation/results/c_freeze_20261203/check_c_freeze.py \
   --log /path/to/d_runs/<run_id> --results results/<run_id>
 ```
 
-- 最后一行为 `RESULT PASS`、退出码为 0，表示这一局用的是冻结版本。
-- `FAIL` 会列出具体哪个文件、哪个参数或哪个选项不一致。这样的局不要并进正式结果，请把输出发给 C。
-- `WARN` 表示这一局没有加 `--record-slam-inputs`，所以 SLAM 实际值没有核对，其余项照常检查。
+- A last line of `RESULT PASS` with exit code 0 means the run used the frozen versions.
+- `FAIL` lists exactly which file, parameter or option does not match. Do not merge such a run into the formal results; please send the output to C.
+- `WARN` means the run did not use `--record-slam-inputs`, so the SLAM values actually in effect were not checked; all other items are checked as usual.
 
-## 已做的测试
+## Tests done
 
-| 测试 | 结果 |
+| Test | Result |
 |---|---|
-| 12-02 冒烟（Proposed，固定版本） | PASS |
-| 12-02 新克隆试跑（Baseline，固定版本） | PASS |
-| 12-01 S1 回归 `slams1_blocked_proposed_01`（旧版本） | FAIL，共 8 项：3 个测试入口脚本不同、没有记录队友版本、检测器是 `ea4a210`、通过文件传入了 SLAM 参数 |
-| 把冒烟那局的两个参数改掉（预算改为 900 s、保护距离改为 1 m） | FAIL，正好报出这两项 |
+| 12-02 smoke test (Proposed, pinned versions) | PASS |
+| 12-02 fresh-clone trial (Baseline, pinned versions) | PASS |
+| 12-01 S1 regression `slams1_blocked_proposed_01` (old versions) | FAIL, 8 items in total: 3 test entry scripts differ, no teammate versions recorded, detector is `ea4a210`, SLAM parameters passed through a file |
+| Changing two parameters of the smoke run (budget to 900 s, protection distance to 1 m) | FAIL, reporting exactly these two items |
 
-## 中途必须修改时
+## If something must change mid-way
 
-如果正式实验期间必须修改 C 的代码或参数：
+If C's code or parameters must be changed during the formal experiments:
 
-1. 修改后的提交另外生成一份新的冻结清单，放在新的日期目录里。
-2. 修改前后的运行分成两个批次记录，不混在一起统计。
+1. Generate a separate new freeze manifest for the modified commit and put it in a new dated directory.
+2. Record runs before and after the change as two separate batches, and do not mix them in statistics.
 
-本目录的清单保持不变。
+The manifest in this directory stays unchanged.

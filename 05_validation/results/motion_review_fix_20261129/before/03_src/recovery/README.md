@@ -1,5 +1,5 @@
 # recovery
 
-实现数据过期、导航失败、停滞、有限重试、冷却和不可恢复故障处理。
+Implements handling of stale data, navigation failure, stagnation, bounded retries, cooldowns and unrecoverable faults.
 
-此目录用于后续实现，当前没有可运行代码。
+This directory is reserved for later implementation; there is no runnable code yet.

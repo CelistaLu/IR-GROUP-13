@@ -1,60 +1,60 @@
-# 共用 Frontier 优化与验证
+# Shared frontier optimisation and validation
 
-日期：2026-11-14（Europe/London）。本轮范围是共用候选生成、评分、访问记忆与顺序探索验证；未实现任务状态机、Baseline/Proposed 两种策略模块、视觉检测或目标登记集成。
+Date: 2026-11-14 (Europe/London). This round covers shared candidate generation, scoring, visit memory and sequential exploration validation; the mission state machine, the Baseline/Proposed strategy modules, visual detection and target registration integration were not implemented.
 
-## 问题与实现
+## Problem and implementation
 
-原来的起点停滞有可复现证据：live_demo_20261114_01 最终仍有 3 组可达 Frontier，但各组只保留的一个代表点都在机器人 0.25 m 内，被后续过滤。新实现先约束目标距离，再为每组生成多个空间分散的接近点。真实停滞地图回放测试能找到距离至少 0.65 m 的目标；两次新仿真均从出生点自主启动，没有人工指定起步导航。
+There was reproducible evidence of the earlier stall at the start: live_demo_20261114_01 still had 3 groups of reachable frontiers at the end, but the single representative point kept for each group was within 0.25 m of the robot and was filtered out later. The new implementation first constrains goal distance, then generates several spatially spread approach points for each group. A replay test of the real stalled map finds goals at least 0.65 m away; both new simulations started autonomously from the spawn point without a manually specified first navigation.
 
-共用 FrontierSelector 接口新增：
+New in the shared FrontierSelector interface:
 
-- 每组最多 12 个接近点，先检查已知自由区域连通性、0.23 m 墙体间距和 0.65 m 最小目标距离。
-- 以 72 条射线、1.5 m 窗口估计可见未知面积，已知障碍截断射线；与行程成本共同评分。只是占据栅格启发式，不等于真实传感器信息增益，也不使用标志或场景真值。
-- 按 map 坐标记录到访，使用 0.1 m 固定坐标探针测量局部新增已知面积，适应地图扩展和 origin 移动。地图发生整体坐标修正时仍可能影响估计。
-- 近期目标冷却 30 秒；历史到访持续降权，累计两次低收益后过滤附近目标；局部出现至少 0.20 m² 新证据时解除旧惩罚。不会禁止经公共走廊前往其他分支。
-- 目标结束后最多等待 6 秒取得地图更新。没有有效新地图时收益记为 null，不把未知收益误记成零。
-- 运行记录保存共用参数、每次目标估计收益、实际局部增长、导航结果和行程。当前仍是目标到达/失败/超时后才重新选点。
+- At most 12 approach points per group; known-free-space connectivity, 0.23 m wall clearance and a 0.65 m minimum goal distance are checked first.
+- Visible unknown area is estimated with 72 rays in a 1.5 m window, with rays cut off by known obstacles; it is scored together with travel cost. This is only an occupancy-grid heuristic, not the real sensor information gain, and uses neither signs nor scene ground truth.
+- Visits are recorded in map coordinates, and new local known area is measured with a 0.1 m fixed-coordinate probe, adapting to map growth and origin moves. A whole-map coordinate correction may still affect the estimate.
+- Recent goals get a 30 s cooldown; past visits are continuously down-weighted, and nearby goals are filtered after two cumulative low-gain visits; the old penalty is lifted when at least 0.20 m² of new local evidence appears. Going to other branches through a shared corridor is not forbidden.
+- After a goal ends, the selector waits at most 6 s for a map update. Without a valid new map the gain is recorded as null, so an unknown gain is not mistakenly recorded as zero.
+- The run record saves the shared parameters, each goal's estimated gain, actual local growth, navigation result and travel. A new point is still selected only after the goal arrives/fails/times out.
 
-以后两种策略都调用同一 FrontierSelector 与 FrontierSettings；每次实验建立独立记忆。Proposed 的中途重评估和切换应由未来策略模块决定，不能另用不同评分。正式实验前需用预实验冻结参数。
+Later, both strategies will call the same FrontierSelector and FrontierSettings; each experiment builds its own memory. Proposed's mid-course reassessment and switching should be decided by the future strategy module, and must not use a different score. Parameters need to be frozen with pilots before the formal experiments.
 
-## 验证结果
+## Validation results
 
-17 项自动测试通过，包含旧安全/可达性测试、墙体遮挡、地图扩展后访问证据一致性、近点替代、冷却重试、低收益历史持久化/新证据释放、缺少地图更新不算零收益，以及真实停滞地图回放。
+17 automated tests passed, including the old safety/reachability tests, wall occlusion, consistency of visit evidence after map growth, nearby-point substitution, cooldown retry, persistence of low-gain history/release by new evidence, a missing map update not counting as zero gain, and replay of the real stalled map.
 
-| 指标 | 修改前成功记录 frontier_tf_margin2 | 最终版本 shared_frontier2 |
+| Metric | Successful record before the change, frontier_tf_margin2 | Final version, shared_frontier2 |
 |---|---:|---:|
-| 自然结束耗时 | 264.98 s | 190.50 s |
-| 里程计总行程 | 42.88 m | 21.20 m |
-| 导航目标 | 18 成功 / 18 | 8 成功、1 超时取消 / 9 |
-| TF 导航错误 | 0 | 0 |
-| 活动目标重叠 | 0 | 0 |
-| 机器人中心可达区域已知覆盖率 | 100% | 100% |
-| 全部室内已知覆盖率 | 99.82% | 99.26% |
-| 室内残余未知面积 | 0.0375 m² | 0.1525 m² |
-| 定位 RMSE | 2.73 cm | 2.74 cm |
-| 再次经过栅格的路线占比 | 64.45% | 25.78% |
-| 目标位于此前目标 0.65 m 内的次数 | 8 | 0 |
+| Time to natural end | 264.98 s | 190.50 s |
+| Total odometry travel | 42.88 m | 21.20 m |
+| Navigation goals | 18 succeeded / 18 | 8 succeeded, 1 timed out and cancelled / 9 |
+| TF navigation errors | 0 | 0 |
+| Overlapping active goals | 0 | 0 |
+| Known coverage of the area reachable by the robot centre | 100% | 100% |
+| Known coverage of all indoor area | 99.82% | 99.26% |
+| Indoor residual unknown area | 0.0375 m² | 0.1525 m² |
+| Localization RMSE | 2.73 cm | 2.74 cm |
+| Share of the route passing through cells again | 64.45% | 25.78% |
+| Number of goals within 0.65 m of an earlier goal | 8 | 0 |
 
-最终版约少走 50.6%，总时间约少 28.1%；这是已有旧记录与本轮记录的描述性比较，不是固定测量噪声种子的正式配对实验。运行时图形客户端设置及系统负载也不完全相同；不能将此比例推广为算法保证。覆盖率略降，残余位于贴墙处，没有漏掉本次评估定义下的可达中心区域。
+The final version travelled about 50.6% less and took about 28.1% less total time; this is a descriptive comparison between an existing old record and this round's record, not a formal paired experiment with fixed measurement-noise seeds. The graphical client settings and system load during the runs were also not exactly the same; these ratios cannot be generalised into an algorithmic guarantee. Coverage dropped slightly, with the residual along the walls; no part of the reachable centre region as defined in this evaluation was missed.
 
-最终版 8 次成功到访都有至少 0.12 m² 局部新增已知面积。一次目标在 60 秒后超时取消、取消获确认，随后继续其他目标；该失败到访没有新增局部信息，未隐去，也不能称“完全无无效行为”。原因尚未充分定位，日志没有 TF 外推故障证据。最后在三个不同地图回调中 raw_frontier=0 后自然停止；不是耗尽 600 秒预算。结束后 /odom 一次采样的全部线速度和角速度均为零。
+All 8 successful visits in the final version had at least 0.12 m² of new local known area. One goal timed out and was cancelled after 60 s, the cancellation was acknowledged, and the run continued with other goals; this failed visit added no local information, is not hidden, and means one cannot claim "no inefficient behaviour at all". The cause has not been fully located, and the log shows no evidence of a TF extrapolation fault. The run finally stopped naturally after raw_frontier=0 in three different map callbacks; it did not use up the 600 s budget. After the end, a single /odom sample showed all linear and angular velocities at zero.
 
-定位精度来自 186 个与 Gazebo 真值相差不超过 0.3 模拟秒的匹配样本，最大位置误差 7.62 cm；已观测墙体误差 95 分位 5.59 cm。固定出生对齐 world_x=map_x-2、world_y=map_y，不做拟合。真值仅用于独立评估。
+Localization accuracy comes from 186 samples matched to Gazebo ground truth within 0.3 simulated seconds, with a maximum position error of 7.62 cm; the 95th percentile of the observed-wall error is 5.59 cm. Fixed spawn alignment world_x=map_x-2, world_y=map_y, without fitting. Ground truth is used only for independent evaluation.
 
-## 指标定义与边界
+## Metric definitions and limits
 
-覆盖率以 A 场景墙体几何按 0.05 m 网格栅格化，出生点所在封闭室内自由区域为分母；可达中心区域额外要求距墙至少 0.23 m 且与起点连通。地图坐标误差、栅格对齐影响贴墙小块；算法地图内没有 Frontier 不等于每个真实空间点均被观测。
+Coverage rasterises the wall geometry of A's scene on a 0.05 m grid, with the enclosed indoor free region containing the spawn point as the denominator; the reachable centre region additionally requires at least 0.23 m from walls and connectivity with the start point. Map coordinate errors and grid alignment affect small wall-adjacent patches; no frontier in the algorithm's map does not mean every real point in space has been observed.
 
-再次经过栅格的路线占比：将约 1 Hz SLAM 轨迹插值，以 0.25 m 栅格、两次进入间隔至少 5 秒统计路程。包含必要折返，不能直接称作“无效重复率”。局部低收益指标只在收到有效新地图的已完成到访中判定，阈值为新增 0.12 m²；旧运行没有这项记录，数据为 null，而不是零。
+Share of the route passing through cells again: the roughly 1 Hz SLAM trajectory is interpolated, and travel is counted on a 0.25 m grid with at least 5 s between two entries. This includes necessary back-and-forth and cannot directly be called an "ineffective repetition rate". The local low-gain metric is judged only on completed visits that received a valid new map, with a threshold of 0.12 m² new; old runs have no such record, so the data are null, not zero.
 
-首次完整试跑 shared_frontier1 也保留：186.02 秒自然结束、25.06 m、8 成功及 1 超时取消、可达中心覆盖 100%、室内 98.93%。该次发现“缺少地图更新误记零收益”的记录问题后修正，再运行最终版。其无 GUI 真值订阅没有收到消息，不能报告该次定位 RMSE；空真值文件中的零行程不是机器人未移动。最终版恢复带 Gazebo 客户端的测试设置，真值记录正常。
+The first full trial run shared_frontier1 is also kept: ended naturally at 186.02 s, 25.06 m, 8 succeeded and 1 timed out and cancelled, reachable centre coverage 100%, indoor 98.93%. That run revealed the recording issue of "a missing map update recorded as zero gain", which was fixed before running the final version. Its GUI-less ground-truth subscription received no messages, so that run's localization RMSE cannot be reported; the zero travel in the empty ground-truth file does not mean the robot did not move. The final version restored the test setup with the Gazebo client, and ground truth was recorded normally.
 
-## 文件与复现
+## Files and reproduction
 
-- [共用模块](../../03_src/frontiers/frontier_selector.py)、[候选生成](../../03_src/frontiers/frontier_core.py)、[运行说明与接口](../../03_src/frontiers/README.md)
-- [最终运行记录](shared_frontier2/run.json)、[精度与导航指标](shared_frontier2/evaluation.json)、[覆盖率](shared_frontier2/final_coverage.json)、[路线指标](shared_frontier2/efficiency.json)
-- [轨迹与地图图像](shared_frontier2/validation.png)、[覆盖图](shared_frontier2/final_coverage.png)
-- [实际 TF 参数](shared_frontier2/parameters.json)、[源码散列](shared_frontier2/source_hashes.json)。运行目录另保存当时的 core、selector、runner、TF 配置副本和 console/simulation 日志。
-- [首次试跑](shared_frontier1/run.json)、[旧版指标重算](frontier_tf_margin2/efficiency.json)
+- [Shared module](../../03_src/frontiers/frontier_selector.py), [candidate generation](../../03_src/frontiers/frontier_core.py), [run instructions and interfaces](../../03_src/frontiers/README.md)
+- [Final run record](shared_frontier2/run.json), [accuracy and navigation metrics](shared_frontier2/evaluation.json), [coverage](shared_frontier2/final_coverage.json), [route metrics](shared_frontier2/efficiency.json)
+- [Trajectory and map image](shared_frontier2/validation.png), [coverage map](shared_frontier2/final_coverage.png)
+- [Actual TF parameters](shared_frontier2/parameters.json), [source hashes](shared_frontier2/source_hashes.json). The run directory also stores copies of the core, selector, runner and TF configuration at the time, and the console/simulation logs.
+- [First trial run](shared_frontier1/run.json), [recomputed metrics of the old version](frontier_tf_margin2/efficiency.json)
 
-验证命令使用 README 的独立场景入口，分别使用域 93/94，最终域 94 的 GZ_PARTITION=ir_shared_frontier2；顺序测试参数 --budget 600 --goal-timeout 60。没有在同一个机器人上并行发目标，没有修改正在显示的原域 88 演示场景。验证结束后关闭本轮独立场景。
+The validation commands used the README's separate scene entry point with domains 93/94, the final domain 94 with GZ_PARTITION=ir_shared_frontier2; the sequential test parameters were --budget 600 --goal-timeout 60. Goals were never sent in parallel to the same robot, and the original domain-88 demo scene on display was not modified. This round's separate scenes were shut down after validation.

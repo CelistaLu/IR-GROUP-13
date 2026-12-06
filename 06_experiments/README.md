@@ -1,9 +1,9 @@
-# 实验记录
+# Experiment Records
 
-计划共 36 次运行：3 种布局（分支房间、环路、受阻分支）× 2 个起点 × 3 个测量噪声种子 × 2 种策略。
-配对运行共享标志位置/朝向、起点、种子和共同配置。正式运行前冻结阈值。
+36 runs are planned in total: 3 layouts (branch rooms, loop, blocked branch) × 2 start points × 3 measurement-noise seeds × 2 strategies.
+Paired runs share sign positions/orientations, start point, seed and common configuration. Thresholds are frozen before the formal runs.
 
-run_records 存每次运行的记录，logs 存日志或日志位置索引。建议使用同一 pair_id 关联两策略。
-记录 unique correct targets、首次确认时间、完成率、完成时间/距离、目标位置误差，并补充覆盖率、失败和切换次数。指标汇总与绘图由 D 主导，C 提供状态及事件证据。
+run_records stores the record of each run, and logs stores logs or an index of log locations. Using the same pair_id to link the two strategies is recommended.
+Record unique correct targets, first confirmation time, completion rate, completion time/distance and target position error, plus coverage, failures and switch counts. Metric aggregation and plotting are led by D; C provides state and event evidence.
 
-保留失败与未达到阈值的运行；运行时完成不等于评估成功。评估成功需所有 required targets 均被正确识别，并在超时前达到冻结的位置容限。
+Keep failed runs and runs that did not reach thresholds; runtime completion is not the same as evaluation success. Evaluation success requires all required targets to be correctly identified and to reach the frozen position tolerance before the timeout.

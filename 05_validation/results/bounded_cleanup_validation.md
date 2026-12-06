@@ -1,74 +1,74 @@
-# 按可达区域覆盖验收的补扫成本限制
+# Cleanup cost limits with acceptance by reachable-area coverage
 
-日期：2026-11-14（Europe/London）。用户确认验收标准为“可达区域保持 100%，贴墙覆盖差异如实报告”。在此前附近优先、顺路补扫的基础上，本轮增加成本限制，并用相同配置从出生点复测两张地图。两次实测均达到该覆盖标准，未出现低收益长距离补扫；安全参数保持不变。
+Date: 2026-11-14 (Europe/London). The user confirmed the acceptance criterion as "the reachable area stays at 100%, and wall-adjacent coverage differences are reported truthfully". On top of the earlier nearest-first, on-the-way cleanup, this round adds cost limits and retests two maps from the spawn point with the same configuration. Both runs met this coverage criterion with no low-gain long-distance cleanup; the safety parameters were unchanged.
 
-## 新规则
+## New rules
 
-- 对只观察贴近已知障碍的未知边缘的补扫，预期收益小于 0.12 m² 且路径超过 4 m 时跳过。
-- 这类贴墙补扫共用 10 m 行程预算，包含顺路补扫。到访或失败后按实际里程计增量累计；发出下一目标前检查剩余额度。
-- 常规 Frontier 不受这些成本门槛限制。补扫候选若能看见距在线已知障碍至少 0.23 m 的未知格，会标记 `protects_open_unknown=true`，同样不受这两个成本门槛限制，以保守保留开放未知区域的观察机会。该标记是在线估计，不是读取真值后判断可达性。
-- 首先检查安全栅格路径长度，再检查 Nav2 返回的路径长度；拒绝原因写入诊断或 `cleanup_cost_rejected`。导航执行中的重规划可能使实际距离超过估计，10 m 是选点和发出目标前的预算，不是中途强制急停。
-- 原有 0.23 m 通行间距、0.35 m 补扫点障碍间距、保守视线检查、6 次总尝试上限、2 次顺路补扫上限、Nav2 与 TF 配置保持不变。未实现目标检测、任务状态机或两种策略。
+- For cleanup that only observes unknown edges close to known obstacles, it is skipped when the expected gain is below 0.12 m² and the path is longer than 4 m.
+- This wall-adjacent cleanup shares a 10 m travel budget, including on-the-way cleanup. After a visit or failure, the actual odometry increment is accumulated; the remaining budget is checked before the next goal is sent.
+- Ordinary frontiers are not subject to these cost thresholds. A cleanup candidate that can see unknown cells at least 0.23 m from online known obstacles is marked `protects_open_unknown=true` and is likewise exempt from these two cost thresholds, conservatively keeping the chance to observe open unknown areas. This flag is an online estimate, not a reachability judgement made by reading ground truth.
+- The safety-grid path length is checked first, then the path length returned by Nav2; rejection reasons are written to diagnostics or `cleanup_cost_rejected`. Replanning during navigation may make the actual distance exceed the estimate; 10 m is a budget checked at point selection and before sending a goal, not a forced emergency stop mid-way.
+- The original 0.23 m traversal clearance, 0.35 m cleanup-point obstacle clearance, conservative line-of-sight check, cap of 6 total attempts, cap of 2 on-the-way cleanups, and the Nav2 and TF configuration are unchanged. Target detection, the mission state machine and the two strategies are not implemented.
 
-停止原因 `cleanup_cost_limit` 不表示完成覆盖，必须独立评估。本轮未把未知格填成自由，也未用真值选择探索目标。
+The stop reason `cleanup_cost_limit` does not mean coverage is complete and must be evaluated independently. This round did not fill unknown cells as free, nor use ground truth to choose exploration goals.
 
-实现见 [共享选择器](../../03_src/frontiers/frontier_selector.py)、[候选生成](../../03_src/frontiers/frontier_cleanup.py)、[Nav2 路径复核与实际里程](../../03_src/frontiers/baseline_explorer.py)。接口及复现命令见 [README](../../03_src/frontiers/README.md)。
+Implementation: [shared selector](../../03_src/frontiers/frontier_selector.py), [candidate generation](../../03_src/frontiers/frontier_cleanup.py), [Nav2 path recheck and actual odometry](../../03_src/frontiers/baseline_explorer.py). Interfaces and reproduction commands are in the [README](../../03_src/frontiers/README.md).
 
-## 本轮结果
+## Results of this round
 
-两图均从 world `(-4.5,0)` 开始在线 SLAM，600 秒墙钟上限、60 秒目标时限。代码和参数在两次之间未修改。未显式固定随机种子，每图本轮一次；这是预实验的描述性比较，不代表所有运行或布局的性能保证。
+Both maps start online SLAM from world `(-4.5,0)`, with a 600 s wall-clock cap and a 60 s goal limit. Code and parameters were not changed between the two runs. Random seeds were not explicitly fixed, and each map was run once this round; this is a descriptive comparison from a pilot and is no performance guarantee for all runs or layouts.
 
-| 指标 | 环形地图 | 带障碍物环形地图 |
+| Metric | Loop map | Loop map with obstacles |
 |---|---:|---:|
-| 可达中心区域覆盖率 | 100% | 100% |
-| 室内覆盖率（含贴墙地面） | 99.7132% | 99.4134% |
-| 室内残余未知面积 | 0.1975 m² | 0.3925 m² |
-| 总行程 | 41.99 m | 56.24 m |
-| 全部补扫行程 | 2.82 m | 6.02 m |
-| 低收益长距离补扫次数 | 0 | 0 |
-| 到停止判断的墙钟时间 | 222.92 s | 271.02 s |
-| 导航成功 / 发出 | 14 / 14 | 16 / 16 |
-| 补扫目标数（其中顺路） | 2（2） | 4（2） |
-| 最终失败 / 取消 / 活动目标重叠 | 0 / 0 / 0 | 0 / 0 / 0 |
-| 重复路段占比 | 11.51% | 28.55% |
-| 真值位姿匹配样本 | 221 | 268 |
-| 位姿 RMSE | 3.74 cm | 3.23 cm |
-| 真值采样最小中心障碍间距 | 28.22 cm | 32.37 cm |
-| 真值样本中低于 23 cm 的比例 | 0% | 0% |
-| 结束后线速度、角速度 | 均为 0 | 均为 0 |
-| 停止原因 | `frontiers_exhausted_after_cleanup` | `cleanup_cost_limit` |
+| Reachable centre area coverage | 100% | 100% |
+| Indoor coverage (including floor along walls) | 99.7132% | 99.4134% |
+| Indoor residual unknown area | 0.1975 m² | 0.3925 m² |
+| Total travel | 41.99 m | 56.24 m |
+| Total cleanup travel | 2.82 m | 6.02 m |
+| Number of low-gain long-distance cleanups | 0 | 0 |
+| Wall-clock time to the stop decision | 222.92 s | 271.02 s |
+| Navigations succeeded / sent | 14 / 14 | 16 / 16 |
+| Cleanup goals (of which on the way) | 2 (2) | 4 (2) |
+| Final failures / cancellations / overlapping active goals | 0 / 0 / 0 | 0 / 0 / 0 |
+| Share of repeated path segments | 11.51% | 28.55% |
+| Ground-truth pose matched samples | 221 | 268 |
+| Pose RMSE | 3.74 cm | 3.23 cm |
+| Minimum centre-to-obstacle clearance in ground-truth samples | 28.22 cm | 32.37 cm |
+| Share of ground-truth samples below 23 cm | 0% | 0% |
+| Linear and angular velocity after the end | Both 0 | Both 0 |
+| Stop reason | `frontiers_exhausted_after_cleanup` | `cleanup_cost_limit` |
 
-低收益长距离补扫沿用前一轮口径：实际行程至少 5 m、局部新增已知面积小于 0.12 m²。重复路段统计包含必要回程，不等同于浪费。安全结果为采样中心距离，不能扩展为连续车体扫掠碰撞证明。
+Low-gain long-distance cleanup follows the previous round's definition: actual travel at least 5 m and new local known area below 0.12 m². The repeated-segment statistic includes necessary return trips and is not the same as waste. The safety result is the sampled centre distance and cannot be extended to a proof of collision-free continuous body sweep.
 
-环形图残余未知距参考障碍边界最多约 1.77 cm；障碍物图约 91.1% 的残余未知在障碍边界 10 cm 内，最大约 12.03 cm。两者均无参考可达中心区域未知格。覆盖口径保持固定出生点对齐、0.05 m 栅格、剔除中心封闭岛和静态障碍物；已知包含自由格与占据格，不等于地图分类准确率。
+On the loop map the residual unknown area is at most about 1.77 cm from the reference obstacle boundary; on the obstacle map about 91.1% of the residual unknown area is within 10 cm of an obstacle boundary, with a maximum of about 12.03 cm. Neither has unknown cells in the reference reachable centre area. The coverage measure keeps fixed spawn alignment, a 0.05 m grid, and excludes the enclosed central island and static obstacles; "known" includes free and occupied cells and does not equal map classification accuracy.
 
-## 与已有版本比较
+## Comparison with earlier versions
 
-| 补扫行程 | 最初验证版本 | 上一版附近优先/顺路补扫 | 本轮成本限制版 |
+| Cleanup travel | First validated version | Previous nearest-first/on-the-way cleanup | This round's cost-limited version |
 |---|---:|---:|---:|
-| 环形图 | 12.03 m | 2.84 / 19.36 m（两次） | 2.82 m |
-| 障碍物图 | 33.27 m | 12.96 m | 6.02 m |
+| Loop map | 12.03 m | 2.84 / 19.36 m (two runs) | 2.82 m |
+| Obstacle map | 33.27 m | 12.96 m | 6.02 m |
 
-相对最初记录，本次环形图和障碍物图的补扫行程分别减少约 76.6% / 81.9%；总行程从 43.13 / 84.19 m 变为 41.99 / 56.24 m。相对上一版，障碍物补扫行程 12.96→6.02 m，但其重复路段占比由 24.91% 增至 28.55%；不同指标不一定同时改善，不能只报告有利项。
+Compared with the first records, the cleanup travel on the loop map and the obstacle map dropped by about 76.6% / 81.9% respectively; total travel went from 43.13 / 84.19 m to 41.99 / 56.24 m. Compared with the previous version, obstacle-map cleanup travel went 12.96→6.02 m, but its share of repeated segments rose from 24.91% to 28.55%; different metrics do not necessarily improve together, and one cannot report only the favourable ones.
 
-室内覆盖也未统一上升：最初环形图为 99.96%，本次为 99.71%，按用户确认口径如实保留；障碍物图最初为 99.10%，本次为 99.41%。可达区域在这些记录中均为 100%。前一版所有较差结果仍保留在 [历史报告](cleanup_efficiency_validation.md)，最初版本见 [两图报告](two_layouts_validation.md)。
+Indoor coverage did not rise uniformly either: the loop map was initially 99.96% and is 99.71% this time, kept truthfully under the criterion the user confirmed; the obstacle map was initially 99.10% and is 99.41% this time. The reachable area was 100% in all these records. All worse results of the previous version are kept in the [historical report](cleanup_efficiency_validation.md), and the first version is in the [two-map report](two_layouts_validation.md).
 
-障碍物实跑在收尾时过滤了 7 个成本不合适的候选，先完成近处观察，最终因成本限制结束且独立可达覆盖为 100%。过滤数是同次候选集合的数量，重复检查不能累计解释为 21 个不同目标。环形实跑末段没有可行补扫候选，未触发末段成本过滤，不能把该次行程变化全部归因于新门槛。
+At the end of the obstacle-map run, 7 candidates with unsuitable cost were filtered out; nearby observation was done first, and the run finally ended because of the cost limit with independent reachable coverage at 100%. The filtered count is the number in the same candidate set; repeated checks cannot be added up and interpreted as 21 different goals. At the end of the loop-map run there were no feasible cleanup candidates, so the end-phase cost filter was not triggered, and the change in that run's travel cannot be attributed entirely to the new thresholds.
 
-独立历史地图回放中，上版环形图两个约 13.15 / 13.75 m、预期收益约 0.02 m² 的候选被识别为贴墙低收益长途并过滤，见 [回放数据](bounded_cleanup_inputs/historical_replay.json)。
+In a separate replay of historical maps, two candidates on the previous version's loop map, about 13.15 / 13.75 m away with expected gains of about 0.02 m², were identified as wall-adjacent low-gain long trips and filtered out; see the [replay data](bounded_cleanup_inputs/historical_replay.json).
 
-## 检查、异常与证据
+## Checks, anomalies and evidence
 
-41 项检查通过，包括实际距离预算累计、开放未知区域保护、常规探索不受补扫成本限制、Nav2 路径比初估更长时再次拒绝，以及历史长途回放。两个旧回放原先要求无条件保留远处候选，按用户新口径改为检查安全几何仍保留、低收益远处观察可被成本规则跳过。
+41 checks passed, including accumulation of the actual distance budget, protection of open unknown areas, ordinary exploration not being subject to cleanup cost limits, rejecting again when the Nav2 path is longer than the initial estimate, and replay of historical long trips. Two old replays originally required distant candidates to be kept unconditionally; under the user's new criterion they were changed to check that safe geometry is still kept and that low-gain distant observation can be skipped by the cost rule.
 
-参数服务确认两图实际加载相同仿真时间与 TF 修复。导航运行阶段两图均无 TF 外推错误；障碍物日志仍有 2500 条 `worldToMap failed`，本次未造成目标失败，未把它写成已修复。环形图结束速度第一次 2 秒订阅没有收到消息，延长等待后得到 30 个样本并确认速度为零。
+The parameter service confirmed that both maps actually loaded the same simulation time and TF fix. Neither map had TF extrapolation errors during navigation; the obstacle-map log still has 2500 `worldToMap failed` lines, which did not cause goal failures this time and are not written up as fixed. For the loop map's end velocity, the first 2 s subscription received no message; after a longer wait, 30 samples were received and confirmed zero velocity.
 
-- [统一条件](bounded_cleanup_inputs/protocol.json)、[源码参数校验](bounded_cleanup_inputs/sha256.json)、[七次历史与当前结果的完整比较](bounded_cleanup_comparison.json)。
-- 环形图：[运行](bounded_loop/run.json)、[覆盖与精度指标](bounded_loop/final_layout_evaluation.json)、[效率](bounded_loop/efficiency.json)、[真值](bounded_loop_truth.jsonl)、[TF 参数](bounded_loop/tf_parameters.json)、[停止速度](bounded_loop/stopped_velocity.json)、[日志诊断](bounded_loop/scene_diagnostics.json)。
-- 障碍物图：[运行](bounded_obstacles/run.json)、[覆盖与精度指标](bounded_obstacles/final_layout_evaluation.json)、[效率](bounded_obstacles/efficiency.json)、[真值](bounded_obstacles_truth.jsonl)、[TF 参数](bounded_obstacles/tf_parameters.json)、[停止速度](bounded_obstacles/stopped_velocity.json)、[日志诊断](bounded_obstacles/scene_diagnostics.json)。
+- [Unified conditions](bounded_cleanup_inputs/protocol.json), [source and parameter checks](bounded_cleanup_inputs/sha256.json), [full comparison of seven historical and current results](bounded_cleanup_comparison.json).
+- Loop map: [run](bounded_loop/run.json), [coverage and accuracy metrics](bounded_loop/final_layout_evaluation.json), [efficiency](bounded_loop/efficiency.json), [ground truth](bounded_loop_truth.jsonl), [TF parameters](bounded_loop/tf_parameters.json), [stop velocity](bounded_loop/stopped_velocity.json), [log diagnostics](bounded_loop/scene_diagnostics.json).
+- Obstacle map: [run](bounded_obstacles/run.json), [coverage and accuracy metrics](bounded_obstacles/final_layout_evaluation.json), [efficiency](bounded_obstacles/efficiency.json), [ground truth](bounded_obstacles_truth.jsonl), [TF parameters](bounded_obstacles/tf_parameters.json), [stop velocity](bounded_obstacles/stopped_velocity.json), [log diagnostics](bounded_obstacles/scene_diagnostics.json).
 
-![环形图覆盖与轨迹](bounded_loop/final_layout.png)
+![Loop map coverage and trajectory](bounded_loop/final_layout.png)
 
-![障碍物图覆盖与轨迹](bounded_obstacles/final_layout.png)
+![Obstacle map coverage and trajectory](bounded_obstacles/final_layout.png)
 
-两轮已在 Gazebo/RViz 展示。最后保留障碍物图窗口，探索器与真值记录已结束，机器人停止。本轮是本机仿真验证，未测试实体机器人。
+Both rounds were shown in Gazebo/RViz. The obstacle-map window was kept at the end; the explorer and ground-truth recording have ended and the robot has stopped. This round is local simulation validation; no physical robot was tested.

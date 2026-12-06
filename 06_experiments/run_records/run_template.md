@@ -1,15 +1,14 @@
-# 运行记录模板
+# Run record template
 
-- run_id / pair_id：
-- 策略：
-- 布局 / 起点 / 种子：
-- 标志位置与朝向配置：
-- 代码版本 / 冻结配置版本：
-- 起止时间：
-- 运行时完成状态 / 终止原因：
-- 已登记 ID 和位置记录路径：
-- 切换次数与事件日志：
-- 地图 / 图像 / 轨迹路径：
-- 独立评估结果（由评估流程填写）：
-- 异常与备注：
-
+- run_id / pair_id:
+- Strategy:
+- Layout / start point / seed:
+- Sign position and orientation configuration:
+- Code version / frozen configuration version:
+- Start and end time:
+- Run-time completion status / termination reason:
+- Registered IDs and path to position records:
+- Number of switches and event log:
+- Map / image / trajectory paths:
+- Independent evaluation result (filled in by the evaluation process):
+- Anomalies and notes:

@@ -1,12 +1,11 @@
-# 验证记录模板
+# Validation record template
 
-- 用例：
-- 日期及执行人：
-- 代码/配置版本：
-- 输入及复现步骤：
-- 预期结果：
-- 实际结果：
-- 通过/失败：
-- 日志及证据路径：
-- 问题与后续处理：
-
+- Case:
+- Date and executed by:
+- Code/configuration version:
+- Inputs and reproduction steps:
+- Expected result:
+- Actual result:
+- Pass/fail:
+- Log and evidence paths:
+- Issues and follow-up:

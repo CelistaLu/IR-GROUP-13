@@ -1,42 +1,42 @@
-# pilot 结果复核（2026-11-30）
+# Pilot results review (2026-11-30)
 
-只读离线分析，没有重新运行仿真，也没有修改任何源码或运行数据。真值只用于评估。
+Read-only offline analysis: no simulation was rerun, and no source code or run data was modified. Ground truth is used only for evaluation.
 
-## 1. loop Proposed 第 1 局：2.1 m 误差和 0/6 合格视角都来自 SLAM 跳变，不是斜角误检
+## 1. loop Proposed run 1: the 2.1 m error and 0/6 qualified views both come from a SLAM jump, not oblique false detections
 
-- map→odom 在任务 261.2 s 跳了 2.54 m（−3.1°），279 s 时达到峰值 2.72 m。同一时刻，切换后的导航以 Nav2 103 中止。
-- 3 次准确登记都在跳变前（误差 0.015 / 0.045 / 0.069 m），3 次误差大的登记都在跳变后。用跳变前的 map→odom 把每条观测换回原坐标系后（`split_registrations_output.txt`）：
-  - C_EXIT_2：从距 exit_01 2.35 m 变为 0.23 m。它是第二块 EXIT（exit_01），不是 exit_00 的重复登记；真值文件把它配到 exit_00，是因为位置被整体推偏了约 2.6 m。
-  - C_ELECTRIC_2：从 1.61 m 变为 0.13 m（electric_04）。
-  - C_VALVE_2：从 0.53 m 变为 0.34 m（valve_03），这是唯一一次真正的重复登记。剩余偏差估计来自之后约 260 s 的里程计漂移。
-  - 这三次登记使用的观测，拍摄距离为 1.0–1.3 m，入射角为 1–32°，属于正常视角。
-- 这一局实际找到了 5 块不同的牌子，缺 valve_02；一块牌子被重复登记，所以在线判定为 6/6 完成是错的。
-- 0/6 合格视角（`goodview_breakdown_output.txt`）：这一局最终地图与 Baseline 第 1 局相比，只有 28% 的障碍格能在 0.10 m 内对上（Baseline 两局之间为 88%），障碍格数是正常地图的近两倍，说明地图出现了重影。评估要用这张地图检查视线遮挡，所以只取跳变前的画面也是 0/6；不查遮挡、只看几何时是 2/6。0/6 反映的是评估被变形的地图拖累，不是相机真的没看到。
-- Proposed 第 2 局在 486 s 也有 1.03 m 跳变，最终地图也变形（39%）。但那次切换发生在 222–224 s，和跳变无关。两局 Baseline 都没有明显跳变（最大 0.18 m）。目前样本太少，不能把跳变归因于策略。
+- map→odom jumped by 2.54 m (−3.1°) at mission time 261.2 s and peaked at 2.72 m at 279 s. At the same moment, the navigation after the switch aborted with Nav2 103.
+- The 3 accurate registrations were all before the jump (errors 0.015 / 0.045 / 0.069 m), and the 3 registrations with large errors were all after it. After transforming each observation back to the original frame using the pre-jump map→odom (`split_registrations_output.txt`):
+  - C_EXIT_2: from 2.35 m away from exit_01 to 0.23 m. It is the second EXIT (exit_01), not a duplicate registration of exit_00; the ground-truth file matched it to exit_00 because the position had been shifted as a whole by about 2.6 m.
+  - C_ELECTRIC_2: from 1.61 m to 0.13 m (electric_04).
+  - C_VALVE_2: from 0.53 m to 0.34 m (valve_03); this is the only true duplicate registration. The remaining offset is estimated to come from about 260 s of subsequent odometry drift.
+  - The observations used by these three registrations were taken at 1.0–1.3 m with incidence angles of 1–32°, which are normal viewing angles.
+- This run actually found 5 different signs and missed valve_02; one sign was registered twice, so the online verdict of 6/6 complete is wrong.
+- 0/6 qualified views (`goodview_breakdown_output.txt`): compared with Baseline run 1, only 28% of obstacle cells in this run's final map match within 0.10 m (88% between the two Baseline runs), and the number of obstacle cells is nearly twice that of a normal map, indicating ghosting in the map. The evaluation uses this map to check line-of-sight occlusion, so even taking only pre-jump frames gives 0/6; without the occlusion check, geometry alone gives 2/6. 0/6 reflects the evaluation being dragged down by the distorted map, not the camera actually failing to see the signs.
+- Proposed run 2 also had a 1.03 m jump at 486 s, and its final map is also distorted (39%). But that switch happened at 222–224 s and is unrelated to the jump. Neither Baseline run had a significant jump (maximum 0.18 m). The sample is currently too small to attribute the jumps to the strategy.
 
-## 2. 正对牌子时检测不到：A 的 unique_pose 两解拒绝，关键是入射角和距离
+## 2. No detection when facing a sign square-on: A's unique_pose rejects two solutions; incidence angle and distance are the key
 
-- A 的 `unique_pose` 用 `solvePnPGeneric(SOLVEPNP_IPPE)` 求解，要求恰好只有 1 个解满足重投影误差 ≤ 2.0 px 且深度为正。角点来自 `approxPolyDP`，是整像素。
-- 离线调用 A 的原函数（`ippe_frontal_probe_output.txt`）：
-  - 牌子正对机器人时，1.4 m 处只有 2% 被接受，2.0 m 为 0%；
-  - 牌子相对视线斜 10° 时，1.4 m 处 100% 被接受；1.8 m 要斜 20°、2.0 m 要 30°、2.5 m 要 40° 才全部接受；
-  - 只转动相机（偏角重试）时，牌子仍然正对视线，1.4 m 处只有 7–14% 被接受。
-- 用 7 局没有 SLAM 跳变的运行，统计每帧画面中应能看到的真值牌子（`detection_rate_by_view_output.txt`，不考虑遮挡，所以是下限）：
-  - 1.6–3.0 m 且入射角 < 10°：683 帧，0 帧检到；
-  - 1.2–1.6 m：入射角 0–10° 时检到 24%，10–20° 时检到 90%；
-  - 1.6–2.0 m、入射角 20–30°：95%；2.0–2.5 m、入射角 30–60°：85%。
-- 所以 branch 上的结果差异，是因为停靠位置正对 EXIT。偏角重试能不能成功，取决于静止时角点取整的偶然结果，和策略无关。
+- A's `unique_pose` solves with `solvePnPGeneric(SOLVEPNP_IPPE)` and requires exactly 1 solution with reprojection error ≤ 2.0 px and positive depth. The corners come from `approxPolyDP` and are whole pixels.
+- Calling A's original function offline (`ippe_frontal_probe_output.txt`):
+  - With the sign facing the robot square-on, only 2% are accepted at 1.4 m and 0% at 2.0 m;
+  - With the sign tilted 10° relative to the line of sight, 100% are accepted at 1.4 m; full acceptance needs 20° at 1.8 m, 30° at 2.0 m and 40° at 2.5 m;
+  - Turning only the camera (yaw-offset retry) still leaves the sign square-on to the line of sight, and only 7–14% are accepted at 1.4 m.
+- Using the 7 runs without a SLAM jump, counting the ground-truth signs that should be visible in each frame (`detection_rate_by_view_output.txt`; occlusion not considered, so this is a lower bound):
+  - 1.6–3.0 m with incidence angle < 10°: 683 frames, 0 detected;
+  - 1.2–1.6 m: 24% detected at incidence 0–10°, 90% at 10–20°;
+  - 1.6–2.0 m with incidence 20–30°: 95%; 2.0–2.5 m with incidence 30–60°: 85%.
+- So the difference in results on branch comes from the stopping position facing EXIT square-on. Whether a yaw-offset retry succeeds depends on the chance outcome of corner rounding while stationary and is unrelated to the strategy.
 
-## 3. SLAM 跳变的触发原因（补充核查）
+## 3. What triggered the SLAM jumps (supplementary check)
 
-- 回环证据：slam_toolbox 默认不在 INFO 级打印回环，但每次回环之后都会调用 Ceres 做位姿图优化，Ceres 每次求解都会打出 `preprocessor.cc:67 ... num_threads` 警告。把 launch.log 中这些行的时间换算为任务时间（墙钟与仿真时间的对应关系取自 mission.log）：
-  - loop_proposed_01：255.6–261.0 s 连续 21 次求解，随后 261.4 s 检测到 2.54 m 跳变；465.8 s 的 1.25 m 回跳前后没有求解，应为扫描匹配在已变形的地图上做的修正。
-  - loop_proposed_02：485.6、486.2 s 两次求解，随后 486.6 s 检测到跳变。
-  - loop_baseline_02：共 48 次求解（309–337 s、486 s、500–504 s、534 s），2 s 内 map→odom 最大变化只有 0.29 m，最终地图与 baseline_01 吻合 88%，属于正确的回环。
-  - 其余 6 局没有求解记录。
-- 跳变时机器人在做什么（C 的动作记录、cmd_vel、B 记录的里程计速度）：三次都在正常向前导航，线速度 0.18–0.46 m/s，角速度不超过 0.47–0.71 rad/s，不是原地扫描、急转或急停。baseline_02 做正确回环时角速度更高（0.68–0.79 rad/s），也没有出问题。"转得太快、扫描匹配丢锁"的假设不成立。
-- 感知相似度（`slam_aliasing_check.py`，输出见 `slam_aliasing_check_output.txt`）：在 baseline_01 的地图上，从真实位姿和 SLAM 跳到的位姿各模拟一圈 360 线激光：
-  - 261 s：两处相距 2.52 m，测距相差小于 0.2 m 的射线占 49%；同距离、其他方向的偏移，中位数为 12%，最高 18%。说明两条平行走廊在激光里很难区分，与回环误匹配一致。
-  - 486 s：44%，对照中位数为 4%，但有一个方向达到 43%，证据较弱。
-- 参数：B 的 SLAM 配置没有设置回环参数，所以使用 slam_toolbox 2.8.5 的默认值（loop_search_maximum_distance 3.0、loop_match_minimum_response_coarse 0.35 / fine 0.45、loop_match_minimum_chain_size 10）。但它把 minimum_travel_distance / heading 设为 0.05 m / 0.05 rad（默认 0.5 / 0.5），位姿图节点密了约 10 倍，尝试回环的次数也随之增加（这是推断）。运行时的 slam_actual_params.log 为空，参数查询失败，所以上述数值取自配置文件。
-- 结论：两次大跳变都由回环优化直接触发，其中 261 s 那次有较强的感知混淆证据。跳变与原地旋转无关。目前只有 4 局 loop，跳变只出现在 2 局 Proposed 中，但 baseline_02 也做过回环（而且是正确的），所以还不能把跳变归因于策略。
+- Loop-closure evidence: slam_toolbox does not print loop closures at INFO level by default, but after every loop closure it calls Ceres for pose-graph optimisation, and every Ceres solve prints a `preprocessor.cc:67 ... num_threads` warning. Converting the times of these lines in launch.log to mission time (the wall-clock to simulation-time mapping is taken from mission.log):
+  - loop_proposed_01: 21 consecutive solves at 255.6–261.0 s, followed by a 2.54 m jump detected at 261.4 s; there were no solves around the 1.25 m jump-back at 465.8 s, which should be a correction made by scan matching on the already distorted map.
+  - loop_proposed_02: two solves at 485.6 and 486.2 s, followed by a jump detected at 486.6 s.
+  - loop_baseline_02: 48 solves in total (309–337 s, 486 s, 500–504 s, 534 s); the maximum change of map→odom within 2 s was only 0.29 m, and the final map matches baseline_01 at 88%, so these were correct loop closures.
+  - The other 6 runs have no solve records.
+- What the robot was doing at the jumps (C's action records, cmd_vel, odometry velocity recorded by B): all three times it was navigating forward normally, with linear velocity 0.18–0.46 m/s and angular velocity no more than 0.47–0.71 rad/s; it was not sweeping in place, turning sharply or braking hard. baseline_02 had higher angular velocity (0.68–0.79 rad/s) during its correct loop closures without problems. The hypothesis "turning too fast, scan matching lost lock" does not hold.
+- Perceptual similarity (`slam_aliasing_check.py`, output in `slam_aliasing_check_output.txt`): on baseline_01's map, a 360-beam laser scan was simulated from both the true pose and the pose SLAM jumped to:
+  - 261 s: the two places are 2.52 m apart, and 49% of rays differ in range by less than 0.2 m; for offsets of the same distance in other directions, the median is 12% and the maximum 18%. This shows that the two parallel corridors are hard to tell apart in the laser, consistent with a false loop-closure match.
+  - 486 s: 44%, with a control median of 4%, but one direction reached 43%, so the evidence is weaker.
+- Parameters: B's SLAM configuration does not set loop-closure parameters, so the slam_toolbox 2.8.5 defaults are used (loop_search_maximum_distance 3.0, loop_match_minimum_response_coarse 0.35 / fine 0.45, loop_match_minimum_chain_size 10). But it sets minimum_travel_distance / heading to 0.05 m / 0.05 rad (default 0.5 / 0.5), making pose-graph nodes about 10 times denser and increasing the number of loop-closure attempts accordingly (this is an inference). The runtime slam_actual_params.log is empty because the parameter query failed, so the values above are taken from the configuration file.
+- Conclusion: both large jumps were directly triggered by loop-closure optimisation, and the one at 261 s has strong evidence of perceptual aliasing. The jumps are unrelated to in-place rotation. There are only 4 loop runs so far, and jumps appeared only in the 2 Proposed runs, but baseline_02 also performed loop closures (correct ones), so the jumps cannot yet be attributed to the strategy.

@@ -1,85 +1,85 @@
-# 接口填写表（给 A 和 B）
+# Interface form (for A and B)
 
-填写人：A（相机识别、Nav2 集成）、B（里程计、SLAM/TF、目标地图坐标）
-发起人：C（探索、任务状态机、目标登记）
+To be filled in by: A (camera recognition, Nav2 integration), B (odometry, SLAM/TF, target map coordinates)
+Initiated by: C (exploration, mission state machine, target registration)
 
-## 这份表是做什么的
+## What this form is for
 
-我的任务状态机需要接收你们的数据，才能在仿真里真正找牌子。请在每一行的“你的回答”里填写。
-还没想好的可以写“待定”，但请尽量给出预计能定下来的时间。
+My mission state machine needs to receive your data before it can actually find signs in the simulation. Please fill in "Your answer" in each row.
+If you have not decided yet, you can write "TBD", but please try to give an estimated time by which it can be settled.
 
-## 第 1 部分：共同约定（A 和 B 都看）
+## Part 1: Shared conventions (for both A and B)
 
-| 编号 | 问题 | 你的回答 |
+| No. | Question | Your answer |
 | --- | --- | --- |
-| 1.1 | 牌子用哪种？仿真里现在是 ELECTRIC / VALVE / EXIT 图片牌子，proposal 写的是 ArUco | |
-| 1.2 | 牌子 ID 是整数还是文字？ | |
-| 1.3 | 每次任务要找的 ID 列表由谁提供、怎么给我？ | |
-| 1.4 | 时间用哪个时钟？ | |
-| 1.5 | 坐标系名称 | |
-| 1.6 | 数据流向选哪种？(a) A 发检测给 B，B 算出地图坐标后发给 C，C 只听 B；(b) A 和 B 各自发给 C，C 自己配对 | |
+| 1.1 | Which kind of sign is used? The simulation currently has ELECTRIC / VALVE / EXIT picture signs, while the proposal says ArUco | |
+| 1.2 | Is the sign ID an integer or text? | |
+| 1.3 | Who provides the list of IDs to find in each mission, and how is it given to me? | |
+| 1.4 | Which clock is used for time? | |
+| 1.5 | Coordinate frame names | |
+| 1.6 | Which data flow? (a) A sends detections to B, B computes the map coordinates and sends them to C, C only listens to B; (b) A and B each send to C, and C pairs them itself | |
 
-## 第 2 部分：A → C 牌子检测
+## Part 2: A → C sign detections
 
-我需要知道“相机此刻看到了哪块牌子”，用来决定要不要停下来确认。
+I need to know "which sign the camera sees right now" to decide whether to stop and confirm.
 
-| 编号 | 问题 | 你的回答 |
+| No. | Question | Your answer |
 | --- | --- | --- |
-| 2.1 | 话题名称 | |
-| 2.2 | 消息类型和字段 | |
-| 2.3 | 发布频率 | |
-| 2.4 | 牌子在视野里时请**每帧都报**，不要只在第一次看到时报一次。原因：我的状态机在确认其他牌子、等待恢复期间会丢弃收到的检测，只报一次的话这块牌子可能再也找不回来。请确认能否做到；做不到请说明原因 | |
-| 2.5 | 没看到牌子时发什么？ | |
-| 2.6 | “有效检测”的标准是什么？比如最远距离、最大倾斜角度 | |
-| 2.7 | 一帧里同时看到多块牌子时怎么报？ | |
-| 2.8 | 相机的水平视角和最远可靠识别距离 | |
+| 2.1 | Topic name | |
+| 2.2 | Message type and fields | |
+| 2.3 | Publishing rate | |
+| 2.4 | While a sign is in view, please **report it in every frame**, not just once when it is first seen. Reason: my state machine discards incoming detections while confirming other signs or waiting for recovery, so if a sign is reported only once it may never be found again. Please confirm whether this is possible; if not, please explain why | |
+| 2.5 | What is sent when no sign is seen? | |
+| 2.6 | What is the criterion for a "valid detection"? For example, maximum distance and maximum tilt angle | |
+| 2.7 | How are several signs seen in the same frame reported? | |
+| 2.8 | The camera's horizontal field of view and maximum reliable recognition distance | |
 
-## 第 3 部分：A ↔ C 导航与运动控制
+## Part 3: A ↔ C navigation and motion control
 
-| 编号 | 问题 | 你的回答 |
+| No. | Question | Your answer |
 | --- | --- | --- |
-| 3.1 | 发导航目标用什么？ | |
-| 3.2 | 检查路径是否可达用什么？ | |
-| 3.3 | 取消导航后，怎样才算“机器人确实停下了”？ | |
-| 3.4 | 到达视点后的转圈扫描由谁执行？ | |
-| 3.5 | 确认牌子期间需要机器人做什么？只停着不动，还是要小幅转动对准牌子？ | |
-| 3.6 | 除 Nav2 以外，还有别的程序会给机器人发速度指令吗？ | |
+| 3.1 | What is used to send navigation goals? | |
+| 3.2 | What is used to check whether a path is reachable? | |
+| 3.3 | After navigation is cancelled, what counts as "the robot has really stopped"? | |
+| 3.4 | Who performs the rotating sweep after arriving at a viewpoint? | |
+| 3.5 | What does the robot need to do while confirming a sign? Just stay still, or turn slightly to face the sign? | |
+| 3.6 | Apart from Nav2, does any other program send velocity commands to the robot? | |
 
-## 第 4 部分：B → C 牌子的地图坐标
+## Part 4: B → C map coordinates of signs
 
-我需要“这块牌子在地图上的位置”才能登记。
+I need "the position of this sign on the map" to register it.
 
-| 编号 | 问题 | 你的回答 |
+| No. | Question | Your answer |
 | --- | --- | --- |
-| 4.1 | 话题名称 | |
-| 4.2 | 消息类型和字段 | |
-| 4.3 | 是每次检测都算一次坐标，还是攒够几次再给一个平均值？ | |
-| 4.4 | 坐标变换什么情况下算无效？ | |
-| 4.5 | 从拍到图像到我收到坐标，大约延迟多久？ | |
-| 4.6 | 登记的位置是牌子中心点吗？ | |
+| 4.1 | Topic name | |
+| 4.2 | Message type and fields | |
+| 4.3 | Is a coordinate computed for every detection, or is an average given after several detections have accumulated? | |
+| 4.4 | Under what conditions is a coordinate transform invalid? | |
+| 4.5 | Roughly how long is the delay from capturing the image to my receiving the coordinate? | |
+| 4.6 | Is the registered position the centre point of the sign? | |
 
-## 第 5 部分：B → C 地图、位姿和健康状态
+## Part 5: B → C map, pose and health status
 
-| 编号 | 问题 | 你的回答 |
+| No. | Question | Your answer |
 | --- | --- | --- |
-| 5.1 | 地图话题 | |
-| 5.2 | 换成你自己写的里程计后，`odom` 到 `base_footprint` 的 TF 由谁发布？话题名是否仍是 `/odom`？ | |
-| 5.3 | 自己的里程计什么时候能替换仿真自带的？ | |
-| 5.4 | slam_toolbox 的参数会沿用现在的设置吗？ | |
-| 5.5 | 数据多久没更新算“过期”？ | |
-| 5.6 | 你需要我提供什么数据做轨迹评估？ | |
+| 5.1 | Map topic | |
+| 5.2 | After switching to your own odometry, who publishes the `odom` to `base_footprint` TF? Is the topic name still `/odom`? | |
+| 5.3 | When can your own odometry replace the one built into the simulation? | |
+| 5.4 | Will the slam_toolbox parameters keep the current settings? | |
+| 5.5 | How long without an update counts as "stale"? | |
+| 5.6 | What data do you need from me for trajectory evaluation? | |
 
-## 第 6 部分：我会给你们的
+## Part 6: What I will provide to you
 
-供参考，如有需要请在下面补充。
+For reference; please add below if you need anything else.
 
-- 状态变化记录：时间、原状态、事件、新状态、原因。
-- 当前状态话题，例如正在探索、扫描、确认。A 可以据此知道什么时候处于确认阶段。
-- 登记结果：牌子 ID、地图坐标、首次确认时间、有效检测次数。
-- 任务结束原因。
+- State change records: time, previous state, event, new state, reason.
+- A current-state topic, e.g. exploring, sweeping, confirming. A can use it to know when the robot is in the confirmation phase.
+- Registration results: sign ID, map coordinates, first confirmation time, number of valid detections.
+- Mission termination reason.
 
-你们还需要我提供的其他数据：
+Other data you need from me:
 
-## 第 7 部分：其他
+## Part 7: Other
 
-想补充的问题、担心的地方、或者需要我配合修改的内容：
+Questions you want to add, concerns, or changes you need me to make:

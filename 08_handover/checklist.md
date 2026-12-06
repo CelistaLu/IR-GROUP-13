@@ -1,11 +1,10 @@
-# 交付与互审清单
+# Delivery and peer-review checklist
 
-- [ ] 代码位置、提交版本与启动方法
-- [ ] 依赖、消息接口及坐标系说明
-- [ ] 参数含义、pilot 记录及冻结配置
-- [ ] 单模块与集成验证证据
-- [ ] 配对实验记录、失败和已知限制
-- [ ] 报告章节、图表和引用
-- [ ] 与 A/B/D 的接口确认
-- [ ] 一位队友的互审记录
-
+- [ ] Code location, commit version and launch method
+- [ ] Dependencies, message interfaces and coordinate frame notes
+- [ ] Parameter meanings, pilot records and frozen configuration
+- [ ] Single-module and integration validation evidence
+- [ ] Paired experiment records, failures and known limitations
+- [ ] Report sections, figures and citations
+- [ ] Interface confirmation with A/B/D
+- [ ] Peer-review record from one teammate

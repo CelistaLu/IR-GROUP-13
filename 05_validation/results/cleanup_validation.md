@@ -1,65 +1,65 @@
-# 安全收尾探索与覆盖率验证
+# Safe cleanup exploration and coverage validation
 
-日期：2026-11-14（Europe/London）。本轮仅后台操作，无电脑桌面控制。修改共用 Frontier 的收尾观测点生成与有界停止；未实现任务状态机、两种策略或视觉检测。未修改 TF、SLAM 分辨率或 Nav2 控制参数。
+Date: 2026-11-14 (Europe/London). This round only used background operations, with no desktop control. It changed the cleanup viewpoint generation and bounded stopping of the shared frontier module; the mission state machine, the two strategies and visual detection were not implemented. TF, SLAM resolution and Nav2 control parameters were not changed.
 
-## 覆盖率下降的原因
+## Why coverage dropped
 
-原演示 optimized_live_20261114_01 以 5 个目标结束，室内覆盖 97.9798%，几何参考中剩余未知 0.415 m²。离线检查发现：
+The original demo optimized_live_20261114_01 ended with 5 goals, indoor coverage 97.9798%, and 0.415 m² remaining unknown in the geometric reference. An offline check found:
 
-- 31 个在线自由/未知边界格分为 9 组，距已知障碍仅 0.05–0.15 m，全被原 0.23 m 边界过滤移除。此过滤把“边界格不适合机器人站立”与“无法从远处安全观察”混为一谈。
-- 几何参考缺口中 0.4075 m² 在真实墙面 0.10 m 内，全部 0.415 m² 在 0.23 m 内；可达中心区域已经覆盖 100%。没有证据说明漏掉了完整房间或通道。
-- 仅 0.035 m² 缺口直接位于在线地图自由/未知交界。其余可能包含 SLAM 墙线偏差、遮挡及栅格化/固定出生对齐差异，不能统称为可通过贴墙移动消除的漏扫。场景真值只用于此分析，未进入导航决策。
+- 31 online free/unknown boundary cells formed 9 groups only 0.05–0.15 m from known obstacles, and all were removed by the original 0.23 m boundary filter. This filter conflated "the boundary cell is not suitable for the robot to stand on" with "it cannot be observed safely from a distance".
+- Of the gap in the geometric reference, 0.4075 m² is within 0.10 m of a real wall and all 0.415 m² within 0.23 m; the reachable centre area was already 100% covered. There is no evidence that a whole room or passage was missed.
+- Only 0.035 m² of the gap lies directly on the online map's free/unknown boundary. The rest may include SLAM wall-line deviation, occlusion and rasterisation/fixed-spawn-alignment differences, and cannot all be called missed scanning that could be removed by moving along the walls. Scene ground truth was used only for this analysis and did not enter navigation decisions.
 
-## 实现
+## Implementation
 
-新增 frontier_cleanup.py，在普通 Frontier 聚类为零时生成补扫候选：
+Added frontier_cleanup.py, which generates cleanup candidates when there are zero ordinary frontier clusters:
 
-1. 未知格是观测对象，不是机器人导航终点。候选必须在已知空地，以原 0.23 m 间距连通；候选自身距已知障碍至少 0.35 m，距当前机器人至少 0.65 m。
-2. 在 1.5 m 内检查到未知边缘的视线。超覆盖栅格检查终点之前必须已知自由，包括对角穿格时两侧格，防止视线穿墙/斜角缝隙。
-3. 按可见未知格面积与已知通行距离选点，经 Nav2 规划复查后才导航。普通探索评分及保持活动目标的规则保留。
-4. 最多尝试 6 个收尾点，每个 0.8 m 邻域最多一次；连续两次失败、缺少新地图或新增局部面积不足 0.01 m² 时停止补扫。没有候选时复查三个不同地图更新再结束。
-5. 收尾局部证据采用 0.05 m 探针，普通访问记忆仍用 0.1 m；日志区分 kind=cleanup，并保存 pre_cleanup 地图。共享接口仍供未来 Baseline/Proposed 共用，不包含中途切换策略。
+1. Unknown cells are objects to observe, not robot navigation endpoints. Candidates must be in known free space, connected at the original 0.23 m clearance; the candidate itself must be at least 0.35 m from known obstacles and at least 0.65 m from the current robot.
+2. The line of sight to the unknown edge is checked within 1.5 m. A supercover grid check requires every cell before the endpoint to be known free, including the cells on both sides when crossing diagonally, to prevent lines of sight passing through walls/diagonal gaps.
+3. Points are chosen by visible unknown area and known travel distance, and navigated to only after a Nav2 planning recheck. The ordinary exploration score and the rule of keeping the active goal are retained.
+4. At most 6 cleanup points are tried, at most once per 0.8 m neighbourhood; cleanup stops after two consecutive failures, a missing new map, or a new local area below 0.01 m². With no candidates, three different map updates are rechecked before ending.
+5. Local cleanup evidence uses a 0.05 m probe, while ordinary visit memory still uses 0.1 m; the log marks kind=cleanup and saves the pre_cleanup map. The shared interface remains available for future shared use by Baseline/Proposed and contains no mid-course switching strategy.
 
-没有降低安全距离、强制填充未知格，或利用已知场景坐标生成目标。规划过滤和抽样实际轨迹验证不是对任意环境连续运动安全的形式证明。
+The safety distance was not reduced, unknown cells were not forcibly filled, and known scene coordinates were not used to generate goals. Planning filters and sampled actual trajectory validation are not a formal proof of continuous motion safety in arbitrary environments.
 
-## 同一原场景的直接收尾对照
+## Direct cleanup comparison in the same original scene
 
-在原域 95 已停止的地图上继续运行，共享前后同一 SLAM 会话。首次接入因日志函数参数名 kind 与新候选字段冲突而异常，目标取消得到确认、移动里程记录为 0；修复后另存 cleanup_resume2 再验证，异常记录保留在 cleanup_resume。
+The run continued on the already stopped map in the original domain 95, sharing the same SLAM session before and after. The first integration threw an exception because the logging function parameter name kind clashed with the new candidate field; the goal cancellation was acknowledged and the recorded odometry movement was 0. After the fix, it was saved separately as cleanup_resume2 and validated again; the exception record is kept in cleanup_resume.
 
-| 指标 | 收尾前 | 收尾后 |
+| Metric | Before cleanup | After cleanup |
 |---|---:|---:|
-| 室内覆盖率 | 97.9798% | 98.6126% |
-| 室内未知面积 | 0.4150 m² | 0.2850 m² |
-| 直接邻接在线自由格的几何未知面积 | 0.0350 m² | 0 |
-| 可达中心区域覆盖率 | 100% | 100% |
-| 在线原始 Frontier 格 | 31 | 1 |
+| Indoor coverage | 97.9798% | 98.6126% |
+| Indoor unknown area | 0.4150 m² | 0.2850 m² |
+| Geometric unknown area directly adjacent to online free cells | 0.0350 m² | 0 |
+| Reachable centre area coverage | 100% | 100% |
+| Online raw frontier cells | 31 | 1 |
 
-本次减少 0.1300 m² 未知，约为原缺口的 31.3%，提升 0.633 个百分点。2/2 收尾目标成功，无取消、无活动目标重叠；额外行程 13.57 m，约 76.90 秒，包括等待地图更新和最终复查。原探索 18.37 m 加收尾约 31.94 m，不能只报告覆盖率提高而隐去额外折返。
+This reduced unknown area by 0.1300 m², about 31.3% of the original gap, an improvement of 0.633 percentage points. 2/2 cleanup goals succeeded, with no cancellations and no overlapping active goals; the extra travel was 13.57 m, about 76.90 s, including waiting for map updates and the final recheck. The original exploration of 18.37 m plus cleanup gives about 31.94 m; one cannot report only the coverage gain and hide the extra back-and-forth.
 
-294 个 Gazebo 真值采样中的最小机器人中心到墙面距离为 0.3789 m，未出现低于原 0.23 m 通行阈值的采样；该指标仅包括场景墙体，不等于连续扫掠车体证明。75 个时间匹配位姿的 RMSE 为 2.43 cm。结束后残余 0.285 m² 全部位于真实墙面 0.10 m 内，在线地图里无可选安全补扫点，不能据此声称严格 100% 全图覆盖。
+The minimum robot-centre-to-wall distance in 294 Gazebo ground-truth samples was 0.3789 m, and no sample fell below the original 0.23 m traversal threshold; this metric only includes scene walls and is not proof of a continuously swept robot body. The RMSE of 75 time-matched poses is 2.43 cm. After the end, all of the remaining 0.285 m² lies within 0.10 m of a real wall, and the online map has no selectable safe cleanup point; this cannot be used to claim strict 100% whole-map coverage.
 
-覆盖变化包括补扫期间整个 SLAM 地图的更新，不能把几何参考的 0.13 m² 全部等同于两个终点各自的局部探针增益。参考评价仍使用固定出生对齐，未进行拟合。
+The coverage change includes updates of the whole SLAM map during cleanup, so the 0.13 m² in the geometric reference cannot be equated entirely with the local probe gains at the two endpoints. The reference evaluation still uses fixed spawn alignment without fitting.
 
-## 从出生点完整复测
+## Full retest from the spawn point
 
-独立后台无窗口场景：域 96，GZ_PARTITION=ir_cleanup_full1，预算 600 秒、单目标 60 秒。结果存 cleanup_full1。
+A separate background scene without windows: domain 96, GZ_PARTITION=ir_cleanup_full1, budget 600 s, 60 s per goal. Results are stored in cleanup_full1.
 
-- 147.12 秒自然结束，行程 20.68 m；9/9 导航成功，0 取消，0 活动目标重叠，TF 外推错误日志计数 0。
-- 可达中心区域覆盖 100%，室内覆盖 98.6126%，残余 0.285 m²。与同图补扫结果百分比相同，但残余分布不同，不能当作同一次地图。
-- 此次常规探索结束后，4 个原始 Frontier 格 / 5 个邻接未知格没有满足安全视线和距离限制的候选，所以未执行收尾导航，三次复查后结束。证明不会为收尾而无条件增加移动；补扫收益证据来自上一节同图对照。
-- 按 0.25 m 栅格、重复进入间隔至少 5 秒计算，重复路段占比 32.13%。包含必要回程；9 次常规到访中仍有 1 次局部零增益，额外行程约 0.82 m，不能宣称所有低效行为已消除。
-- 最终 /odom 一次采样全部线速度、角速度为 0。未为无窗口复测录制独立真值，evaluation.json 的 pose_rmse 为 null、真值行程 0 表示无记录，不代表机器人未移动。
+- Ended naturally at 147.12 s after 20.68 m of travel; 9/9 navigations succeeded, 0 cancellations, 0 overlapping active goals, TF extrapolation error log count 0.
+- Reachable centre area coverage 100%, indoor coverage 98.6126%, 0.285 m² remaining. The percentage is the same as the cleanup result on the same map, but the distribution of the residual differs, so it cannot be treated as the same map.
+- After ordinary exploration ended this time, the 4 raw frontier cells / 5 adjacent unknown cells had no candidate meeting the safe line-of-sight and distance limits, so no cleanup navigation was performed and the run ended after three rechecks. This shows that movement is not added unconditionally for cleanup; the evidence for cleanup gains comes from the same-map comparison in the previous section.
+- Computed on a 0.25 m grid with re-entries at least 5 s apart, repeated path segments made up 32.13%. This includes necessary return trips; 1 of the 9 ordinary visits still had zero local gain, with about 0.82 m of extra travel, so one cannot claim that all inefficient behaviour has been eliminated.
+- A single final /odom sample showed all linear and angular velocities at 0. No separate ground truth was recorded for the windowless retest; pose_rmse null and ground-truth travel 0 in evaluation.json mean no record, not that the robot did not move.
 
-这次与历史演示的整体覆盖差异不是固定种子的正式配对因果实验。此阶段目标是功能与安全验证，正式实验仍需冻结共同参数，统一布局、起点、噪声种子与运行条件。
+The overall coverage difference between this run and the historical demo is not a formal paired causal experiment with fixed seeds. The goal at this stage is functional and safety validation; formal experiments still need frozen shared parameters and unified layouts, start points, noise seeds and run conditions.
 
-## 检查与文件
+## Checks and files
 
-26 项自动测试通过，包括原回归、真实残余地图回放、安全目标间距、墙体/斜角遮挡、完整已知地图不追逐外部未知、次数与无进展上限、矩形/旋转墙体距离评估。最初有三个合成测试的条带位置仍属于普通可通行 Frontier，修正测试几何后通过；运行中日志命名冲突也已修复并经实际两次运行验证。
+26 automated tests passed, including the original regression, replay of a real residual map, safe goal spacing, wall/diagonal occlusion, not chasing outside unknown space in a fully known map, count and no-progress limits, and distance evaluation for rectangular/rotated walls. Initially, the strip positions of three synthetic tests still belonged to ordinary traversable frontiers; they passed after the test geometry was corrected. The logging name clash during the run was also fixed and verified by two actual runs.
 
-- [共用收尾模块](../../03_src/frontiers/frontier_cleanup.py)、[共享选择器](../../03_src/frontiers/frontier_selector.py)、[运行说明](../../03_src/frontiers/README.md)
-- [同图前覆盖率](cleanup_resume2/pre_cleanup_coverage.json)、[后覆盖率](cleanup_resume2/final_coverage.json)、[安全间距](cleanup_resume2/clearance.json)、[导航精度](cleanup_resume2/evaluation.json)
-- [补扫运行记录](cleanup_resume2/run.json)、[补扫轨迹图](cleanup_resume2/validation.png)、[补扫后覆盖图](cleanup_resume2/final_coverage.png)
-- [全程运行记录](cleanup_full1/run.json)、[完整复测覆盖率](cleanup_full1/final_coverage.json)、[路线指标](cleanup_full1/efficiency.json)、[源码散列](cleanup_full1/source_hashes.json)
-- [已保留的异常记录](cleanup_resume/run.json)
+- [Shared cleanup module](../../03_src/frontiers/frontier_cleanup.py), [shared selector](../../03_src/frontiers/frontier_selector.py), [run instructions](../../03_src/frontiers/README.md)
+- [Same-map coverage before](cleanup_resume2/pre_cleanup_coverage.json), [coverage after](cleanup_resume2/final_coverage.json), [safety clearance](cleanup_resume2/clearance.json), [navigation accuracy](cleanup_resume2/evaluation.json)
+- [Cleanup run record](cleanup_resume2/run.json), [cleanup trajectory plot](cleanup_resume2/validation.png), [coverage map after cleanup](cleanup_resume2/final_coverage.png)
+- [Full run record](cleanup_full1/run.json), [full retest coverage](cleanup_full1/final_coverage.json), [route metrics](cleanup_full1/efficiency.json), [source hashes](cleanup_full1/source_hashes.json)
+- [Kept exception record](cleanup_resume/run.json)
 
-完整复测的独立后台场景已关闭；原域 95 场景保留，机器人已结束补扫。运行目录保存当时源码、参数、原始事件和控制台日志。
+The separate background scene of the full retest has been shut down; the original domain-95 scene is kept, and the robot has finished cleanup. The run directories store the source, parameters, raw events and console logs at the time.
